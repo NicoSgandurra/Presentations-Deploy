@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representación de la línea · Tema 3 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-3/01-representacion.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 3 · Página 1 de 8</span>
+<h1>Representación de la línea: R, L, C y G</h1>
+<p class="bajada">Para qué sirve el cálculo eléctrico, qué parámetros tiene una línea y por qué en alterna todo se vuelve fasorial. Apunte, páginas 1 y 2.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#objetivo">El objetivo: la caída de tensión</a></li>
+    <li><a href="#parametros">Los cuatro parámetros</a></li>
+    <li><a href="#totales">Ficha: parámetros totales</a></li>
+    <li><a href="#cc">En continua</a></li>
+    <li><a href="#ca">En alterna</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#cc-alcance">Ampliación: qué permanece en continua</a></li></ol>
+</nav>
+
+<h2 id="objetivo">El objetivo: la caída de tensión</h2>
+<p>En el cálculo mecánico se eligió el conductor con la corriente que pide el consumo. Ahora el cálculo eléctrico determina la <strong>caída de tensión</strong>: si supera el porcentaje admitido para ese nivel de tensión, el conductor no es técnica ni económicamente conveniente. Hay que elegir una sección mayor, volver a calcularla mecánicamente y verificar de nuevo la caída <span class="chip">p. 1</span>.</p>
+<figure>
+<svg viewBox="0 0 700 150" role="img" aria-label="Ciclo iterativo entre cálculo mecánico y cálculo eléctrico">
+  <defs><marker id="ci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <rect x="10" y="40" width="150" height="58" rx="9" fill="var(--surface-2)" stroke="var(--border)"/><text x="85" y="64" text-anchor="middle" font-weight="700">Consumo P</text><text x="85" y="83" text-anchor="middle" font-size="11.5">→ corriente → sección</text>
+    <rect x="200" y="40" width="150" height="58" rx="9" fill="var(--info-soft)" stroke="var(--info)"/><text x="275" y="64" text-anchor="middle" font-weight="700">Cálculo mecánico</text><text x="275" y="83" text-anchor="middle" font-size="11.5">Tema 2</text>
+    <rect x="390" y="40" width="150" height="58" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="465" y="64" text-anchor="middle" font-weight="700">Cálculo eléctrico</text><text x="465" y="83" text-anchor="middle" font-size="11.5">ΔU % (Tema 3)</text>
+    <rect x="580" y="40" width="110" height="58" rx="9" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="635" y="64" text-anchor="middle" font-weight="700"> verifica</text><text x="635" y="83" text-anchor="middle" font-size="11.5">proyecto</text>
+    <g stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ci)"><line x1="160" y1="69" x2="198" y2="69"/><line x1="350" y1="69" x2="388" y2="69"/><line x1="540" y1="69" x2="578" y2="69"/><path d="M465 100 Q465 135 370 135 Q275 135 275 102"/></g>
+    <text x="370" y="128" text-anchor="middle" font-size="11.5" fill="var(--accent)">ΔU % excesiva → sección mayor</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> el proyecto de una línea es iterativo. Se vuelve al cálculo mecánico cada vez que la caída de tensión obliga a cambiar la sección. Esquema propio a partir del apunte, p. 1.</figcaption>
+</figure>
+
+<h2 id="parametros">Los cuatro parámetros</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Parámetro</th><th>Origen físico</th><th>Aparece en</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Resistencia R</strong> [Ω]</td><td>Material y dimensiones del conductor.</td><td>Continua y alterna</td></tr>
+    <tr><td><strong>Inductancia L</strong></td><td>Campo magnético que crea la corriente variable en cada conductor.</td><td>Efecto reactivo en CA; transitorios también en CC</td></tr>
+    <tr><td><strong>Capacidad C</strong></td><td>Campo eléctrico entre conductores y con tierra (la línea es un gran capacitor).</td><td>Efecto reactivo en CA; transitorios también en CC</td></tr>
+    <tr><td><strong>Conductancia G</strong></td><td>Aislación imperfecta de aisladores y aire: corriente de dispersión \(I_d\) a tierra.</td><td>Pérdidas transversales</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Estos parámetros están <strong>uniformemente distribuidos</strong> a lo largo de la línea. El circuito equivalente correcto se expresa por unidad de longitud, el km <span class="chip">p. 1</span>:</p>
+<figure class="angosta">
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p1_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p1_2.png" alt="Elemento de un kilómetro de línea: r y x en serie, g y b en paralelo a tierra" width="517" height="367" loading="lazy" style="max-height:240px"></a>
+  <figcaption><strong>Qué mirar:</strong> \(r\) y \(x\) van <strong>en serie</strong> (la corriente las atraviesa a lo largo); \(g\) y \(b\) van <strong>en derivación</strong> a tierra (por ellas se “escapa” corriente). Toda la línea es una cadena de estos elementos. Fuente: apunte, p. 1.</figcaption>
+</figure>
+
+<h2 id="totales">Ficha: parámetros totales</h2>
+<article class="ficha">
+  <header><h3>Resistencia, reactancia y susceptancia de toda la línea</h3><span class="fuente">Tema 3, p. 1</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Cada parámetro es proporcional a la longitud de la línea.</dd>
+    <div class="final">$$R = \frac{\rho\,l}{S} \qquad X_L = \omega\,L\,l \qquad B = \omega\,C\,l \qquad \omega = 2\pi f$$</div>
+    <dt>Variables</dt><dd>\(\rho\): resistividad · \(l\): longitud · \(S\): sección · \(L\), \(C\): inductancia y capacidad por unidad de longitud · \(f\): frecuencia.</dd>
+    <dt>Para qué</dt><dd>Armar la impedancia serie \(Z = R + jX\) y la admitancia en derivación \(Y = G + jB\).</dd>
+    <dt>Trampas</dt><dd>En continua \(\omega = 0\): \(X_L = 0\) y \(B = 0\); la parte serie en régimen permanente ideal queda resistiva; G no desaparece por hacer ω=0.</dd>
+  </dl>
+</article>
+
+<h2 id="cc">En continua</h2>
+<p>En vacío, la tensión de salida del generador \(U_S\) es igual a la del receptor \(U_R\). En carga, \(U_S = I\,R_{conductor} + I\,R_{carga}\): aparece una caída que crece con la corriente <span class="chip">p. 2</span>.</p>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p2_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p2_2.png" alt="Diagrama de tensiones en continua: la tensión cae linealmente del generador al receptor" width="879" height="379" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> en continua \(U_S = U_R + \Delta U\) y todas son <strong>escalares</strong>, sobre la misma recta. Fuente: apunte, p. 2.</figcaption>
+</figure>
+
+<h2 id="ca">En alterna</h2>
+<p>Con corriente alterna aparece la componente reactiva y la relación pasa a ser <strong>fasorial</strong> <span class="chip">p. 2</span>:</p>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p2_4.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p2_4.png" alt="Circuito R y X en serie con la carga y diagrama fasorial con Us, Ur, IR e IωL" width="637" height="354" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> la caída \(IR\) está en fase con \(I\) y la caída \(\omega L I\) adelanta 90°. Sumadas a \(U_R\) dan \(U_S\), más larga y girada un ángulo \(\delta\). Fuente: apunte, p. 2.</figcaption>
+</figure>
+<article class="ficha">
+  <header><h3>Relación entre extremos en alterna</h3><span class="fuente">Tema 3, p. 2</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Segunda ley de Kirchhoff con impedancia serie \(Z = R + jX\), tomando \(U_R\) como referencia.</dd>
+    <div class="final">$$U_S = U_R + I\,Z \qquad U_S\,e^{j\delta} = U_R\,e^{j0} + I\,e^{-j\varphi}\,Z\,e^{j\psi}$$</div>
+    <dt>Variables</dt><dd>\(\delta\): ángulo de transmisión entre \(U_S\) y \(U_R\) · \(\varphi\): desfase de la corriente (carga inductiva) · \(\psi\): argumento de \(Z\).</dd>
+    <dt>Lectura</dt><dd>\(U_R\) no está en fase con \(\Delta U\) ni con \(U_S\); \(|U_S| \ne |U_R|\) y existe el ángulo \(\delta\).</dd>
+    <dt>Trampas</dt><dd>La caída de tensión se calcula con <strong>módulos</strong>: \(\Delta U = |U_S| - |U_R|\), no con la resta fasorial.</dd>
+  </dl>
+</article>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: por qué importa δ</span>
+  La potencia activa que transmite una línea crece con \(\sin\delta\) (para una línea inductiva pura, \(P = U_S U_R \sin\delta / X\)). El ángulo es la medida de “cuánto está empujando” el emisor, y su límite está ligado a la estabilidad del sistema mencionada en el Tema 1.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="cc-alcance">Ampliación: qué permanece en continua</h2><p>L y C son propiedades físicas de la línea. En CC estacionaria ideal, la inductancia no produce caída \(L\,di/dt\) y la capacidad no conduce corriente \(C\,du/dt\); durante energización y transitorios sí intervienen. La fuga G puede disipar potencia también en CC. En un sistema CA equilibrado, las ecuaciones U1=AU2+BI2 se aplican por fase; usar Uφ=UL/√3 y distinguir fasor de módulo.</p><p>En la relación de potencia \(P_{3\phi}=U_{S,L}U_{R,L}\sin\delta/X\), X es la reactancia serie por fase y se desprecia resistencia y derivación. Si se usan tensiones fase-neutro, el resultado por fase debe multiplicarse por tres.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t3p1-1" id="r1"><label for="r1">Explico por qué el proyecto de una línea es iterativo entre lo mecánico y lo eléctrico.</label></li>
+  <li><input type="checkbox" data-clave="t3p1-2" id="r2"><label for="r2">Nombro R, L, C y G con su origen físico, y cuáles van en serie y cuáles en derivación.</label></li>
+  <li><input type="checkbox" data-clave="t3p1-3" id="r3"><label for="r3">Escribo \(R\), \(X_L\), \(B\) y explico qué queda en continua.</label></li>
+  <li><input type="checkbox" data-clave="t3p1-4" id="r4"><label for="r4">Dibujo el diagrama fasorial de una línea R-X con carga inductiva.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

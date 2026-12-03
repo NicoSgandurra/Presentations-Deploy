@@ -1,0 +1,2957 @@
+<!doctype html>
+<html lang="es" data-theme="saturated" data-font-size="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual de estudio y preparación intensiva de parcial — Centrales y Sistemas de Transmisión (Temas 2, 3 y 5) en estética Omarchy Terminal UI.">
+  <title>UTN | CyST — Terminal UI Parcial Temas 2, 3 y 5</title>
+
+  <!-- KaTeX para renderizado matemático nítido -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: Omarchy / Hyprland Terminal UI (designOmarchy.md)
+       ========================================================================== */
+    :root,
+    [data-theme="saturated"] {
+      color-scheme: dark;
+      /* Fondos y superficies */
+      --bg:                #1a1b26;
+      --bg-deep:           #16161e;
+      --surface-1:         #1f2335;
+      --surface-2:         #24283b;
+      --surface-3:         #292e42;
+      --surface-hover:     #2f354d;
+      --surface-active:    #364a82;
+
+      /* Texto */
+      --text:              #c0caf5;
+      --text-soft:         #a9b1d6;
+      --text-muted:        #787c99;
+      --text-faint:        #565f89;
+      --text-inverse:      #16161e;
+
+      /* Estructura */
+      --border:            #3b4261;
+      --border-strong:     #565f89;
+      --selection:         #33467c;
+      --overlay:           rgb(10 11 18 / 72%);
+      --shadow:            0 16px 42px rgb(0 0 0 / 34%);
+
+      /* Acentos semánticos */
+      --accent:            #7aa2f7;
+      --accent-hover:      #8fb4ff;
+      --accent-strong:     #7da6ff;
+      --accent-subtle:     rgb(122 162 247 / 14%);
+      --focus:             #7aa2f7;
+
+      --blue:              #7aa2f7;
+      --cyan:              #2ac3de;
+      --green:             #9ece6a;
+      --yellow:            #e0af68;
+      --orange:            #ff9e64;
+      --red:               #f7768e;
+      --magenta:           #bb9af7;
+      --purple:            #9d7cd8;
+    }
+
+    [data-theme="dracula"] {
+      color-scheme: dark;
+      /* Fondos y superficies */
+      --bg:                #282a36;
+      --bg-deep:           #21222c;
+      --surface-1:         #2d303e;
+      --surface-2:         #343746;
+      --surface-3:         #3c3f50;
+      --surface-hover:     #44475a;
+      --surface-active:    #4f5268;
+
+      /* Texto */
+      --text:              #f8f8f2;
+      --text-soft:         #dedee8;
+      --text-muted:        #a7a9be;
+      --text-faint:        #777b96;
+      --text-inverse:      #21222c;
+
+      /* Estructura */
+      --border:            #4b4f63;
+      --border-strong:     #6272a4;
+      --selection:         #44475a;
+      --overlay:           rgb(22 23 31 / 74%);
+      --shadow:            0 16px 42px rgb(0 0 0 / 32%);
+
+      /* Acentos semánticos */
+      --accent:            #bd93f9;
+      --accent-hover:      #caa8ff;
+      --accent-strong:     #ff79c6;
+      --accent-subtle:     rgb(189 147 249 / 14%);
+      --focus:             #8be9fd;
+
+      --blue:              #8be9fd;
+      --cyan:              #8be9fd;
+      --green:             #50fa7b;
+      --yellow:            #f1fa8c;
+      --orange:            #ffb86c;
+      --red:               #ff5555;
+      --magenta:           #ff79c6;
+      --purple:            #bd93f9;
+    }
+
+    /* ESCALA DE FUENTE */
+    html[data-font-size="sm"] { --font-scale: 0.90; }
+    html[data-font-size="md"] { --font-scale: 1.00; }
+    html[data-font-size="lg"] { --font-scale: 1.15; }
+
+    /* BASE & TIPOGRAFÍA MONO */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+      scroll-padding-top: 52px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(13.5px * var(--font-scale, 1));
+      line-height: 1.6;
+    }
+
+    ::selection {
+      color: var(--text);
+      background: var(--selection);
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border-strong);
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      border-bottom-style: solid;
+      border-bottom-color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* TOP STATUS BAR (ESTILO HYPRLAND / WAYBAR) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 40px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .topbar__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-symbol { color: var(--green); font-weight: 700; }
+    .sys-path { color: var(--cyan); font-weight: 600; }
+    .sys-badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+    }
+    .sys-badge--urgent { background: rgba(247, 118, 142, 0.15); color: var(--red); border-color: var(--red); }
+    .sys-badge--ok { background: rgba(158, 206, 106, 0.15); color: var(--green); border-color: var(--green); }
+
+    /* SELECTORES DE TEMA Y FUENTE */
+    .theme-toggle, .font-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-1);
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font: 600 11px/1 var(--font-mono, monospace);
+      padding: 5px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 120ms ease;
+    }
+    .toggle-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .toggle-btn.active {
+      color: var(--text-inverse);
+      background: var(--accent);
+    }
+    .color-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* SUB-BARRA DE NAVEGACION POR RANGOS (TABS DE COMANDOS) */
+    .nav-ribbon {
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .nav-ribbon a {
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface-2);
+      transition: all 120ms ease;
+    }
+    .nav-ribbon a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .nav-ribbon a.active {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: var(--accent-subtle);
+    }
+
+    /* SHELL PRINCIPAL */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* PANELES TILING WINDOWS */
+    .panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .panel:focus-within {
+      border-color: var(--border-strong);
+    }
+    .panel__header {
+      min-height: 38px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .panel__title {
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel__title .path-icon { color: var(--magenta); }
+    .panel__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .panel__body {
+      padding: 18px;
+    }
+
+    /* CUADRÍCULAS TILING */
+    .tile-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 14px;
+    }
+    .tile-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    /* CAJAS DE COMANDO, FÓRMULAS Y SINTAXIS */
+    .code-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: inherit;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-box__label {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 10px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .code-box.accent { border-left: 3px solid var(--accent); }
+    .code-box.green { border-left: 3px solid var(--green); }
+    .code-box.yellow { border-left: 3px solid var(--yellow); }
+    .code-box.cyan { border-left: 3px solid var(--cyan); }
+    .code-box.red { border-left: 3px solid var(--red); }
+    .code-box.magenta { border-left: 3px solid var(--magenta); }
+
+    /* ALERTAS / CALLOUTS TERMINALES */
+    .callout {
+      padding: 12px 14px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      background: var(--surface-2);
+      font-size: calc(13px * var(--font-scale, 1));
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .callout.warning { border-left-color: var(--yellow); background: rgba(224, 175, 104, 0.08); }
+    .callout.warning strong { color: var(--yellow); }
+    .callout.danger { border-left-color: var(--red); background: rgba(247, 118, 142, 0.08); }
+    .callout.danger strong { color: var(--red); }
+    .callout.success { border-left-color: var(--green); background: rgba(158, 206, 106, 0.08); }
+    .callout.success strong { color: var(--green); }
+    .callout.info { border-left-color: var(--cyan); background: rgba(42, 195, 222, 0.08); }
+    .callout.info strong { color: var(--cyan); }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge--cyan { background: rgba(42, 195, 222, 0.12); color: var(--cyan); border: 1px solid rgba(42, 195, 222, 0.3); }
+    .badge--green { background: rgba(158, 206, 106, 0.12); color: var(--green); border: 1px solid rgba(158, 206, 106, 0.3); }
+    .badge--yellow { background: rgba(224, 175, 104, 0.12); color: var(--yellow); border: 1px solid rgba(224, 175, 104, 0.3); }
+    .badge--red { background: rgba(247, 118, 142, 0.12); color: var(--red); border: 1px solid rgba(247, 118, 142, 0.3); }
+    .badge--magenta { background: rgba(187, 154, 247, 0.12); color: var(--magenta); border: 1px solid rgba(187, 154, 247, 0.3); }
+
+    /* TABLAS TERMINALES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg-deep);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(12.5px * var(--font-scale, 1));
+      text-align: left;
+    }
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-hover); }
+
+    /* PASOS Y FLUJOS NUMERADOS */
+    .step-flow {
+      margin: 14px 0;
+      display: grid;
+      gap: 8px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .step-idx {
+      background: var(--surface-3);
+      color: var(--cyan);
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .step-desc { flex: 1; font-size: calc(13px * var(--font-scale, 1)); }
+
+    /* CRONOGRAMA INTERACTIVO */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .sched-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      transition: all 120ms ease;
+    }
+    .sched-card.done {
+      border-color: var(--green);
+      background: rgba(158, 206, 106, 0.06);
+    }
+    .sched-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .sched-time { color: var(--yellow); font-size: 11px; font-weight: 700; }
+    .sched-card h4 { margin: 0 0 4px 0; font-size: 13px; color: var(--text); }
+    .sched-card p { margin: 0; font-size: 11.5px; color: var(--text-muted); }
+    .sched-check {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    /* SIMULADOR INTERACTIVO */
+    .interactive-dock {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .dock-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dock-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .dock-slider-row label {
+      width: 220px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .dock-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--cyan);
+    }
+    .dock-slider-val {
+      width: 70px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .dock-result {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    /* FLASHCARDS INTERACTIVAS (EXAM SIMULATOR) */
+    .cards-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .qa-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 120ms ease;
+      position: relative;
+    }
+    .qa-card:hover {
+      border-color: var(--cyan);
+      background: var(--surface-hover);
+    }
+    .qa-q {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .qa-a {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      display: none;
+    }
+    .qa-card.open .qa-a {
+      display: block;
+    }
+    .qa-card.open {
+      border-color: var(--accent);
+      background: var(--surface-1);
+    }
+
+    /* BOTONES OMCHARY */
+    .btn {
+      min-height: 32px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text);
+      font: 600 12px/1 var(--font-mono, monospace);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-inverse);
+    }
+    .btn--primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* FOOTER */
+    .status-foot {
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .topbar { height: auto; padding: 8px 12px; flex-direction: column; align-items: flex-start; }
+      .topbar__right { width: 100%; justify-content: space-between; margin-top: 4px; }
+      .tile-grid-2, .tile-grid-3, .cards-deck { grid-template-columns: 1fr; }
+      .dock-slider-row { flex-direction: column; align-items: stretch; gap: 4px; }
+      .dock-slider-row label { width: 100%; }
+      .dock-slider-val { text-align: left; }
+    }
+  
+/* ==========================================================================
+       OPTIMIZACIÓN RIGUROSA PARA IMPRESIÓN (A4 - TINTA CONTINUA)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 8mm 10mm 8mm;
+    }
+
+    @media print {
+      /* 1. Fondo blanco puro y tipografía de alta legibilidad sin gasto excesivo de tinta */
+      *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      html, body, :root, [data-theme="saturated"], [data-theme="dracula"] {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111111 !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        font-size: 9.5pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* 2. Ocultar todos los elementos interactivos, barras fijas y controles */
+      .topbar, 
+      .nav-ribbon, 
+      .theme-toggle, 
+      .font-toggle, 
+      .sched-check,
+      .interactive-dock, 
+      .btn-print-action,
+      .status-foot,
+      button, 
+      input,
+      .dock-slider-row,
+      .panel__actions {
+        display: none !important;
+      }
+
+      /* 3. Estructura y contenedores principales */
+      .app-shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      /* 4. Paneles y bloques de contenido */
+      .panel {
+        background: #ffffff !important;
+        border: 1px solid #666666 !important;
+        border-radius: 2px !important;
+        margin-bottom: 10px !important;
+        padding: 6px 8px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .panel__header {
+        background: #f0f0f0 !important;
+        border-bottom: 1px solid #888888 !important;
+        color: #000000 !important;
+        padding: 4px 6px !important;
+        font-weight: 700 !important;
+      }
+
+      .panel__title {
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        font-weight: 700 !important;
+      }
+
+      /* 5. Cajas de código, fórmulas y llamadas destacadas */
+      .code-box, .callout, .qa-card, .sched-card, .step-item {
+        background: #fafafa !important;
+        color: #111111 !important;
+        border: 1px solid #aaaaaa !important;
+        padding: 6px 8px !important;
+        margin: 6px 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .code-box.accent, .code-box.green, .code-box.magenta, .code-box.yellow, .code-box.cyan, .code-box.red,
+      .callout.info, .callout.warning, .callout.danger, .callout.success {
+        border-left: 4px solid #222222 !important;
+      }
+
+      .code-box__label {
+        color: #000000 !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid #cccccc !important;
+        padding-bottom: 2px !important;
+        margin-bottom: 4px !important;
+        display: block !important;
+      }
+
+      /* 6. Badges y etiquetas de estado */
+      .badge, .sys-badge {
+        background: #f0f0f0 !important;
+        color: #000000 !important;
+        border: 1px solid #444444 !important;
+        font-weight: 700 !important;
+        padding: 1px 4px !important;
+      }
+
+      /* 7. Tablas de alta nitidez y ahorro de tinta */
+      .table-wrap {
+        border: 1px solid #666666 !important;
+        margin: 6px 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.5pt !important;
+      }
+
+      th {
+        background: #e2e2e2 !important;
+        color: #000000 !important;
+        border: 1px solid #777777 !important;
+        padding: 4px 6px !important;
+        font-weight: 700 !important;
+      }
+
+      td {
+        border: 1px solid #cccccc !important;
+        color: #111111 !important;
+        padding: 4px 6px !important;
+      }
+
+      /* 8. Adaptación de grillas a formato continuo A4 */
+      .tile-grid-2, .tile-grid-3, .schedule-grid, .cards-deck {
+        display: block !important;
+      }
+
+      .tile-grid-2 > *, .tile-grid-3 > *, .schedule-grid > *, .cards-deck > * {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+      }
+
+      /* 9. Imágenes acotadas, centradas y sin desborde */
+      img {
+        max-width: 88% !important;
+        max-height: 200px !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 6px auto !important;
+        border: 1px solid #888888 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* 10. Tipografía matemática KaTeX */
+      .katex {
+        color: #000000 !important;
+        font-size: 1.0em !important;
+      }
+
+      /* 11. Resaltados y enlaces */
+      mark {
+        background: #eeeeee !important;
+        color: #000000 !important;
+        border: 1px solid #888888 !important;
+        padding: 0 3px !important;
+      }
+
+      a {
+        color: #111111 !important;
+        text-decoration: none !important;
+      }
+
+      strong, b {
+        color: #000000 !important;
+      }
+
+      /* 12. Encabezado formal de la página de examen */
+      .print-page-header {
+        display: block !important;
+        text-align: center;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+      }
+      .print-page-header h2 {
+        margin: 0;
+        font-size: 13pt;
+        color: #000000;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .print-page-header p {
+        margin: 2px 0 0 0;
+        font-size: 8.5pt;
+        color: #333333;
+      }
+    }
+
+    .print-page-header {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. WAYBAR / TOP STATUS BAR (OMARCHY TUI)
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <span class="prompt-symbol">❯</span>
+      <span class="sys-path">~/cyst/parcial-temas-2-3-5</span>
+      <span class="sys-badge sys-badge--urgent">● PARCIAL: MIÉRCOLES 18:00</span>
+      <span class="sys-badge sys-badge--ok">STATUS: 1 DÍA NETO</span>
+    </div>
+    <div class="topbar__right">
+      <!-- SELECTOR DE ESCALA DE FUENTE -->
+      <div class="font-toggle">
+        <button class="toggle-btn" onclick="setFontSize('sm')" id="font-sm" title="Fuente compacta">A-</button>
+        <button class="toggle-btn active" onclick="setFontSize('md')" id="font-md" title="Fuente normal">A</button>
+        <button class="toggle-btn" onclick="setFontSize('lg')" id="font-lg" title="Fuente grande">A+</button>
+      </div>
+      <!-- SELECTOR DE TEMAS OMARCHY -->
+      <div class="theme-toggle">
+        <button class="toggle-btn active" onclick="setTheme('saturated')" id="theme-saturated">
+          <span class="color-dot" style="background:#7aa2f7;"></span> SATURATED
+        </button>
+        <button class="toggle-btn" onclick="setTheme('dracula')" id="theme-dracula">
+          <span class="color-dot" style="background:#bd93f9;"></span> DRACULA
+        </button>
+      <button class="toggle-btn" onclick="window.print()" style="background:var(--accent); color:var(--text-inverse); font-weight:700;" title="Imprimir o Guardar PDF en hoja A4">🖨️ IMPRIMIR A4</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. SUB-BARRA DE NAVEGACIÓN (TABS EN MOSAICO)
+       ======================================================================= -->
+  <nav class="nav-ribbon">
+    <a href="#sec-plan" class="active">01.plan_express</a>
+    <a href="#sec-tema2">02.mecanico_lat</a>
+    <a href="#sec-tema3">03.electrico_lat</a>
+    <a href="#sec-tema5">04.estaciones_et</a>
+    <a href="#sec-ejemplos">05.ejemplos_numericos</a>
+    <a href="#sec-simulador">06.simulador_preguntas</a>
+    <a href="#sec-auditoria">07.puntos_criticos_trampas</a>
+    <a href="#sec-formulario">08.formulario_maestro</a>
+  </nav>
+
+  <!-- =======================================================================
+       3. CONTENIDO PRINCIPAL EN PANELES TILING
+       ======================================================================= -->
+    <main class="app-shell">
+    <div class="print-page-header">
+      <h2>UTN FRM — Centrales y Sistemas de Transmisión</h2>
+      <p><strong>Manual Maestro de Examen Parcial: Temas 2 (Mecánico), 3 (Eléctrico) y 5 (Estaciones)</strong> | Cátedra: Ing. Gastón Sosa</p>
+    </div>
+
+    <!-- 01. PLAN DE ESTUDIO EXPRESS -->
+    <section id="sec-plan" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">◆</span> Plan Táctico de Estudio Intensivo (1 Día)
+        </div>
+        <div class="panel__actions">
+          <span>checkpoints guardados en localStorage</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        <div class="callout info">
+          <strong>Estrategia para rendir trabajando el miércoles:</strong> Tienes exactamente 61 páginas de apuntes del Ing. Gastón Sosa divididas en 3 núcleos conceptuales: Cálculo Mecánico (32 pág), Eléctrico (21 pág) y Estaciones (8 pág). Marca los módulos completados para medir tu avance real.
+        </div>
+
+        <div class="schedule-grid">
+          <div class="sched-card" id="sc-1">
+            <div class="sched-top">
+              <span class="badge badge--yellow">BLOQUE 1</span>
+              <span class="sched-time">3.5 HORAS</span>
+            </div>
+            <h4>Tema 2: Flecha & Ecuación de Estado</h4>
+            <p>Parábola $f = \frac{p l^2}{8\sigma S}$, deducción analítica de estado, vano crítico y sobrecargas de viento/hielo.</p>
+            <label class="sched-check"><input type="checkbox" onchange="toggleSched('sc-1')"> [  ] Módulo completado</label>
+          </div>
+
+          <div class="sched-card" id="sc-2">
+            <div class="sched-top">
+              <span class="badge badge--yellow">BLOQUE 2</span>
+              <span class="sched-time">1.5 HORAS</span>
+            </div>
+            <h4>Tema 2: Sülzberger & Soportes</h4>
+            <p>Momento $M_e = M_p + M_t$, rotación $\tan \alpha \le 0.01$, comportamiento a poca vs mucha profundidad y $C_s \ge 1.5$.</p>
+            <label class="sched-check"><input type="checkbox" onchange="toggleSched('sc-2')"> [  ] Módulo completado</label>
+          </div>
+
+          <div class="sched-card" id="sc-3">
+            <div class="sched-top">
+              <span class="badge badge--cyan">BLOQUE 3</span>
+              <span class="sched-time">2.5 HORAS</span>
+            </div>
+            <h4>Tema 3: Corona & Cuadripolo $\pi$</h4>
+            <p>Parámetros $R, L, C, G$, gradiente corona, conductores en haz y deducción matricial del $\pi$ nominal ($AD-BC=1$).</p>
+            <label class="sched-check"><input type="checkbox" onchange="toggleSched('sc-3')"> [  ] Módulo completado</label>
+          </div>
+
+          <div class="sched-card" id="sc-4">
+            <div class="sched-top">
+              <span class="badge badge--cyan">BLOQUE 4</span>
+              <span class="sched-time">2.5 HORAS</span>
+            </div>
+            <h4>Tema 3: Línea Larga & Ferranti</h4>
+            <p>Ecuaciones diferenciales del telegrafista, solución hiperbólica, sobretensión Ferranti en vacío y $\pi$ equivalente.</p>
+            <label class="sched-check"><input type="checkbox" onchange="toggleSched('sc-4')"> [  ] Módulo completado</label>
+          </div>
+
+          <div class="sched-card" id="sc-5">
+            <div class="sched-top">
+              <span class="badge badge--magenta">BLOQUE 5</span>
+              <span class="sched-time">1.5 HORAS</span>
+            </div>
+            <h4>Tema 5: Barras & Servicios Auxiliares</h4>
+            <p>52 vs 89 vs 89T, las 6 configuraciones de barras, maniobra de transferencia sin corte y SS.AA. de CC (baterías) vs CA.</p>
+            <label class="sched-check"><input type="checkbox" onchange="toggleSched('sc-5')"> [  ] Módulo completado</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. TEMA 2: CALCULO MECANICO DE LINEAS AEREAS -->
+    <section id="sec-tema2" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">❯</span> ~/materias/cyst/tema-2-calculo-mecanico-lat.c
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--cyan">TEMA 2 COMPLETO</span>
+          <span>32 PÁGINAS ANALIZADAS</span>
+        </div>
+      </header>
+      <div class="panel__body">
+
+        <!-- 2.1 CRITERIOS DE PROYECTO & LEY DE KELVIN -->
+        <div class="tile-grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">2.1 Criterios de Proyecto & Clasificación de Tensiones</span>
+            </div>
+            <div class="panel__body">
+              <p>El transporte de energía a gran escala viabiliza centrales hidráulicas y térmicas alejadas del consumo (es más económico transportar energía por LAT que transportar combustible sólido/líquido). Todo proyecto debe cumplir <strong>4 requisitos básicos</strong>:</p>
+              <ul style="margin:4px 0 8px 18px; font-size:12px;">
+                <li><strong>1. Tensión constante en consumo:</strong> Caída dentro de márgenes reglamentarios.</li>
+                <li><strong>2. Continuidad de servicio:</strong> Minimizar fallas y soportar contingencias.</li>
+                <li><strong>3. Seguridad pública:</strong> Protección de personas, animales y bienes.</li>
+                <li><strong>4. Rendimiento económico óptimo:</strong> Menor costo global actualizado.</li>
+              </ul>
+              <div class="callout info" style="margin-bottom:0; font-size:11.5px;">
+                <strong>Clasificación según AEA / Normas Nacionales:</strong><br>
+                • <strong>Baja Tensión (BT):</strong> $U \le 1\text{ kV}$ entre conductores.<br>
+                • <strong>Media Tensión (MT):</strong> $1\text{ kV} < U \le 33\text{ kV}$ (distribución primaria).<br>
+                • <strong>Alta Tensión (AT):</strong> $33\text{ kV} < U \le 500\text{ kV}$ (transmisión troncal).
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">2.1.B Ley de Kelvin (Sección Económica)</span>
+              <span class="badge badge--yellow">PREGUNTA TEÓRICA</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px;">El costo anual total $C_T(S)$ depende de dos factores antagónicos:</p>
+              <div class="code-box accent">
+                <span class="code-box__label">Ecuación de Costo Total Anual</span>
+                $$C_T(S) = C_1(S) + C_2(S) = a \cdot S + \frac{b}{S}$$
+                <ul style="margin:4px 0; padding-left:16px; font-size:11.5px;">
+                  <li><strong>Amortización del capital ($C_1 = a \cdot S$):</strong> Crece linealmente con la masa de metal instalada y el porte de los soportes.</li>
+                  <li><strong>Energía perdida por Joule ($C_2 = \frac{b}{S}$):</strong> Decrece con $S$ ya que $P_p = 3 I^2 R = 3 I^2 \rho \frac{L}{S}$.</li>
+                </ul>
+                <span class="badge badge--green">CONDICIÓN DE KELVIN:</span> <strong>$C_1 = C_2$</strong>. El costo total anual es mínimo cuando la cuota anual de amortización del capital invertido en el conductor iguala al costo anual de las pérdidas por efecto Joule.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 ELEMENTOS CONSTITUTIVOS: CONDUCTORES, AISLADORES Y MORSETERIA -->
+        <!-- IMAGEN CONDUCTORES -->
+        <div style="text-align:center; margin:10px 0;">
+          <img src="img/tema2_p4_6.jpeg" alt="Tipos de conductores y trenzado ACSR" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Secciones transversales de conductores y cables trenzados ACSR (Pág. 4 del apunte).</div>
+        </div>
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.2 Elementos Constitutivos: Conductores, Hilo de Guardia, Aisladores y Morsetería</span>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Material Conductor</th><th>Densidad $\gamma$ [g/cm³]</th><th>Dilatación $\alpha$ [1/°C]</th><th>Módulo $E$ [kgf/mm²]</th><th>Comportamiento en Servicio</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Cobre (Cu)</strong></td><td>8.9</td><td>$17 \cdot 10^{-6}$</td><td>11.000 – 13.000</td><td>Excelente conductividad eléctrica, pero muy pesado y oneroso. En desuso para grandes LAT.</td></tr>
+                  <tr><td><strong>Aluminio Puro (Al)</strong></td><td>2.7</td><td>$23 \cdot 10^{-6}$</td><td>5.500 – 6.500</td><td>Liviano y económico (conductividad 61% de Cu). Baja resistencia a la tracción; gran flecha.</td></tr>
+                  <tr><td><strong>Aldrey (Al-Mg-Si)</strong></td><td>2.7</td><td>$23 \cdot 10^{-6}$</td><td>6.000 – 6.500</td><td>Aleación homogénea con resistencia mecánica 80% superior al Al puro. Sin núcleo de acero.</td></tr>
+                  <tr><td><strong>ACSR (Al-Ac)</strong></td><td>3.85</td><td>$19.5 \cdot 10^{-6}$</td><td>7.500 – 8.500</td><td><strong>Estándar mundial en transmisión:</strong> alma de acero galvanizado (tracción) + corona de aluminio (conducción).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tile-grid-2" style="margin-top:10px;">
+              <div class="callout success">
+                <strong>Hilo de Guardia & Apantallamiento:</strong><br>
+                Protege los conductores de fase contra descargas atmosféricas directas (rayos), derivando la corriente a tierra por los soportes. Materiales: acero galvanizado, Alumoweld o cable óptico <strong>OPGW</strong>.<br>
+                • <strong>Ángulo de apantallamiento:</strong> $\theta \le 30^\circ$ (en líneas de 500 kV se exige $20^\circ - 25^\circ$ con 2 hilos de guardia).
+              </div>
+              <div class="callout warning">
+                <strong>Aisladores (Vidrio vs Porcelana vs Poliméricos):</strong><br>
+                • <strong>Vidrio templado:</strong> Al fallar mecánicamente o eléctricamente se desintegra en pequeños trozos visibles a distancia (*autolimpiantes e inspección visual inmediata*).<br>
+                • <strong>Porcelana:</strong> Gran resistencia dieléctrica, pero las fisuras y perforaciones son invisibles.<br>
+                • <strong>Poliméricos:</strong> Núcleo de fibra de vidrio + aletas de silicona. Muy livianos, hidrófugos y antihumedad/salinidad, pero degradables por radiación UV y ozono.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 CLIMAS & VIBRACIONES MECANICAS -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.3 Clima, Nivel Isoceráunico & Fenómenos Vibratorios</span>
+            <span class="badge badge--yellow">PREGUNTA DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <p style="font-size:12px;"><strong>Relevamiento Climático de la Traza:</strong> Determina las temperaturas ($t_{max}, t_{min}, t_{med}$), viento de diseño e isocletas, y manguitos de hielo.</p>
+                <div class="code-box cyan">
+                  <span class="code-box__label">Nivel Isoceráunico ($T_d$)</span>
+                  Número de días de tormenta con truenos audibles al año.<br>
+                  • <strong>Patagonia:</strong> $T_d < 10$ días/año.<br>
+                  • <strong>Cuyo / Centro:</strong> $T_d \approx 20 - 40$ días/año.<br>
+                  • <strong>Litoral y NOA:</strong> $T_d \ge 50 - 80$ días/año (máximo riesgo atmosférico).
+                </div>
+              </div>
+
+              <div>
+                <strong style="color:var(--yellow);">Vibraciones Típicas en Conductores:</strong>
+                <div class="callout danger" style="margin-top:4px; font-size:11.5px;">
+                  • <strong>1. Eólicas (Von Kármán):</strong> Viento suave y laminar (5-25 km/h). <strong>Alta frecuencia (5-50 Hz)</strong> y <strong>pequeña amplitud</strong> (milimétrica). Causa rotura por fatiga de hilos de aluminio en las grapas. <em>Mitigación: Amortiguadores Stockbridge</em>.<br>
+                  • <strong>2. Galope / Flameo (Galloping):</strong> Viento fuerte + manguito asimétrico de hielo (perfil alar sustentador). <strong>Baja frecuencia (0.1-1 Hz)</strong> y <strong>enorme amplitud</strong> (metros). Riesgo de cortocircuito entre fases. <em>Mitigación: Espaciadores rígidos y mayor separación</em>.<br>
+                  • <strong>3. Oscilación de Haz (Subconductor wake):</strong> Interacción aerodinámica entre cables de un mismo haz en conductores fasciculados ($1-3\text{ Hz}$). <em>Mitigación: Espaciadores-amortiguadores (spacer-dampers)</em>.
+                <div style="text-align:center; margin-top:8px;">
+                  <img src="img/tema2_p8_17.jpeg" alt="Amortiguador de vibraciones Stockbridge" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Amortiguador de vibración eólica tipo Stockbridge (Pág. 8 del apunte).</div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.4 CORRIENTE DE TRANSPORTE & FORMULA ECONOMICA DE HAFNER -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.4 Corriente Inicial de Transporte & Tensión Económica de Häfner</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div class="code-box green">
+                <span class="code-box__label">Corriente de Transporte</span>
+                $$I = \frac{P}{\sqrt{3} \cdot U \cdot \cos\varphi \cdot 10^{-3}} \quad [\text{A}]$$
+                <small>$P$: potencia activa transportada [kW] | $U$: tensión entre fases [V] | $\cos\varphi$: factor de potencia. Define la solicitación térmica inicial del conductor.</small>
+              </div>
+
+              <div class="code-box yellow">
+                <span class="code-box__label">Fórmula Económica de Häfner</span>
+                $$\boxed{U_e = 0.1 \sqrt{L \cdot P}} \quad [\text{kV}]$$
+                <small>$U_e$: tensión económica óptima estimada [kV]<br>$L$: longitud de la línea [km]<br>$P$: potencia activa total transportada [kW]</small>
+                <div style="font-size:11px; margin-top:4px; color:var(--text-soft);">
+                  <em>Uso:</em> Primera aproximación empírica para seleccionar el nivel de tensión normalizado más conveniente ($13.2, 33, 66, 132, 220, 500\text{ kV}$) previo al análisis técnico-económico detallado.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.5 ESTADOS REGLAMENTARIOS DE CALCULO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.5 Estados Reglamentarios de Cálculo (Normas AEA & AyEE)</span>
+            <span class="badge badge--yellow">CRITERIO DE DISEÑO</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">La reglamentación argentina clasifica el territorio en <strong>5 Zonas Climáticas</strong> (Zona I: llanura norte cálida sin hielo; Zona II: templado Mendoza/Bs As con viento 130 km/h; Zonas III a V: precordillera, montaña y Patagonia con hielo de 6 a 50 mm y frío severo). Se establecen 4 Estados Básicos:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Estado / Hipótesis</th><th>Temperatura Ambiente</th><th>Acción del Viento</th><th>Sobrecarga de Hielo</th><th>Efecto Mecánico Determinante</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Hipótesis I (Viento Máx.)</strong></td>
+                    <td>Media ($t_{med} \approx 10-15^\circ\text{C}$)</td>
+                    <td>Máximo ($v_{max} \approx 120-130\text{ km/h}$)</td>
+                    <td>Nula ($e_h = 0$)</td>
+                    <td>Máxima solicitación transversal y empuje horizontal sobre torres.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hipótesis II (Hielo + Viento)</strong></td>
+                    <td>Baja ($t \approx -5^\circ\text{ a } -10^\circ\text{C}$)</td>
+                    <td>Reducido ($v_{red} = 50\text{ km/h}$)</td>
+                    <td>Espesor reglamentario $e_h$ (6 a 20 mm)</td>
+                    <td>Máximo peso vertical combinado con empuje de viento.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hipótesis III (Mínima Temp.)</strong></td>
+                    <td>Extrema mínima ($t_{min} \approx -10^\circ\text{ a } -25^\circ\text{C}$)</td>
+                    <td>Nulo ($v = 0$)</td>
+                    <td>Nula ($e_h = 0$)</td>
+                    <td><strong>Máxima contracción térmica.</strong> Tensión mecánica más desfavorable en vanos cortos ($l < l_c$).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hipótesis IV (Máxima Temp.)</strong></td>
+                    <td>Extrema máxima ($t_{max} + \Delta t_{sol+Joule} \approx 70-80^\circ\text{C}$)</td>
+                    <td>Nulo ($v = 0$)</td>
+                    <td>Nula ($e_h = 0$)</td>
+                    <td><strong>Máxima dilatación térmica.</strong> Flecha máxima ($f_{max}$) para verificación de gálibos y altura de soportes.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout info" style="margin-top:8px; margin-bottom:0; font-size:11.5px;">
+              <strong>Condición de Seguridad Normativa:</strong> En los estados I, II y III, la tensión unitaria calculada debe verificar $\sigma \le \sigma_{adm} = \frac{\sigma_{rotura}}{n_s}$ (coeficiente de seguridad $n_s \ge 3$ a $4$).
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.6 FLECHA PARABOLICA & TIRO MECANICO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.6 Geometría del Conductor: Flecha Parabólica & Tiro Mecánico</span>
+            <span class="badge badge--yellow">OBLIGATORIO DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <p style="font-size:12px;">Para vanos normales donde la flecha es chica frente a la luz ($f/l \le 0.10$), la catenaria real $y = a \cosh(x/a)$ se aproxima a una parábola cortando el cable en el vértice:</p>
+                <div class="code-box green">
+                  <span class="code-box__label">Equilibrio de Momentos</span>
+                  $$\sum M_A = 0 \implies T \cdot f = \left(p \frac{l}{2}\right) \cdot \left(\frac{l}{4}\right) = \frac{p \cdot l^2}{8}$$
+                  $$\boxed{f = \frac{p \cdot l^2}{8 T} = \frac{p \cdot l^2}{8 \sigma S}} \qquad \boxed{T = \frac{p \cdot l^2}{8 f}} \qquad \boxed{\sigma = \frac{p \cdot l^2}{8 f S}}$$
+                  <small>$f$: flecha [m] | $p$: carga unitaria total [kgf/m] | $l$: vano [m] | $T$: tiro [kgf] | $\sigma$: fatiga [kgf/mm²] | $S$: sección neta [mm²]</small>
+                </div>
+              </div>
+
+              <div>
+                <p style="font-size:12px;"><strong>Longitud Real del Conductor en el Vano ($L$):</strong> Obtenida por desarrollo en serie de Taylor de la longitud de catenaria $L = 2 a \sinh(l/2a)$:</p>
+                <div class="code-box magenta">
+                  <span class="code-box__label">Longitud de Arco Parabólico</span>
+                  $$\boxed{L \approx l + \frac{8 f^2}{3 l} = l + \frac{p^2 l^3}{24 T^2} = l + \frac{p^2 l^3}{24 \sigma^2 S^2}}$$
+                  <small>Permite relacionar las variaciones elásticas y térmicas de longitud con la geometría del vano.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.7 ECUACION GENERAL DE CAMBIO DE ESTADO & TABLA DE TENDIDO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.7 Ecuación General de Cambio de Estado & Tabla de Tendido</span>
+            <span class="badge badge--yellow">DEDUCCIÓN CLAVE</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">Relaciona las condiciones del Estado 1 ($t_1, p_1, \sigma_1$) con el Estado 2 ($t_2, p_2, \sigma_2$) igualando la deformación elástica-térmica con la variación geométrica del arco:</p>
+            <div class="code-box magenta">
+              <span class="code-box__label">Ecuación General de Estado</span>
+              $$\Delta L = L_1 \left[ \alpha(t_2 - t_1) + \frac{\sigma_2 - \sigma_1}{E} \right] = L_2 - L_1 = \frac{l^3}{24 S^2}\left(\frac{p_2^2}{\sigma_2^2} - \frac{p_1^2}{\sigma_1^2}\right)$$
+              Dividiendo por $l \approx L_1$:
+              $$\boxed{\alpha(t_2 - t_1) + \frac{\sigma_2 - \sigma_1}{E} = \frac{l^2}{24}\left(\frac{p_2^2}{\sigma_2^2} - \frac{p_1^2}{\sigma_1^2}\right)}$$
+              <small>Conducen a una ecuación cúbica en $\sigma_2$: $\sigma_2^3 + A \sigma_2^2 - B = 0$. Sirve para resolver la fatiga en cualquier estado meteorológico.</small>
+            </div>
+
+            <div class="callout success" style="margin-top:10px; margin-bottom:0;">
+              <strong>Confección de la Tabla de Tendido en Obra:</strong><br>
+              En obra el tendido se realiza sin sobrecargas climáticas ($p = p_0$, peso propio puro). Con la Ecuación de Estado se calculan las tensiones $T_i = \sigma_i S$ y flechas $f_i$ para escalones de temperatura de montaje (ej: $-5^\circ, 0^\circ, 10^\circ, 20^\circ, 30^\circ, 40^\circ\text{C}$). Los operarios regulan el tiro exacto con dinamómetro o miras topográficas según la temperatura ambiente medida en el momento de tensado.
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.8 VANO CRITICO: DEFINICION, DEDUCCION Y REGLA DE ORO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.8 Vano Crítico ($l_c$) — Definición, Deducción y Regla de Oro</span>
+            <span class="badge badge--magenta">PREGUNTA ESTRELLA</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;"><strong>Definición formal:</strong> Es la longitud de vano para la cual <strong>dos condiciones climáticas distintas dan la misma fatiga unitaria en el conductor ($\sigma_1 = \sigma_2 = \sigma_{adm}$)</strong>. Como las fatigas son iguales, el término elástico se anula por completo:</p>
+            <div class="code-box yellow">
+              <span class="code-box__label">Deducción del Vano Crítico</span>
+              $$\alpha(t_2 - t_1) + \frac{\sigma_{adm} - \sigma_{adm}}{E} = \frac{l_c^2}{24 \sigma_{adm}^2}(p_2^2 - p_1^2) \implies \alpha(t_2 - t_1) = \frac{l_c^2}{24 \sigma_{adm}^2}(p_2^2 - p_1^2)$$
+              $$\boxed{l_c = \sigma_{adm} \sqrt{\frac{24 \alpha (t_2 - t_1)}{p_2^2 - p_1^2}}}$$
+            </div>
+
+            <div class="tile-grid-2">
+              <div class="callout danger">
+                <strong>REGLA DE ORO DETERMINANTE:</strong><br>
+                • <strong>Si $l_{real} < l_c$ (Vano Corto):</strong> Gobierna el estado de <strong>MÍNIMA TEMPERATURA ($t_{min}$)</strong>. En un vano corto y rígido la contracción térmica genera una sobretensión violenta que supera el tiro por sobrecarga.<br>
+                • <strong>Si $l_{real} > l_c$ (Vano Largo):</strong> Gobierna el estado de <strong>MÁXIMA SOBRECARGA ($p_{max}$, Viento o Hielo)</strong>. La gran superficie expuesta multiplica la carga transversal y vertical sobre el cable.<br>
+                • <strong>Si $l_{real} = l_c$:</strong> Ambos estados provocan exactamente idéntica fatiga admisible $\sigma_{adm}$.
+              </div>
+
+              <div style="text-align:center; margin-bottom:10px;">
+                <img src="img/tema2_p18_39.png" alt="Curvas de fatiga y Vano Crítico" style="max-width:90%; border-radius:4px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Curvas de tensión mecánica vs vano y determinación de lc (Pág. 18 del apunte).</div>
+              </div>
+              <!-- DOCK INTERACTIVO -->
+              <div class="interactive-dock">
+                <div class="dock-title">⚙️ Simulador de Decisión de Vano Crítico</div>
+                <div class="dock-slider-row">
+                  <label>Vano Crítico ($l_c$):</label>
+                  <input type="range" id="sl-lc" min="150" max="600" value="340" oninput="runSpanCalc()">
+                  <span class="dock-slider-val" id="lbl-lc">340 m</span>
+                </div>
+                <div class="dock-slider-row">
+                  <label>Vano Real ($l$):</label>
+                  <input type="range" id="sl-l" min="150" max="600" value="260" oninput="runSpanCalc()">
+                  <span class="dock-slider-val" id="lbl-l">260 m</span>
+                </div>
+                <div id="dock-span-feedback" class="dock-result" style="background:rgba(59,130,246,0.12); border-color:var(--blue); color:var(--blue);">
+                  Calculando condición...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.9 SOBRECARGAS CLIMATICAS Y BALANCEO DE CADENAS -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.9 Sobrecargas de Viento y Hielo & Balanceo de la Cadena de Aisladores</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <strong style="color:var(--cyan);">Cálculo de Cargas Unitarias:</strong>
+                <ul style="margin:4px 0; padding-left:16px; font-size:12px;">
+                  <li><strong>Sobrecarga de Hielo ($p_h$):</strong> Manguito cilíndrico de espesor $e_h$:
+                    $$p_h = \pi e_h (d + e_h) \gamma_h \quad [\text{kgf/m}]$$
+                    ($d, e_h$ en metros; densidad del hielo $\gamma_h \approx 900\text{ kg/m}^3$).
+                  </li>
+                  <li><strong>Sobrecarga de Viento ($q_v$):</strong> Fuerza transversal horizontal:
+                    $$q_v = 0.0045 \cdot (d + 2e_h) \cdot v^2 \quad [\text{kgf/m}]$$
+                    ($v$ en km/h; si está en m/s: $q_v = c \cdot \frac{v^2}{16} \cdot (d+2e_h)$).
+                  </li>
+                  <li><strong>Carga Resultante Total ($p$):</strong> Composición vectorial ortogonal:
+                    $$\boxed{p = \sqrt{(p_0 + p_h)^2 + q_v^2}} \quad [\text{kgf/m}]$$
+                  </li>
+                  <li><strong>Coeficiente de sobrecarga:</strong> $z = p / p_0$.</li>
+                </ul>
+              </div>
+
+              <div>
+                <strong style="color:var(--yellow);">Balanceo de Cadena & Acercamiento al Poste:</strong>
+                <p style="font-size:12px;">El empuje del viento desvía la cadena de suspensión un ángulo $\theta$:</p>
+                <div class="code-box yellow">
+                  $$\tan\theta = \frac{q_v}{p_0 + p_h}$$
+                  $$\boxed{d_{es} = l_a \sin\theta + d_0 = l_a \sin\theta + \frac{U}{150}} \quad [\text{m}]$$
+                  <small>$l_a$: longitud de cadena | $d_0 = U/150$: distancia dieléctrica mínima en aire para evitar arco a tierra | $U$: tensión nominal [kV].</small>
+                </div>
+                <div class="callout danger" style="font-size:11px; margin-top:6px; margin-bottom:0;">
+                  <em>Verificación:</em> En postes de hormigón o ménsulas de acero, si el viento declina la cadena y no se respeta $d_0$, salta un contorneo dieléctrico a la estructura (falla a tierra).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.10 DIMENSIONAMIENTO GEOMETRICO DE SOPORTES Y GALIBOS -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.10 Dimensionamiento Geométrico de Soportes, Distancias y Gálibos</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <strong style="color:var(--blue);">Disposición de Conductores & Distancia entre Fases ($d_c$):</strong>
+                <p style="font-size:12px;">Configuraciones: <strong>Horizontal</strong> (menor altura pero franja ancha), <strong>Vertical</strong> (servidumbre angosta pero postes altos) o <strong>Triangular</strong>.</p>
+                <div style="text-align:center; margin-bottom:8px;">
+                <img src="img/tema2_p22_46.jpeg" alt="Disposiciones de conductores" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Disposiciones espaciales de conductores en soporte (Pág. 22 del apunte).</div>
+              </div>
+              <div class="code-box accent">
+                  <span class="code-box__label">Fórmula Reglamentaria de Distancia entre Fases (AEA)</span>
+                  $$\boxed{d_c = K_1 \sqrt{f} + \frac{U^2}{20.000}} \quad [\text{m}]$$
+                  <small>$f$: flecha máxima [m] | $U$: tensión de línea [kV]<br>
+                  • $K_1 = 0.75$: para Cobre (Cu), Aluminio-Acero (Al/Ac) y Acero.<br>
+                  • $K_1 = 1.00$: para Aluminio puro (Al) (mayor oscilación eólica).</small>
+                </div>
+              </div>
+
+              <div>
+                <strong style="color:var(--purple);">Gálibo Reglamentario ($h_l$) y Altura del Soporte ($h_s$):</strong>
+                <div class="code-box magenta">
+                  <span class="code-box__label">Gálibo Mínimo al Terreno (AEA para $U > 38\text{ kV}$)</span>
+                  $$\boxed{h_l = a + 0.01 \left(\frac{U_{max}}{\sqrt{3}} - 22\right)} \quad [\text{m}]$$
+                  <small>$a$: distancia básica según terreno ($5\text{ m}$ campo, $6\text{ m}$ caminos rurales, $7\text{ m}$ rutas/FFCC).</small>
+                </div>
+                <div class="code-box green" style="margin-top:6px;">
+                  <span class="code-box__label">Altura del Soporte sobre el Terreno ($h_s$)</span>
+                  $$\boxed{h_s = f_{max} + h_l + l_a + h_c}$$
+                  <small>$f_{max}$: flecha máxima ($t_{max}$) | $h_l$: gálibo | $l_a$: longitud de cadena | $h_c$: separación vertical de fases.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout info" style="margin-top:10px; margin-bottom:0; font-size:12px;">
+              <strong>Profundidad de Empotramiento de Postes de Hormigón ($h_e$):</strong>
+              $$h = h_s + h_e \implies \boxed{h_e = \frac{h}{k}}$$
+              • <strong>$k = 8$:</strong> Poste con bloque de hormigón de fundación ($h_e \approx h / 8$).<br>
+              • <strong>$k = 6$:</strong> Poste colocado a suelo directo sin bloque ($h_e \approx h / 6$).<br>
+              • <strong>Torres metálicas reticuladas:</strong> $h = h_s$ (se apoyan en 4 zapatas independientes a nivel de terreno).
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.11 DESGLOSE ANALITICO DE ESFUERZOS DE VIENTO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.11 Desglose Analítico de Esfuerzos de Viento sobre la Estructura</span>
+          </div>
+          <div class="panel__body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Elemento Afectado</th><th>Fórmula de Carga por Viento ($v$ en km/h)</th><th>Baricentro / Reducción a la Cima</th><th>Observaciones Físicas</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Conductores ($F_c$)</strong></td>
+                    <td>$F_c = n \cdot q_v \cdot l$ [kgf]</td>
+                    <td>Punto de sujeción en cruceta</td>
+                    <td>$n$: número de conductores e hilos de guardia. Soporta el semivano de cada lado ($l = \frac{l_1+l_2}{2}$).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Poste Tronco-Cónico ($F_p$)</strong></td>
+                    <td>$F_p = 0.0045 \left(\frac{d_M + d_m}{2}\right) h_s v^2$ [kgf]</td>
+                    <td>$y = \left(\frac{2d_m + d_M}{d_m + d_M}\right) \frac{h_s}{3}$<br>$\boxed{F_{pe} = F_p \frac{y}{h_s}}$</td>
+                    <td>Superficie trapezoidal. $F_{pe}$ es la fuerza equivalente en la cima que produce el mismo momento en la base.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crucetas / Brazos ($F_b$)</strong></td>
+                    <td>$F_b = 0.007 \cdot S_b \cdot v^2$ [kgf]</td>
+                    <td>Altura de la cruceta</td>
+                    <td>Para superficies planas normales al flujo de viento ($S_b$: superficie expuesta).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aisladores ($F_a$)</strong></td>
+                    <td>$F_a = 0.0045 \cdot S_a \cdot v^2$ [kgf]</td>
+                    <td>Centro de la cadena</td>
+                    <td>Cilindro de revolución ($S_a$: área proyectada lateral).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Torres Reticuladas ($F_{tmr}$)</strong></td>
+                    <td>$F_{tmr} = 0.007 v^2 A_e \left(1 + \frac{A_0}{A_t}\right)$ [kgf]</td>
+                    <td>Centro de presiones por paneles</td>
+                    <td>$A_e$: área neta perfiles frontales; $A_0$: área huecos frontales; $A_t = A_e + A_0$: área exterior total. $(1 + A_0/A_t)$ es el apantallamiento trasero.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.12 HIPOTESIS REGLAMENTARIAS DE CALCULO DE SOPORTES -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.12 Clasificación de Soportes e Hipótesis Reglamentarias de Carga</span>
+            <span class="badge badge--yellow">PREGUNTA DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <strong style="color:var(--cyan);">Tipos Funcionales de Soportes:</strong>
+                <ul style="margin:4px 0; padding-left:16px; font-size:12px;">
+                  <li><strong>Suspensión / Alineación:</strong> En tramos rectos. Soportan peso de cables y viento transversal.</li>
+                  <li><strong>Retención / Amarre:</strong> Cadenas horizontales de anclaje. Soportan tiro longitudinal.
+                    <br><span class="badge badge--magenta">REGLA DE ORO NORMATIVA:</span> <strong>1 estructura de retención cada 10 vanos de suspensión, con un máximo de 2.5 km de distancia</strong> entre retenciones para limitar la propagación de colapsos en cascada.
+                  </li>
+                  <li><strong>Ángulo:</strong> En vértices de trazado. Soportan la resultante angular $R = 2 T \sin(\beta/2) + \text{viento}$.</li>
+                  <li><strong>Terminal / Cabecero:</strong> Extremo de línea en subestaciones. Soportan el <strong>tiro unilateral permanente de todos los cables</strong>.</li>
+                </ul>
+              </div>
+
+              <div>
+                <strong style="color:var(--yellow);">Régimen Normal vs Régimen de Emergencia (Avería):</strong>
+                <div class="callout danger" style="margin-top:4px; font-size:11.5px;">
+                  • <strong>Régimen Normal:</strong> Buen servicio permanente.<br>
+                  - Hipótesis 1: Viento máximo transversal sobre estructura y cables + peso propio total sin hielo.<br>
+                  - Hipótesis 2: Conductores con hielo + viento reducido + peso propio.<br>
+                  • <strong>Régimen de Emergencia (Rotura de Cables):</strong><br>
+                  - En suspensión: Corte de 1 cable en un vano adyacente. Se calcula con la <strong>mitad del tiro máximo del cable ($0.5 T_{rotura}$)</strong> por la oscilación amortiguadora de la cadena, generando torsión y flexión longitudinal.<br>
+                  - En retención: Hipótesis 1 (rotura de 2 cables con viento), Hipótesis 2 (torsión por 2 cables rotos sin viento), Hipótesis 3 (rotura de hilo de guardia).<br>
+                  • <strong>Cargas de Montaje de Personal con Herramientas en Crucetas:</strong><br>
+                  - <strong>200 kg</strong> en líneas de $66\text{ kV}$.<br>
+                  - <strong>320 kg</strong> en líneas de $132\text{ kV}$.<br>
+                  - <strong>500 kg</strong> en líneas de $220\text{ kV}$.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.13 FUNDACIONES MONOBLOQUE: METODO DE SULZBERGER -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.13 Fundaciones Monobloque: Método de Sülzberger (Comisión Suiza)</span>
+            <span class="badge badge--yellow">OBLIGATORIO DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">Evalúa la estabilidad al vuelco de fundaciones monobloque considerando que el <strong>Momento Estabilizante ($M_e$)</strong> resulta de dos reacciones físicas acopladas:</p>
+            <div class="code-box cyan">
+              <span class="code-box__label">Momento Estabilizante Total</span>
+              $$\boxed{M_e = M_p + M_t}$$
+              <ul style="margin:4px 0; padding-left:16px; font-size:12px;">
+                <li><strong>$M_p$ (Peso propio total de la estructura y fundación):</strong>
+                  $$M_p = P \left( \frac{a}{2} - \frac{P}{2 K b a} \right) \approx \boxed{0.4 \cdot P \cdot a} \quad [\text{kg}\cdot\text{cm}]$$
+                  ($P$: peso total en kg; $a$: longitud del bloque en la dirección de la fuerza en cm).
+                </li>
+                <li><strong>$M_t$ (Reacción lateral elástica del suelo):</strong> El bloque rota un ángulo $\alpha$ alrededor de un eje ubicado a una altura de <strong>$h_e/3$ desde el fondo</strong> y a una distancia $a/4$ de la cara comprimida:
+                  $$M_t = \frac{b \cdot h_e^3 \cdot K}{36} \tan\alpha \quad [\text{kg}\cdot\text{cm}]$$
+                  Con el límite reglamentario de giro elástico $\tan\alpha \le 0.01$ ($0^\circ 34' 22''$) y compresibilidad variable $K = K_0 \frac{h_e}{h_0}$ ($h_0 = 200\text{ cm}$):
+                  $$\boxed{M_t = \frac{b \cdot h_e^3 \cdot K}{3600}} \quad [\text{kg}\cdot\text{cm}]$$
+                </li>
+              </ul>
+            </div>
+
+            <div class="tile-grid-2" style="margin:10px 0;">
+              <div style="text-align:center;">
+                <img src="img/tema2_p29_57.jpeg" alt="Sülzberger Fig A eje de giro" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. A: Giro elástico alrededor del eje a he/3 del fondo (Pág. 29).</div>
+              </div>
+              <div style="text-align:center;">
+                <img src="img/tema2_p30_59.jpeg" alt="Sülzberger Fig B distribución de presiones" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. B: Distribución de presiones laterales y en la base (Pág. 30).</div>
+              </div>
+            </div>
+            <div class="tile-grid-2" style="margin-top:10px;">
+              <div class="callout warning">
+                <strong>Comportamiento a Poca vs Gran Profundidad (Pregunta Oral Clave):</strong><br>
+                • <strong>A poca profundidad ($h_e$ chico):</strong> Como $M_t$ depende de $h_e^3$, la reacción lateral del suelo es despreciable ($M_t \approx 0$). <strong>El peso propio $M_p$ sostiene toda la estabilidad de la fundación.</strong><br>
+                • <strong>A gran profundidad ($h_e$ grande):</strong> El término $h_e^3$ domina ampliamente sobre $M_p$. <strong>La reacción lateral del suelo $M_t$ aporta más del 85-90% de la estabilidad.</strong>
+              </div>
+
+              <div>
+                <div class="code-box red">
+                  <span class="code-box__label">Momento de Vuelco y Seguridad ($C_s$)</span>
+                  El brazo de palanca de la fuerza resultante en la cima $F$ medido al eje de giro a $h_e/3$ del fondo es $h_m = h_s + \frac{2}{3}h_e$:
+                  $$\boxed{M_v = F \left(h_s + \frac{2}{3}h_e\right)}$$
+                  $$\boxed{C_s = \frac{M_e}{M_v} = \frac{M_p + M_t}{F (h_s + \frac{2}{3}h_e)} \ge 1.50}$$
+                  <small>En régimen normal $C_s \ge 1.50$; en régimen de emergencia $C_s \ge 1.30$.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.14 GESTION AMBIENTAL Y RESOLUCION SE N° 77/98 -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">2.14 Gestión Ambiental, Franja de Servidumbre & Resolución SE Nº 77/98</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div>
+                <strong style="color:var(--green);">Franja de Servidumbre & Desbroce:</strong>
+                <p style="font-size:12px;">Ancho de traza protegido por ley donde se prohíben construcciones y vegetación de porte alto para evitar incendios y contactos accidentales.</p>
+                <div class="callout warning" style="font-size:11.5px; margin-bottom:0;">
+                  <strong>Control de la Vegetación:</strong> Se exige <strong>desbroce mecánico selectivo</strong> o poda controlada. Está <strong>estrictamente prohibida la defoliación aérea masiva con herbicidas químicos</strong>, ya que contamina cuencas de agua potable, flora nativa y cadenas alimenticias.
+                </div>
+              </div>
+
+              <div>
+                <strong style="color:var(--cyan);">Resolución de la Secretaría de Energía Nº 77/98:</strong>
+                <p style="font-size:12px;">Fijada por la Comisión Técnica interministerial (Salud, SECyT, Energía y ENRE) para limitar la exposición del público a campos electromagnéticos:</p>
+                <div class="code-box accent" style="margin-bottom:0;">
+                  <span class="code-box__label">Límites en el Borde de Servidumbre (a 1 m del suelo)</span>
+                  • <strong>Campo Eléctrico ($E$):</strong> $\boxed{E \le 3\text{ kV/m}}$ en el borde de la franja ($5\text{ kV/m}$ en cruces de rutas).<br>
+                  • <strong>Inducción Magnética ($B$):</strong> $\boxed{B \le 25\ \mu\text{T}}$ (microteslas) en régimen de máxima corriente de transporte.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 03. TEMA 3: CALCULO ELECTRICO DE LINEAS AEREAS -->
+    <section id="sec-tema3" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">❯</span> ~/materias/cyst/tema-3-calculo-electrico-lat.rs
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--magenta">TEMA 3 COMPLETO</span>
+          <span>21 PÁGINAS ANALIZADAS</span>
+        </div>
+      </header>
+      <div class="panel__body">
+
+        <!-- 3.1 INTRODUCCION Y CRITERIO ITERATIVO DE PROYECTO -->
+        <div class="tile-grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.1 Criterio Iterativo de Proyecto & Caída Admisible</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px;">El cálculo eléctrico se acopla en bucle cerrado con el cálculo mecánico:</p>
+              <div class="step-flow">
+                <div class="step-item">
+                  <span class="step-idx">1</span>
+                  <div class="step-desc">Se parte del consumo requerido $P$ [MW] y longitud $L$ para predimensionar la sección $S$ del conductor según Kelvin o tablas térmicas.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-idx">2</span>
+                  <div class="step-desc">Se calcula la <strong>caída de tensión porcentual ($\Delta U\%$)</strong>. Si supera la máxima admisible de norma (típicamente $\le 5\%$ en transporte troncal o $7\%$ en subtransmisión), <strong>la sección elegida no es admisible</strong>.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-idx">3</span>
+                  <div class="step-desc">Se adopta una <strong>sección comercial mayor</strong> $\implies$ se debe <strong>recalcular mecánicamente la línea</strong> (mayor masa $\to$ mayores tiros, flechas y esfuerzos sobre torres) y verificar nuevamente $\Delta U\%$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.1.B Comportamiento en CC vs CA & Ángulo $\delta$</span>
+              <span class="badge badge--yellow">CONCEPTO CLAVE</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px;">En CC: $U_S = U_R + I R$ (escalares, en fase). En CA aparece la reactancia inductiva $\bar{Z} = R + jX$:</p>
+              <div class="code-box cyan">
+                $$\bar{U}_S = \bar{U}_R + \bar{I}\bar{Z} \implies U_S e^{j\delta} = U_R e^{j0} + I e^{-j\varphi} Z e^{j\psi}$$
+                <small><strong>Ángulo de transmisión o torque $\delta$:</strong> Desfase angular entre la tensión de origen $\bar{U}_S$ y la de carga $\bar{U}_R$. Gobierna la estabilidad angular electrodinámica: $P = \frac{U_S U_R}{X} \sin\delta$.</small>
+              </div>
+              <div style="text-align:center; margin-top:8px;">
+                <img src="img/tema3_p2_6.png" alt="Diagrama fasorial CA y ángulo delta" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Diagrama fasorial en CA con ángulo de par $\delta$ (Pág. 2 del apunte).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 PARAMETROS ELECTRICOS Y CONSTANTES UNITARIAS -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.2 Parámetros Eléctricos Primarios & Constantes Unitarias (por km)</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">Las líneas trifásicas se calculan con su <strong>circuito monofásico equivalente fase-neutro</strong> ($U = U_l / \sqrt{3}$, $P_1 = P/3$). Las constantes unitarias son:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Parámetro Unitario</th><th>Fórmula de Cátedra</th><th>Valores Típicos en LAT</th><th>Significado Físico / Dependencia</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Resistencia ($r$)</strong></td>
+                    <td>$r = \frac{\rho \cdot K_t}{S} \quad [\Omega/\text{km}]$</td>
+                    <td>Según tabla de fabricante (0.05 a 0.30 $\Omega$/km)</td>
+                    <td>Aumenta con la temperatura ($R_t = R_{20}[1+\alpha(t-20)]$) y por efecto pelicular/cableado trenzado ($K_t \approx 1.02$).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Reactancia ($x$)</strong></td>
+                    <td>$x = \omega L = 2\pi f \left[ 0.05 + 0.2 \ln\left(\frac{D}{r}\right) \right] 10^{-3}$</td>
+                    <td><strong>$0.38 \text{ a } 0.46\ \Omega/\text{km}$</strong> (promedio $0.41\ \Omega/\text{km}$)</td>
+                    <td>$D = \sqrt[3]{D_{12}D_{23}D_{31}}$ (Distancia Media Geométrica entre fases). $r$: radio del cable. Coeficiente $K$ de trenzado: $0.779$ (macizo), $0.757$ (19 hilos), $0.772$ (61 hilos).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Susceptancia ($b$)</strong></td>
+                    <td>$b = 2\pi f \frac{0.0241}{\log_{10}(2D/d)} 10^{-6} \quad [\text{S/km}]$</td>
+                    <td><strong>$2.5 \text{ a } 3.0 \times 10^{-6}\ \text{S/km}$</strong></td>
+                    <td>Efecto capacitivo transversal entre fases y respecto al plano de tierra. Inyecta potencia reactiva capacitiva.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Conductancia ($g$)</strong></td>
+                    <td>$g = G / L \quad [\text{S/km}]$</td>
+                    <td>$(2 \text{ a } 10) \times 10^{-8}\ \text{S/km}$</td>
+                    <td>Pérdidas por fugas dieléctricas en aisladores y efecto corona.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 EFECTO CORONA Y PERDIDAS EN AISLADORES -->
+        <div class="tile-grid-2" style="margin-top:14px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.3 Efecto Corona & Conductores en Haz</span>
+              <span class="badge badge--yellow">PREGUNTA DE EXAMEN</span>
+            </div>
+            <div class="panel__body">
+              <div class="code-box red">
+                <span class="code-box__label">Física del Efecto Corona</span>
+                Ocurre al superar la rigidez dieléctrica del aire ($g_0 \approx 30\text{ kV/cm}$ pico o $21.2\text{ kV/cm}$ eficaz).<br>
+                • <strong>Pérdidas activas continuas ($P_c$):</strong> Costo económico irreversible.<br>
+                • <strong>Ruido audible:</strong> Fritura crepitante y zumbido a 100 Hz.<br>
+                • <strong>Interferencias de Radiofrecuencia (RFI):</strong> Perturbación electromagnética.<br>
+                • <strong>Generación de Ozono ($O_3$) y Ácido Nítrico:</strong> Corrosión química de herrajes.
+              </div>
+              <div class="callout success" style="margin-top:8px; margin-bottom:0; font-size:12px;">
+                <strong>Solución: Conductores en Haz (Fasciculados):</strong><br>
+                Se instalan 2, 3 o 4 conductores por fase separados por espaciadores ($d \approx 40-50\text{ cm}$). Se obtiene un Radio Medio Geométrico equivalente mucho mayor ($R_{eq} = \sqrt[n]{r \cdot d^{n-1}}$), reduciendo el gradiente superficial de campo eléctrico a niveles no disruptivos sin sobrecargar el peso en torre.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.3.B Pérdidas en Aisladores & Desprecio de $g$</span>
+              <span class="badge badge--green">REGLA DE ORO DE CÁTEDRA</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px;">Pérdidas por fugas superficiales en las campanas de aisladores:</p>
+              <ul style="margin:4px 0 8px 18px; font-size:12px;">
+                <li><strong>2 W por aislador de la cadena</strong> con buen tiempo seco.</li>
+                <li><strong>15 W por aislador de la cadena</strong> con tiempo lluvioso / tormentoso.</li>
+              </ul>
+              <div class="callout danger" style="margin-bottom:0; font-size:12px;">
+                <strong>CRITERIO SISTEMÁTICO DE CÁTEDRA:</strong><br>
+                La conductancia de pérdidas unitaria en líneas de transporte comunes vale $g \approx (2 \text{ a } 10) \times 10^{-8}\ \text{S/km}$.<br>
+                Este valor es tan insignificante comparado con la susceptancia capacitiva $b$ ($g \ll b$, 2 a 3 órdenes de magnitud menor) que <strong>para cualquier línea cuya tensión no supere los 220 kV se desprecia sistemáticamente en todos los cálculos prácticos ($g \approx 0 \implies G = 0$)</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 METODOS APROXIMADOS: IMPEDANCIA SIMPLE Y CAPACIDAD CONCENTRADA -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.4 Métodos de Cálculo Aproximado: Impedancia Simple vs Capacidad Concentrada</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-2">
+              <div class="code-box accent">
+                <span class="code-box__label">Método de la Impedancia Simple ($L \le 50-80\text{ km}$)</span>
+                Desprecia la capacidad y conductancia ($C = 0, G = 0$):
+                $$\bar{I}_1 = \bar{I}_2 = \bar{I} \qquad \bar{U}_1 = \bar{U}_2 + \bar{I}\bar{Z}$$
+                $$\Delta U = |\bar{U}_1| - |\bar{U}_2| \qquad \Delta U\% = \frac{|\bar{U}_1| - |\bar{U}_2|}{|\bar{U}_2|} \cdot 100$$
+                $$P_{perd} = I^2 R \qquad P\% = \frac{I^2 R}{P_2} \cdot 100$$
+                <div class="callout warning" style="margin-top:6px; margin-bottom:0; font-size:11.5px;">
+                  <strong>Error sistemático:</strong> Con cargas inductivas, da una caída de tensión y pérdidas <strong>mayores que las reales</strong>, al ignorar la compensación reactiva de la capacitancia transversal.
+                </div>
+              </div>
+
+              <div class="code-box yellow">
+                <span class="code-box__label">Método de la Capacidad Concentrada en el Receptor</span>
+                Supone toda la capacidad concentrada en la carga: $\bar{I}_b = j \bar{U}_2 B$.
+                $$\bar{I}_3 = \bar{I}_2 + \bar{I}_b \qquad \bar{U}_1 = \bar{U}_2 + \bar{I}_3 \bar{Z}$$
+                <div class="callout warning" style="margin-top:6px; margin-bottom:0; font-size:11.5px;">
+                  <strong>Error sistemático:</strong> Da una caída y pérdidas <strong>menores que las reales</strong> por sobrecompensación en bornes. Su error absoluto es idéntico pero de signo opuesto al de Impedancia Simple. <em>Promediando ambos se obtiene un valor muy cercano al real.</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.5 CUADRIPOLO EN PI NOMINAL O SIMETRICO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.5 Deducción Completa: Cuadripolo en $\pi$ Nominal (Líneas Medias 80–240 km)</span>
+            <span class="badge badge--yellow">OBLIGATORIO DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">La admitancia total $\bar{Y} = jB$ se divide en dos partes iguales ($\bar{Y}/2$) en emisor y receptor, unidas por la impedancia serie total $\bar{Z} = R + jX$:</p>
+            
+            <div style="text-align:center; margin:8px 0;">
+              <img src="img/tema3_p6_12.png" alt="Esquema circuital del cuadripolo Pi nominal" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+              <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Esquema circuital del Cuadripolo $\pi$ nominal (Pág. 6 del apunte).</div>
+            </div>
+
+            <div class="tile-grid-2">
+              <div class="step-flow">
+                <div class="step-item">
+                  <span class="step-idx">1</span>
+                  <div class="step-desc">Corriente en rama capacitiva de carga: $\bar{I}_{y2} = \bar{U}_2 \frac{\bar{Y}}{2}$</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-idx">2</span>
+                  <div class="step-desc">Corriente serie longitudinal: $\bar{I}_3 = \bar{I}_2 + \bar{U}_2 \frac{\bar{Y}}{2}$</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-idx">3</span>
+                  <div class="step-desc">Tensión en emisor: $\bar{U}_1 = \bar{U}_2 + \bar{I}_3 \bar{Z} = \boxed{\bar{U}_2 \left(1 + \frac{\bar{Z}\bar{Y}}{2}\right) + \bar{I}_2 \bar{Z}}$</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-idx">4</span>
+                  <div class="step-desc">Corriente en emisor: $\bar{I}_1 = \bar{I}_{y1} + \bar{I}_3 = \boxed{\bar{U}_2 \bar{Y}\left(1 + \frac{\bar{Z}\bar{Y}}{4}\right) + \bar{I}_2 \left(1 + \frac{\bar{Z}\bar{Y}}{2}\right)}$</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="code-box green">
+                  <span class="code-box__label">Matriz ABCD del Cuadripolo $\pi$ Nominal</span>
+                  $$\begin{bmatrix} \bar{U}_1 \\ \bar{I}_1 \end{bmatrix} = \begin{bmatrix} \bar{A} & \bar{B} \\ \bar{C} & \bar{D} \end{bmatrix} \begin{bmatrix} \bar{U}_2 \\ \bar{I}_2 \end{bmatrix}$$
+                  $$\boxed{\bar{A} = \bar{D} = 1 + \frac{\bar{Z}\bar{Y}}{2}} \qquad \boxed{\bar{B} = \bar{Z}} \qquad \boxed{\bar{C} = \bar{Y}\left(1 + \frac{\bar{Z}\bar{Y}}{4}\right)}$$
+                  <small>Condición de simetría y reciprocidad: $\bar{A}=\bar{D}$ y $\bar{A}\bar{D} - \bar{B}\bar{C} = 1$.</small>
+                </div>
+                <div style="text-align:center; margin-top:8px;">
+                  <img src="img/tema3_p7_14.png" alt="Diagrama fasorial del cuadripolo Pi" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Diagrama fasorial del Cuadripolo $\pi$ nominal (Pág. 7 del apunte).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.6 CUADRIPOLO EN TE NOMINAL O SIMETRICO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.6 Cuadripolo en T Nominal o Simétrico</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">La admitancia total $\bar{Y}$ se concentra en el punto medio de la línea, y la impedancia serie se divide en dos mitades ($\bar{Z}/2$ a cada lado):</p>
+            <div style="text-align:center; margin:8px 0;">
+              <img src="img/tema3_p13_30.png" alt="Esquema circuital del cuadripolo Te nominal" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+              <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Fig. Esquema circuital del Cuadripolo T nominal (Pág. 13 del apunte).</div>
+            </div>
+
+            <div class="tile-grid-2">
+              <div class="code-box magenta">
+                <span class="code-box__label">Ecuaciones del Cuadripolo T</span>
+                $$\boxed{\bar{U}_1 = \bar{U}_2 \left(1 + \frac{\bar{Z}\bar{Y}}{2}\right) + \bar{I}_2 \bar{Z}\left(1 + \frac{\bar{Z}\bar{Y}}{4}\right)}$$
+                $$\boxed{\bar{I}_1 = \bar{U}_2 \bar{Y} + \bar{I}_2 \left(1 + \frac{\bar{Z}\bar{Y}}{2}\right)}$$
+              </div>
+              <div class="code-box cyan">
+                <span class="code-box__label">Constantes Matriciales T Nominal</span>
+                $$\boxed{\bar{A} = \bar{D} = 1 + \frac{\bar{Z}\bar{Y}}{2}} \qquad \boxed{\bar{B} = \bar{Z}\left(1 + \frac{\bar{Z}\bar{Y}}{4}\right)} \qquad \boxed{\bar{C} = \bar{Y}}$$
+                <small><strong>Diferencia clave con $\pi$ nominal:</strong> En $\pi$ el término $(1+\bar{Z}\bar{Y}/4)$ multiplica a $\bar{C}$; en T multiplica a $\bar{B}$. Ambos cumplen $\bar{A}\bar{D}-\bar{B}\bar{C}=1$.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.7 METODO EXACTO DE FUNCIONES HIPERBOLICAS (LINEAS LARGAS) -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.7 Método Exacto: Funciones Hiperbólicas & Constantes Distribuidas ($L > 240\text{ km}$)</span>
+            <span class="badge badge--magenta">PREGUNTA CLAVE DE TEORÍA</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">En líneas largas no es aceptable concentrar los parámetros. Planteando las ecuaciones diferenciales del telegrafista en un diferencial $dl$:</p>
+            <div class="code-box accent">
+              $$\frac{d^2 u}{dl^2} = z \cdot y \cdot u \qquad \frac{d^2 i}{dl^2} = z \cdot y \cdot i$$
+              Resolviendo con las condiciones de borde en la carga ($l=0 \implies u=U_2, i=I_2$) para toda la longitud de la línea ($l=L$):
+              $$\boxed{\bar{U}_1 = \bar{U}_2 \cosh\theta + \bar{I}_2 Z_c \sinh\theta = \bar{U}_2 \bar{A} + \bar{I}_2 \bar{B}}$$
+              $$\boxed{\bar{I}_1 = \bar{U}_2 \frac{1}{Z_c} \sinh\theta + \bar{I}_2 \cosh\theta = \bar{U}_2 \bar{C} + \bar{I}_2 \bar{D}}$$
+              <ul style="margin:4px 0; padding-left:16px; font-size:11.5px;">
+                <li><strong>Ángulo de transmisión total:</strong> $\theta = \gamma L = L \sqrt{z y} = \sqrt{Z Y}$</li>
+                <li><strong>Impedancia característica:</strong> $Z_c = \sqrt{\frac{z}{y}} = \sqrt{\frac{Z}{Y}} \approx \sqrt{\frac{L}{C}}$ (real pura para línea sin pérdidas, típicamente $250 - 400\ \Omega$).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.8 CONDICION DE VACIO Y EFECTO FERRANTI -->
+        <div class="tile-grid-2" style="margin-top:14px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.8 En Vacío ($\bar{I}_2 = 0$) & Efecto Ferranti</span>
+              <span class="badge badge--yellow">PREGUNTA DE EXAMEN</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px;">En régimen de vacío (extremo receptor abierto, $\bar{I}_2 = 0$):</p>
+              <div class="code-box red">
+                $$\bar{U}_1 = \bar{U}_2 \bar{A} = \bar{U}_2 \cosh\theta \implies \boxed{\bar{U}_2 = \frac{\bar{U}_1}{\bar{A}} = \frac{\bar{U}_1}{\cosh\theta}}$$
+                Como para línea sin pérdidas $\cosh(j\beta L) = \cos(\beta L) < 1$:
+                $$\boxed{U_2 > U_1} \quad \text{¡SOBRETENSIÓN EN EL RECEPTOR!}$$
+              </div>
+              <div class="callout warning" style="margin-top:6px; font-size:11.5px; margin-bottom:0;">
+                <strong>Efecto Ferranti:</strong> La corriente capacitiva de vacío al atravesar la reactancia inductiva produce una elevación de tensión en bornes de carga. <em>Mitigación:</em> Conectar <strong>reactores shunt inductivos</strong> en derivación.
+              </div>
+              <div style="text-align:center; margin-top:8px;">
+                <img src="img/tema3_p14_33.png" alt="Diagrama de Ferranti en vacío" style="max-width:85%; border-radius:4px; border:1px solid var(--border);">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">3.8.B Cortocircuito & Desarrollos en Serie</span>
+            </div>
+            <div class="panel__body">
+              <div class="code-box cyan">
+                <span class="code-box__label">En Cortocircuito ($\bar{U}_2 = 0$)</span>
+                $$\bar{U}_1 = \bar{I}_2 \bar{B} \qquad \bar{I}_1 = \bar{I}_2 \bar{D}$$
+              </div>
+              <div class="callout info" style="margin-top:8px; font-size:11.5px; margin-bottom:0;">
+                <strong>Términos en Serie de Taylor según Longitud:</strong><br>
+                • <strong>1 término:</strong> hasta <strong>50 km</strong> ($\bar{A}=1, \bar{B}=Z$).<br>
+                • <strong>2 términos:</strong> hasta <strong>150 km</strong> ($\bar{A}=1+ZY/2$).<br>
+                • <strong>3 términos:</strong> hasta <strong>400 km</strong>.<br>
+                • <strong>4 términos:</strong> hasta <strong>1000 km</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.9 CUADRIPOLOS EN PI Y TE EQUIVALENTES -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">3.9 Cuadripolos en $\pi$ y T Equivalentes (Exactos)</span>
+          </div>
+          <div class="panel__body">
+            <p style="font-size:12px;">Para que un circuito concentrado dé exactamente los mismos resultados rigurosos que las funciones hiperbólicas, se corrigen los parámetros mediante factores hiperbólicos:</p>
+            <div class="tile-grid-2">
+              <div class="code-box magenta">
+                <span class="code-box__label">Parámetros del $\pi$ Equivalente</span>
+                $$\boxed{Z' = Z \cdot \frac{\sinh\theta}{\theta}} \qquad \boxed{Y' = Y \cdot \frac{\tanh(\theta/2)}{\theta/2}}$$
+                <small>Permite resolver la línea con software de circuitos concentrados sin perder rigor matemático analítico.</small>
+              </div>
+
+              <div class="code-box green">
+                <span class="code-box__label">Parámetros del T Equivalente</span>
+                $$\boxed{Z'' = Z \cdot \frac{\tanh(\theta/2)}{\theta/2}} \qquad \boxed{Y'' = Y \cdot \frac{\sinh\theta}{\theta}}$$
+                <small>Idéntico comportamiento exacto para topología en estrella/T.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 04. TEMA 5: CIRCUITOS PRINCIPALES DE CENTRALES Y ESTACIONES TRANSFORMADORAS -->
+    <section id="sec-tema5" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">❯</span> ~/materias/cyst/tema-5-circuitos-principales-et.ts
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--yellow">TEMA 5 COMPLETO</span>
+          <span>8 PÁGINAS ANALIZADAS</span>
+        </div>
+      </header>
+      <div class="panel__body">
+
+        <!-- 5.1 CLASIFICACION DE ESTACIONES Y AREAS FUNCIONALES -->
+        <div class="tile-grid-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">5.1 Clasificación de Estaciones en el SEP</span>
+            </div>
+            <div class="panel__body">
+              <ul style="margin:0; padding-left:18px; font-size:12px;">
+                <li><strong>Parques de Interconexión / Estación de Maniobra:</strong> Ramifican y dirigen los flujos de potencia en la red de AT. <span class="badge badge--magenta">DATO CLAVE:</span> <strong>No poseen transformador de potencia</strong>, por ende operan a un <strong>único nivel de tensión</strong>.</li>
+                <li><strong>Estación Transformadora de Elevación:</strong> Ubicadas en las centrales generadoras; elevan la tensión de generación ($10.5-24\text{ kV}$) a tensiones de transporte ($132-500\text{ kV}$).</li>
+                <li><strong>Estación Transformadora de Rebaje:</strong> Emplazadas en nodos de consumo; reducen de AT a distribución ($13.2\text{ kV}$ y $33\text{ kV}$).</li>
+                <li><strong>Subestación Transformadora:</strong> Instalaciones menores aéreas o subterráneas para distribución final con secundaria $380/220\text{ V}$.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">5.1.B Áreas de una ET & Edificio de Comando</span>
+            </div>
+            <div class="panel__body">
+              <p style="font-size:12px; margin-bottom:4px;"><strong>Campo o Bahía:</strong> Módulo de maniobra que separa una línea, trafo o generador del resto del sistema.<br>
+              <strong>Playa de AT:</strong> Predio exterior donde se montan las bahías y barras.</p>
+              <div class="code-box accent" style="font-size:11px; margin:0;">
+                <span class="code-box__label">Salas del Edificio de Comando</span>
+                • <strong>Sala de comando:</strong> Pupitre de control y mímico SCADA con vista a la playa.<br>
+                • <strong>Sala de protecciones:</strong> Racks con relés numéricos y medidores comerciales (SMEC).<br>
+                • <strong>Sala de comunicaciones:</strong> Equipos PLC de onda portadora, fibra óptica y multiplexores.<br>
+                • <strong>Sala de baterías:</strong> Bancos de 220/110 Vcc (mandos) y 48 Vcc (telecomunicaciones).<br>
+                • <strong>Sala de SS.AA.:</strong> Tableros de distribución de corriente continua y alterna.<br>
+                • <strong>Cocina, comedor y baño:</strong> Obligatorio en ET remotas para guardias y mantenimiento.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 APARATOS DE MANIOBRA Y MEDICION CON CODIGO ANSI -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">5.2 Equipamiento de Maniobra, Medición y Protección (Códigos ANSI)</span>
+            <span class="badge badge--yellow">PREGUNTA DE EXAMEN</span>
+          </div>
+          <div class="panel__body">
+            <div class="tile-grid-3">
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Interruptor (ANSI 52)</span></div>
+                <div class="panel__body">
+                  <strong style="color:var(--green);">Abre y cierra bajo carga y cortocircuito.</strong>
+                  <p style="font-size:11.5px; margin-top:4px;">Capaz de extinguir el arco eléctrico (en gas $SF_6$ o vacío). Accionado por disparo automático de relés de protección o por telemando.</p>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Seccionador (ANSI 89)</span></div>
+                <div class="panel__body">
+                  <strong style="color:var(--yellow);">Abre estrictamente SIN CARGA.</strong>
+                  <p style="font-size:11.5px; margin-top:4px;">Garantiza <strong>corte visible</strong> y separación dieléctrica física segura. Bloqueable mecánicamente con candado (*loto*) para consignar tramos de línea.</p>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Puesta a Tierra (ANSI 89T)</span></div>
+                <div class="panel__body">
+                  <strong style="color:var(--red);">Enclavado con el 89.</strong>
+                  <p style="font-size:11.5px; margin-top:4px;">Conecta la instalación a tierra para seguridad del personal. Posee un <strong>enclavamiento mecánico y eléctrico</strong> que impide físicamente su cierre si el seccionador 89 de línea está cerrado.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tile-grid-3" style="margin-top:10px;">
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Descargador de Sobretensión (ZnO)</span></div>
+                <div class="panel__body">
+                  <p style="font-size:11.5px; margin:0;">Varistor de óxido de zinc no lineal. A tensión nominal es aislador; ante sobretensión por rayo o maniobra baja su resistencia a miliohmios y drena la onda a tierra protegiendo al transformador.</p>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Transformadores de Medida (TV y TI)</span></div>
+                <div class="panel__body">
+                  <p style="font-size:11.5px; margin:0;"><strong>TV (ANSI 27/59):</strong> Reflejo lineal de tensión primaria a 110 V.<br>
+                  <strong>TI (ANSI 50/51):</strong> Reflejo de corriente a 1 A o 5 A. <span style="color:var(--red); font-weight:700;">¡PELIGRO!: Jamás abrir el secundario de un TI en servicio</span> (produce sobretensión infinita letal).</p>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header"><span class="panel__title">Acoplamiento Onda Portadora (PLC)</span></div>
+                <div class="panel__body">
+                  <p style="font-size:11.5px; margin:0;">Trampa de onda (bobina de bloqueo en serie) y capacitor de acoplamiento. Introduce señales de alta frecuencia (40-500 kHz) para teleprotección y voz directamente sobre el conductor de fase de AT.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 CONFIGURACIONES DE BARRAS ANALIZADAS PUNTO POR PUNTO -->
+        <div class="panel" style="margin-top:14px; margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">5.3 Configuraciones de Barras: Análisis Detallado, Ventajas, Desventajas y Diagramas</span>
+            <span class="badge badge--magenta">PREGUNTA CENTRAL DEL PARCIAL</span>
+          </div>
+          <div class="panel__body">
+
+            <!-- CONFIG 1 Y 2: SIMPLE BARRA Y SECCIONADA -->
+            <div class="tile-grid-2">
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">1. Simple Barra & Simple Barra Seccionada</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p3_4.png" alt="Simple barra y simple barra seccionada" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Simple barra y simple barra con acoplamiento longitudinal (Pág. 3 y 4 del apunte).</div>
+                  </div>
+                  <strong style="color:var(--yellow); font-size:12px;">Simple Barra Pura:</strong>
+                  <ul style="font-size:11.5px; margin:2px 0 6px 16px;">
+                    <li><strong>Ventajas:</strong> Mínimo costo, menor cantidad de equipos, maniobras simples, mínimo espacio en playa.</li>
+                    <li><strong>Desventajas:</strong> Falla en barras o mantenimiento interrumpe <strong>el 100% de la estación</strong>. Para reparar un interruptor hay que cortar la línea.</li>
+                  </ul>
+                  <strong style="color:var(--cyan); font-size:12px;">Simple Barra c/ Acoplamiento Longitudinal:</strong>
+                  <ul style="font-size:11.5px; margin:2px 0 0 16px;">
+                    <li>Barra dividida en dos secciones por 1 interruptor y 2 seccionadores. Permite operar con dos fuentes independientes; ante falla en un tramo, el 50% de la ET sigue en servicio.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- CONFIG 3: DOBLE BARRA C/ ACOPLAMIENTO -->
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">2. Doble Barra con Acoplamiento Transversal</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p4_6.png" alt="Doble barra con acoplamiento transversal" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Doble barra con interruptor de acoplamiento transversal (Pág. 4 del apunte).</div>
+                  </div>
+                  <strong style="color:var(--green); font-size:12px;">Operación y Flexibilidad:</strong>
+                  <ul style="font-size:11.5px; margin:2px 0 6px 16px;">
+                    <li>Cada salida posee 2 seccionadores de barra selectores ($89A, 89B$) y 1 interruptor. Un campo de acoplamiento transversal (52AC) une ambas barras.</li>
+                    <li><strong>Ventajas:</strong> Cada salida se puede conectar indistintamente a Barra 1 o Barra 2. Permite mantenimiento de una barra completa transfiriendo todas las salidas a la otra barra <strong>sin corte de carga</strong>.</li>
+                    <li><strong>Desventaja:</strong> Para revisar el interruptor propio de una línea, esa salida debe cortarse.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONFIG 4 Y 5: TRANSFERENCIA E INTERRUPTOR Y MEDIO -->
+            <div class="tile-grid-2" style="margin-top:14px;">
+              <!-- CONFIG 4: BARRA DE TRANSFERENCIA -->
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">3. Barra Principal con Barra de Transferencia</span>
+                  <span class="badge badge--yellow">MANIOBRA CLAVE</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p5_8.png" alt="Barra principal con barra de transferencia" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Barra principal con barra auxiliar de transferencia (Pág. 5 del apunte).</div>
+                  </div>
+                  <strong style="color:var(--green); font-size:12px;">El Gran Objetivo de esta Barra:</strong>
+                  <p style="font-size:11.5px; margin:2px 0 4px 0;"><strong>Permite el mantenimiento de CUALQUIER interruptor de línea SIN interrumpir el servicio.</strong> El interruptor de transferencia sustituye al de la línea.</p>
+                  <div class="callout warning" style="font-size:11px; margin:0; padding:6px 10px;">
+                    <strong>Protocolo de Maniobra de By-Pass:</strong><br>
+                    1. Cerrar seccionadores e interruptor de transferencia.<br>
+                    2. Cerrar seccionador de by-pass de la línea (en paralelo).<br>
+                    3. Abrir interruptor principal propio de la línea.<br>
+                    4. Abrir seccionadores del interruptor propio: <strong>queda sin tensión para mantenimiento seguro</strong> mientras la línea sigue operando alimentada por el acoplador.
+                  </div>
+                </div>
+              </div>
+
+              <!-- CONFIG 5: INTERRUPTOR Y MEDIO -->
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">4. Esquema de Interruptor y Medio ($1\frac{1}{2}$ Int.)</span>
+                  <span class="badge badge--green">ESTÁNDAR 500 kV</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p7_12.png" alt="Esquema interruptor y medio" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Configuración de Interruptor y Medio (Pág. 7 del apunte).</div>
+                  </div>
+                  <p style="font-size:11.5px; margin:2px 0 4px 0;">2 barras principales. Cada "calle" interconecta 2 salidas con <strong>3 interruptores</strong> ($3/2 = 1.5$ interruptores/salida). El interruptor central es compartido.</p>
+                  <ul style="font-size:11.5px; margin:2px 0 0 16px;">
+                    <li><strong>Ventajas:</strong> Máxima confiabilidad y disponibilidad. El mantenimiento de cualquier interruptor o de cualquiera de las dos barras <strong>se hace sin interrumpir ninguna salida</strong>.</li>
+                    <li><strong>Aplicación en Argentina:</strong> <strong>Estándar normativo obligatorio en todas las estaciones de 500 kV del SADI</strong>.</li>
+                    <li><strong>Desventaja:</strong> Complejidad en las protecciones (coordinar disparo del interruptor central ante fallas en cualquiera de las 2 salidas).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONFIG 6 Y 7: DOBLE BARRA C/ DOBLE INT Y ANILLO -->
+            <div class="tile-grid-2" style="margin-top:14px;">
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">5. Doble Barra con Doble Interruptor</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p6_10.png" alt="Doble barra con doble interruptor" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Doble barra con doble interruptor por salida (Pág. 6 del apunte).</div>
+                  </div>
+                  <ul style="font-size:11.5px; margin:0; padding-left:16px;">
+                    <li>2 interruptores completos dedicados por salida. Redundancia total absoluta sin equipos compartidos.</li>
+                    <li><strong>Desventaja:</strong> Costo económico y ocupación de espacio máximos.</li>
+                    <li><strong>Uso:</strong> Conexión de grandes centrales nucleares (Atucha, Embalse) o centrales térmicas de ciclo combinado de gran potencia donde la salida de servicio genera costos multimillonarios.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0;">
+                <div class="panel__header">
+                  <span class="panel__title">6. Configuración en Anillo (Ring Bus)</span>
+                </div>
+                <div class="panel__body">
+                  <div style="text-align:center; margin-bottom:8px;">
+                    <img src="img/tema5_p7_13.png" alt="Configuracion en anillo" style="max-width:92%; border-radius:4px; border:1px solid var(--border);">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Fig. Configuración en anillo cerrado (Pág. 7 del apunte).</div>
+                  </div>
+                  <ul style="font-size:11.5px; margin:0; padding-left:16px;">
+                    <li>Los interruptores se interconectan en un polígono cerrado; entre cada dos interruptores se deriva una línea o transformador. <strong>1 interruptor por salida</strong>.</li>
+                    <li><strong>Ventajas:</strong> Muy económico para alta confiabilidad. Cualquier interruptor puede revisarse sin cortar la línea correspondiente (se alimenta por la otra rama del anillo).</li>
+                    <li><strong>Desventaja:</strong> Si durante el mantenimiento de un interruptor ocurre una falla en otra salida, el anillo se abre en dos secciones desvinculadas. Dificultad para futuras ampliaciones.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABLA COMPARATIVA MAESTRA -->
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Configuración de Barras</th>
+                    <th>Int./Salida</th>
+                    <th>Flexibilidad</th>
+                    <th>Mantenimiento Interruptor</th>
+                    <th>Falla en Barras</th>
+                    <th>Nivel de Tensión Típico</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Simple Barra</strong></td>
+                    <td>1</td>
+                    <td>Nula</td>
+                    <td>❌ Corta la línea</td>
+                    <td>❌ Corte total de la ET</td>
+                    <td>MT (13.2 kV) y ET rurales económicas</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Simple Barra Seccionada</strong></td>
+                    <td>1 (+acoplador)</td>
+                    <td>Baja</td>
+                    <td>❌ Corta la línea</td>
+                    <td>⚠️ Corta solo el 50% afectado</td>
+                    <td>Distribución urbana MT (13.2 / 33 kV)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Doble Barra c/ Acoplamiento</strong></td>
+                    <td>1 (+acoplador)</td>
+                    <td><strong>Alta</strong></td>
+                    <td>❌ Corta la línea</td>
+                    <td>✅ Se transfieren líneas a la barra sana</td>
+                    <td>132 kV y 220 kV</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Barra Principal + Transferencia</strong></td>
+                    <td>1 (+transferencia)</td>
+                    <td>Media</td>
+                    <td><strong>✅ NO CORTA LA LÍNEA</strong> (by-pass)</td>
+                    <td>❌ Si falla la principal cae todo</td>
+                    <td>ET con mantenimiento frecuente</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Interruptor y Medio</strong></td>
+                    <td><strong>1.5</strong></td>
+                    <td><strong>Máxima</strong></td>
+                    <td><strong>✅ NO CORTA LA LÍNEA</strong></td>
+                    <td><strong>✅ NINGUNA SALIDA SE CORTA</strong></td>
+                    <td><strong>500 kV (SADI Argentina)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Doble Barra c/ Doble Int.</strong></td>
+                    <td><strong>2.0</strong></td>
+                    <td>Máxima</td>
+                    <td><strong>✅ NO CORTA LA LÍNEA</strong></td>
+                    <td><strong>✅ NINGUNA SALIDA SE CORTA</strong></td>
+                    <td>Centrales nucleares y grandes generadores</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7. En Anillo (Ring Bus)</strong></td>
+                    <td>1.0</td>
+                    <td>Alta</td>
+                    <td><strong>✅ NO CORTA LA LÍNEA</strong></td>
+                    <td>✅ No posee barra común concentrada</td>
+                    <td>Subestaciones de paso 132/220 kV</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 5.4 CIRCUITOS AUXILIARES DE CC Y CA -->
+        <div class="tile-grid-2" style="margin-top:14px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">5.4 Servicios Auxiliares en Corriente Continua (CC)</span>
+              <span class="badge badge--red">CRÍTICO / VITAL</span>
+            </div>
+            <div class="panel__body">
+              <strong style="color:var(--red);">¿Por qué es obligatorio operar en CC?</strong>
+              <p style="font-size:12px;">Porque la energía eléctrica debe estar disponible <strong>incluso ante colapso total (blackout) de la red eléctrica</strong>, y la única forma de almacenamiento masivo confiable son los bancos de baterías electroquímicos.</p>
+              <ul style="font-size:11.5px; margin:0; padding-left:18px;">
+                <li><strong>220 Vcc / 110 Vcc:</strong> Mandos, bobinas de apertura y disparo de interruptores de potencia, motores de carga de resortes y alimentación de relés de protección numéricos.</li>
+                <li><strong>48 Vcc:</strong> Equipos de telecomunicaciones, teleprotecciones, SCADA y PLC.</li>
+                <li><strong>Topología:</strong> Banco de baterías en flote continuo con rectificador cargador. Autonomía reglamentaria: <strong>8 a 10 horas de servicio continuo</strong> sin red externa.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel__header">
+              <span class="panel__title">5.5 Servicios Auxiliares en Corriente Alterna (CA)</span>
+              <span class="badge badge--yellow">NO CRÍTICO</span>
+            </div>
+            <div class="panel__body">
+              <strong style="color:var(--yellow);">Cargas operativas y de confort:</strong>
+              <p style="font-size:12px;">Admiten breves cortes de energía sin poner en peligro el disparo de los interruptores ni la integridad del sistema.</p>
+              <ul style="font-size:11.5px; margin:0; padding-left:18px;">
+                <li>Motobombas de circulación forzada de aceite y ventiladores de refrigeración de transformadores (sistemas ONAF/OFAF).</li>
+                <li>Calefacción anticondensación en tableros de intemperie y cajas de bornes.</li>
+                <li>Alumbrado general de la playa de AT, edificio de control y tomas de fuerza motriz.</li>
+                <li><strong>Fuentes de alimentación:</strong> Transformador de SS.AA. de estación + <strong>Grupo Electrógeno Diésel de Emergencia</strong> con Tablero de Transferencia Automática (TTA).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+        <!-- =======================================================================
+       05. EJEMPLOS NUMÉRICOS RESUELTOS PASO A PASO (NUEVO Y ULTRA PRÁCTICO)
+       ======================================================================= -->
+    <section id="sec-ejemplos" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">◆</span> ~/ejemplos-de-aplicacion/casos-practicos-resueltos.py
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--green">PRÁCTICA REAL</span>
+          <span>EJEMPLOS RESUELTOS</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        
+        <!-- EJEMPLO 1: VANO CRITICO -->
+        <div class="panel" style="margin-bottom:14px;">
+          <div class="panel__header">
+            <span class="panel__title">Ejemplo 1 (Tema 2): Cálculo de Vano Crítico y Determinación de Fatiga Máxima</span>
+            <span class="badge badge--cyan">MECÁNICO</span>
+          </div>
+          <div class="panel__body">
+            <p><strong>Enunciado:</strong> Se proyecta una línea de $132\text{ kV}$ con conductor ACSR de sección total $S = 300\text{ mm}^2$ ($d = 22.4\text{ mm}$, peso propio $p_0 = 1.02\text{ kgf/m}$, $\alpha = 19.5 \cdot 10^{-6}\text{ }^\circ\text{C}^{-1}$, $E = 8000\text{ kgf/mm}^2$). La tensión admisible es $\sigma_{adm} = 10\text{ kgf/mm}^2$.<br>
+            • <em>Estado 1 (Mínima Temperatura):</em> $t_1 = -10^\circ\text{C}$, sin viento, $p_1 = 1.02\text{ kgf/m}$.<br>
+            • <em>Estado 2 (Viento Máximo):</em> $t_2 = +10^\circ\text{C}$, viento $v = 120\text{ km/h}$. Carga de viento $q_v = 0.0045 \cdot (0.0224) \cdot 120^2 = 1.45\text{ kgf/m}$. Resultante: $p_2 = \sqrt{1.02^2 + 1.45^2} = 1.77\text{ kgf/m}$.</p>
+            
+            <div class="code-box green">
+              <span class="code-box__label">Cálculo de Vano Crítico</span>
+              $$p_{1,esp} = \frac{1.02}{300} = 0.00340\text{ kgf/m}\cdot\text{mm}^2 \qquad p_{2,esp} = \frac{1.77}{300} = 0.00590\text{ kgf/m}\cdot\text{mm}^2$$
+              $$l_{crítico} = \sigma_{adm} \cdot \sqrt{\frac{24 \cdot \alpha \cdot (t_2 - t_1)}{p_{2,esp}^2 - p_{1,esp}^2}} = 10 \cdot \sqrt{\frac{24 \cdot (19.5 \cdot 10^{-6}) \cdot (10 - (-10))}{(0.00590)^2 - (0.00340)^2}}$$
+              $$l_{crítico} = 10 \cdot \sqrt{\frac{9.36 \cdot 10^{-3}}{3.481 \cdot 10^{-5} - 1.156 \cdot 10^{-5}}} = 10 \cdot \sqrt{\frac{0.00936}{0.00002325}} = 10 \cdot \sqrt{402.58} = \mathbf{200.6\text{ m}}$$
+            </div>
+
+            <div class="callout success">
+              <strong>Decisión de ingeniería para el proyecto:</strong><br>
+              • Si el vano elegido en obra es $l = 160\text{ m}$ ($l < l_c$): El estado más desfavorable que alcanza $\sigma_{adm} = 10\text{ kgf/mm}^2$ es <strong>MÍNIMA TEMPERATURA ($-10^\circ\text{C}$)</strong>.<br>
+              • Si el vano elegido es $l = 280\text{ m}$ ($l > l_c$): El estado determinante es <strong>MÁXIMA SOBRECARGA ($+10^\circ\text{C}$ con viento)</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 2: SULZBERGER -->
+        <div class="panel" style="margin-bottom:14px;">
+          <div class="panel__header">
+            <span class="panel__title">Ejemplo 2 (Tema 2): Verificación de Fundación Monobloque por Sülzberger</span>
+            <span class="badge badge--yellow">FUNDACIONES</span>
+          </div>
+          <div class="panel__body">
+            <p><strong>Datos:</strong> Monobloque de hormigón de base cuadrada $a = b = 160\text{ cm}$, profundidad $h_e = 240\text{ cm}$. Terreno con $K_0 = 8\text{ kg/cm}^3$ a $h_0 = 200\text{ cm}$. Peso total vertical $P = 16.000\text{ kgf}$. Fuerza horizontal en la cima $F = 2.400\text{ kgf}$ a una altura sobre suelo $h_s = 1.600\text{ cm}$. Rotación límite $\tan \alpha = 0.01$.</p>
+
+            <div class="code-box cyan">
+              <span class="code-box__label">Resolución Paso a Paso</span>
+              1. Coeficiente $K$ a la profundidad $h_e$: $K = K_0 \cdot \frac{h_e}{h_0} = 8 \cdot \frac{240}{200} = 9.6\text{ kg/cm}^3$.<br>
+              2. Momento por peso propio: $M_p \approx 0.4 \cdot P \cdot a = 0.4 \cdot 16.000 \cdot 160 = \mathbf{1.024.000\text{ kg}\cdot\text{cm}}$.<br>
+              3. Momento elástico lateral del suelo:
+              $$M_t = \frac{b \cdot h_e^3 \cdot K}{36} \tan \alpha = \frac{160 \cdot (240)^3 \cdot 9.6}{36} \cdot 0.01 = \frac{21.233.664.000}{36} \cdot 0.01 = \mathbf{5.898.240\text{ kg}\cdot\text{cm}}$$
+              4. Momento estabilizante total: $M_e = M_p + M_t = 1.024.000 + 5.898.240 = \mathbf{6.922.240\text{ kg}\cdot\text{cm}}$.<br>
+              5. Momento de vuelco: $M_v = F \cdot \left(h_s + \frac{2}{3} h_e\right) = 2.400 \cdot \left(1.600 + \frac{2}{3} \cdot 240\right) = 2.400 \cdot 1.760 = \mathbf{4.224.000\text{ kg}\cdot\text{cm}}$.<br>
+              6. Coeficiente de seguridad:
+              $$C_s = \frac{M_e}{M_v} = \frac{6.922.240}{4.224.000} = \mathbf{1.64} \ge 1.50 \quad \text{✅ VERIFICA}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO 3: CUADRIPOLO Y FERRANTI -->
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel__header">
+            <span class="panel__title">Ejemplo 3 (Tema 3): Matriz de Cuadripolo $\pi$ y Cálculo Numérico de Efecto Ferranti</span>
+            <span class="badge badge--magenta">ELÉCTRICO</span>
+          </div>
+          <div class="panel__body">
+            <p><strong>Datos:</strong> Línea de $132\text{ kV}$, $L = 150\text{ km}$, con $z = 0.11 + j0.38\text{ }\Omega/\text{km}$ y admitancia capacitiva $y = j3.2 \cdot 10^{-6}\text{ S/km}$.</p>
+            <div class="code-box magenta">
+              <span class="code-box__label">Cálculo de Constantes</span>
+              Impedancia total: $Z = z \cdot L = (0.11 + j0.38) \cdot 150 = 16.5 + j57.0 = 59.34 \angle 73.86^\circ\text{ }\Omega$.<br>
+              Admitancia total: $Y = y \cdot L = j(3.2 \cdot 10^{-6}) \cdot 150 = j0.00048\text{ S} = 0.00048 \angle 90^\circ\text{ S}$.<br>
+              Producto $ZY$: $ZY = (59.34 \angle 73.86^\circ) \cdot (0.00048 \angle 90^\circ) = 0.02848 \angle 163.86^\circ = -0.02736 + j0.00792$.<br>
+              Constante $A = 1 + \frac{ZY}{2} = 1 + (-0.01368 + j0.00396) = 0.98632 + j0.00396 = \mathbf{0.98633 \angle 0.23^\circ}$.
+            </div>
+            <div class="callout danger">
+              <strong>Sobretensión Ferranti calculada en extremo receptor abierto ($I_2 = 0$):</strong><br>
+              Tensión de fase aplicada en emisor: $U_{1,fase} = \frac{132\text{ kV}}{\sqrt{3}} = 76.21\text{ kV}$.<br>
+              $$U_{2,fase} = \frac{U_{1,fase}}{|A|} = \frac{76.21\text{ kV}}{0.98633} = \mathbf{77.27\text{ kV}} \implies U_{2,línea} = 77.27 \cdot \sqrt{3} = \mathbf{133.83\text{ kV}}$$
+              La tensión en el extremo receptor se eleva en casi <strong>$2\text{ kV}$ por encima del generador</strong>, demostrando matemáticamente el Efecto Ferranti.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+       06. SIMULADOR DE EXAMEN / FLASHCARDS INTERACTIVAS
+       ======================================================================= -->
+    <section id="sec-simulador" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">◆</span> ~/evaluacion/simulador-oral-escrito.qa
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--green">CLIC PARA REVELAR RESPUESTA</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        <div class="cards-deck">
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>1. ¿Qué es el vano crítico y qué estado manda si el vano real es menor o mayor?</span>
+              <span class="badge badge--cyan">Tema 2</span>
+            </div>
+            <div class="qa-a">
+              Es la longitud de vano para la cual dos estados de carga y temperatura dan exactamente la misma tensión unitaria ($\sigma_1 = \sigma_2 = \sigma_{adm}$).<br>
+              • <strong>Si $l < l_c$:</strong> El estado determinante de tensión máxima es <strong>MÍNIMA TEMPERATURA</strong> ($t_{min}$). La contracción térmica en vano corto genera sobretensión mecánica.<br>
+              • <strong>Si $l > l_c$:</strong> El estado determinante es <strong>MÁXIMA SOBRECARGA</strong> ($p_{max}$, viento/hielo sobre gran vano).
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>2. ¿Por qué en una línea larga en vacío la tensión al final es mayor que al inicio?</span>
+              <span class="badge badge--magenta">Tema 3</span>
+            </div>
+            <div class="qa-a">
+              Por el <strong>Efecto Ferranti</strong>. Al estar en vacío ($I_2 = 0$), circula por la línea una corriente de carga capacitiva distribuida. Al atravesar la reactancia inductiva serie longitudinal ($j\omega L$), genera una caída de tensión fasorial en cuadratura que se suma en fase con la tensión de envío ($U_2 = U_1 / \cosh \theta$, con $|\cosh \theta| < 1$).
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>3. ¿Qué momentos componen la estabilidad de Sülzberger y cuál domina a gran profundidad?</span>
+              <span class="badge badge--cyan">Tema 2</span>
+            </div>
+            <div class="qa-a">
+              El momento estabilizante es $M_e = M_p + M_t$. $M_p$ es el momento por peso propio ($M_p \approx 0.4 P a$) y $M_t$ por reacción elástica lateral del terreno ($M_t = \frac{b h_e^3 K}{36} \tan \alpha$). A poca profundidad manda $M_p$, pero <strong>a gran profundidad domina absolutamente $M_t$</strong> porque crece con el cubo de la profundidad ($h_e^3$).
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>4. ¿Por qué en 500 kV se elige la configuración de Interruptor y Medio?</span>
+              <span class="badge badge--yellow">Tema 5</span>
+            </div>
+            <div class="qa-a">
+              Porque brinda la <strong>máxima confiabilidad y disponibilidad operativa</strong> (ninguna línea se desconecta por falla en una barra ni por mantenimiento de ningún interruptor) con una relación de compromiso económica óptima: requiere 1.5 interruptores por salida en vez de duplicar completamente todos los interruptores como en el esquema de doble disyuntor.
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>5. ¿Por qué está prohibido abrir el secundario de un TI en servicio?</span>
+              <span class="badge badge--yellow">Tema 5</span>
+            </div>
+            <div class="qa-a">
+              En un TI, la corriente primaria la impone la carga de la línea de AT. Si se abre el secundario, la corriente secundaria cae a cero y desaparece su fuerza contra-desmagnetizante. Toda la corriente primaria pasa a magnetizar el núcleo de hierro, saturándolo e induciendo en bornes secundarios una <strong>tensión de miles de voltios letal para los operarios y destructiva para el aislamiento del equipo</strong>.
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>6. ¿Qué es el Efecto Corona y cómo se resuelve con conductores en haz?</span>
+              <span class="badge badge--magenta">Tema 3</span>
+            </div>
+            <div class="qa-a">
+              Es la ionización del aire circundante cuando el campo eléctrico superficial supera los $30\text{ kV/cm}$ pico. Causa pérdidas activas ($P_c$), ruido audible y ozono corrosivo. Se soluciona empleando <strong>conductores en haz (subconductores separados por espaciadores)</strong>, aumentando enormemente el radio geométrico equivalente sin sobrecargar el peso mecánico de la torre.
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>7. ¿Cuál es la diferencia operativa entre un Interruptor (52) y un Seccionador (89)?</span>
+              <span class="badge badge--yellow">Tema 5</span>
+            </div>
+            <div class="qa-a">
+              El <strong>interruptor (52)</strong> extingue activamente el arco eléctrico (en $\text{SF}_6$) y es capaz de abrir y cerrar bajo corrientes normales de carga y en <strong>cortocircuito</strong>. El <strong>seccionador (89)</strong> carece de poder de corte y solo debe accionarse <strong>sin corriente</strong> para garantizar <strong>corte visible</strong> y seguridad mecánica con bloqueo de candado.
+            </div>
+          </div>
+
+          <div class="qa-card" onclick="this.classList.toggle('open')">
+            <div class="qa-q">
+              <span>8. ¿Cómo se demuestra que el cuadripolo $\pi$ nominal es simétrico y recíproco?</span>
+              <span class="badge badge--magenta">Tema 3</span>
+            </div>
+            <div class="qa-a">
+              Es simétrico porque sus constantes de los extremos son idénticas: $A = D = 1 + \frac{ZY}{2}$. Y es recíproco porque su determinante es idénticamente igual a 1: $A \cdot D - B \cdot C = (1 + \frac{ZY}{2})^2 - Z \cdot Y (1 + \frac{ZY}{4}) = 1 + ZY + \frac{Z^2 Y^2}{4} - ZY - \frac{Z^2 Y^2}{4} = 1$.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+       07. PUNTOS CRÍTICOS, TRAMPAS DE PARCIAL Y RECOMENDACIONES
+       ======================================================================= -->
+    
+    <!-- 06.B RONDA RELAMPAGO DE PREGUNTAS Y RESPUESTAS CORTAS (FLASHCARDS) -->
+    <section id="sec-flashcards" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">❯</span> ~/materias/cyst/ronda-relampago-flashcards.sh
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--yellow">30 FLASHCARDS</span>
+          <span class="badge badge--green">REPASO RÁPIDO PRE-EXAMEN</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        <p style="font-size:12px; margin-top:0;">
+          <strong>Ronda Relámpago de Memorización Activa:</strong> 30 preguntas conceptuales directas con sus respuestas clave para autoevaluación exprés antes de rendir el parcial.
+        </p>
+
+        <div class="cards-deck">
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-01 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué establece la Ley de Kelvin económica en líneas de transmisión?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Establece que la sección óptima del conductor es aquella donde el costo financiero anual de la inversión inicial amortizada se iguala exactamente al costo monetario de las pérdidas anuales por efecto Joule ($I^2 R$).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-02 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué se utiliza conductor ACSR (aluminio-acero) en vez de cobre electrolítico?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque ofrece una relación resistencia mecánica / peso mucho mayor a menor costo. El alma de acero soporta el 80-85% del esfuerzo mecánico de tracción y el manto de aluminio conduce el 98% de la corriente eléctrica.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-03 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es el origen físico de las vibraciones eólicas y cómo se mitigan?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Se originan por el desprendimiento alternado de vórtices de Von Kármán a sotavento con vientos suaves y laminares (5 a 25 km/h). Producen oscilaciones de alta frecuencia (5-50 Hz) que provocan fatiga mecánica, mitigadas con amortiguadores Stockbridge.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-04 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué se adopta la parábola en vez de la catenaria para calcular la flecha?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque en vanos prácticos la relación flecha/vano ($f/l$) es menor a 0.1; el error respecto a la catenaria real es menor al 0.5%, permitiendo usar fórmulas algebraicas simples y directas: $f = \frac{p \cdot l^2}{8 \sigma S}$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-05 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué fenómenos físicos equilibra la Ecuación General de Cambio de Estado?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Equilibra la variación geométrica del arco del cable con la variación térmica ($\alpha \Delta t$) y la deformación elástica de Hooke ($(\sigma_2 - \sigma_1)/E$) entre dos estados climáticos arbitrarios.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-06 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué es físicamente el Vano Crítico ($l_c$) y qué condición define?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es la longitud de vano donde la fatiga máxima admisible ($\sigma_{adm}$) se alcanza de manera simultánea en dos condiciones climáticas distintas: mínima temperatura ($t_{min}$) y máxima sobrecarga ($p_{max}$ con viento/hielo).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-07 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es la regla de decisión operativa respecto al Vano Crítico?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Si el vano real $l < l_c$, la hipótesis de mayor esfuerzo es <strong>MÍNIMA TEMPERATURA</strong> (manda la contracción por frío). Si $l > l_c$, la hipótesis determinante es <strong>MÁXIMA SOBRECARGA</strong> (manda el empuje del viento y el hielo).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-08 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cómo se combina la sobrecarga de viento con el peso propio del conductor?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> El viento actúa como empuje horizontal ($q_v = 0.0045 \cdot d \cdot v^2$) perpendicular a la traza, combinándose vectorialmente en cuadratura con el peso vertical: $p_r = \sqrt{(p_0 + p_h)^2 + q_v^2}$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-09 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué dos momentos resistentes componen la estabilidad de una fundación Sülzberger?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Se compone del momento por peso propio ($M_p$) que comprime el fondo del terreno y el momento elástico lateral del terreno ($M_t$) generado por la reacción de las paredes verticales de tierra: $M_e = M_p + M_t$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--yellow">T2-10 · Cálculo Mecánico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es el ángulo de giro máximo admisible de la fundación y su coeficiente de seguridad?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> La rotación máxima admisible está limitada a $\tan \alpha \le 0.01$ (aprox. $0^\circ 34' 22''$) para asegurar régimen elástico del suelo ($K$). El coeficiente de seguridad al vuelco debe ser $C_s = M_e / M_v \ge 1.50$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-01 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué es el Efecto Pelicular (Skin Effect) y qué consecuencias produce?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es la concentración de la densidad de corriente en la corona exterior del conductor por el flujo magnético interno. Aumenta la resistencia efectiva en corriente alterna ($R_{ca} > R_{cc}$) y empeora con la frecuencia, permeabilidad y diámetro.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-02 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué es el gradiente crítico disruptivo del aire y cuánto vale en condiciones normales?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es el campo eléctrico superficial a partir del cual el aire circundante se ioniza y rompe su rigidez dieléctrica. Vale $E_0 = 30\text{ kV/cm}$ cresta ($21.2\text{ kV/cm}$ eficaz) a $25^\circ\text{C}$ y $760\text{ mmHg}$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-03 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué los conductores en haz (fasciculados) mitigan el Efecto Corona?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque aumentan el Radio Medio Geométrico equivalente ($R_{eq} = \sqrt[n]{n \cdot r \cdot R^{n-1}}$) creando una superficie cilíndrica virtual mayor, lo cual reduce drásticamente el campo eléctrico superficial $\frac{U}{r \ln(D/r)}$ sin agregar peso excesivo.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-04 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cómo se clasifican las líneas eléctricas de CA según su longitud física?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Líneas Cortas ($L < 80\text{ km}$, capacitancia despreciable); Líneas Medias ($80 \le L \le 240\text{ km}$, modelo $\pi$ o $T$ nominal concentrado); Líneas Largas ($L > 240\text{ km}$, modelo distribuido exacto con funciones hiperbólicas).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-05 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué condiciones algebraicas demuestran que un cuadripolo es simétrico y recíproco?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es simétrico cuando sus constantes extremas son idénticas ($A = D$). Es recíproco cuando satisface el determinante unitario: $A \cdot D - B \cdot C = 1$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-06 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuáles son las constantes ABCD del cuadripolo en $\pi$ nominal?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> $$A = D = 1 + \frac{ZY}{2}; \qquad B = Z; \qquad C = Y\left(1 + \frac{ZY}{4}\right)$$ donde $Z = z \cdot L$ e $Y = y \cdot L$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-07 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué representa físicamente la Impedancia Característica ($Z_c$) de una línea?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es la relación entre tensión y corriente de una onda viajera incidente que se propaga sin reflexiones ($Z_c = \sqrt{z/y}$). En líneas aéreas de AT sin pérdidas es puramente resistiva ($Z_c \approx \sqrt{L/C} \approx 300 - 400\text{ }\Omega$).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-08 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué es el Efecto Ferranti y bajo qué condiciones de carga ocurre?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Es la sobretensión que se manifiesta en el extremo receptor respecto al generador ($U_2 > U_1$). Ocurre exclusivamente en <strong>vacío o con cargas muy reducidas</strong> en líneas de media y gran longitud.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-09 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué la corriente capacitiva eleva la tensión en el extremo receptor?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque la corriente de carga capacitiva $I_c$ adelanta $90^\circ$ a la tensión. Al circular por la inductancia longitudinal ($jX$), genera una caída fasorial $jX \cdot (j I_c) = - X I_c$, que resta en el generador: $U_1 = U_2 - X I_c \implies U_2 = U_1 + X I_c > U_1$.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--cyan">T3-10 · Cálculo Eléctrico</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cómo se neutraliza técnicamente el Efecto Ferranti en líneas de 500 kV?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Se instalan <strong>reactores inductivos en derivación (reactores Shunt)</strong> en las estaciones extremas e intermedias para consumir la potencia reactiva capacitiva generada por el cable en vacío.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-01 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Qué diferencia sustancial tiene un Parque de Maniobra respecto a una ET?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Un Parque de Maniobra o Interconexión <strong>NO posee transformador de potencia</strong>; opera a un <strong>único nivel de tensión</strong> para interconectar, derivar o seccionar líneas troncales.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-02 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es la diferencia operativa y física entre un Interruptor (52) y un Seccionador (89)?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> El interruptor (52) abre y cierra con corriente nominal y de <strong>cortocircuito</strong>, extinguiendo el arco eléctrico en gas $\text{SF}_6$. El seccionador (89) abre <strong>estrictamente sin carga</strong>, brindando corte visible y enclavamiento con candado.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-03 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué el Seccionador de Puesta a Tierra (89T) está autoenclavado con el 89?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque si el 89T se cerrara mientras el 89 de línea está cerrado, conectaría la fase viva directamente a tierra, causando un cortocircuito trifásico franco masivo y destructivo en la estación.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-04 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué es letal abrir el circuito secundario de un Transformador de Corriente (TI) en servicio?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque al anularse la corriente secundaria, desaparece la fuerza contra-magnetomotriz opuesta; la totalidad de la corriente primaria pasa a magnetizar el núcleo de hierro, induciendo tensiones de miles de voltios letales para los operarios.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-05 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es la gran ventaja operativa de la Barra de Transferencia?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Permite realizar el mantenimiento, prueba o reemplazo del interruptor de cualquier línea <strong>sin cortar el suministro de energía</strong> a dicha línea (mediante la maniobra de by-pass con el acoplador).
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-06 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuál es la configuración de barras estándar obligatoria en 500 kV en Argentina (SADI)?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> La configuración de <strong>Interruptor y Medio ($1\frac{1}{2}$)</strong>, que dispone de 3 interruptores para alimentar 2 salidas en cada calle entre dos barras principales.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-07 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué se utiliza Interruptor y Medio en 500 kV en lugar de Simple o Doble Barra?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque permite el mantenimiento de cualquiera de las dos barras o de cualquier interruptor <strong>sin sacar de servicio ninguna línea</strong>, garantizando la máxima disponibilidad requerida por CAMMESA.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-08 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿En qué casos específicos se justifica utilizar Doble Barra con Doble Interruptor?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> En instalaciones de ultra-alta criticidad donde el costo de desconexión es multimillonario: centrales nucleares (Atucha I-II, Embalse) y centrales de ciclo combinado o hidroeléctricas de muy gran potencia.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-09 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Por qué los sistemas de mando, disparo y protección se alimentan en Corriente Continua (CC)?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> Porque ante un colapso eléctrico general (<strong>blackout</strong>), las barras de alterna quedan desenergizadas. La CC permite almacenar energía en <strong>bancos de baterías</strong> para disparar disyuntores y reenergizar la red con 8 a 10 h de autonomía.
+            </div>
+          </div>
+          <div class="qa-card" style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge--magenta">T5-10 · Circuitos ET</span>
+              <span style="font-size:10.5px; color:var(--text-muted);">Oral / Escrito</span>
+            </div>
+            <div class="qa-q" style="font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px;">¿Cuáles son las fuentes de alimentación del sistema de Servicios Auxiliares de Corriente Alterna (CA)?</div>
+            <div class="qa-a" style="font-size:11.5px; color:var(--green); border-top:1px dashed var(--border); padding-top:4px;">
+              <strong>R:</strong> El Transformador de Servicios Auxiliares (TSA) conectado a la red local o al devanado terciario del transformador principal, respaldado por un <strong>Grupo Electrógeno Diésel de Emergencia</strong> con Tablero de Transferencia Automática (TTA).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="sec-auditoria" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">❯</span> ~/auditoria/trampas-y-mejoras-de-nota.md
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--red">TRAMPAS CLÁSICAS</span>
+          <span>CONSEJOS DE CÁTEDRA</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        
+        <div class="tile-grid-2">
+          <div>
+            <strong style="color:var(--red);">⚠️ Las 4 Trampas más Frecuentes en el Parcial:</strong>
+            <div class="step-flow" style="margin-top:8px;">
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--red); border-color:var(--red);">!1</span>
+                <div class="step-desc"><strong>Unidades en la Ecuación de Estado:</strong> Mezclar $\text{kgf/m}$ con $\text{mm}^2$ sin dividir por la sección $S$. Si usas carga lineal $p$ en kg/m, debes colocar $S^2$ en el denominador: $\frac{l^2}{24 S^2} (\dots)$.</div>
+              </div>
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--red); border-color:var(--red);">!2</span>
+                <div class="step-desc"><strong>Confundir $l < l_c$ con $l > l_c$:</strong> Recordar siempre la regla física mnemotécnica: <em>vano corto es una cuerda tensa (manda el frío)</em>; <em>vano largo es una vela de barco (manda el viento y el hielo)</em>.</div>
+              </div>
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--red); border-color:var(--red);">!3</span>
+                <div class="step-desc"><strong>Confundir Tensión Simple con Compuesta en Ferranti:</strong> En trifásico, $U_1$ y $U_2$ en los cuadripolos de fase se calculan respecto al neutro ($U_{fase} = U_L / \sqrt{3}$). Si el profesor pide tensión de línea, hay que volver a multiplicar por $\sqrt{3}$.</div>
+              </div>
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--red); border-color:var(--red);">!4</span>
+                <div class="step-desc"><strong>Secuencia de apertura de seccionadores:</strong> ¡Jamás decir que se abre un seccionador antes de abrir su interruptor asociado! Siempre se abre primero el disyuntor 52 para cortar la corriente, y recién después el 89.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <strong style="color:var(--green);">💡 Tópicos para Lucirte y Sumar Puntos Extra:</strong>
+            <div class="step-flow" style="margin-top:8px;">
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--green); border-color:var(--green);">+1</span>
+                <div class="step-desc"><strong>Fenómeno de Creep (Fluencia Lenta):</strong> Explicar que el aluminio sufre deformación plástica permanente en los primeros años de montaje. Por eso en la tabla de tendido se usan temperaturas ficticias menores (pretensado) para compensar la elongación futura.</div>
+              </div>
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--green); border-color:var(--green);">+2</span>
+                <div class="step-desc"><strong>Reactores de Línea Shunt:</strong> Mencionar que el Efecto Ferranti en líneas de 500 kV se neutraliza conectando reactores inductivos en paralelo (shunt) en los extremos para absorber la potencia reactiva capacitiva generada en vacío.</div>
+              </div>
+              <div class="step-item">
+                <span class="step-idx" style="color:var(--green); border-color:var(--green);">+3</span>
+                <div class="step-desc"><strong>Interbloqueos Castell y Enclavamientos:</strong> Describir que los seccionadores de tierra 89T poseen cerraduras con llaves cautivas (Castell) o bobinas de bloqueo eléctrico para impedir físicamente cualquier error humano en maniobras.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+       08. FORMULARIO MAESTRO
+       ======================================================================= -->
+    <section id="sec-formulario" class="panel">
+      <header class="panel__header">
+        <div class="panel__title">
+          <span class="path-icon">◆</span> ~/referencia/formulario-constantes.tbl
+        </div>
+        <div class="panel__actions">
+          <span class="badge badge--cyan">TABLA RÁPIDA</span>
+        </div>
+      </header>
+      <div class="panel__body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Concepto</th><th>Expresión Matemática</th><th>Unidades y Parámetros Típicos</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Flecha Parabólica</strong></td>
+                <td>$$f = \frac{p \cdot l^2}{8 \sigma S}$$</td>
+                <td>$f$ [m], $p$ [kgf/m], $l$ [m], $\sigma$ [kgf/mm²], $S$ [mm²].</td>
+              </tr>
+              <tr>
+                <td><strong>Ecuación de Estado</strong></td>
+                <td>$$\alpha (t_2 - t_1) + \frac{\sigma_2 - \sigma_1}{E} = \frac{l^2}{24}\left(\frac{p_2^2}{\sigma_2^2} - \frac{p_1^2}{\sigma_1^2}\right)$$</td>
+                <td>ACSR: $\alpha \approx 19.5 \cdot 10^{-6}\text{ }^\circ\text{C}^{-1}$, $E \approx 8000\text{ kgf/mm}^2$.</td>
+              </tr>
+              <tr>
+                <td><strong>Vano Crítico</strong></td>
+                <td>$$l_{crítico} = \sigma \sqrt{\frac{24 \alpha (t_2 - t_1)}{p_2^2 - p_1^2}}$$</td>
+                <td>$l < l_c \implies t_{min}$ gobierna; $l > l_c \implies p_{max}$ gobierna.</td>
+              </tr>
+              <tr>
+                <td><strong>Empuje de Viento</strong></td>
+                <td>$$q_v = 0.0045 \cdot (d + 2e_h) \cdot v^2$$</td>
+                <td>$v$ en km/h, diámetro en metros, $q_v$ en kgf/m.</td>
+              </tr>
+              <tr>
+                <td><strong>Sülzberger ($M_t$)</strong></td>
+                <td>$$M_t = \frac{b \cdot h_e^3 \cdot K}{36} \tan \alpha$$</td>
+                <td>$\tan \alpha \le 0.01$ ($0^\circ 34' 22''$), $K = K_0 \frac{h_e}{h_0}$.</td>
+              </tr>
+              <tr>
+                <td><strong>Cuadripolo $\pi$</strong></td>
+                <td>$$A = D = 1 + \frac{ZY}{2}; \quad B = Z; \quad C = Y\left(1 + \frac{ZY}{4}\right)$$</td>
+                <td>Reciprocidad: $AD - BC = 1$. Simetría: $A = D$.</td>
+              </tr>
+              <tr>
+                <td><strong>Línea Larga (Ferranti)</strong></td>
+                <td>$$U_1 = U_2 \cosh \theta + I_2 Z_c \sinh \theta \implies U_{2,vacío} = \frac{U_1}{\cosh \theta}$$</td>
+                <td>$\theta = \sqrt{ZY}$, $Z_c = \sqrt{Z/Y}$. $|\cosh \theta| < 1 \implies U_2 > U_1$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FOOTER STATUS (OMARCHY TUI)
+       ======================================================================= -->
+  <footer class="status-foot">
+    <div>
+      <span class="prompt-symbol">●</span> Centrales y Sistemas de Transmisión — Cátedra Ing. Gastón Sosa | UTN — FRSR
+    </div>
+    <div>
+      <span>UI: Omarchy Hyprland TUI</span> · <span>Branch: main</span> · <span>Modo: Estudio 1 Día</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE INTERACTIVIDAD OMARCHY -->
+  <script>
+    // GESTIÓN DE TEMAS OMARCHY (SATURATED / DRACULA)
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('terminal-theme', theme);
+      document.getElementById('theme-saturated').classList.toggle('active', theme === 'saturated');
+      document.getElementById('theme-dracula').classList.toggle('active', theme === 'dracula');
+    }
+
+    // GESTIÓN DE TAMAÑO DE FUENTE (SM / MD / LG)
+    function setFontSize(size) {
+      document.documentElement.dataset.fontSize = size;
+      localStorage.setItem('terminal-font-size', size);
+      document.getElementById('font-sm').classList.toggle('active', size === 'sm');
+      document.getElementById('font-md').classList.toggle('active', size === 'md');
+      document.getElementById('font-lg').classList.toggle('active', size === 'lg');
+    }
+
+    // CARGA DE PREFERENCIAS AL INICIO
+    (function initUI() {
+      const savedTheme = localStorage.getItem('terminal-theme') || 'saturated';
+      setTheme(savedTheme);
+      const savedFont = localStorage.getItem('terminal-font-size') || 'md';
+      setFontSize(savedFont);
+
+      // Checkboxes de cronograma
+      ['sc-1', 'sc-2', 'sc-3', 'sc-4', 'sc-5'].forEach(id => {
+        if (localStorage.getItem('cyst_sched_' + id) === '1') {
+          const card = document.getElementById(id);
+          if (card) {
+            card.classList.add('done');
+            const cb = card.querySelector('input[type="checkbox"]');
+            if (cb) cb.checked = true;
+          }
+        }
+      });
+    })();
+
+    // PERSISTENCIA DEL CRONOGRAMA
+    function toggleSched(id) {
+      const card = document.getElementById(id);
+      card.classList.toggle('done');
+      const isDone = card.classList.contains('done');
+      localStorage.setItem('cyst_sched_' + id, isDone ? '1' : '0');
+    }
+
+    // SIMULADOR INTERACTIVO DE VANO
+    function runSpanCalc() {
+      const lc = parseFloat(document.getElementById('sl-lc').value);
+      const l = parseFloat(document.getElementById('sl-l').value);
+
+      document.getElementById('lbl-lc').innerText = lc + ' m';
+      document.getElementById('lbl-l').innerText = l + ' m';
+
+      const feedback = document.getElementById('dock-span-feedback');
+      if (l < lc) {
+        feedback.style.background = 'rgba(59, 130, 246, 0.15)';
+        feedback.style.borderColor = 'var(--blue)';
+        feedback.style.color = 'var(--blue)';
+        feedback.innerHTML = `❄️ <strong>Vano Real (${l} m) < Vano Crítico (${lc} m)</strong><br>El estado que determina la TENSIÓN MÁXIMA es <strong>MÍNIMA TEMPERATURA</strong> ($t_{min}$ sin sobrecarga). La contracción en vano corto genera sobretensión mecánica.`;
+      } else if (l > lc) {
+        feedback.style.background = 'rgba(247, 118, 142, 0.15)';
+        feedback.style.borderColor = 'var(--red)';
+        feedback.style.color = 'var(--red)';
+        feedback.innerHTML = `💨 <strong>Vano Real (${l} m) > Vano Crítico (${lc} m)</strong><br>El estado que determina la TENSIÓN MÁXIMA es <strong>MÁXIMA SOBRECARGA</strong> ($p_{max}$ con viento/hielo). El empuje sobre el vano largo gobierna la fatiga.`;
+      } else {
+        feedback.style.background = 'rgba(158, 206, 106, 0.15)';
+        feedback.style.borderColor = 'var(--green)';
+        feedback.style.color = 'var(--green)';
+        feedback.innerHTML = `⚖️ <strong>Vano Real (${l} m) = Vano Crítico (${lc} m)</strong><br>Ambos estados provocan exactamente la misma tensión admisible ($\sigma_{adm}$).`;
+      }
+
+      if (window.renderMathInElement) {
+        renderMathInElement(feedback, {delimiters: [{left: '$', right: '$', display: false}]});
+      }
+    }
+    runSpanCalc();
+  </script>
+</body>
+</html>

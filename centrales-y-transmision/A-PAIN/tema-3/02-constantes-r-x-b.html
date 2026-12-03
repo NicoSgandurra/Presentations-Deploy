@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constantes unitarias r, x, b · Tema 3 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-3/02-constantes-r-x-b.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 3 · Página 2 de 8</span>
+<h1>Constantes unitarias: r, x y b</h1>
+<p class="bajada">Los parámetros por kilómetro de un conductor, y de qué depende cada uno. Apunte, páginas 3 y 4.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#unitarias">Constantes totales y unitarias</a></li>
+    <li><a href="#r">Ficha: resistencia r</a></li>
+    <li><a href="#x">Ficha: reactancia inductiva x</a></li>
+    <li><a href="#b">Ficha: susceptancia b</a></li>
+    <li><a href="#calculadora">Calculadora de x y b</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#geometria">Ampliación: radio y transposición</a></li><li><a href="#figura-dmg">Geometría de la terna</a></li></ol>
+</nav>
+
+<h2 id="unitarias">Constantes totales y unitarias</h2>
+<p>Las líneas trifásicas se calculan como monofásicas, así que las constantes se refieren a <strong>un conductor</strong> del sistema <span class="chip">p. 3</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Total (un conductor)</th><th>Unitaria (por km): \(l\) en km</th></tr></thead>
+  <tbody>
+    <tr><td>\(R\): resistencia óhmica [Ω]</td><td>\(r = R/l\) [Ω/km]</td></tr>
+    <tr><td>\(X\): reactancia inductiva [Ω]</td><td>\(x = X/l\) [Ω/km]</td></tr>
+    <tr><td>\(B\): susceptancia a neutro [S]</td><td>\(b = B/l\) [S/km]</td></tr>
+    <tr><td>\(G\): conductancia de pérdida a tierra [S]</td><td>\(g = G/l\) [S/km]</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="r">Ficha: resistencia r</h2>
+<article class="ficha">
+  <header><h3>Resistencia unitaria</h3><span class="fuente">Tema 3, p. 3</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Resistencia de un conductor de sección \(S\), corregida por el efecto pelicular.</dd>
+    <div class="final">$$r = \rho\,\frac{K_{pel}}{S}\ \ [\Omega/\text{km}]$$</div>
+    <dt>Variables</dt><dd>\(\rho\) a 20 °C [Ω·mm²/km]: <strong>17,6</strong> cobre · <strong>28,2</strong> aluminio · <strong>32,5</strong> aldrey · \(S\): sección neta [mm²] · \(K_{pel}\): efecto pelicular, entre <strong>1,02 y 1,03</strong> a 50 Hz.</dd>
+    <dt>Para qué</dt><dd>Pérdidas Joule y componente activa de la caída de tensión.</dd>
+    <dt>Trampas</dt><dd>La resistividad del apunte está en Ω·mm²/km (no Ω·m), por eso con \(S\) en mm² sale Ω/km directo.</dd>
+  </dl>
+</article>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: efecto pelicular y temperatura</span>
+  En alterna la corriente tiende a ir por la periferia del conductor: la sección efectiva baja y la resistencia sube (de ahí \(K &gt; 1\)). La resistencia también crece con la temperatura: en tu TP3 se usó \(r = 0{,}0835\) Ω/km a 80 °C para el ACSR 435/55 (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Memoria_Tecnica_R14.md</code></span>, §5.1).
+</div>
+
+<h2 id="x">Ficha: reactancia inductiva x</h2>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:center">
+<figure style="margin:0">
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p4_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p4_2.png" alt="Tres conductores en triángulo con las distancias D12, D13 y D23" width="300" height="272" loading="lazy" style="max-height:240px;width:auto"></a>
+  <figcaption><strong>Qué mirar:</strong> con distancias distintas entre fases se usa su media geométrica. Fuente: apunte, p. 4.</figcaption>
+</figure>
+<div>
+  <p style="margin-top:0"><strong>Distancia media geométrica</strong> <span class="chip">p. 4</span>:</p>
+  $$D = \sqrt[3]{D_{12}\,D_{23}\,D_{31}}$$
+  <p>Coeficiente de trenzado \(K\): 0,726 (7 hilos) · 0,757 (19) · 0,768 (37) · 0,772 (61) · 0,774 (92) · 0,776 (127) · 0,779 (alambre macizo).</p>
+</div>
+</div>
+<article class="ficha">
+  <header><h3>Reactancia inductiva unitaria</h3><span class="fuente">Tema 3, p. 3–4</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>\(x = 2\pi f L\), con la inductancia por km de un conductor en un sistema trifásico.</dd>
+    <dt>Hipótesis</dt><dd>Conductores a una distancia media \(D\) entre sí; el radio efectivo del cable trenzado se corrige con \(K\).</dd>
+    <div class="final">$$x = 2\pi f L = 2\pi f\left(0{,}4605\,\log\frac{2D}{K_{geo}\,d}\right)10^{-3}\ \ [\Omega/\text{km}]$$</div>
+    <dt>Variables</dt><dd>\(f\): frecuencia [Hz] · \(D\): distancia media entre conductores [m] · \(d\): diámetro de la circunferencia circunscripta al conductor [m] · \(K_{geo}\): coeficiente de trenzado.</dd>
+    <dt>Valores típicos</dt><dd>Entre <strong>0,38 y 0,46 Ω/km</strong> (valor medio 0,41) <span class="chip">p. 4</span>.</dd>
+    <dt>Trampas</dt><dd>El logaritmo es <strong>decimal</strong>. \(D\) y \(d\) en las mismas unidades (solo importa su cociente). Depende muy poco de la sección: está dentro de un logaritmo.</dd>
+  </dl>
+</article>
+
+<h2 id="b">Ficha: susceptancia b</h2>
+<article class="ficha">
+  <header><h3>Susceptancia capacitiva unitaria</h3><span class="fuente">Tema 3, p. 4</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>\(b = 2\pi f C\), con la capacidad por km de un conductor respecto del neutro.</dd>
+    <div class="final">$$b = 2\pi f C = 2\pi f\,\frac{0{,}0241}{\log\dfrac{2D}{d}}\,10^{-6}\ \ [\text{S/km}]$$</div>
+    <dt>Variables</dt><dd>\(D\) y \(d\) como en \(x\) (acá sin \(K\): la capacidad depende del radio exterior real).</dd>
+    <dt>Valores típicos</dt><dd>Entre <strong>2,5 y 3 × 10⁻⁶ S/km</strong> <span class="chip">p. 4</span>.</dd>
+    <dt>Trampas</dt><dd>Mientras \(x\) crece con \(\log(D/d)\), \(b\) <strong>decrece</strong> con él: separar las fases sube la reactancia y baja la capacidad.</dd>
+  </dl>
+</article>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: una “P” de más</span>
+  En el apunte el numerador aparece como “0,0241P”. No hay ninguna potencia en juego: la capacidad por km es \(C = 0{,}0241/\log(2D/d)\) µF/km. Escribila sin la P.
+</div>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Para una terna del ACSR 435/55 la memoria da \(x = 0{,}395\) Ω/km y \(b = 2{,}90\) µS/km (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Memoria_Tecnica_R14.md</code></span>, §5.1), dentro de los rangos típicos del apunte. La memoria los calcula con distancias medias geométricas reales e imágenes en el suelo; las fórmulas del apunte, con \(D \approx 6{,}3\) m, dan casi lo mismo (probalo abajo).
+</div>
+
+<h2 id="calculadora">Calculadora de x y b</h2>
+<div class="widget">
+  <h3>Reactancia y susceptancia por km</h3>
+  <p style="margin-top:0;font-size:14.5px">Valores iniciales: conductor de 28,8 mm y 61 hilos (ACSR 435/55 del TP3) con fases en vertical a 5 m: \(D = \sqrt[3]{5\cdot5\cdot10} \approx 6{,}3\) m.</p>
+  <div class="controles">
+    <label>Distancia media \(D\) <output id="o-D"></output><input type="range" id="i-D" min="1" max="15" step="0.1" value="6.3"></label>
+    <label>Diámetro \(d\) <output id="o-d"></output><input type="range" id="i-d" min="5" max="45" step="0.1" value="28.8"></label>
+    <label>Hilos (coeficiente K) <output id="o-K"></output><input type="range" id="i-K" min="0" max="6" step="1" value="3"></label>
+  </div>
+  <div class="resultados">
+    <span class="resultado">\(x\) <b id="r-x">–</b></span>
+    <span class="resultado">\(L\) <b id="r-L">–</b></span>
+    <span class="resultado">\(b\) <b id="r-b">–</b></span>
+    <span class="resultado">\(C\) <b id="r-C">–</b></span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0"><strong>Probá:</strong> duplicá la distancia entre fases (por ejemplo, de 4 a 8 m): \(x\) sube apenas unos 0,04 Ω/km y \(b\) baja. Después cambiá el diámetro: el efecto también es chico, porque todo está dentro de un logaritmo. Por eso casi todas las líneas aéreas tienen \(x\) entre 0,38 y 0,46 Ω/km.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="geometria">Ampliación: radio y transposición</h2><p>La DMG \(D=(D_{12}D_{23}D_{31})^{1/3}\) permite una representación equilibrada de una terna simétrica o adecuadamente transpuesta. Una línea no transpuesta y asimétrica puede requerir matrices de parámetros. El radio medio geométrico (RMG) de inductancia incorpora el efecto interno; la capacidad usa radio exterior. El K de efecto pelicular en resistencia y el K de trenzado en inductancia son factores diferentes; aquí se nombran Kpel y Kgeo para evitar confusión.</p><p>Para haces, el RMG equivalente depende de cantidad de subconductores y separación. No se obtiene simplemente sustituyendo el diámetro del cable por el diámetro exterior del haz en todas las expresiones.</p></section>
+<section><h2 id="figura-dmg">Geometría de la terna</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 300" role="img" aria-label="Distancias entre fases y media geométrica" xmlns="http://www.w3.org/2000/svg"><title>Distancias entre fases y media geométrica</title><g font-family="inherit" font-size="15" fill="currentColor"><path d="M80 220H650M80 220V25" stroke="currentColor" fill="none"/><path d="M80 220L580 70" stroke="var(--info)" stroke-width="5"/><path d="M80 220L580 70" stroke="var(--accent)" stroke-width="2"/><circle cx="80" cy="220" r="22" fill="var(--surface)" stroke="currentColor"/><circle cx="330" cy="145" r="22" fill="var(--surface)" stroke="currentColor"/><circle cx="580" cy="70" r="22" fill="var(--surface)" stroke="currentColor"/><text x="108" y="255">Fase 1</text><text x="355" y="165">Fase 2</text><text x="610" y="65">Fase 3</text><text x="180" y="100">D12</text><text x="455" y="70">D23</text><text x="390" y="195">D31</text><text x="260" y="265">DMG=(D12·D23·D31)^(1/3)</text><text x="85" y="25">Separaciones entre centros; dibujo sin escala</text></g></svg><figcaption><strong>Qué mirar:</strong> La terna se dibuja alineada oblicua para distinguir las tres distancias; D31 une extremos. RMG y radio exterior se definen sobre el conductor, no sobre separación entre fases. Fuente: p. 4 y ampliación de transposición.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t3p2-1" id="r1"><label for="r1">Escribo \(r = \rho K/S\) y digo qué es \(K\) y en qué unidades va \(\rho\).</label></li>
+  <li><input type="checkbox" data-clave="t3p2-2" id="r2"><label for="r2">Escribo \(x\) con la distancia media geométrica y el coeficiente de trenzado.</label></li>
+  <li><input type="checkbox" data-clave="t3p2-3" id="r3"><label for="r3">Escribo \(b\) y recuerdo los rangos típicos de \(x\) y \(b\).</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const KS = [[7, 0.726], [19, 0.757], [37, 0.768], [61, 0.772], [92, 0.774], [127, 0.776], ["macizo", 0.779]];
+  const el = { D: document.getElementById("i-D"), d: document.getElementById("i-d"), K: document.getElementById("i-K") };
+  const f = (x, n) => x.toLocaleString("es-AR", { minimumFractionDigits: n, maximumFractionDigits: n });
+  function calc() {
+    const D = +el.D.value, d = +el.d.value / 1000, [hilos, K] = KS[+el.K.value], w = 2 * Math.PI * 50;
+    const LmH = 0.4605 * Math.log10(2 * D / (K * d));
+    const CuF = 0.0241 / Math.log10(2 * D / d);
+    document.getElementById("o-D").textContent = f(D, 1) + " m";
+    document.getElementById("o-d").textContent = f(d * 1000, 1) + " mm";
+    document.getElementById("o-K").textContent = (typeof hilos === "number" ? hilos + " hilos" : "alambre macizo") + " → K = " + f(K, 3);
+    document.getElementById("r-x").textContent = f(w * LmH * 1e-3, 3) + " Ω/km";
+    document.getElementById("r-L").textContent = f(LmH, 3) + " mH/km";
+    document.getElementById("r-b").textContent = f(w * CuF, 3) + " µS/km";
+    document.getElementById("r-C").textContent = f(CuF * 1000, 2) + " nF/km";
+  }
+  Object.values(el).forEach((i) => i.addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

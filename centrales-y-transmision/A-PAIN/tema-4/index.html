@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Centrales · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-4/index.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 4 · Centrales</span>
+<h1>Centrales</h1>
+<p class="bajada">Apunte de cátedra, páginas del tema completo. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina" aria-label="En esta página"><strong>En esta página</strong>
+<ol>
+<li><a href="#ampliaciones">Ampliaciones para el parcial</a></li>
+<li><a href="#gancho">Por qué importa</a>
+</li>
+<li><a href="#mapa">Mapa del tema</a>
+</li>
+<li><a href="#ruta">Ruta de estudio</a>
+</li>
+<li><a href="#ecuaciones">Ecuaciones y conexiones</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="ampliaciones">Ampliaciones para el parcial</h2>
+<div class="grilla">
+  <a class="tarjeta" href="07-centrales-hidroelectricas.html">
+    <h3>Centrales hidroeléctricas</h3>
+    <p>Corte longitudinal, volúmenes de embalse, presas, turbinas, rendimientos y arranque en negro.</p>
+  </a>
+  <a class="tarjeta" href="08-parques-fotovoltaicos.html">
+    <h3>Parques fotovoltaicos</h3>
+    <p>Módulos y strings, MPPT, inversores y potencia de salida.</p>
+  </a>
+  <a class="tarjeta" href="09-aerogeneradores.html">
+    <h3>Aerogeneradores y parques eólicos</h3>
+    <p>HAWT/VAWT, góndola, generadores IEC 1–4, Betz, potencia eficaz/aparente, curva \(P(v)\) y simulador.</p>
+  </a>
+  <a class="tarjeta" href="10-turbinas-generadores-potencias.html">
+    <h3>Turbinas, generadores y potencias</h3>
+    <p>Sincronismo \(n_s=120f/p\), gobernador vs. AVR, polos lisos/salientes, \(P, Q, S, P_{\max}\), capabilidad \(P\text{–}Q\) y simulador.</p>
+  </a>
+</div>
+</section>
+<section>
+<h2 id="gancho">Por qué importa</h2>
+<p>La demanda cambia cada hora y el recurso hídrico cambia a otra escala. Para decidir qué central aporta, cuánto puede producir y cuándo conviene, hay que conectar máquina, recurso, costos y red. El bombeo permite ver esa conexión: consume al cargar y aun así puede mejorar la operación del sistema.</p>
+</section>
+<section>
+<h2 id="mapa">Mapa del tema</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 445" role="img" aria-label="Ruta de estudio por páginas" xmlns="http://www.w3.org/2000/svg"><title>Ruta de estudio por páginas</title><g font-family="inherit" font-size="14" fill="currentColor"><a href="01-clasificacion.html"><rect x="25" y="16" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="37" y="42" font-weight="700">1 · Clasificación y servicio</text><text x="37" y="63" font-size="12" fill="var(--muted)">Fuente primaria vs. base, punta, reserva, socorro</text></a><a href="02-hidraulicas-turbinas.html"><rect x="395" y="16" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="407" y="42" font-weight="700">2 · Hidráulicas y turbinas</text><text x="407" y="63" font-size="12" fill="var(--muted)">Saltos, potencia, Pelton, Francis, Kaplan + lab</text></a><a href="03-embalses-bombeo-presas.html"><rect x="25" y="96" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="37" y="122" font-weight="700">3 · Embalses, bombeo y presas</text><text x="37" y="143" font-size="12" fill="var(--muted)">Regulación, balance del bombeo y presas</text></a><a href="04-termicas.html"><rect x="395" y="96" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="407" y="122" font-weight="700">4 · Centrales térmicas</text><text x="407" y="143" font-size="12" fill="var(--muted)">Rankine, Brayton, Diesel y ciclo combinado</text></a><a href="05-nuclear-y-otras-fuentes.html"><rect x="25" y="176" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="37" y="202" font-weight="700">5 · Nuclear y otras fuentes</text><text x="37" y="223" font-size="12" fill="var(--muted)">Fisión, mareomotriz, geotérmica, solar</text></a><a href="06-practica.html"><rect x="395" y="176" width="345" height="64" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="407" y="202" font-weight="700">6 · Práctica y autoevaluación</text><text x="407" y="223" font-size="12" fill="var(--muted)">Preguntas, ejercicio y 45 flashcards</text></a><a href="07-centrales-hidroelectricas.html"><rect x="25" y="266" width="345" height="68" rx="8" fill="var(--info-soft)" stroke="var(--info)"/><text x="37" y="293" font-weight="700">7 · Centrales hidroeléctricas (amp.)</text><text x="37" y="314" font-size="12" fill="var(--muted)">Corte, embalses, curvas η(Q), cavitación, black start</text></a><a href="08-parques-fotovoltaicos.html"><rect x="395" y="266" width="345" height="68" rx="8" fill="var(--info-soft)" stroke="var(--info)"/><text x="407" y="293" font-weight="700">8 · Parques fotovoltaicos (amp.)</text><text x="407" y="314" font-size="12" fill="var(--muted)">Strings, MPPT, inversores y recorte CC/CA</text></a><a href="09-aerogeneradores.html"><rect x="25" y="352" width="345" height="68" rx="8" fill="var(--info-soft)" stroke="var(--info)"/><text x="37" y="379" font-weight="700">9 · Aerogeneradores y eólica (amp.)</text><text x="37" y="400" font-size="12" fill="var(--muted)">HAWT/VAWT, IEC 1–4, Betz, P(v) + simulador</text></a><a href="10-turbinas-generadores-potencias.html"><rect x="395" y="352" width="345" height="68" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="407" y="379" font-weight="700">10 · Turbinas, generadores y potencias</text><text x="407" y="400" font-size="12" fill="var(--muted)">n_s=120f/p, P/Q/S, P(δ), capabilidad P–Q + sim.</text></a></g></svg>
+<figcaption><strong>Qué mirar:</strong> Leé primero las 6 páginas del apunte de cátedra y profundizá con las 4 ampliaciones de generación eléctrica (hidro, FV, eólica y máquinas eléctricas). Cada bloque es un enlace.</figcaption>
+</figure>
+</section>
+<section>
+<h2 id="ruta">Ruta de estudio</h2>
+<div class="grilla"><a class="tarjeta" href="01-clasificacion.html"><span class="num-grande">Página 1</span>
+<h3>Clasificación y servicio</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a><a class="tarjeta" href="02-hidraulicas-turbinas.html"><span class="num-grande">Página 2</span>
+<h3>Hidráulicas y turbinas</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a><a class="tarjeta" href="03-embalses-bombeo-presas.html"><span class="num-grande">Página 3</span>
+<h3>Embalses, bombeo y presas</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a><a class="tarjeta" href="04-termicas.html"><span class="num-grande">Página 4</span>
+<h3>Centrales térmicas</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a><a class="tarjeta" href="05-nuclear-y-otras-fuentes.html"><span class="num-grande">Página 5</span>
+<h3>Nuclear y otras fuentes</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a><a class="tarjeta" href="06-practica.html"><span class="num-grande">Página 6</span>
+<h3>Práctica y autoevaluación</h3>
+<p>Conceptos, hipótesis, aplicación y repaso.</p></a>
+</div>
+</section>
+<section>
+<h2 id="ecuaciones">Ecuaciones y conexiones</h2>
+<p>\(P_e=\rho gQH_n\eta\), \(n_s=120f/p\), \(P=\sqrt{3}\,U_L I_L \cos\varphi\), \(P(\delta)=\frac{EU}{X_s}\sin\delta\), \(P_v=\frac{1}{2}\rho A v^3 C_p\), \(\eta_{ciclo}=E_{sal}/E_{ent}\). Cada ecuación se desarrolla con frontera y unidades en sus páginas.</p>
+<p>Repasá las expresiones con sus unidades en el <a href="../formulario.html#t4">formulario</a>; relacioná este tema con los anteriores mediante el <a href="../repaso-global.html">repaso global</a>.</p>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-4/index.html:repaso:0"><label for="rev-0">Explico el principio físico y sus hipótesis.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-4/index.html:repaso:1"><label for="rev-1">Defino cada símbolo y su unidad.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-4/index.html:repaso:2"><label for="rev-2">Resuelvo el ejemplo y justifico la decisión.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

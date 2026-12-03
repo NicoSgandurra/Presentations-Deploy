@@ -1,0 +1,45 @@
+﻿¿Por qué fuente y servicio son clasificaciones distintas?;"Una hidráulica describe la fuente; base o punta describe el uso y puede variar con recurso y restricciones."
+¿Qué diferencia salto bruto y neto?;"El neto descuenta las pérdidas comprendidas entre las fronteras hidráulicas definidas; especificar puntos y niveles."
+¿Por qué P=QHη no alcanza en SI?;Faltan densidad y gravedad para convertir el flujo volumétrico y altura en potencia.
+¿Cómo distinguís Pelton, Francis y Kaplan?;"Acción de chorro, reacción de flujo mixto y reacción axial, respectivamente; explicar distribuidor y regulación."
+¿Por qué no elegir Qinst=Qmáximo sin analizar?;"Puede sobredimensionar y reducir uso; se compara hidrología, costos, restricciones y demanda."
+¿Cómo puede convenir el bombeo si pierde energía?;"Desplaza energía y presta servicios cuando tienen mayor valor; la conveniencia debe cubrir pérdidas y costos."
+¿Qué sostiene una presa de arco?;"Su geometría transmite esfuerzos hacia estribos y fundación; el terreno debe admitirlos."
+¿Por qué hay condensador en Rankine?;"Cierra el circuito de agua, rechaza calor y establece la condición de salida de turbina; no recupera todo el calor."
+¿Qué consume trabajo en Brayton?;"El compresor; el generador recibe el trabajo neto después de ese consumo y otras pérdidas."
+¿Regular una eólica permite generar sin viento?;"No; permite controlar la conversión y limitar potencia dentro del recurso disponible."
+Potencia hidráulica;\(P_h=\rho gQH_n\) [W].
+Potencia eléctrica hidráulica;\(P_e=\rho gQH_n\eta_t\eta_m\eta_g\).
+Unidad de caudal;m³/s, volumen por tiempo.
+Qué es el grupo;Motor primario y generador acoplados.
+Energía potencial de volumen;\(E=\rho gVH\) [J] con H constante.
+Conversión de J a kWh;Dividir por 3,6×10⁶.
+Eficiencia del bombeo;\(\eta_{ciclo}=\eta_b\eta_t\) con las fronteras declaradas.
+Presa de gravedad;Resiste principalmente mediante peso y reacción de fundación.
+Presa aligerada;Transmite cargas mediante elementos estructurales y apoyos.
+Elementos de Rankine;Bomba, generador de vapor, turbina y condensador.
+Trabajo neto térmico;"\(w_{net}=w_t-w_b\) en Rankine; descontar compresor en Brayton."
+Fotovoltaica vs solar térmica;Conversión en células frente a calor que alimenta un ciclo.
+Central nuclear de fisión;"Reactor aporta calor; no se confunde fisión con fusión."
+Reserva vs socorro;Sustitución de producción frente a fuente autónoma de emergencia según el apunte.
+Selección de turbina;"Q,H, velocidad, cavitación y curva; rangos de altura no son fronteras absolutas."
+Velocidad síncrona en 50 Hz;\(n_s = 120f/p = 6000/p\) [rpm], con \(p\) número total de polos (siempre par).
+¿Qué controla el gobernador y qué controla el AVR en un grupo síncrono?;"Gobernador: admisión de turbina → potencia activa \(P\) y frecuencia \(f\). AVR: excitación \(I_f\) → tensión \(U\) y potencia reactiva \(Q\)."
+Rotor cilíndrico vs. rotor de polos salientes;"Cilíndrico: 2–4 polos, entrehierro uniforme, 1500–3000 rpm (térmicas). Polos salientes: multipolo, gran diámetro, baja velocidad (hidráulicas)."
+Potencia instantánea en 1φ vs. 3φ equilibrada;"En 1φ oscila a \(2\omega\) alrededor de \(P\); en 3φ equilibrada \(p_{3\phi}(t) = P\) es constante (par suave sin pulsación)."
+Valor máximo vs. valor eficaz (RMS);"\(U_{\max}=\sqrt{2}\,U_{\text{ef}}\); el pico dimensiona la aislación dieléctrica y el eficaz define calentamiento y transferencia de potencia."
+¿Por qué alternadores y trafos se especifican en MVA y no solo en MW?;"Porque el calentamiento del cobre depende de \(I_L\) y el hierro/aislación de \(U_L\), es decir de \(S = \sqrt{3}U_L I_L\), sin importar el \(\cos\varphi\)."
+Potencia máxima estática de un generador síncrono de polos lisos;"\(P(\delta) = \frac{EU}{X_s}\sin\delta\); el máximo ocurre en \(\delta = 90^\circ\) con \(P_{\max} = EU/X_s\). Para \(\delta > 90^\circ\) pierde sincronismo."
+Los 4 límites de la curva de capabilidad P–Q;"1) Potencia máxima de turbina; 2) corriente de estator (\(S_n\)); 3) excitación máxima del rotor (\(I_{f,\max}\)); 4) estabilidad y núcleo en subexcitación."
+HAWT vs. VAWT en aerogeneradores;"HAWT: eje horizontal tripala a barlovento, usa sustentación, requiere yaw, mayor \(C_p\) (~0,45). VAWT: eje vertical (Darrieus/Savonius), omnidireccional, menor \(C_p\)."
+¿Por qué los parques eólicos usan rotores de 3 palas?;"Equilibran el momento de inercia polar al orientar la góndola (evitan vibraciones cíclicas de bipalas) y optimizan costo/rendimiento."
+Topologías eólicas Tipo 1, Tipo 3 (DFIG) y Tipo 4;"Tipo 1 (SCIG): velocidad fija, consume Q. Tipo 3 (DFIG): estator a red + convertidor ~30 % en rotor. Tipo 4: convertidor 100 % (permite direct-drive y LVRT)."
+Potencia del viento y límite de Betz;"\(P_v = \frac{1}{2}\rho A v^3\), con \(A=\pi D^2/4\). Un rotor ideal extrae como máximo \(C_{p,\max}=16/27 \approx 0{,}593\)."
+Trampa de la velocidad media vs. velocidad cúbica eficaz en eólica;"Como \(P\propto v^3\), evaluar en \(\bar{v}\) subestima la energía: debe usarse \(v_{\text{ef}} = \sqrt[3]{\overline{v^3}}\) (en Rayleigh \(K_e \approx 1{,}91\))."
+Regiones de la curva de potencia eólica P(v);"I (<arranque): parado. II (arranque–nom): MPPT \(\propto v^3\). III (nom–corte): pitch limita a \(P_n\). IV (>corte): parada de seguridad en bandera."
+Volúmenes característicos de un embalse;"Volumen muerto (bajo toma, sedimentos), volumen útil (entre NAMINO y NAMO), volumen de atenuación de crecidas y resguardo libre."
+Bombeo puro vs. bombeo mixto;"Puro: recicla solo agua bombeada entre dos vasos. Mixto: recibe aporte natural del río además de rebombear (ej. Los Reyunos–El Tigre)."
+Curvas de rendimiento a carga parcial: Pelton, Kaplan, Francis, Hélice;"Pelton y Kaplan tienen curva plana (>85 % en amplio rango); Francis alcanza pico ~93 % pero cae bajo 50 %; hélice fija tiene pico estrecho."
+Cadena completa de rendimientos hidroeléctricos;"\(\eta_{\text{global}} = \eta_{\text{cond}}\cdot\eta_t\cdot\eta_g\cdot\eta_{\text{tr}}\) (~75–88 % real; tanteo cátedra 0,75), con \(\eta_t=\eta_h\eta_v\eta_m\)."
+Golpe de ariete y cavitación en centrales hidráulicas;"Golpe de ariete (\(\Delta H = c\Delta v/g\)) se amortigua con chimenea o deflector Pelton. Cavitación se evita cumpliendo Thoma \(\sigma > \sigma_{\text{crít}}\)."
+¿Por qué las centrales hidráulicas hacen arranque en negro (black start)?;"Arrancan en minutos sin potencia de red externa (solo baterías CC/TSACC), regulan tensión/frecuencia y energizan auxiliares térmicos."

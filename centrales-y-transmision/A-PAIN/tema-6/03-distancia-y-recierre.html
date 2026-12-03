@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Protección de distancia, recierre y teleprotección · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-6/03-distancia-y-recierre.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 6 · Página 3 de 7</span>
+<h1>Protección de distancia, recierre y teleprotección</h1>
+<p class="bajada">Apunte de cátedra, pp. 8–11. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#medicion">La distancia que ve el relé</a>
+</li>
+<li><a href="#zonas">Zonas, tiempo y señales auxiliares</a>
+</li>
+<li><a href="#laboratorio">Laboratorio R-X</a>
+</li>
+<li><a href="#recierre">Recierre y teleprotección</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="medicion">La distancia que ve el relé</h2>
+<p>La función 21 compara una impedancia aparente obtenida de tensiones y corrientes con zonas de actuación en el plano R-X. Una falla baja la tensión y aumenta la corriente respecto del servicio; pero Z=U/I exige elegir el lazo y su polarización. Resistencias de falla, aportes remotos, carga, oscilaciones y señales defectuosas pueden alterar la interpretación. Fuente: pp. 8–11.</p>
+<article class="ficha">
+<header>
+<h3>Impedancia de lazo</h3><span class="fuente">Tema 6, p. 8; ampliación de la selección de señales</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Ley de Ohm aplicada al lazo de falla.</dd>
+<dt>Hipótesis</dt>
+<dd>Modelo y compensaciones adecuados; fasores coherentes.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Para fase-fase usar diferencias; para tierra incorporar retorno homopolar según la convención del relé.</dd>
+<div class="final">$$ Z_{ab}=\frac{U_a-U_b}{I_a-I_b}\qquad Z_{ag}=\frac{U_a}{I_a+k_0 I_{res}}\quad k_0=\frac{Z_0-Z_1}{3Z_1} $$</div>
+<dt>Variables y unidades</dt>
+<dd>Ires=Ia+Ib+Ic=3I0; Z0,Z1 impedancias de secuencia. Todos los Z [Ω] en el mismo lado de TI/TV.</dd>
+<dt>Para qué se usa</dt>
+<dd>Explicar qué impedancia representa una posición de falla.</dd>
+<dt>Trampas</dt>
+<dd>No aplicar Ua/Ia sin compensación a toda falla a tierra; otros fabricantes definen k0 de otra manera.</dd>
+</dl>
+</article>
+<figure data-mejora="tema6_p8_2.png"><a class="ampliar-imagen" href="../img/tema-6/tema6_p8_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p8_2.png" alt="Línea con relés de distancia en ambos extremos y su característica en el plano R-X" width="808" height="363" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> cada extremo tiene su relé (Z<) alimentado por TI y TV; a la derecha, la característica en el plano R-X con la zona de carga fuera de ella. Fuente: apunte de cátedra, Tema 6, p. 8.</figcaption></figure>
+</section>
+<section>
+<h2 id="zonas">Zonas, tiempo y señales auxiliares</h2>
+<p>El ejemplo de p. 9 ajusta zona 1 a 80 % de línea y zona 2 con alcance hasta 120 %, con mayor retardo. La zona 2 es una región que también abarca puntos de zona 1; no es solo la franja 80–120 %. La lógica da prioridad al disparo más rápido habilitado. Esos porcentajes son del ejemplo de cátedra; alcances reales dependen del estudio y no se adoptan automáticamente.</p>
+<p>El relé supervisa señales de TV, posición y disponibilidad del 52. La pérdida del secundario de tensión puede parecer una impedancia pequeña y debe discriminarse. La direccionalidad requiere polarización/lógica; no se concluye solo porque el módulo U/I disminuya.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));align-items:start">
+<figure data-mejora="tema6_p10_2.png"><a class="ampliar-imagen" href="../img/tema-6/tema6_p10_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p10_2.png" alt="Zonas 1 y 2 de los relés ZA y ZB sobre la línea con las fallas F1 y F2" width="583" height="221" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> F1 está en zona 1 de los dos relés; F2 está en zona 1 de ZB pero en zona 2 de ZA: ahí entra la teleprotección. Fuente: apunte de cátedra, Tema 6, p. 10.</figcaption></figure>
+<figure data-mejora="tema6_p9_2.png"><a class="ampliar-imagen" href="../img/tema-6/tema6_p9_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p9_2.png" alt="Escalonamiento de tiempos t1, t2 y t3 del relé de distancia a lo largo de la línea" width="846" height="436" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> a más distancia, más tiempo: zona 1 casi instantánea y zonas superiores con retardos crecientes para dar selectividad. Fuente: apunte de cátedra, Tema 6, p. 9.</figcaption></figure>
+<figure data-mejora="tema6_p11_2.png"><a class="ampliar-imagen" href="../img/tema-6/tema6_p11_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p11_2.png" alt="Característica cuadrilátero del relé de distancia con las zonas z1, z2 y z3 en el plano R-X" width="318" height="367" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> las zonas crecen sobre la impedancia de la línea Z<sub>L</sub>; la resistencia de falla R<sub>f</sub> corre el punto hacia la derecha; la carga (Load) queda afuera. Fuente: apunte de cátedra, Tema 6, p. 9.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2 id="laboratorio">Laboratorio R-X</h2>
+<div class="widget" data-lab="distancia">
+<p>Ejemplo ilustrativo: Z1 total=10+j40 Ω primarios, falla franca sobre la línea, sin resistencia de arco ni aporte remoto; Zaparente=m·Z1. Se representan alcances del ejemplo, no una característica completa de un relé comercial.</p>
+<div class="controles"><label>Posición desde A [%]<input data-param="m" type="range" min="0" max="140" value="60"></label>
+</div>
+<div data-result>
+<p>Posición 60 % → Zaparente=6,00+j24,00 Ω. Dentro del alcance de Z1 y Z2; prioridad rápida según lógica.</p>
+</div><svg data-plot="" viewBox="0 0 760 300" role="img" aria-label="Impedancia aparente y alcances sobre el plano R X"><path d="M80 30V245H725" fill="none" stroke="currentColor"></path><path d="M80 30V245M80 245H725" fill="none" stroke="var(--border)"></path><text x="80" y="267" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">0</text><text x="72" y="249" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">0,0</text><path d="M241.25 30V245M80 191.25H725" fill="none" stroke="var(--border)"></path><text x="241.25" y="267" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">4</text><text x="72" y="195.25" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">15,0</text><path d="M402.5 30V245M80 137.5H725" fill="none" stroke="var(--border)"></path><text x="402.5" y="267" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">8</text><text x="72" y="141.5" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">30,0</text><path d="M563.75 30V245M80 83.75H725" fill="none" stroke="var(--border)"></path><text x="563.75" y="267" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">12</text><text x="72" y="87.75" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">45,0</text><path d="M725 30V245M80 30H725" fill="none" stroke="var(--border)"></path><text x="725" y="267" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">16</text><text x="72" y="34" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">60,0</text><polyline points="80,245 644.375,44.33333333333334" fill="none" stroke="var(--muted)" stroke-width="2.5"></polyline><polyline points="402.5,245 402.5,130.33333333333331" fill="none" stroke="var(--info)" stroke-width="2.5"></polyline><polyline points="563.75,245 563.75,73" fill="none" stroke="var(--warn)" stroke-width="2.5"></polyline><circle cx="321.875" cy="159" r="6" fill="var(--accent)"></circle><text x="725" y="293" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">R [Ω]</text><text x="80" y="18" fill="currentColor" font-family="inherit" font-size="14">X [Ω]; marcas: alcance 80 % y 120 % sobre la línea</text></svg>
+<p>Probá 60, 95 y 130 %. Explicá por qué superar el alcance de una zona cambia la lógica temporal y no prueba por sí solo que la falla esté fuera de todo respaldo.</p>
+</div>
+</section>
+<section>
+<h2 id="recierre">Recierre y teleprotección</h2>
+<p>El apunte estudia apertura unipolar por falla monofásica transitoria, espera, recierre y apertura tripolar definitiva si persiste. Sus 300 ms de tiempo muerto y 10 s de recuperación son valores del ejemplo de p. 10, no ajustes generales. El recierre exige habilitación, disponibilidad del 52 y condiciones de la filosofía de protección.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Falla → Apertura → Tiempo muerto → Recierre" xmlns="http://www.w3.org/2000/svg"><title>Falla → Apertura → Tiempo muerto → Recierre</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Falla</text><text x="32.0" y="87" font-size="13">detectar y seleccionar</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Apertura</text><text x="212.0" y="87" font-size="13">fase o tres polos</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Tiempo muerto</text><text x="392.0" y="87" font-size="13">desionización</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">Recierre</text><text x="572.0" y="87" font-size="13">éxito o bloqueo</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Cronología conceptual de p. 10. Reenergizar una falla permanente puede provocar otro disparo definitivo.</figcaption>
+</figure>
+</section>
+<div class="recuadro ampliacion"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: canal y discordancia de polos</span>
+<p>La teleprotección intercambia permisos, bloqueos u órdenes según el esquema; no basta «ignorar zona 2» en cualquier circunstancia. Si los polos no quedan en el estado previsto después de una maniobra unipolar, una supervisión de discordancia puede retirar el 52 según su lógica, respetando el recierre normal. OPLAT, OPGW y los mensajes de subestación son medios/servicios distintos. Ver <span class="fuente-local" title="Disponible solo en el repositorio local">clase de protecciones y comunicaciones</span>, manteniendo sus fuentes y pendientes. El fallo de canal requiere la respuesta prevista por el diseño.</p>
+</div>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>Relé de <strong>subimpedancia</strong>, direccional, con 2 a 5 zonas; mide U/I con su ángulo y dispara si el valor medido es <strong>menor</strong> que el ajustado. Ventajas: <strong>velocidad</strong> (ms), <strong>sensibilidad</strong> y <strong>selectividad</strong>. Como conoce la impedancia total de la línea, estima la distancia a la falla en % o km <span class="chip">p. 8</span>.</li>
+<li>Entradas: tensiones de TV, corrientes de TI y señales digitales: <strong>guardamotor del TV</strong> (avisa que actuó, para que el relé no vea U = 0 y dispare por baja impedancia; además protege al TV), <strong>estado del interruptor</strong> (sin presión de aire, resorte descargado, falta de SF₆: no puede recerrar) y <strong>posición del interruptor</strong> (habilita o no el recierre) <span class="chip">p. 9</span>.</li>
+<li><strong>Zona 1:</strong> 80 % de la línea, despeje instantáneo; falla monofásica → recierre y, si persiste, apertura tripolar definitiva; falla bi o trifásica → tripolar definitiva. <strong>Zona 2:</strong> del 80 al 120 %, tripolar sin recierre. <strong>Zonas 3, 4 y 5:</strong> misma lógica con más retardo, para selectividad <span class="chip">p. 9</span>.</li>
+<li><strong>Recierre:</strong> apertura unipolar de la fase en ambos extremos, cierre de ambos extremos a los <strong>~300 ms</strong> y bloqueo de la función por <strong>10 s</strong>; si la falla persiste, apertura tripolar permanente <span class="chip">p. 10</span>.</li>
+<li>Tres condiciones para habilitarlo: <strong>llave C/S</strong> en “C” (se pone en “S” para bloquear el recierre cuando se trabaja con la línea en servicio), <strong>interruptor cerrado</strong> al menos 10 s e <strong>interruptor listo</strong> (sin alarmas de aire, resorte o SF₆) <span class="chip">p. 10</span>.</li>
+<li>Caso F2 (zona 1 de ZB, zona 2 de ZA): actúa la <strong>teleprotección selectiva (TPS)</strong>: ZB avisa a ZA que vio la falla en zona 1 y ZA hace la apertura y el recierre sin esperar su retardo de zona 2 <span class="chip">p. 10</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=rZdzTxiY9Uw" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Protección de distancia (ANSI 21)</h3><p>Juan Ramón Camarillo Peñaranda. Introducción con el plano R-X.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=YRRVtejJ7Rw" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Protección de distancia en líneas de transmisión</h3><p>Inel Institute of Technology. Webinar: fundamentos, zonas y medición.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-6/03-distancia-y-recierre.html:repaso:0"><label for="rev-0">Explico qué mide la 21 y sus tres ventajas.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-6/03-distancia-y-recierre.html:repaso:1"><label for="rev-1">Recito zonas 1 (80 %) y 2 (80–120 %), con qué fallas recierran y cuáles no.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-6/03-distancia-y-recierre.html:repaso:2"><label for="rev-2">Cuento el recierre (300 ms, bloqueo 10 s), sus tres condiciones y el caso F2 con teleprotección.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

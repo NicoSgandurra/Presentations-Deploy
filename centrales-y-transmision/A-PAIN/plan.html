@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de estudio · A-PAIN</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/a-pain.css">
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/plan-datos.js"></script>
+<script defer src="assets/iconos.js"></script>
+<script defer src="assets/a-pain.js"></script>
+<style>
+  .dia { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+  .dia.es-hoy { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .dia.completo { opacity: 0.7; }
+  .dia header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .dia header b { font-size: 1.02rem; }
+  .dia header .f { font-family: var(--mono); font-size: 13px; color: var(--accent-text); min-width: 92px; }
+  .dia header .h { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .dia ul.checklist { margin: 6px 0 0; }
+  .dia ul.checklist li { font-size: 15px; padding: 2px 0; }
+</style>
+<script defer src="assets/laboratorios.js"></script></head>
+<body data-root="" data-page="plan.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Plan sprint · 6 días</span>
+<h1>Plan de estudio para el examen</h1>
+<p class="bajada">Del jueves 03/12 al miércoles 09/12/2026: calendario intensivo para estudiar los 6 temas completos arrancando hoy. Fase 1 cierra cimientos, generación y estaciones (03–04/12), Fase 2 ataca el bloque pesado de cálculo LAT (05–06/12) y Fase 3 blinda protecciones y simulacros (07–08/12).</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#fecha">La fecha</a></li>
+    <li><a href="#mapa">Mapa de la materia</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#entretenido">Para que sea entretenido</a></li>
+    <li><a href="#calendario">Calendario día a día</a></li>
+    <li><a href="#rutina">Rutina de un día</a></li>
+    <li><a href="#skill">Cómo pedir material al asistente</a></li>
+    <li><a href="#dominio">Checklist de dominio</a></li>
+    <li><a href="#consejos">Recomendaciones</a></li>
+  </ol>
+</nav>
+
+<h2 id="fecha">La fecha</h2>
+<div class="recuadro examen">
+  <span class="titulo-recuadro">Examen: miércoles 09/12/2026</span>
+  Arrancando hoy <strong>jueves 03/12</strong> quedan 6 días útiles antes de rendir. El plan está armado en bloques de alta rentabilidad: cierra Tema 1, Tema 4 ampliado y Tema 5 entre hoy y mañana; dedica el sábado 05/12 y domingo 06/12 al cálculo pesado de LAT (Temas 2 y 3); completa Tema 6 + Simulacro 1 el lunes 07/12; y reserva el martes 08/12 para corregir huecos, hoja en blanco y dormir bien.
+</div>
+
+<h2 id="mapa">Mapa de la materia</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Tema</th><th>Págs.</th><th>Tipo</th><th>Dificultad</th><th>Lo que no puede faltar</th></tr></thead>
+  <tbody>
+    <tr><td><a href="tema-1/index.html">1 · Sistemas Eléctricos de Potencia</a></td><td>14</td><td>Conceptual + fórmulas cortas</td><td><span class="rating" aria-label="Exigencia 2 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>2/5</small></span></td><td>Niveles de tensión, curva de carga, P máx/media/mín, base y punta, factor de carga, costo del kWh vs. tiempo de utilización, SADI/CAMMESA/CTZ, consignación y orden de maniobras</td></tr>
+    <tr><td>2 · Cálculo Mecánico de LAT</td><td>32</td><td>Cálculo pesado</td><td><span class="rating" aria-label="Exigencia 5 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>5/5</small></span></td><td>Aisladores, vibraciones, estados de cálculo, flecha, cambio de estado, vano crítico, tabla de tendido, hielo y viento, Kelvin y Häfner, distancias y alturas, esfuerzos, tipos de soporte, Sülzberger</td></tr>
+    <tr><td>3 · Cálculo Eléctrico de LAT</td><td>21</td><td>Cálculo pesado</td><td><span class="rating" aria-label="Exigencia 4 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>4/5</small></span></td><td>r, x, b, g; corona; clasificación por longitud; π y T nominal, ABCD; funciones hiperbólicas; π y T equivalente; Ferranti</td></tr>
+    <tr><td>4 · Centrales</td><td>15 + amp.</td><td>Conceptual + fórmulas</td><td><span class="rating" aria-label="Exigencia 3 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>3/5</small></span></td><td>Clasificación, saltos, caudal instalado, potencia hidráulica y rendimientos, Pelton/Francis/Kaplan, embalses, bombeo, presas, Rankine/Brayton/Diesel, generación eléctrica (n_s, P/Q/S, capabilidad P–Q), eólica (HAWT/VAWT, DFIG/PMSG, Betz, P(v)) y FV</td></tr>
+    <tr><td>5 · Circuitos principales de centrales y ET</td><td>8</td><td>Conceptual + esquemas</td><td><span class="rating" aria-label="Exigencia 2 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>2/5</small></span></td><td>Tipos de ET, campo, playa, edificio de comando, ANSI 52/89/89T, las 6 configuraciones de barras, servicios auxiliares</td></tr>
+    <tr><td>6 · Aparatos de maniobra y protección</td><td>17</td><td>Conceptual + criterios</td><td><span class="rating" aria-label="Exigencia 3 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>3/5</small></span></td><td>Interruptor, seccionadores, 21 y recierre, 87T/87L, 50/51 y curvas IEC, descargadores</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="Cómo se conectan los seis temas">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <rect x="10" y="20" width="130" height="54" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="75" y="43" text-anchor="middle" font-weight="700">Tema 4</text><text x="75" y="62" text-anchor="middle">Centrales</text>
+    <rect x="190" y="20" width="140" height="54" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="260" y="43" text-anchor="middle" font-weight="700">Tema 5</text><text x="260" y="62" text-anchor="middle">ET de elevación</text>
+    <rect x="380" y="20" width="150" height="54" rx="9" fill="var(--info-soft)" stroke="var(--info)"/>
+    <text x="455" y="43" text-anchor="middle" font-weight="700">Temas 2 y 3</text><text x="455" y="62" text-anchor="middle">LAT mecánica + eléctrica</text>
+    <rect x="580" y="20" width="130" height="54" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
+    <text x="645" y="43" text-anchor="middle" font-weight="700">Tema 5</text><text x="645" y="62" text-anchor="middle">ET de rebaje</text>
+    <line x1="140" y1="47" x2="188" y2="47" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fl)"/>
+    <line x1="330" y1="47" x2="378" y2="47" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fl)"/>
+    <line x1="530" y1="47" x2="578" y2="47" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fl)"/>
+    <rect x="130" y="110" width="460" height="44" rx="9" fill="var(--ok-soft)" stroke="var(--ok)"/>
+    <text x="360" y="137" text-anchor="middle"><tspan font-weight="700">Tema 1</tspan> · el sistema completo: demanda, base/punta, costos, operación y consignaciones</text>
+    <rect x="130" y="172" width="460" height="44" rx="9" fill="var(--warn-soft)" stroke="var(--warn)"/>
+    <text x="360" y="199" text-anchor="middle"><tspan font-weight="700">Tema 6</tspan> · los aparatos que maniobran y protegen todo lo anterior</text>
+    <line x1="360" y1="76" x2="360" y2="108" stroke="var(--muted)" stroke-dasharray="4 4"/>
+  </g>
+</svg>
+<figcaption><strong>La historia de la materia.</strong> La energía sale de una central, se eleva en una ET, viaja por una LAT y se rebaja para distribuir. El Tema 1 mira el sistema entero y el Tema 6, los aparatos que lo maniobran y protegen.</figcaption>
+</figure>
+
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Tu ancla personal: el TP3</span>
+  LAT de 132 kV doble terna, ACSR 435/55, <strong>ET Los Reyunos → ET Pedro Vargas</strong>. Los Reyunos es una central de bombeo (Tema 4), sede del CTZ Sur de Cuyo (Tema 1), y la planilla de maniobras del apunte es de su salida a Agua del Toro (Tema 1). Tu línea tiene cálculo mecánico (Tema 2), eléctrico (Tema 3), campos de ET (Tema 5) y protecciones (Tema 6). Ver la <span class="fuente-local" title="Disponible solo en el repositorio local">síntesis del caso</span>.
+</div>
+
+<h2 id="metodo">Método</h2>
+<h3>La ficha de fórmula</h3>
+<p>No hace falta memorizar los desarrollos completos. Para cada ecuación importante tenés que poder completar esta ficha <strong>sin mirar</strong>:</p>
+<div class="tabla-scroll">
+<table>
+  <tbody>
+    <tr><th>Punto de partida</th><td>¿De qué principio, equilibrio o definición se arranca?</td></tr>
+    <tr><th>Hipótesis</th><td>¿Qué se supone y cuándo deja de valer?</td></tr>
+    <tr><th>Idea del desarrollo</th><td>2 a 4 pasos, en palabras.</td></tr>
+    <tr><th>Ecuación final</th><td>La fórmula, con cada variable y su unidad.</td></tr>
+    <tr><th>Para qué se usa</th><td>¿Qué decisión de proyecto u operación permite tomar?</td></tr>
+    <tr><th>Trampas</th><td>Unidades, signos, casos límite, confusiones frecuentes.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Las cinco técnicas que más rinden</h3>
+<ol class="pasos">
+  <li><strong>Recuerdo activo (hoja en blanco).</strong> Leé una sección, cerrá todo y escribí lo que recordás. Después compará. Es más incómodo que releer y por eso funciona.</li>
+  <li><strong>Repaso espaciado.</strong> Cada tema se repasa a los +1, +3 y +7 días. Está metido en el calendario (tareas de repaso).</li>
+  <li><strong>Feynman con el asistente.</strong> Explicale un tema como a un compañero que no sabe nada y pedile que marque errores: <code>/resumen-tema quiz 1</code>.</li>
+  <li><strong>Intercalado.</strong> En los días de repaso se mezclan ejercicios de temas distintos: así aprendés a reconocer qué método aplicar.</li>
+  <li><strong>Pomodoro 50/10.</strong> 50 minutos con el celular en otra habitación y 10 de descanso real.</li>
+</ol>
+
+<h3>Carga horaria</h3>
+<p>Días hábiles: 2,5 a 3 h. Fines de semana: 4 a 5 h. Total: unas 70 h. Si un día no llegás, no lo arrastres entero: hacé al menos el repaso y la ficha principal, y recuperá el resto el fin de semana.</p>
+
+<h2 id="entretenido">Para que sea (medianamente) entretenido</h2>
+<ul>
+  <li><strong>Recorrido virtual.</strong> En Google Earth: Los Reyunos y El Tigre (San Rafael), Potrerillos, El Nihuil, Atucha y la ET Cruz de Piedra. Ver la presa, la casa de máquinas y la playa de AT vuelve concreta la teoría.</li>
+  <li><strong>Simuladores.</strong> Cada tema tiene al menos uno: curva de carga, cruce de costos, maniobras de consignación…</li>
+  <li><strong>Videos cortos</strong> como premio al terminar un bloque (YouTube: “Pelton Francis Kaplan animation”, “SF6 circuit breaker”, “pantograph disconnector”, “Stockbridge damper”, “distance protection zones”).</li>
+  <li><strong>Flashcards en Anki:</strong> 10 min por día en el colectivo o antes de dormir valen más que una hora de relectura.</li>
+  <li><strong>Modo juego.</strong> Cada tema es un nivel: lo pasás cuando completás su checklist. El simulacro del 24/11 es el jefe intermedio y el del 27/11, el jefe final.</li>
+  <li><strong>Estudio en pareja.</strong> Preguntas orales cruzadas con tus compañeros de TP (30 min) los días 26 y 28.</li>
+  <li><strong>Dibujar en vez de copiar.</strong> Configuraciones de barras, zonas de la 21, característica del 87, curva de carga diaria: si lo podés dibujar de memoria, lo entendiste.</li>
+</ul>
+
+<h2 id="calendario">Calendario día a día</h2>
+<p>Tildá las tareas a medida que las hacés; quedan guardadas en este navegador. El día de hoy aparece resaltado.</p>
+<div id="calendario-dias"></div>
+
+<h2 id="rutina">Rutina de un día tipo (3 h)</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Bloque</th><th>Duración</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-repeat-2 " data-lucide="repeat-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 3-3 3 3"></path><path d="M13 18H7a2 2 0 0 1-2-2V6"></path><path d="m22 15-3 3-3-3"></path><path d="M11 6h6a2 2 0 0 1 2 2v10"></path></svg> Calentamiento</td><td>15–20 min</td><td>Flashcards + hoja en blanco de las fórmulas del tema a repasar</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Pomodoro 1</td><td>50 min</td><td>Leer una página de la guía con el PDF al lado; marcar dudas</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-coffee " data-lucide="coffee" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg> Pausa</td><td>10 min</td><td>Pararse, agua, nada de pantallas</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Pomodoro 2</td><td>50 min</td><td>Seguir; reconstruir las fichas; usar el simulador de la página</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-coffee " data-lucide="coffee" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg> Pausa</td><td>10 min</td><td>—</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-pencil " data-lucide="pencil" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg> Pomodoro 3</td><td>50 min</td><td>Hoja en blanco de lo de hoy + preguntas de examen</td></tr>
+    <tr><td><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-check " data-lucide="circle-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Cierre</td><td>5 min</td><td>Marcar páginas estudiadas, tildar el plan y anotar dudas paral asistente</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="skill">Cómo pedir material al asistente</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Pedido</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>/resumen-tema 2</code></td><td>Genera el Tema 2 completo en esta carpeta: portada, páginas por subtema, práctica y flashcards</td></tr>
+    <tr><td><code>/resumen-tema 2 vano crítico</code></td><td>Página enfocada en un subtema</td></tr>
+    <tr><td><code>/resumen-tema repaso 3</code></td><td>Página de repaso de una sola hoja</td></tr>
+    <tr><td><code>/resumen-tema quiz 6</code> · <code>quiz mixto</code></td><td>Te pregunta de a una, corrige y explica</td></tr>
+    <tr><td><code>/resumen-tema simulacro</code></td><td>Examen completo cronometrado con la solución aparte</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><a href="repaso-global.html">Repaso y matriz de cobertura</a> · <a href="simulacros/index.html">Simulacros con solución separada</a> · <a href="progreso.html">Guardar o recuperar progreso</a></p><h2 id="dominio">Checklist de dominio (“pasar el nivel”)</h2>
+<p>Un tema está dominado cuando podés hacer todo esto sin mirar. Las checklists detalladas están en la página de práctica de cada tema.</p>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="nivel-1" id="n1"><label for="n1"><strong>Tema 1.</strong> Curva de carga con base y punta · P media y factor de carga · costo anual y costo del kWh vs. tiempo de utilización · regiones, CTZ de Cuyo y CAMMESA · orden de maniobras de una consignación y de su reposición.</label></li>
+  <li><input type="checkbox" data-clave="nivel-2" id="n2"><label for="n2"><strong>Tema 2.</strong> Flecha y longitud del conductor · cambio de estado · vano crítico y estado base · hielo y viento · dimensionamiento de la estructura · Sülzberger · vibraciones y Stockbridge.</label></li>
+  <li><input type="checkbox" data-clave="nivel-3" id="n3"><label for="n3"><strong>Tema 3.</strong> r, x, b, g · corona · clasificación y método · ABCD del π nominal y AD − BC = 1 · solución hiperbólica y π equivalente · Ferranti.</label></li>
+  <li><input type="checkbox" data-clave="nivel-4" id="n4"><label for="n4"><strong>Tema 4.</strong> Clasificaciones · saltos y rendimientos · potencia hidráulica · elección de turbina · embalses, bombeo y presas · Rankine, Brayton y Diesel · generación eléctrica (\(n_s, P/Q/S, P(\delta)\), capabilidad \(P\text{–}Q\)) · eólica (HAWT/VAWT, DFIG/PMSG, Betz, \(P(v)\)) y FV.</label></li>
+  <li><input type="checkbox" data-clave="nivel-5" id="n5"><label for="n5"><strong>Tema 5.</strong> Tipos de ET y salas · las 6 configuraciones con ventajas y desventajas · maniobra con barra de transferencia · servicios auxiliares.</label></li>
+  <li><input type="checkbox" data-clave="nivel-6" id="n6"><label for="n6"><strong>Tema 6.</strong> Interruptor y extinción · tipos de seccionador · zonas de la 21 y recierre · inrush, restricción y sobreexcitación en el 87 · curvas de 50/51 · descargador de ZnO.</label></li>
+</ul>
+
+<h2 id="consejos">Recomendaciones para aprobar arrancando el 03/12</h2>
+<ul>
+  <li><strong>Regla 80/20 (Pareto) desde hoy:</strong> con 6 días no leas todo por igual. Asegurá primero lo que pregunta toda mesa: los 11 pasos de consignación, las 6 configuraciones de barras, potencias y turbinas (hidráulica/eólica/generador), zonas de protección 21/87/50-51 y las fórmulas de cambio de estado + cuadripolo \(\pi\).</li>
+  <li><strong>No releas pasivamente:</strong> aplicá bloques de 50 min de estudio + 10 min de pausa real, cerrando cada bloque con 10 min de <strong>hoja en blanco</strong> (sin mirar apuntes).</li>
+  <li><strong>Los 6 dibujos que tenés que sacar de memoria en 2 minutos:</strong> (1) curva de carga con base, punta y bombeo; (2) corte de central hidráulica + 4 presas; (3) curva de potencia eólica y límite de Betz; (4) las 6 configuraciones de barras de ET; (5) zonas R-X de distancia 21 y doble pendiente 87T; (6) triángulo de potencias + curva de capabilidad \(P\text{–}Q\).</li>
+  <li><strong>Chequeo de órdenes de magnitud y unidades:</strong> antes de entregar un número, verificá \(P = 9{,}81\,Q\,H\,\eta\) [kW], \(1\,\text{kgf} = 9{,}81\,\text{N}\), MVA vs. MW y MW vs. MWh.</li>
+  <li><strong>Noche del 08/12:</strong> cortá el estudio a las 20:00 h y dormí 7–8 horas; en 6 días intensivos el descanso consolida las fórmulas mucho más que trasnochar.</li>
+</ul>
+
+</main>
+</div>
+<script>
+document.addEventListener("apain:listo", () => {
+  const hoy = hoyISO();
+  const caja = document.getElementById("calendario-dias");
+  const nombresSemana = { 1: "Fase 1 · Cimientos, Generación y Estaciones (03–04/12)", 2: "Fase 2 · Bloque pesado de cálculo LAT (05–06/12)", 3: "Fase 3 · Protecciones, Simulacro y Blindaje (07–09/12)" };
+  let html = "";
+  let semana = 0;
+  PLAN.forEach((d) => {
+    if (d.semana !== semana) {
+      semana = d.semana;
+      html += `<h3>${nombresSemana[semana]}</h3>`;
+    }
+    const f = new Date(d.fecha + "T00:00:00").toLocaleDateString("es-AR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    html += `<article class="dia${d.fecha === hoy ? " es-hoy" : ""}" id="d-${d.fecha}" data-fecha="${d.fecha}">
+      <header><span class="f">${f}</span><b>${/Simulacro/.test(d.titulo) ? icono("flask-conical") : ""} ${d.titulo}</b><span class="h">${d.horas}${d.enlace ? ` · <a href="${d.enlace}">material</a>` : ""}</span></header>
+      <ul class="checklist">${d.tareas.map((t, i) => `<li><input type="checkbox" id="p-${d.fecha}-${i}" data-clave="plan:${d.fecha}:${i}"><label for="p-${d.fecha}-${i}">${iconoTarea(t)} ${t}</label></li>`).join("")}</ul>
+    </article>`;
+  });
+  caja.innerHTML = html;
+  activarCasillas();
+  const marcarCompletos = () => caja.querySelectorAll(".dia").forEach((a) => {
+    const c = [...a.querySelectorAll("input")];
+    a.classList.toggle("completo", c.length > 0 && c.every((x) => x.checked));
+  });
+  caja.addEventListener("change", marcarCompletos);
+  marcarCompletos();
+  if (!location.hash) document.getElementById("d-" + hoy)?.scrollIntoView({ block: "center" });
+});
+</script>
+</body>
+</html>

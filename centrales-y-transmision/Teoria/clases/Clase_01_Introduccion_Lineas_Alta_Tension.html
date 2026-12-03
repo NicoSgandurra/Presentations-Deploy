@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resumen de la clase 1 de Centrales y Sistemas de Transmision">
+  <title>Clase 1 | Introduccion y lineas de alta tension</title>
+  <style>
+    :root { --ink:#17231f; --muted:#60706a; --paper:#f6f3eb; --card:#fffdf7; --line:#d4d8d0; --green:#14664f; --lime:#c6e07a; --orange:#e7793e; --blue:#397496; --red:#ae4d42; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Arial,Helvetica,sans-serif; line-height:1.5; }
+    .page { max-width:1160px; margin:auto; padding:28px; }
+    .hero { display:grid; grid-template-columns:1.4fr .6fr; gap:24px; padding:40px 0 30px; border-bottom:3px solid var(--ink); }
+    .eyebrow, h2, h3, .tag { font-family:"Courier New",monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .eyebrow { margin:0 0 12px; color:var(--green); font-size:12px; font-weight:bold; }
+    h1 { max-width:770px; margin:0 0 15px; font:500 clamp(40px,6vw,74px)/.92 Georgia,"Times New Roman",serif; letter-spacing:-.055em; }
+    h2 { margin:0 0 14px; font-size:14px; }
+    h3 { margin:0 0 8px; font-size:12px; color:var(--green); }
+    p { margin:0 0 11px; }
+    a { color:var(--green); text-underline-offset:2px; }
+    .lead { max-width:680px; color:#3a4a43; font-size:18px; }
+    .stamp { align-self:end; padding:18px; border:1px solid var(--ink); background:var(--lime); font:700 13px/1.5 "Courier New",monospace; transform:rotate(1deg); }
+    .stamp strong { display:block; margin-bottom:7px; font-size:20px; }
+    .notice { margin:26px 0; padding:15px 18px; border-left:5px solid var(--orange); background:#fff0de; font-size:14px; }
+    .grid { display:grid; gap:18px; margin:18px 0; }
+    .two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { padding:21px; border:1px solid var(--line); background:var(--card); }
+    .dark { color:#edf4e9; border-color:var(--ink); background:var(--ink); }
+    .dark h3 { color:var(--lime); }
+    .dark .muted { color:#b8c9bf; }
+    .tag { display:inline-block; margin-bottom:8px; padding:4px 7px; color:var(--green); background:#e3f0d1; font-size:10px; font-weight:bold; }
+    .muted { color:var(--muted); font-size:13px; }
+    .metric { font:400 35px/1 Georgia,"Times New Roman",serif; letter-spacing:-.04em; }
+    .metric small { font:700 11px/1 "Courier New",monospace; letter-spacing:0; }
+    .formula { padding:14px; border-left:4px solid var(--green); background:#eef4e8; font-family:"Courier New",monospace; font-size:14px; }
+    ul, ol { margin:8px 0 0; padding-left:19px; }
+    li { margin:7px 0; }
+    .facts { margin:0; padding:0; list-style:none; }
+    .facts li { padding:10px 0; border-bottom:1px solid var(--line); }
+    .facts li:last-child { border-bottom:0; }
+    .facts strong { display:block; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:9px 7px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { font:700 11px/1.25 "Courier New",monospace; letter-spacing:.04em; text-transform:uppercase; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    .table-wrap { overflow-x:auto; }
+    .flow { display:flex; align-items:stretch; gap:6px; overflow-x:auto; padding:4px 0; }
+    .node { min-width:116px; padding:13px 10px; border:1px solid var(--ink); background:#fff; text-align:center; font-size:13px; font-weight:bold; }
+    .node small { display:block; margin-top:4px; color:var(--muted); font-weight:normal; }
+    .arrow { align-self:center; color:var(--orange); font-size:23px; font-weight:bold; }
+    .legend { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:8px; font-size:12px; }
+    .dot { display:inline-block; width:9px; height:9px; margin-right:4px; border-radius:50%; }
+    .diagram { width:100%; min-width:650px; padding:6px 0; }
+    .diagram-wrap { overflow-x:auto; }
+    svg text { font-family:Arial,Helvetica,sans-serif; fill:#53635c; font-size:12px; }
+    .warning { color:var(--red); font-weight:bold; }
+    .ok { color:var(--green); font-weight:bold; }
+    .sources { font-size:13px; }
+    .foot { margin-top:28px; padding-top:14px; border-top:1px solid var(--ink); color:var(--muted); font-size:12px; }
+    @media (max-width:760px) { .page { padding:18px; } .hero,.two,.three { grid-template-columns:1fr; } .stamp { max-width:280px; } }
+    @media print { body { background:white; font-size:10pt; } .page { max-width:none; padding:0; } .card { break-inside:avoid; } a { color:inherit; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Centrales y Sistemas de Transmision / Clase 01</p>
+        <h1>Introduccion a lineas de alta tension y sistemas interconectados</h1>
+        <p class="lead">Desde tres conductores suspendidos en una estructura hasta el control, la proteccion y la comunicacion de una red electrica nacional.</p>
+      </div>
+      <aside class="stamp"><strong>CLASE CERRADA</strong>Fecha: 05/08/2026<br>Tema inicial: lineas de alta tension<br>Registro maestro: <br><code>Centrales_y_Sistemas_de_Transmision.txt</code></aside>
+    </header>
+
+    <aside class="notice"><b>Idea central.</b> Las lineas de alta tension interconectan zonas de generacion y consumo para transportar grandes bloques de energia con perdidas controladas. El sistema debe generar y transportar potencia en cada instante, con tension, frecuencia, corrientes, aislacion y contingencias dentro de limites seguros.</aside>
+
+    <section class="grid three">
+      <article class="card dark"><span class="tag">Linea AT</span><div class="metric">3 <small>FASES</small></div><p class="muted">Conductores suspendidos en una estructura, separados y aislados para transportar energia.</p></article>
+      <article class="card"><span class="tag">Criterio N-1</span><div class="metric">1 <small>CONTINGENCIA</small></div><p class="muted">La red debe soportar la salida de una linea, transformador o generador sin sobrecargas, violaciones de tension ni cortes evitables.</p></article>
+      <article class="card"><span class="tag">Balance</span><div class="metric">G = D + P<small>ERDIDAS</small></div><p class="muted">En cada instante, generacion y demanda, incluidas las perdidas, deben quedar equilibradas.</p></article>
+    </section>
+
+    <section class="card">
+      <h2>1. Esquema convencional de energia</h2>
+      <div class="flow" aria-label="Cadena convencional del sistema electrico">
+        <div class="node">Generacion<small>Central</small></div><div class="arrow">→</div>
+        <div class="node">Transformador elevador<small>Acople a red</small></div><div class="arrow">→</div>
+        <div class="node">Transporte AT/EAT<small>Larga distancia</small></div><div class="arrow">→</div>
+        <div class="node">Distribucion MT<small>Red regional/local</small></div><div class="arrow">→</div>
+        <div class="node">Utilizacion BT<small>Usuarios</small></div>
+      </div>
+      <p class="muted">Este esquema se adapta a las condiciones de borde de cada pais: recursos energeticos, geografia, distancias, concentracion de demanda, clima, desarrollo industrial, necesidades sociales y costos.</p>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Potencia y energia</h2>
+        <p><b>Potencia electrica (P):</b> rapidez con que se genera, transporta o consume energia en un instante. Se mide en W, kW, MW o GW.</p>
+        <div class="formula">P = √3 x V x I x cos(φ)</div>
+        <p><b>Energia electrica (E):</b> cantidad total transferida durante un periodo. Es la integral de la potencia: <b>E = ∫ P dt</b>. Se mide en kWh, MWh o GWh y es la magnitud facturada.</p>
+        <p class="warning">No son lo mismo: una central de 500 MW describe potencia, no energia producida. Si opera a 500 MW durante 2 h, entrega 1.000 MWh.</p>
+      </article>
+      <article class="card">
+        <h2>Dimensionamiento</h2>
+        <ul>
+          <li>Lineas, transformadores y centrales se dimensionan por potencia, corriente y picos de demanda.</li>
+          <li>La energia permite estudiar consumo acumulado, produccion, facturacion y balances anuales.</li>
+          <li>Un pronostico de energia no demuestra por si solo que la red pueda soportar la potencia maxima.</li>
+          <li>La tension condiciona aislacion; la corriente condiciona seccion y calentamiento del conductor.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>2. Por que se usan distintos niveles de tension</h2>
+        <p>Para una potencia dada, al elevar tension disminuye la corriente. Eso reduce perdidas Joule, caida de tension y seccion necesaria del conductor.</p>
+        <div class="formula">Perdidas trifasicas = 3 x I<sup>2</sup> x R</div>
+        <p>Por eso una mayor potencia o distancia suele requerir mayor tension. La CA se impuso porque los transformadores permiten elevar y reducir tension de forma sencilla.</p>
+      </article>
+      <article class="card">
+        <h2>Limite economico y tecnico</h2>
+        <p>No conviene elevar la tension sin limite: suben el costo de aislacion, las distancias de seguridad, el tamano de torres y subestaciones, y pueden aparecer corona y efectos capacitivos.</p>
+        <p class="ok">Criterio: elegir el menor nivel de tension que transporte la potencia requerida con seguridad y economia para la distancia dada.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Niveles usuales de tension en Argentina</h2>
+      <div class="table-wrap"><table><thead><tr><th>Nivel</th><th>Valores de referencia</th><th>Uso principal</th></tr></thead><tbody>
+        <tr><td>Baja tension (BT)</td><td>Hasta 1 kV</td><td>Utilizacion final.</td></tr>
+        <tr><td>Media tension (MT)</td><td>13,2 / 13,8 / 33 kV</td><td>Distribucion.</td></tr>
+        <tr><td>Alta tension (AT)</td><td>66 / 132 / 220 kV</td><td>Transporte regional.</td></tr>
+        <tr><td>Extra alta tension (EAT)</td><td>330 / 500 kV</td><td>Red principal del SADI.</td></tr>
+      </tbody></table></div>
+      <p class="muted">Los limites formales de cada categoria deben confirmarse segun la normativa aplicada.</p>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Centrales y transformadores elevadores</h2>
+        <p>La tension de bornes del generador depende de su potencia y diseno; como referencia pueden encontrarse <b>6,3; 11; 13,8; 15,75; 18 o 21 kV</b>. No se transmite a 500 kV directamente desde el generador.</p>
+        <p>El transformador elevador de central adapta la tension del generador al punto de conexion, por ejemplo 132, 220 o 500 kV, reduciendo la corriente de evacuacion para la misma potencia.</p>
+      </article>
+      <article class="card">
+        <h2>El transformador como acople</h2>
+        <p>No es un inconveniente: es un equipo imprescindible. Pero agrega costo, perdidas, espacio y una contingencia para el criterio N-1.</p>
+        <p>Debe adecuar aislacion, regulacion de tension, impedancia y potencia de cortocircuito a las exigencias de la red.</p>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>3. CA, CC y efecto Ferranti</h2>
+        <p><b>CA:</b> permite transformar facilmente la tension y constituye la base de la red convencional.</p>
+        <p><b>Efecto Ferranti:</b> en una linea larga de CA, poco cargada o en vacio, la capacitancia propia puede hacer que la tension del extremo receptor sea mayor que la del emisor.</p>
+        <p><b>HVDC:</b> es conveniente en enlaces punto a punto de gran potencia y distancia, cables submarinos/subterraneos o para unir sistemas asincronos. Requiere conversoras costosas, por eso no sirve para cualquier caso.</p>
+      </article>
+      <article class="card">
+        <h2>HVDC asociado a Argentina</h2>
+        <p>Argentina participa de la interconexion <b>Garabi I y II</b> con Brasil. Son conversoras <i>back-to-back</i> ubicadas en Garruchos, Brasil, para acoplar 50 Hz de Argentina con 60 Hz de Brasil.</p>
+        <p><b>Capacidad total:</b> 2.200 MW. Los tramos asociados de transmision son de CA en 500 kV: no es una linea HVDC de larga distancia dentro de Argentina.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>4. SADI, interconexion regional y flujo de potencia</h2>
+      <div class="grid two">
+        <div><h3>Sistema interconectado regional</h3><p>Conjunto de centrales, lineas, estaciones y cargas conectadas de una region. Permite intercambios entre zonas, aprovechamiento de generacion disponible, respaldo ante contingencias y mejor continuidad. Exige coordinar despacho, protecciones, frecuencia, tension y maniobras.</p><h3>Islas electricas</h3><p>Porciones de red aisladas del sistema interconectado, intencionalmente o por contingencia. Deben equilibrar localmente generacion y demanda y controlar frecuencia y tension.</p></div>
+        <div><h3>Tension nominal y real</h3><p>500 kV identifica el nivel nominal y el diseno. La tension medida varia con carga, generacion, reactiva, longitud de lineas, transformadores y maniobras.</p><p>Ejemplo didactico: 500 kV ±10% equivale a 450-550 kV. No es un limite universal: los rangos reales dependen de normativa, equipo y procedimientos.</p><div class="formula">P ≈ (V1 x V2 / X) x sen(δ)</div><p class="muted">La activa depende principalmente del angulo de fase; la reactiva, principalmente de las diferencias de modulo de tension. No hace falta que todos los nodos tengan exactamente 500 kV, pero deben permanecer dentro de bandas seguras.</p></div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Argentina: demanda y generacion</h2>
+        <p>La demanda se concentra en centros urbanos e industriales, mientras varias fuentes se encuentran lejos. El SADI transporta energia entre regiones en AT y EAT.</p>
+        <h3>Consumos</h3><p>Residencial; comercial y servicios; industrial y minero; agropecuario y riego; alumbrado publico; transporte electrico; grandes usuarios. Cada sector presenta perfiles horarios y estacionales propios.</p>
+      </article>
+      <article class="card">
+        <h2>Matriz electrica</h2>
+        <p>Fuentes: termica, principalmente gas natural; hidroelectrica; nuclear; eolica; solar fotovoltaica; biomasa; biogas; pequenos aprovechamientos hidraulicos; y generacion distribuida cercana a cargas.</p>
+        <p>El despacho cambia con combustibles, hidrologia, clima, recurso eolico/solar, mantenimientos y costos. Potencia instalada no equivale a potencia generando.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>5. Documentacion y representacion del sistema</h2>
+      <div class="table-wrap"><table><thead><tr><th>Documento</th><th>Que muestra</th><th>Uso</th></tr></thead><tbody>
+        <tr><td>Unifilar</td><td>Una linea para el circuito trifasico y simbolos de centrales, transformadores, barras, lineas, interruptores, seccionadores, protecciones y tensiones.</td><td>Topologia general; no muestra cada conductor ni cableado de control.</td></tr>
+        <tr><td>Unifilar por propietario</td><td>Topologia, tensiones y empresa/agente responsable de cada instalacion.</td><td>Limites de propiedad, puntos de entrega, responsabilidades y alcance de maniobras.</td></tr>
+        <tr><td>SADI geografico por tension</td><td>Lineas, centrales y estaciones sobre el territorio, distinguidas por nivel de tension.</td><td>Corredores, distancia entre nodos y concentracion de infraestructura; prioriza geografia, no conexiones internas.</td></tr>
+        <tr><td>Multifilar</td><td>Cada conductor/fase, borne, cable, bobina, contacto, proteccion y mando por separado.</td><td>Conexion fisica, montaje, verificacion y mantenimiento.</td></tr>
+      </tbody></table></div>
+      <p>Un plano multifilar puede complementarse con las tres ondas de fase para estudiar secuencia y desfase. Una onda portadora de comunicaciones debe indicarse como senal adicional y no confundirse con potencia de CA.</p>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Lectura de graficos</h2>
+        <ul>
+          <li>Identificar ejes, unidad, periodo, escala, leyenda y fuente antes de concluir.</li>
+          <li>Comprobar si la escala comienza en cero o esta recortada: puede exagerar diferencias pequenas.</li>
+          <li>Buscar tendencias, maximos, minimos, estacionalidad, cambios bruscos y comparaciones.</li>
+          <li>Relacionar cambios con temperatura, demanda, falla, maniobra, generacion o mantenimiento, sin afirmar causalidad sin evidencia adicional.</li>
+          <li>En graficos de red: distinguir tension, estado de interruptores, flujo, propietario y equipos fuera de servicio. Confirmar si es configuracion normal, contingencia o maniobra.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>FAT: Factory Acceptance Test</h2>
+        <p>Ensayo de aceptacion en fabrica antes de enviar un equipo a obra. Comprueba cumplimiento de especificaciones, funcionamiento, protecciones, senales, comunicaciones y documentacion.</p>
+        <p class="muted">El termino exacto usado en clase queda pendiente de confirmacion.</p>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>6. Diagnostico termico</h2>
+        <p><b>Imagen termica:</b> una camara infrarroja observa temperatura superficial aparente, condicionada por emisividad, reflejos, distancia y ambiente. Es util para detectar puntos calientes en conexiones, bornes, aisladores, conductores y gabinetes.</p>
+        <p class="warning">No mide directamente la temperatura interna de una bobina.</p>
+      </article>
+      <article class="card">
+        <h2>Bobina y aislacion</h2>
+        <p>La temperatura de cobre puede obtenerse por resistencia:</p><div class="formula">R(T) = R(ref) x [1 + α x (T - T(ref))]<br>α cobre ≈ 0,00393 / °C</div>
+        <p>Tambien se estima con sensores internos o modelos de perdidas y transferencia de calor. La aislacion se evalua en el punto mas caliente (<i>hot-spot</i>) mediante sensores, fibra optica o modelo termico con gradientes entre cobre, aislacion, enfriamiento y superficie.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>7. Comando, senalizacion y comunicaciones</h2>
+      <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 900 185" role="img" aria-label="Arquitectura de control desde campo hasta centro de control">
+        <rect x="20" y="65" width="130" height="70" fill="#fffdf7" stroke="#17231f"/><text x="52" y="94">CAMPO</text><text x="33" y="116">sensores / contactos</text>
+        <path d="M150 100 H214" stroke="#e7793e" stroke-width="3"/><path d="M214 100 l-10 -7 M214 100 l-10 7" stroke="#e7793e" stroke-width="3"/>
+        <rect x="220" y="65" width="140" height="70" fill="#fffdf7" stroke="#17231f"/><text x="264" y="94">CONTROL</text><text x="236" y="116">PLC / RTU / IED / HMI</text>
+        <path d="M360 100 H424" stroke="#e7793e" stroke-width="3"/><path d="M424 100 l-10 -7 M424 100 l-10 7" stroke="#e7793e" stroke-width="3"/>
+        <rect x="430" y="65" width="140" height="70" fill="#fffdf7" stroke="#17231f"/><text x="472" y="94">ESTACION</text><text x="446" y="116">red / SCADA local</text>
+        <path d="M570 100 H634" stroke="#e7793e" stroke-width="3"/><path d="M634 100 l-10 -7 M634 100 l-10 7" stroke="#e7793e" stroke-width="3"/>
+        <rect x="640" y="65" width="190" height="70" fill="#17231f" stroke="#17231f"/><text x="674" y="94" fill="#edf4e9" style="fill:#edf4e9">CENTRO DE CONTROL</text><text x="662" y="116" fill="#b8c9bf" style="fill:#b8c9bf">despacho / historicos / remoto</text>
+        <text x="25" y="35">ORDENES DE MANDO →</text><text x="575" y="163">← estados, mediciones y alarmas</text>
+      </svg></div>
+      <div class="grid two">
+        <div><h3>Comando y senalizacion</h3><p>Son circuitos auxiliares de BT separados del circuito de potencia, pero que actuan sobre el. El plano de comando incluye alimentacion auxiliar, fusibles, pulsadores, selectores, contactos auxiliares, enclavamientos, reles, bobinas de apertura/cierre, borneras y cables.</p><p>La senalizacion informa estados y alarmas: interruptor abierto/cerrado, resorte cargado, falla de mando, falta de auxiliar, proteccion actuada o posicion de seccionador. Llega a pilotos, HMI, PLC o SCADA.</p></div>
+        <div><h3>Secuencia tipica y documentos</h3><p>Operador/SCADA → PLC, rele o IED → permisos y enclavamientos → salida de mando/rele auxiliar → bobina de cierre o disparo → contactos auxiliares devuelven posicion.</p><p>Documentos: unifilar, planos de comando y senalizacion, diagramas funcionales, borneras, listas de cables, interconexion y listas de senales. Un PLC ejecuta logica a partir de entradas de campo; un IED puede disparar un interruptor por proteccion.</p></div>
+      </div>
+      <p class="muted">Arquitectura y protocolos: campo; control; estacion; centro de control. Ejemplos: IEC 61850 en subestaciones, Modbus industrial, DNP3 e IEC 60870-5-104 para telecontrol. Requiere redundancia, sincronizacion horaria, ciberseguridad y separacion de redes operativas/administrativas.</p>
+    </section>
+
+    <section class="card">
+      <h2>Fuentes de consulta</h2>
+      <ol class="sources">
+        <li><a href="https://cammesaweb.cammesa.com/download/unifilar-por-tensiones-del-sadi/">CAMMESA, Esquema unifilar por tensiones del SADI</a>.</li>
+        <li><a href="https://www.hitachienergy.com/news-and-events/customer-stories/brazil-argentina-hvdc-interconnection">Hitachi Energy, interconexion HVDC Brasil-Argentina Garabi</a>.</li>
+        <li><a href="https://dados.ons.org.br/dataset/intercambio-internacional">ONS Brasil, intercambio internacional con Argentina</a>.</li>
+      </ol>
+    </section>
+
+    <footer class="foot"><p><b>Resumen de la clase 1 finalizado.</b> El archivo TXT se mantiene como registro maestro para continuar agregando clases, fechas y correcciones.</p></footer>
+  </main>
+</body>
+</html>

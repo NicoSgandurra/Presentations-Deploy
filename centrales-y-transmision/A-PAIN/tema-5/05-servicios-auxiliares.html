@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Servicios auxiliares CA/CC y baterías · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-5/05-servicios-auxiliares.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 5 · Página 5 de 6</span>
+<h1>Servicios auxiliares CA/CC y baterías</h1>
+<p class="bajada">Apunte de cátedra, p. 8. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#necesidad">Por qué la protección necesita otra fuente</a>
+</li>
+<li><a href="#arquitectura">CA normal, asegurada y CC</a>
+</li>
+<li><a href="#autonomia">Ampliación: estimación inicial de capacidad</a>
+</li>
+<li><a href="#ejemplo">Caso de pérdida de CA</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="necesidad">Por qué la protección necesita otra fuente</h2>
+<p>Ante una falla primaria puede perderse la alimentación CA justo cuando se necesita abrir el interruptor. La batería y la barra CC sostienen relés, bobinas y cargas críticas durante la autonomía prevista. Los mecanismos acumulan energía para mover contactos, pero sigue siendo necesario el camino eléctrico de mando y disparo según el equipo. Fuente: p. 8 y Tema 6, pp. 1–2.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="CA auxiliar → Rectificador → Barra CC → Cargas críticas" xmlns="http://www.w3.org/2000/svg"><title>CA auxiliar → Rectificador → Barra CC → Cargas críticas</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">CA auxiliar</text><text x="32.0" y="87" font-size="13">red / respaldo</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Rectificador</text><text x="212.0" y="87" font-size="13">alimenta y carga</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Barra CC</text><text x="392.0" y="87" font-size="13">batería en respaldo</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">Cargas críticas</text><text x="572.0" y="87" font-size="13">relé y bobina</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Fuente: Tema 5, p. 8; esquema funcional propio. La batería conecta a la barra CC y no es una carga en serie con el relé.</figcaption>
+</figure>
+</section>
+<section>
+<h2 id="arquitectura">CA normal, asegurada y CC</h2>
+<p>La figura de p. 8 distingue alimentación normal, cargas que admiten interrupciones cortas y cargas esenciales críticas. La fuente de respaldo puede sostener parte de CA; la CC alimenta cargas cuya continuidad se requiere durante la transición. Es una arquitectura de la fuente, no la obligación de que toda estación tenga exactamente las mismas barras.</p>
+<p><strong>Corrección de alcance:</strong> el uso de baterías auxiliares no significa que sean la única tecnología de almacenamiento energético. El bombeo del Tema 4 y la <span class="fuente-local" title="Disponible solo en el repositorio local">clase de almacenamiento</span> muestran otras tecnologías.</p>
+<figure data-mejora="tema5_p8_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p8_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p8_2.png" alt="Esquema de servicios auxiliares de la cátedra con barra normal, barra asegurada y barra libre de interrupción" width="612" height="786" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> tres niveles de continuidad: la <strong>barra normal</strong> (red o transformador de MT) para consumos no esenciales; la <strong>asegurada</strong>, con un generador de respaldo, para consumos esenciales que admiten cortes breves y los rectificadores; y la <strong>libre de interrupción</strong>, alimentada por el inversor y el banco de baterías, para los consumos críticos. Fuente: apunte de cátedra, Tema 5, p. 8.</figcaption></figure>
+</section>
+<section>
+<h2 id="autonomia">Ampliación: estimación inicial de capacidad</h2>
+<article class="ficha">
+<header>
+<h3>Balance de cargas CC</h3><span class="fuente">Conexión con teoría de baterías; ampliación del Tema 5, p. 8</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Carga eléctrica integrada en el tiempo.</dd>
+<dt>Hipótesis</dt>
+<dd>Corrientes y duraciones definidas; estimación preliminar, no selección final de batería.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Separar cargas continuas, temporales e impulsos. Integrar corriente y aplicar criterios del fabricante después.</dd>
+<div class="final">$$ Q_{req}=\sum I_k\Delta t_k\quad[Ah]\qquad E\simeq U_{CC}Q\quad[Wh] $$</div>
+<dt>Variables y unidades</dt>
+<dd>I [A], Δt [h], UCC [V], Q [Ah].</dd>
+<dt>Para qué se usa</dt>
+<dd>Estimar orden de magnitud y construir un ciclo de servicio.</dd>
+<dt>Trampas</dt>
+<dd>Ah nominales dependen de descarga, tensión final, temperatura y envejecimiento; no basta un margen genérico.</dd>
+</dl>
+</article>
+</section>
+<section>
+<h2 id="ejemplo">Caso de pérdida de CA</h2>
+<p>Datos ilustrativos: 10 A continuos durante 2 h y una bobina de 8 A durante 0,2 s, UCC=110 V. Q=10·2+8·0,2/3600≈20,00044 Ah; energía aproximada de continua=2200 Wh. La bobina aporta pocos Ah, pero exige tensión y corriente instantánea: caída en cables y capacidad de descarga importan. No se selecciona directamente una batería de 20 Ah sin curva de fabricante.</p>
+<p>El rectificador debe alimentar carga permanente y recargar el banco bajo el criterio adoptado. Verificar selectividad CC, tensión en bobina, supervisión, puesta a tierra/aislamiento, ventilación según tecnología y redundancia. Desarrollo asociado: <a href="../../Teoria/clases/clase-03-baterias-centrales.html">baterías de centrales y TSACC</a>.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>ET, parques de interconexión y centrales operan maniobra, control y protecciones en forma eléctrica: necesitan <strong>servicios auxiliares</strong> <span class="chip">p. 8</span>.</li>
+<li>La única forma de acumular energía eléctrica es en <strong>bancos de baterías</strong>: por eso las instalaciones operan en CC desde sus comienzos, con <strong>220 Vcc y 110 Vcc</strong> para comando, <strong>48 Vcc</strong> para comunicaciones y tensiones menores para automatismos <span class="chip">p. 8</span>.</li>
+<li>Los servicios menos críticos se resuelven en <strong>CA</strong>: así nacen los servicios auxiliares de corriente alterna <span class="chip">p. 8</span>.</li>
+<li>El esquema distingue barra de alimentación <strong>normal</strong> (consumos no esenciales), <strong>asegurada</strong> (consumos esenciales que admiten interrupciones cortas y rectificadores) y <strong>libre de interrupción</strong> (consumos esenciales críticos, desde baterías e inversor) <span class="chip">p. 8</span>.</li>
+</ul>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-5/05-servicios-auxiliares.html:repaso:0"><label for="rev-0">Explico por qué los comandos y protecciones se alimentan en CC.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-5/05-servicios-auxiliares.html:repaso:1"><label for="rev-1">Recuerdo 220/110 Vcc para comando y 48 Vcc para comunicaciones.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-5/05-servicios-auxiliares.html:repaso:2"><label for="rev-2">Describo las barras normal, asegurada y libre de interrupción y qué alimenta cada una.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

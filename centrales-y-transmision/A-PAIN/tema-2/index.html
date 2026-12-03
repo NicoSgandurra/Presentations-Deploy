@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 2 · Cálculo Mecánico de LAT · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/index.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Portada</span>
+<h1>Cálculo Mecánico de Líneas Aéreas</h1>
+<p class="bajada">Cómo se cuelga un conductor entre dos torres para que no se corte con el frío, no toque el suelo con el calor y no se choque con el viento; y cómo se dimensionan la torre y su fundación para que todo eso se sostenga.</p>
+<div class="meta">
+  <span class="chip"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-file-text " data-lucide="file-text" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> Apunte de cátedra: 32 páginas</span>
+  <span class="chip">⏱ 9–11 h de estudio</span>
+  <span class="chip"><span class="rating" aria-label="Exigencia 5 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>5/5</small></span> el tema más pesado</span>
+  <span class="chip"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir el PDF</span></span>
+</div>
+
+<h2 id="gancho">Por qué importa</h2>
+<p>En la página 4 del apunte hay tres fotos de líneas que conocés: la LAT de 132 kV <strong>San Rafael – Pedro Vargas</strong>, la de 220 kV <strong>Los Reyunos – Río Diamante</strong> y la de 220 kV Agua del Toro – Nihuil 2. Son el barrio de tu TP3. Cada una de esas líneas tiene un conductor que, entre una noche de −15 °C y una siesta de 45 °C, cambia de largo varios decímetros por vano. Si se tiende muy tenso, el frío lo corta; si se tiende flojo, el calor lo baja hasta el gálibo y el viento lo hace chocar con la fase vecina.</p>
+<p>Todo el tema gira alrededor de una sola ecuación, la <strong>de cambio de estado</strong>, y de un número que decide qué condición climática manda: el <strong>vano crítico</strong>. El resto (sobrecargas, distancias, alturas, esfuerzos, fundación) son los datos que entran y las consecuencias que salen de ahí.</p>
+
+<h2 id="mapa">Mapa del tema</h2>
+<figure>
+<svg viewBox="0 0 760 470" role="img" aria-label="Mapa conceptual del Tema 2 con enlaces a cada página">
+  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="12.5" class="svg-texto">
+    <g stroke="var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#m2)">
+      <path d="M200 66 L270 66"/><path d="M490 66 L560 66"/>
+      <path d="M380 92 L380 128"/>
+      <path d="M180 92 L180 150 L250 162"/>
+      <path d="M380 194 L380 230"/>
+      <path d="M300 296 L210 336"/><path d="M460 296 L550 336"/>
+      <path d="M210 400 L300 420"/>
+    </g>
+    <a href="01-lat-y-elementos.html"><rect x="10" y="40" width="190" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="22" y="62" font-weight="700">1 · La LAT y sus elementos</text><text x="22" y="80" class="svg-muted" font-size="11.5">pérdidas · soportes · aisladores</text></a>
+    <a href="02-anteproyecto.html"><rect x="270" y="40" width="220" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="282" y="62" font-weight="700">2 · Anteproyecto</text><text x="282" y="80" class="svg-muted" font-size="11.5">traza · clima · rayos · vibraciones</text></a>
+    <a href="03-conductor-y-estados.html"><rect x="560" y="40" width="190" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="572" y="62" font-weight="700">3 · Conductor y estados</text><text x="572" y="80" class="svg-muted" font-size="11.5">I inicial · estados de cálculo</text></a>
+    <a href="04-hielo-y-viento.html"><rect x="250" y="130" width="260" height="64" rx="9" fill="var(--info-soft)" stroke="var(--info)"/><text x="262" y="154" font-weight="700">4 · Hielo y viento</text><text x="262" y="173" class="svg-muted" font-size="11.5">cargas p₁, p₂ que entran en la ecuación</text><text x="262" y="188" class="svg-muted" font-size="11.5">p = √[(pc + qh)² + qv²]</text></a>
+    <a href="05-flecha-cambio-estado.html"><rect x="230" y="232" width="300" height="64" rx="9" fill="var(--accent)" /><text class="svg-sobre-acento" x="380" y="258" text-anchor="middle" font-weight="800" fill="var(--on-accent)">5 · Flecha y ECUACIÓN DE</text><text class="svg-sobre-acento" x="380" y="277" text-anchor="middle" font-weight="800" fill="var(--on-accent)">CAMBIO DE ESTADO</text></a>
+    <a href="06-vano-critico-tendido.html"><rect x="40" y="336" width="250" height="64" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="52" y="360" font-weight="700">6 · Vano crítico y tendido</text><text x="52" y="379" class="svg-muted" font-size="11.5">qué estado manda · tabla de tendido</text><text x="52" y="394" class="svg-muted" font-size="11.5"> laboratorio del vano</text></a>
+    <a href="07-dimensionamiento.html"><rect x="470" y="336" width="280" height="64" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="482" y="360" font-weight="700">7 · Dimensionamiento</text><text x="482" y="379" class="svg-muted" font-size="11.5">sección y tensión económicas</text><text x="482" y="394" class="svg-muted" font-size="11.5">distancias · altura del soporte</text></a>
+    <a href="08-esfuerzos-soportes.html"><rect x="300" y="404" width="210" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="312" y="427" font-weight="700">8 · Esfuerzos y soportes</text><text x="312" y="446" class="svg-muted" font-size="11.5">tiro · viento · hipótesis</text></a>
+    <a href="09-fundaciones-ambiente.html"><rect x="530" y="420" width="220" height="44" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="542" y="447" font-weight="700">9 · Sülzberger y ambiente</text></a>
+    <path d="M510 433 L528 440" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m2)"/>
+    <path d="M610 400 L610 418" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m2)"/>
+  </g>
+</svg>
+<figcaption><strong>Cada caja es un enlace.</strong> El camino crítico es 4 → 5 → 6: las cargas de hielo y viento alimentan la ecuación de cambio de estado, y el vano crítico dice qué estado define la tensión máxima. La flecha máxima que sale de ahí fija la altura del soporte (7), y los tiros y el viento, los esfuerzos sobre el soporte (8) y su fundación (9).</figcaption>
+</figure>
+
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Cómo encaja con el resto de la materia</span>
+  El Tema 3 calcula la misma línea desde lo eléctrico (R, L, C, caída de tensión, Ferranti). La corriente inicial de esta unidad y la sección elegida son el puente entre ambos. Las ET de los extremos son el Tema 5, y el hilo de guardia y los descargadores protegen la línea contra los rayos que se estudian acá con el mapa isoceráunico.
+</div>
+
+<h2 id="ruta">Ruta de estudio</h2>
+<div class="grilla">
+  <a class="tarjeta" href="01-lat-y-elementos.html"><span class="num-grande">Página 1 · 30 min</span><h3>La LAT y sus elementos</h3><p>Condiciones básicas, pérdidas y rendimiento, curva monótona, soportes, conductores, aisladores, puesta a tierra.</p></a>
+  <a class="tarjeta" href="02-anteproyecto.html"><span class="num-grande">Página 2 · 25 min</span><h3>Anteproyecto</h3><p>Traza, servidumbre de electroducto, clima, nivel isoceráunico, vibraciones eólicas y Stockbridge.</p></a>
+  <a class="tarjeta" href="03-conductor-y-estados.html"><span class="num-grande">Página 3 · 30 min</span><h3>Conductor inicial y estados de cálculo</h3><p>Corriente con cos φ = 0,85 y reserva del 25 %, y los estados que fijan las normas (AEA, AyEE, Mendoza).</p></a>
+  <a class="tarjeta" href="04-hielo-y-viento.html"><span class="num-grande">Página 4 · 30 min</span><h3>Sobrecargas de hielo y viento</h3><p>Manguito de hielo, empuje del viento y carga resultante sobre el conductor.</p></a>
+  <a class="tarjeta" href="05-flecha-cambio-estado.html"><span class="num-grande">Página 5 · 50 min</span><h3>Flecha y ecuación de cambio de estado</h3><p>La parábola, la longitud del conductor y la ecuación más importante del tema.</p></a>
+  <a class="tarjeta" href="06-vano-critico-tendido.html"><span class="num-grande">Página 6 · 50 min</span><h3>Vano crítico y tabla de tendido</h3><p>Qué estado manda, vano económico y tabla de tendido. Con el laboratorio del vano (conductor de tu TP3).</p></a>
+  <a class="tarjeta" href="07-dimensionamiento.html"><span class="num-grande">Página 7 · 45 min</span><h3>Dimensionamiento</h3><p>Sección y tensión económicas, aisladores, distancias entre fases y a la estructura, alturas y empotramiento.</p></a>
+  <a class="tarjeta" href="08-esfuerzos-soportes.html"><span class="num-grande">Página 8 · 40 min</span><h3>Esfuerzos y soportes</h3><p>Tiro y viento sobre cada elemento, regímenes normal y de emergencia, hipótesis por tipo de soporte.</p></a>
+  <a class="tarjeta" href="09-fundaciones-ambiente.html"><span class="num-grande">Página 9 · 40 min</span><h3>Fundaciones y gestión ambiental</h3><p>Método de Sülzberger con calculadora de coeficiente de seguridad, y gestión ambiental de la línea.</p></a>
+  <a class="tarjeta" href="10-practica.html"><span class="num-grande">Página 10 · 60 min</span><h3>Práctica y autoevaluación</h3><p>Preguntas de examen, ejercicio integrador resuelto, errores frecuentes, checklist y flashcards.</p></a>
+</div>
+
+<h3>Las ecuaciones del tema</h3>
+<ul>
+  <li>Pérdidas: \( \Delta P_{3\phi} = P_s - P_r = 3R_\phi|I|^2 \), rendimiento \( \eta = P_r/P_s \)</li>
+  <li>Corriente inicial: \( I = \dfrac{P}{\sqrt3\,U\,0{,}85} \)</li>
+  <li>Hielo: \( q_h = \pi\,e\,(d+e)\,\gamma_h \) (AyEE) o \( q_h = 0{,}18\sqrt d \) (AEA)</li>
+  <li>Viento: \( q_v = 0{,}5\,d\,p \) o \( q_v = 0{,}0045\,d\,v^2 \)</li>
+  <li>Flecha: \( f = \dfrac{p\,l^2}{8\,T} = \dfrac{p\,l^2}{8\,\sigma\,S} \); longitud \( L = l + \dfrac{g^2 l^3}{24\,\sigma^2} \)</li>
+  <li>Cambio de estado: \( \alpha(t_2-t_1) + \dfrac{\sigma_2-\sigma_1}{E} = \dfrac{l^2}{24}\left(\dfrac{g_2^2}{\sigma_2^2} - \dfrac{g_1^2}{\sigma_1^2}\right) \)</li>
+  <li>Vano crítico: \( l_c = \sigma_{adm}\sqrt{\dfrac{24\,\alpha\,(t_2-t_1)}{g_2^2-g_1^2}} \)</li>
+  <li>Sección y tensión económicas, distancias entre fases y a la estructura, altura libre, altura y empotramiento del soporte</li>
+  <li>Viento sobre poste, cruceta, aisladores y torre; fuerza equivalente en la cima</li>
+  <li>Sülzberger: \( M_e = M_t + M_p \), \( M_v = F\,(h_s + \tfrac23 h_e) \), \( C_s = M_e/M_v \ge 1{,}5 \)</li>
+</ul>
+<p>Están todas, con su punto de partida, en el <a href="../formulario.html#t2">formulario</a>.</p>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

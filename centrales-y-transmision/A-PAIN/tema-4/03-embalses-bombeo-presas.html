@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Embalses, bombeo y presas · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-4/03-embalses-bombeo-presas.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 4 · Página 3 de 6</span>
+<h1>Embalses, bombeo y presas</h1>
+<p class="bajada">Apunte de cátedra, pp. 7–13. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<p>Relacioná estas obras con <a href="07-centrales-hidroelectricas.html#configuraciones">el tipo de aprovechamiento y la disposición de la casa de máquinas</a>.</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#regulacion">Del caudal del río al caudal turbinado</a>
+</li>
+<li><a href="#bombeo">Bombeo: cargar y descargar</a>
+</li>
+<li><a href="#presas">Cómo transmite esfuerzos una presa</a>
+</li>
+<li><a href="#ejemplo">Ejemplo ilustrativo de almacenamiento</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="regulacion">Del caudal del río al caudal turbinado</h2>
+<p>En agua fluyente, el caudal disponible condiciona directamente la generación, con la pequeña reserva que exista. Con embalse, se desplaza agua entre períodos para coordinar recurso y demanda; riego, abastecimiento, caudal ambiental y control de crecidas pueden limitar la operación. El embalse no crea aportes. Fuente: pp. 7–9.</p>
+<p><strong>Ampliación de balance:</strong> dV/dt=Qentrada−Qturbinado−Qvertido−Qotros, con unidades coherentes. Un caudal instalado mayor puede capturar crecidas, pero también encarece equipo y reduce utilización; se selecciona con estudio técnico y económico, no simplemente tomando Qmáx o Qmín.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));align-items:start">
+<figure data-mejora="tema4_p8_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p8_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p8_1.jpeg" alt="Ilustración de una central de agua fluyente con toma, canal, cámara de carga, tubería forzada y casa de máquinas" width="400" height="541" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> el agua se toma del río, se conduce por un canal hasta la cámara de carga y baja por la tubería forzada a la casa de máquinas; lo que no se turbina sigue por el río. Fuente: apunte de cátedra, Tema 4, p. 8.</figcaption></figure>
+<figure data-mejora="tema4_p8_2.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p8_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p8_2.jpeg" alt="Fotografía aérea de una presa de hormigón en arco con su embalse" width="958" height="640" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> una central con embalse: la presa retiene los aportes del río para turbinarlos cuando se necesitan. Fuente: apunte de cátedra, Tema 4, p. 8.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2 id="bombeo">Bombeo: cargar y descargar</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Carga → Reserva → Descarga" xmlns="http://www.w3.org/2000/svg"><title>Carga → Reserva → Descarga</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Carga</text><text x="32.0" y="87" font-size="13">red → motor/bomba</text><rect x="260.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="272.0" y="58" font-weight="700">Reserva</text><text x="272.0" y="87" font-size="13">agua a mayor cota</text><path d="M244.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="500.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="512.0" y="58" font-weight="700">Descarga</text><text x="512.0" y="87" font-size="13">turbina/generador → red</text><path d="M484.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Fuente: Tema 4, p. 9, y balance energético propio. Dos embalses y máquinas reversibles o equipos separados.</figcaption>
+</figure>
+<article class="ficha">
+<header>
+<h3>Energía de un ciclo de bombeo</h3><span class="fuente">Tema 4, p. 9; ampliación del balance</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Energía potencial almacenada ρgVH.</dd>
+<dt>Hipótesis</dt>
+<dd>Salto constante aproximado y eficiencias de carga/descarga totales.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>El bombeo necesita más energía que la almacenada y la generación recupera menos que la almacenada.</dd>
+<div class="final">$$ E_{pot}=\rho gVH\quad[J]\quad E_{ent}=E_{pot}/\eta_b\quad E_{sal}=\eta_t E_{pot}\quad\eta_{ciclo}=\eta_b\eta_t $$</div>
+<dt>Variables y unidades</dt>
+<dd>V volumen [m³]; H [m]; energías [J], dividir por 3,6×10⁶ para kWh. ηb y ηt incluyen equipos de cada modo.</dd>
+<dt>Para qué se usa</dt>
+<dd>Estimar volumen útil y explicar el consumo neto.</dd>
+<dt>Trampas</dt>
+<dd>Para H variable integrar ρgH(V)dV; no usar la misma potencia en ambos modos sin datos.</dd>
+</dl>
+</article>
+<figure data-mejora="tema4_p9_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p9_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p9_1.jpeg" alt="Esquema de una central de acumulación por bombeo con depósito superior, tubería y depósito inferior" width="962" height="474" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> los dos depósitos con su volumen útil y el mismo conducto usado en los dos sentidos: bombeo hacia arriba en el valle, turbinación hacia abajo en la punta. Fuente: apunte de cátedra, Tema 4, p. 9.</figcaption></figure>
+</section>
+<div class="recuadro ampliacion"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Conexión con el sistema</span>El bombeo absorbe energía en un período y presta potencia en otro. Su conveniencia depende de servicios, restricciones y diferencia de valor temporal, además del rendimiento. Ver <a href="https://www.energy.gov/cmei/water/pumped-storage-hydropower">DOE, Pumped Storage Hydropower</a>. Los Reyunos es el ejemplo local que conecta con el TP3; sus parámetros de explotación requieren fuente propia.</div>
+<section>
+<h2 id="presas">Cómo transmite esfuerzos una presa</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Familia</th><th>Camino de cargas</th><th>Aspecto que se debe explicar</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Materiales sueltos</td><td>Peso, geometría, núcleo/pantalla y cimentación.</td><td>Filtración, estabilidad y control del sobrepaso.</td>
+</tr>
+<tr><td>Gravedad de hormigón</td><td>Peso propio y reacción en fundación frente a empuje.</td><td>Deslizamiento, vuelco y presión de agua.</td>
+</tr>
+<tr><td>Arco/bóveda</td><td>Transmite esfuerzos hacia estribos y fundación.</td><td>Necesita apoyo rocoso y geometría adecuados.</td>
+</tr>
+<tr><td>Aligerada/contrafuertes</td><td>Superficie receptora → elementos resistentes → fundación.</td><td>Menor masa no implica ausencia de verificación.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Coronación, aliviadero y órganos de descarga cumplen funciones diferentes. El aliviadero conduce crecidas de forma prevista; no se confunde con la toma de turbinas. El apunte presenta ORSEP en p. 10; su competencia y los requisitos de una obra se contrastan con documentación oficial, sin inferir que toda presa queda bajo idéntico régimen.</p>
+<figure data-mejora="tema4_p10_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p10_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p10_1.jpeg" alt="Esquemas de una presa de gravedad y una presa de bóveda con el empuje del agua" width="1110" height="686" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> en la presa de gravedad el empuje E se equilibra con el peso y la reacción del suelo F; en la de bóveda, la curvatura lleva el empuje a las laderas (E₁, E₂). Fuente: apunte de cátedra, Tema 4, p. 10.</figcaption></figure>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));align-items:start">
+<figure data-mejora="tema4_p11_1.png"><a class="ampliar-imagen" href="../img/tema-4/tema4_p11_1.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p11_1.png" alt="Corte esquemático de la presa principal de Futaleufú, de materiales sueltos zonificados" width="1146" height="718" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> <strong>materiales sueltos</strong>: núcleo impermeable al centro y materiales más permeables hacia afuera (presa heterogénea). Fuente: apunte de cátedra, Tema 4, p. 11.</figcaption></figure>
+<figure data-mejora="tema4_p12_1.png"><a class="ampliar-imagen" href="../img/tema-4/tema4_p12_1.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p12_1.png" alt="Corte de la presa y el descargador de fondo del complejo Florentino Ameghino" width="965" height="568" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> <strong>gravedad de hormigón</strong>: sección maciza que resiste por peso propio el deslizamiento y el vuelco. Fuente: apunte de cátedra, Tema 4, p. 12.</figcaption></figure>
+<figure data-mejora="tema4_p12_2.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p12_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p12_2.jpeg" alt="Planta de la presa del complejo Agua del Toro" width="1046" height="700" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> <strong>arco</strong>, en Mendoza (río Diamante, aguas arriba de Los Reyunos): la presa curva apoya en estribos de roca sana. Fuente: apunte de cátedra, Tema 4, p. 12.</figcaption></figure>
+<figure data-mejora="tema4_p13_2.png"><a class="ampliar-imagen" href="../img/tema-4/tema4_p13_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p13_2.png" alt="Corte del vertedero y el descargador de fondo del complejo Río Hondo" width="1206" height="712" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> figura de la sección de <strong>presas aligeradas</strong>: cuerpo hueco con elementos resistentes en lugar de hormigón en masa. Fuente: apunte de cátedra, Tema 4, p. 13.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2 id="ejemplo">Ejemplo ilustrativo de almacenamiento</h2>
+<p>Para V=100 000 m³, H=100 m, ρ=1000 kg/m³ y g=9,81 m/s²: Epot=9,81×10¹⁰ J=27,25 MWh. Adoptando ηb=ηt=0,90: se toman 30,28 MWh y se devuelven 24,53 MWh; ηciclo=0,81. La diferencia de 5,75 MWh son pérdidas del ciclo. Los datos son elegidos para practicar; no representan Los Reyunos.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>El caudal del río fluctúa mucho entre períodos del año y poco en el día; la demanda, al revés. El <strong>embalse</strong> existe para regular esas variaciones <span class="chip">p. 7</span>.</li>
+<li><strong>Agua fluyente</strong> (sin embalse): aprovecha energía que, sin la central, se perdería; lo no turbinado sale por el aliviadero. Con o sin reserva; muchas tienen reserva <strong>hebdomadal</strong> (semanal) <span class="chip">p. 7–8</span>.</li>
+<li><strong>Con embalse o de regulación:</strong> almacenan los aportes y turbinan cuando hace falta; incluye embalses hechos para riego o abastecimiento <span class="chip">p. 8</span>.</li>
+<li><strong>Bombeo:</strong> dos embalses a distinto nivel; turbina en la punta y bombea en el valle, con grupos motor-bomba o turbinas reversibles. Por la doble conversión obtiene menos energía de la que consume: es <strong>consumidor neto</strong>. Ventajas: arranque muy corto y regulación fácil (puntas); al consumir en el valle <strong>nivela la curva de carga</strong> y permite que otras centrales pasen a funcionar como base, con mayor factor de utilización y menor costo <span class="chip">p. 9</span>.</li>
+<li><strong>Partes de una presa:</strong> dique o muro, coronación (con camino), base o cimiento, paramentos, aliviadero de crecidas, órganos de evacuación y, a veces, pasos de peces. Por su forma de trabajo: <strong>gravedad</strong> (peso propio + reacción del suelo) o <strong>bóveda</strong> (curvatura que lleva el empuje a las laderas) <span class="chip">p. 10</span>.</li>
+<li>El <strong>ORSEP</strong> (Organismo Regulador de Seguridad de Presas) supervisa a las concesionarias en el país <span class="chip">p. 10</span>.</li>
+<li><strong>Materiales sueltos:</strong> piedras, gravas, arenas, limos y arcillas compactados, sin transformación química. <strong>Escollera</strong> si más del 50 % es piedra; <strong>de tierra</strong> si la granulometría es menor. <strong>Homogéneas</strong> (un solo material) o <strong>heterogéneas</strong> (núcleo impermeable y materiales más permeables hacia afuera, o pantallas y diafragmas). <strong>No soportan ser sobrepasadas</strong> por una crecida: el embalse se opera para que nunca ocurra <span class="chip">p. 10–11</span>.</li>
+<li><strong>Gravedad de hormigón:</strong> el agua tiende a <strong>deslizar</strong> y <strong>volcar</strong> la presa; lo impide el peso propio. <strong>Arco:</strong> “cáscara de huevo” apoyada en <strong>estribos</strong>; curvatura simple o doble (bóveda, cúpula); muy esbeltas; exigen roca muy sana. <strong>Aligeradas:</strong> columnas, losas y vigas en lugar de hormigón en masa; las más conocidas, de <strong>contrafuertes</strong> verticales <span class="chip">p. 11–13</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=GJ7ltJlMY9E" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés, sin necesidad de audio</span><h3>Pumped-storage plant / Pumped-storage hydroelectricity (3D animation)</h3><p>Thomas Schwenke. El ciclo bombeo–turbinación en 3D.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=6ytLOsEoQs4" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés</span><h3>All types of dam explained</h3><p>plain logic. Gravedad, arco, escollera y contrafuertes.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-4/03-embalses-bombeo-presas.html:repaso:0"><label for="rev-0">Explico por qué existe el embalse y qué es una reserva hebdomadal.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-4/03-embalses-bombeo-presas.html:repaso:1"><label for="rev-1">Cuento por qué el bombeo es consumidor neto y aun así conviene al sistema.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-4/03-embalses-bombeo-presas.html:repaso:2"><label for="rev-2">Distingo presas de materiales sueltos, gravedad, arco y aligeradas por cómo resisten el empuje.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

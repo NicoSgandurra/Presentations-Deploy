@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aerogeneradores y parques eólicos · A-PAIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/a-pain.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/iconos.js"></script>
+  <script defer src="../assets/a-pain.js"></script>
+  <script defer src="../assets/laboratorios.js"></script>
+</head>
+<body data-root="../" data-page="tema-4/09-aerogeneradores.html">
+<div class="layout">
+  <nav class="lateral" aria-label="Índice de la guía"></nav>
+  <main class="contenido" id="contenido-principal">
+    <noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+    <span class="etiqueta-pagina">Tema 4 · Ampliación para el parcial</span>
+    <h1>Aerogeneradores y parques eólicos</h1>
+    <p class="bajada">Del viento a la red: tipos de aerogeneradores (eje horizontal y vertical), corte de góndola, topologías de generadores (SCIG, DFIG y Full Converter), potencia disponible, límite de Betz, potencia eficaz/aparente y curva de potencia.</p>
+    <p class="fuente"><a href="index.html#ampliaciones">Volver al Tema 4</a> · Introducción del apunte en <a href="05-nuclear-y-otras-fuentes.html#eolica">regulación eólica</a> · Ver también <a href="10-turbinas-generadores-potencias.html">Turbinas y generadores eléctricos</a></p>
+
+    <nav class="indice-pagina" aria-label="En esta página">
+      <strong>En esta página</strong>
+      <ol>
+        <li><a href="#tipos">Tipos de aerogeneradores (HAWT vs. VAWT)</a></li>
+        <li><a href="#partes">Corte de góndola y tren de potencia</a></li>
+        <li><a href="#generadores-eolicos">Tipos de generadores y topologías (IEC 1–4)</a></li>
+        <li><a href="#potencia">Potencia disponible, Betz, eficaz y aparente</a></li>
+        <li><a href="#curva">Curva de potencia, \(C_p(\lambda,\beta)\) y control</a></li>
+        <li><a href="#laboratorio">Simulador de aerogenerador</a></li>
+        <li><a href="#parque">Parques eólicos, estela y factor de capacidad</a></li>
+        <li><a href="#practica">Preguntas de parcial</a></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2 id="tipos">Tipos de aerogeneradores (HAWT vs. VAWT)</h2>
+      <p>Según la orientación del eje del rotor respecto del suelo, los aerogeneradores se dividen en <strong>eje horizontal (HAWT)</strong> —que dominan prácticamente el 100 % de los parques de generación de potencia— y <strong>eje vertical (VAWT)</strong>, empleados en nichos urbanos o aplicaciones especiales.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 245" role="img" aria-label="Comparación de aerogenerador de eje horizontal tripala y modelos de eje vertical Darrieus y Savonius" xmlns="http://www.w3.org/2000/svg">
+          <title>Aerogeneradores de eje horizontal (HAWT) vs eje vertical (VAWT)</title>
+          <defs>
+            <marker id="fl-eo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--info)"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="13" fill="currentColor">
+            <!-- Viento -->
+            <line x1="16" y1="88" x2="58" y2="88" stroke="var(--info)" stroke-width="2" marker-end="url(#fl-eo)"/>
+            <line x1="16" y1="112" x2="58" y2="112" stroke="var(--info)" stroke-width="2" marker-end="url(#fl-eo)"/>
+            <text x="36" y="75" text-anchor="middle" font-size="11" fill="var(--info)" font-weight="700">Viento v</text>
+
+            <!-- HAWT -->
+            <text x="175" y="22" text-anchor="middle" font-weight="700" font-size="14">Eje Horizontal (HAWT · Tripala)</text>
+            <line x1="80" y1="212" x2="270" y2="212" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M167 212 L171 95 L179 95 L183 212 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="155" y="84" width="44" height="16" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <!-- Palas tripala -->
+            <line x1="152" y1="92" x2="152" y2="34" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="152" y1="92" x2="106" y2="122" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="152" y1="92" x2="196" y2="122" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="152" cy="92" r="6" fill="var(--accent)"/>
+            <text x="210" y="74" font-size="11">Góndola (orienta yaw)</text>
+            <text x="108" y="48" font-size="11">Sustentación</text>
+            <text x="175" y="232" text-anchor="middle" font-size="11" fill="var(--muted)">C_p ≈ 0,44–0,48 · Barlovento · Grandes parques (MW)</text>
+
+            <line x1="340" y1="16" x2="340" y2="236" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- VAWT -->
+            <text x="550" y="22" text-anchor="middle" font-weight="700" font-size="14">Eje Vertical (VAWT)</text>
+            <!-- Darrieus -->
+            <line x1="368" y1="212" x2="532" y2="212" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="450" y1="212" x2="450" y2="62" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M450 66 C 402 90, 402 156, 450 176" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <path d="M450 66 C 498 90, 498 156, 450 176" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <rect x="436" y="182" width="28" height="30" rx="4" fill="var(--surface-2)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="450" y="48" text-anchor="middle" font-weight="700" font-size="12">Darrieus (sustentación)</text>
+            <text x="450" y="232" text-anchor="middle" font-size="11" fill="var(--muted)">C_p ≈ 0,30–0,38 · No autoarranca</text>
+
+            <!-- Savonius -->
+            <line x1="575" y1="212" x2="735" y2="212" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="655" y1="212" x2="655" y2="72" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M655 88 A 20 28 0 0 0 655 144" fill="var(--info-soft)" stroke="var(--info)" stroke-width="2.5"/>
+            <path d="M655 112 A 20 28 0 0 1 655 168" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+            <rect x="641" y="182" width="28" height="30" rx="4" fill="var(--surface-2)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="655" y="48" text-anchor="middle" font-weight="700" font-size="12">Savonius (arrastre)</text>
+            <text x="655" y="232" text-anchor="middle" font-size="11" fill="var(--muted)">C_p ≈ 0,15–0,20 · Alto par inicial</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> los HAWT tripala trabajan por sustentación aerodinámica y necesitan orientarse al viento (<em>yaw</em>), logrando mayor rendimiento y captación a gran altura. Los VAWT captan viento desde cualquier dirección y ubican el generador en la base, pero su rendimiento \(C_p\) es menor y el viento cerca del suelo es más turbulento y lento.</figcaption>
+      </figure>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Criterio</th><th scope="col">Eje horizontal (HAWT · 3 palas)</th><th scope="col">Eje vertical (Darrieus / H-rotor)</th><th scope="col">Eje vertical (Savonius)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Fuerza predominante</th><td>Sustentación aerodinámica.</td><td>Sustentación aerodinámica.</td><td>Arrastre diferencial entre semicilindros.</td></tr>
+            <tr><th scope="row">Orientación (<em>yaw</em>)</th><td>Obligatoria (veleta + servomotores).</td><td>No requiere (omnidireccional).</td><td>No requiere (omnidireccional).</td></tr>
+            <tr><th scope="row">\(C_p\) típico</th><td>0,42 – 0,48 (cerca de Betz).</td><td>0,30 – 0,38.</td><td>0,15 – 0,22.</td></tr>
+            <tr><th scope="row">Ubicación del generador</th><td>En la góndola (altura de buje).</td><td>En la base (fácil acceso).</td><td>En la base.</td></tr>
+            <tr><th scope="row">Por qué 3 palas a barlovento</th><td colspan="3">En HAWT de potencia, el rotor <strong>tripala</strong> equilibra el momento de inercia polar al orientar la góndola (evita vibraciones cíclicas de los bipala), logra mejor compromiso costo/rendimiento y menor impacto visual. Se ubica a <strong>barlovento</strong> (cara al viento, delante de la torre) para evitar el golpe de sombra de torre.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="partes">Corte de góndola y tren de potencia</h2>
+      <p>Dentro de la góndola (<em>nacelle</em>) se aloja la cadena que transforma el par lento y elevado del rotor aerodinámico en potencia eléctrica lista para el transformador elevador.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Corte esquemático de la góndola de un aerogenerador de eje horizontal" xmlns="http://www.w3.org/2000/svg">
+          <title>Corte interno de una góndola HAWT</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <!-- Torre -->
+            <path d="M325 252 L345 154 L415 154 L435 252" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.8"/>
+            <text x="380" y="218" text-anchor="middle" font-weight="700">Torre</text>
+            <text x="380" y="236" text-anchor="middle" font-size="11">bajada cables MT</text>
+            <!-- Corona Yaw -->
+            <rect x="342" y="144" width="76" height="12" rx="3" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+            <text x="456" y="154" font-size="11" fill="var(--warn)" font-weight="700">Corona y motores yaw</text>
+
+            <!-- Carcasa gondola -->
+            <rect x="200" y="62" width="380" height="82" rx="14" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/>
+
+            <!-- Buje y palas -->
+            <path d="M150 103 Q155 72, 200 72 L200 134 Q155 134, 150 103 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M172 72 L162 18 L184 18 L188 72 Z" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M172 134 L162 192 L184 192 L188 134 Z" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle cx="177" cy="72" r="5" fill="var(--accent)"/>
+            <text x="155" y="34" text-anchor="end" font-weight="700">Pala + rodamiento pitch</text>
+            <text x="135" y="106" text-anchor="end" font-weight="700">Buje</text>
+
+            <!-- Eje lento + cojinete -->
+            <rect x="200" y="96" width="84" height="14" fill="var(--surface-2)" stroke="currentColor"/>
+            <rect x="230" y="88" width="16" height="30" rx="2" fill="var(--info-soft)" stroke="var(--info)"/>
+            <text x="238" y="54" text-anchor="middle" font-size="11">Eje lento + cojinete</text>
+
+            <!-- Multiplicadora -->
+            <rect x="284" y="78" width="84" height="50" rx="6" fill="var(--info-soft)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="326" y="101" text-anchor="middle" font-weight="700">Multiplicadora</text>
+            <text x="326" y="116" text-anchor="middle" font-size="10">(ausente en direct-drive)</text>
+
+            <!-- Eje rapido + freno -->
+            <rect x="368" y="98" width="54" height="10" fill="var(--surface-2)" stroke="currentColor"/>
+            <rect x="386" y="84" width="10" height="38" rx="2" fill="var(--bad-soft)" stroke="var(--bad)"/>
+            <text x="391" y="54" text-anchor="middle" font-size="11">Eje rápido + freno</text>
+
+            <!-- Generador -->
+            <rect x="422" y="76" width="96" height="54" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="470" y="101" text-anchor="middle" font-weight="700">Generador</text>
+            <text x="470" y="116" text-anchor="middle" font-size="10">DFIG / PMSG</text>
+
+            <!-- Controlador / convertidor -->
+            <rect x="526" y="82" width="44" height="42" rx="4" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+            <text x="548" y="106" text-anchor="middle" font-size="10" font-weight="700">Ctrl</text>
+
+            <!-- Anemometro y veleta -->
+            <line x1="548" y1="62" x2="548" y2="38" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="548" cy="34" r="4" fill="var(--info)"/>
+            <line x1="528" y1="42" x2="568" y2="42" stroke="currentColor" stroke-width="1.3"/>
+            <text x="582" y="44" font-size="11">Anemómetro y veleta</text>
+
+            <!-- Trafo en base -->
+            <rect x="505" y="198" width="130" height="46" rx="8" fill="var(--surface-2)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="570" y="219" text-anchor="middle" font-weight="700">Trafo 0,69 / 33 kV</text>
+            <text x="570" y="234" text-anchor="middle" font-size="10">hacia colectora MT del parque</text>
+            <path d="M435 221 H503" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> el rotor gira lento (≈ 8–20 rpm en máquinas multi-MW) con un par enorme. La multiplicadora eleva las vueltas (p. ej. 1:100) hacia 1000–1500 rpm para usar un generador compacto. En diseños <em>direct-drive</em> se elimina la multiplicadora usando un generador síncrono multipolo de gran diámetro acoplado directo al eje lento.</figcaption>
+      </figure>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Conjunto</th><th scope="col">Elementos y función</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rotor</th><td>Palas y buje. Recoge energía del viento y entrega par al eje. El sistema de paso (<em>pitch</em>) gira cada pala alrededor de su eje longitudinal para regular potencia y llevarlas a bandera en paradas.</td></tr>
+            <tr><th scope="row">Góndola y tren de potencia</th><td>Eje lento, cojinete principal, multiplicadora (si aplica), freno de estacionamiento y generador. La multiplicadora reduce el par del lado rápido (\(P = T\omega\)) a costa de pérdidas y mantenimiento de aceite/engranajes.</td></tr>
+            <tr><th scope="row">Orientación y sensores</th><td>El sistema <em>yaw</em> gira la góndola sobre la corona superior de la torre para alinearla con el viento usando señales de veleta y anemómetro (con retardo para no perseguir ráfagas instantáneas).</td></tr>
+            <tr><th scope="row">Soporte y seguridad</th><td>Torre tubular de acero u hormigón y fundación sometida a momento de vuelco. Freno aerodinámico por <em>pitch</em> (principal) + freno mecánico de disco (sujeción e inmovilización).</td></tr>
+            <tr><th scope="row">Conversión y evacuación</th><td>Generador, convertidor de potencia según topología, protecciones y transformador elevador (típicamente 690 V → 33 kV).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="generadores-eolicos">Tipos de generadores y topologías eléctricas (IEC Tipos 1 a 4)</h2>
+      <p>En la evolución de la energía eólica se consolidaron cuatro arquitecturas normalizadas que definen cómo se conecta el generador a la red de 50 Hz y qué servicios de reactiva o estabilidad puede entregar.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 310" role="img" aria-label="Diagramas unifilares de las cuatro topologías eólicas IEC Tipos 1 a 4" xmlns="http://www.w3.org/2000/svg">
+          <title>Topologías eléctricas de aerogeneradores (IEC Tipos 1 a 4)</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <!-- Tipo 1 -->
+            <text x="16" y="34" font-weight="700" fill="var(--accent)">Tipo 1 · SCIG</text>
+            <text x="16" y="50" font-size="11" fill="var(--muted)">Velocidad fija</text>
+            <circle cx="135" cy="40" r="14" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="44" text-anchor="middle" font-size="10">Turb.</text>
+            <rect x="170" y="26" width="46" height="28" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="193" y="44" text-anchor="middle" font-size="10">Mult.</text>
+            <circle cx="252" cy="40" r="16" fill="var(--info-soft)" stroke="var(--info)"/><text x="252" y="44" text-anchor="middle" font-weight="700" font-size="10">AS</text>
+            <rect x="295" y="26" width="84" height="28" rx="4" fill="var(--warn-soft)" stroke="var(--warn)"/><text x="337" y="44" text-anchor="middle" font-size="10">Arranque + C</text>
+            <line x1="149" y1="40" x2="170" y2="40" stroke="currentColor"/><line x1="216" y1="40" x2="236" y2="40" stroke="currentColor"/><line x1="268" y1="40" x2="295" y2="40" stroke="currentColor"/><line x1="379" y1="40" x2="660" y2="40" stroke="currentColor"/>
+            <text x="495" y="34" font-size="11">Jaula de ardilla directo a red (absorbe Q → banco de capacitores)</text>
+
+            <line x1="16" y1="74" x2="740" y2="74" stroke="var(--border)"/>
+
+            <!-- Tipo 2 -->
+            <text x="16" y="106" font-weight="700" fill="var(--accent)">Tipo 2 · WRIG</text>
+            <text x="16" y="122" font-size="11" fill="var(--muted)">Deslizamiento var.</text>
+            <circle cx="135" cy="112" r="14" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="116" text-anchor="middle" font-size="10">Turb.</text>
+            <rect x="170" y="98" width="46" height="28" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="193" y="116" text-anchor="middle" font-size="10">Mult.</text>
+            <circle cx="252" cy="112" r="16" fill="var(--info-soft)" stroke="var(--info)"/><text x="252" y="116" text-anchor="middle" font-weight="700" font-size="10">AS-R</text>
+            <rect x="295" y="126" width="84" height="22" rx="4" fill="var(--surface-2)" stroke="var(--muted)"/><text x="337" y="141" text-anchor="middle" font-size="10">R_rot variable</text>
+            <line x1="149" y1="112" x2="170" y2="112" stroke="currentColor"/><line x1="216" y1="112" x2="236" y2="112" stroke="currentColor"/><line x1="268" y1="112" x2="660" y2="112" stroke="currentColor"/>
+            <path d="M252 128 V137 H295" fill="none" stroke="currentColor"/>
+            <text x="495" y="104" font-size="11">Rotor bobinado con resistencia electrónica (s hasta ~10 %)</text>
+
+            <line x1="16" y1="162" x2="740" y2="162" stroke="var(--border)"/>
+
+            <!-- Tipo 3 DFIG -->
+            <text x="16" y="192" font-weight="700" fill="var(--accent)">Tipo 3 · DFIG</text>
+            <text x="16" y="208" font-size="11" fill="var(--muted)">Doblemente alim.</text>
+            <circle cx="135" cy="198" r="14" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="202" text-anchor="middle" font-size="10">Turb.</text>
+            <rect x="170" y="184" width="46" height="28" rx="4" fill="var(--surface-2)" stroke="currentColor"/><text x="193" y="202" text-anchor="middle" font-size="10">Mult.</text>
+            <circle cx="252" cy="198" r="16" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="252" y="202" text-anchor="middle" font-weight="700" font-size="10">DFIG</text>
+            <rect x="310" y="210" width="110" height="24" rx="4" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="365" y="226" text-anchor="middle" font-size="10" font-weight="700">Conv. ~30 % (CA/CC/CA)</text>
+            <line x1="149" y1="198" x2="170" y2="198" stroke="currentColor"/><line x1="216" y1="198" x2="236" y2="198" stroke="currentColor"/>
+            <line x1="268" y1="194" x2="660" y2="194" stroke="currentColor"/>
+            <path d="M252 214 V222 H310 M420 222 H460 V194" fill="none" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="480" y="186" font-size="11">Estator directo + rotor controlado (±30 % velocidad, regula P y Q)</text>
+
+            <line x1="16" y1="246" x2="740" y2="246" stroke="var(--border)"/>
+
+            <!-- Tipo 4 Full Converter -->
+            <text x="16" y="274" font-weight="700" fill="var(--accent)">Tipo 4 · Full Conv.</text>
+            <text x="16" y="290" font-size="11" fill="var(--muted)">PMSG / EESG</text>
+            <circle cx="135" cy="280" r="14" fill="var(--surface-2)" stroke="currentColor"/><text x="135" y="284" text-anchor="middle" font-size="10">Turb.</text>
+            <rect x="170" y="266" width="46" height="28" rx="4" fill="var(--surface-2)" stroke="currentColor" stroke-dasharray="3 2"/><text x="193" y="284" text-anchor="middle" font-size="10">(opc.)</text>
+            <circle cx="252" cy="280" r="16" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="252" y="284" text-anchor="middle" font-weight="700" font-size="10">GS</text>
+            <rect x="305" y="266" width="120" height="28" rx="4" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="365" y="284" text-anchor="middle" font-size="10" font-weight="700">Conv. 100 % (CA/CC/CA)</text>
+            <line x1="149" y1="280" x2="170" y2="280" stroke="currentColor"/><line x1="216" y1="280" x2="236" y2="280" stroke="currentColor"/><line x1="268" y1="280" x2="305" y2="280" stroke="currentColor"/><line x1="425" y1="280" x2="660" y2="280" stroke="currentColor"/>
+            <text x="480" y="272" font-size="11">100 % desacoplado · soporta huecos de tensión (LVRT)</text>
+
+            <!-- Trafo y barra derecha comun -->
+            <rect x="660" y="24" width="54" height="270" rx="6" fill="var(--info-soft)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="687" y="156" text-anchor="middle" font-weight="700" transform="rotate(-90 687 156)">Trafo 0,69 / 33 kV → Red</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> la diferencia clave entre Tipo 3 (DFIG) y Tipo 4 (Full Converter) está en cuánta potencia pasa por la electrónica: ~30 % en el rotor del DFIG (estator conectado directo a red) frente al 100 % en el Tipo 4 (aislamiento total entre frecuencia mecánica del rotor y frecuencia de 50 Hz de la red).</figcaption>
+      </figure>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Topología</th><th scope="col">Máquina eléctrica</th><th scope="col">Convertidor</th><th scope="col">Control y desempeño en red</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tipo 1 (SCIG)</th><td>Asíncrona jaula de ardilla</td><td>Ninguno (arrancador suave)</td><td>Velocidad casi fija (\(s \approx 1\text{–}2\,\%\)). Consume \(Q\); ráfagas pasan directo como oscilaciones de \(P\) a la red.</td></tr>
+            <tr><th scope="row">Tipo 2 (WRIG)</th><td>Asíncrona rotor bobinado</td><td>Chopper + resistor en rotor</td><td>Deslizamiento variable hasta ~10 %; suaviza picos de par, pero disipa energía en el resistor.</td></tr>
+            <tr><th scope="row">Tipo 3 (DFIG)</th><td>Asíncrona doblemente alimentada</td><td>Parcial (~30 % de \(P_n\)) en rotor</td><td>Velocidad variable \(\pm 30\,\%\); control rápido e independiente de \(P\) y \(Q\); menor costo de electrónica; requiere protección <em>crowbar</em> ante cortocircuitos.</td></tr>
+            <tr><th scope="row">Tipo 4 (Full Conv.)</th><td>Síncrona (PMSG / EESG) o asíncrona</td><td>Total (100 % de \(P_n\))</td><td>Rango completo de velocidad (permite <em>direct-drive</em> sin multiplicadora); excelente soporte de reactiva y permanencia ante huecos de tensión (LVRT).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="potencia">Potencia disponible, Betz, eficaz y aparente</h2>
+      <div class="recuadro">
+        <p>\[P_{\mathrm{viento}}=\tfrac12\rho A v^3,\qquad A=\frac{\pi D^2}{4},\qquad P_{\mathrm{Betz}} = \frac{16}{27}\,P_{\mathrm{viento}} \approx 0{,}593\,P_{\mathrm{viento}}\]</p>
+        <p>\[P_e = P_{\mathrm{viento}}\, C_p(\lambda,\beta)\,\eta_{\mathrm{mec}}\,\eta_{\mathrm{gen}}\,\eta_{\mathrm{conv}},\qquad \lambda=\frac{\omega R}{v}\]</p>
+        <p>\(\rho\): densidad del aire [kg/m³] (≈ 1,225 kg/m³ a nivel del mar y 15 °C); \(v\): velocidad libre del viento a altura de buje [m/s]; \(A\): área barrida [m²] con diámetro \(D=2R\); \(C_p\): coeficiente de potencia aerodinámico (adimensional, función de la relación de velocidad de punta \(\lambda\) y del ángulo de paso \(\beta\)); \(\eta\): rendimientos de multiplicadora, generador y convertidor. Las potencias resultan en vatios [W].</p>
+      </div>
+
+      <h3>Potencia máxima, activa, reactiva, aparente y velocidad eficaz</h3>
+      <ul>
+        <li><strong>Potencia máxima aerodinámica (Límite de Betz):</strong> un rotor ideal no puede frenar el viento a cero (si lo detuviera, el aire no saldría del disco y dejaría de entrar flujo nuevo). Al maximizar la extracción de energía cinética del tubo de corriente resulta \(C_{p,\max} = 16/27 \approx 0{,}593\). En máquinas reales, por pérdidas de punta de pala y estela rotacional, \(C_p \approx 0{,}42\text{–}0{,}48\).</li>
+        <li><strong>Potencia activa (\(P_e\)), reactiva (\(Q\)) y aparente (\(S\)):</strong> aunque el viento entrega energía mecánica pura (activa), los códigos de red exigen que el parque inyecte o absorba reactiva \(Q\) para regular la tensión del punto de conexión (por ejemplo hasta \(\cos\varphi = 0{,}95\) inductivo o capacitivo a plena carga). Por eso el generador, el convertidor y el transformador elevador se dimensionan para la <strong>potencia aparente</strong>:
+          $$S_n = \frac{P_n}{\cos\varphi_{\min}}\quad[\text{MVA}],\qquad Q_{\max} = \sqrt{S_n^2 - P_n^2} = P_n\tan\varphi_{\min}\quad[\text{Mvar}]$$
+        </li>
+        <li><strong>Trampa de examen: velocidad media \(\bar{v}\) vs. velocidad cúbica eficaz \(v_{\text{ef}}\):</strong> como la potencia varía con \(v^3\), evaluar \(P(\bar{v})\) con la velocidad media anual subestima fuertemente la energía generada (desigualdad de Jensen: \(\overline{v^3} &gt; (\bar{v})^3\)). Se define la <strong>velocidad cúbica eficaz</strong> \(v_{\text{ef}} = \sqrt[3]{\overline{v^3}}\); para una distribución de Rayleigh (Weibull \(k=2\)), el factor de patrón energético es \(K_e = \overline{v^3}/(\bar{v})^3 = 6/\pi \approx 1{,}91\) (casi el doble de potencia que usando \(\bar{v}\)).</li>
+        <li><strong>Variación del viento con la altura (cizalladura):</strong> en la capa límite atmosférica la velocidad crece con la altura de torre \(z\): \(v(z) = v_0\,(z/z_0)^\alpha\), donde \(\alpha \approx 0{,}10\text{–}0{,}25\) según rugosidad del terreno. Un aumento moderado de altura multiplica la potencia disponible al cubo.</li>
+      </ul>
+
+      <div class="recuadro idea">
+        <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Ejemplo numérico ampliado</span>
+        <p>Aerogenerador con \(D = 120\,\mathrm{m}\), \(v = 8\,\mathrm{m/s}\), \(\rho = 1{,}225\,\mathrm{kg/m^3}\), \(C_p = 0{,}42\), rendimiento eléctrico-mecánico \(\eta = 0{,}94\) y exigencia de red de \(\cos\varphi = 0{,}95\):</p>
+        <ol class="pasos">
+          <li>Área barrida: \(A = \pi \cdot 120^2 / 4 = \mathbf{11\,310\,\text{m}^2}\).</li>
+          <li>Potencia bruta del viento: \(P_{\text{viento}} = 0{,}5\cdot 1{,}225\cdot 11\,310\cdot 8^3 = \mathbf{3{,}55\text{ MW}}\).</li>
+          <li>Techo teórico de Betz: \(P_{\text{Betz}} = (16/27)\cdot 3{,}55 = \mathbf{2{,}10\text{ MW}}\).</li>
+          <li>Potencia activa eléctrica en ese punto: \(P_e = 3{,}55\cdot 0{,}42\cdot 0{,}94 = \mathbf{1{,}40\text{ MW}}\).</li>
+          <li>Si en ese punto despacha con \(\cos\varphi = 0{,}95\): \(S = 1{,}40/0{,}95 = \mathbf{1{,}47\text{ MVA}}\) y \(Q = 1{,}40\tan(\arccos 0{,}95) = \mathbf{0{,}46\text{ Mvar}}\).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="curva">Curva de potencia, \(C_p(\lambda,\beta)\) y regiones de control</h2>
+      <p>La curva de potencia relaciona la velocidad del viento a altura de buje con la potencia eléctrica activa entregada. A su lado, la familia de curvas \(C_p(\lambda,\beta)\) explica cómo el control de par y el paso de pala mantienen la máquina en su zona segura y eficiente.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Curva de potencia P(v) en cuatro zonas y curvas Cp(lambda, beta) con límite de Betz" xmlns="http://www.w3.org/2000/svg">
+          <title>Curva de potencia eólica y familia Cp(lambda, beta)</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <!-- Panel izquierdo: Curva P(v) -->
+            <text x="190" y="20" text-anchor="middle" font-weight="700" font-size="14">Curva de potencia \(P(v)\)</text>
+            <line x1="42" y1="215" x2="352" y2="215" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="42" y1="40" x2="42" y2="220" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Zonas sombreadas suaves -->
+            <rect x="78" y="46" width="98" height="169" fill="var(--ok-soft)" fill-opacity="0.45"/>
+            <rect x="176" y="46" width="134" height="169" fill="var(--info-soft)" fill-opacity="0.45"/>
+            <!-- Pnom horizontal -->
+            <line x1="42" y1="68" x2="310" y2="68" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            <text x="38" y="72" text-anchor="end" font-weight="700">Pₙ</text>
+            <!-- Curva -->
+            <path d="M 42 215 L 78 215 C 110 212, 145 145, 176 68 L 310 68 L 310 215 L 348 215" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <!-- Lineas verticales velocidades -->
+            <line x1="78" y1="54" x2="78" y2="215" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <line x1="176" y1="54" x2="176" y2="215" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <line x1="310" y1="54" x2="310" y2="215" stroke="var(--bad)" stroke-dasharray="3 3"/>
+            <text x="78" y="232" text-anchor="middle" font-size="11" font-weight="700">v_arr</text>
+            <text x="176" y="232" text-anchor="middle" font-size="11" font-weight="700">v_nom</text>
+            <text x="310" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">v_corte</text>
+            <text x="60" y="205" text-anchor="middle" font-size="10">I</text>
+            <text x="128" y="205" text-anchor="middle" font-size="10" fill="var(--ok)" font-weight="700">II · MPPT (∝v³)</text>
+            <text x="242" y="90" text-anchor="middle" font-size="10" fill="var(--info)" font-weight="700">III · Pitch limita Pₙ</text>
+            <text x="332" y="205" text-anchor="middle" font-size="10" fill="var(--bad)">IV</text>
+            <text x="190" y="254" text-anchor="middle" font-size="11" fill="var(--muted)">Velocidad del viento v [m/s]</text>
+
+            <line x1="382" y1="16" x2="382" y2="258" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- Panel derecho: Cp(lambda) -->
+            <text x="575" y="20" text-anchor="middle" font-weight="700" font-size="14">Coeficiente \(C_p(\lambda,\beta)\)</text>
+            <line x1="425" y1="215" x2="735" y2="215" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="425" y1="40" x2="425" y2="220" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Betz 0.593 -->
+            <line x1="425" y1="58" x2="730" y2="58" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <text x="730" y="52" text-anchor="end" font-size="11" fill="var(--bad)" font-weight="700">Límite de Betz (16/27 ≈ 0,593)</text>
+            <!-- beta = 0 -->
+            <path d="M 435 215 Q 515 72, 565 82 T 695 215" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+            <text x="568" y="77" font-size="11" fill="var(--accent)" font-weight="700">β = 0° (C_p máx)</text>
+            <!-- beta = 5 -->
+            <path d="M 435 215 Q 508 112, 550 120 T 660 215" fill="none" stroke="var(--info)" stroke-width="2"/>
+            <text x="595" y="132" font-size="11" fill="var(--info)">β = 5°</text>
+            <!-- beta = 12 -->
+            <path d="M 435 215 Q 498 152, 535 158 T 625 215" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="560" y="176" font-size="11" fill="var(--muted)">β = 12° (pitch abierto)</text>
+            <text x="580" y="254" text-anchor="middle" font-size="11" fill="var(--muted)">Relación de velocidad de punta λ = ωR/v</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> en Zona II se mantiene \(\beta = 0^\circ\) y el convertidor ajusta la velocidad angular \(\omega\) para sostener \(\lambda = \lambda_{\text{opt}}\) y capturar el máximo \(C_p\). Al superar \(v_{\text{nom}}\) (Zona III), el sistema <em>pitch</em> aumenta \(\beta\) para derramar viento y clavar la potencia en \(P_n\).</figcaption>
+      </figure>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Zona / Velocidad</th><th scope="col">Valores típicos</th><th scope="col">Acción de control y protección</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zona I · Bajo arranque (<em>cut-in</em>)</th><td>\(0 \text{ a } 3\text{ m/s}\)</td><td>El par aerodinámico no compensa pérdidas y auxiliares: la máquina permanece parada o en giro libre.</td></tr>
+            <tr><th scope="row">Zona II · Arranque a nominal</th><td>\(3 \text{ a } 11\text{–}13\text{ m/s}\)</td><td><strong>Seguimiento MPPT:</strong> con \(\beta\) fijo óptimo, el control de par del generador regula \(\omega\) proporcional a \(v\) para sostener \(\lambda_{\text{opt}}\) y extraer la máxima energía (\(\propto v^3\)).</td></tr>
+            <tr><th scope="row">Zona III · Nominal a corte</th><td>\(12 \text{ a } 25\text{ m/s}\)</td><td><strong>Limitación de potencia:</strong> el control <em>pitch</em> gira las palas reduciendo \(C_p\) para mantener \(P = P_n\) constante y no sobrecargar generador ni multiplicadora. (Alternativa histórica: <em>stall</em> pasivo por entrada en pérdida aerodinámica).</td></tr>
+            <tr><th scope="row">Zona IV · Sobre corte (<em>cut-out</em>)</th><td>\(&gt; 25\text{ m/s}\)</td><td><strong>Parada de seguridad:</strong> las palas se llevan a bandera (\(\beta \approx 90^\circ\)) para minimizar empuje y proteger estructura y cojinetes. Algunos modelos modernos reducen \(P\) gradualmente entre 25 y 30 m/s (<em>soft cut-out</em>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="laboratorio">Simulador de aerogenerador</h2>
+      <div class="widget" data-lab="eolica">
+        <p>Simulador didáctico con \(v_{\text{arr}}=3\text{ m/s}\), \(v_{\text{nom}}=12\text{ m/s}\) (que fija la potencia nominal del generador según \(D, \rho, C_p, \eta\)) y \(v_{\text{corte}}=25\text{ m/s}\). Mové los controles para observar las zonas de la curva de potencia y el dimensionamiento aparente.</p>
+        <div class="controles">
+          <label>Diámetro rotor \(D\) [m]<input data-param="d" type="range" min="40" max="180" step="5" value="120"></label>
+          <label>Velocidad viento \(v\) [m/s]<input data-param="v" type="range" min="0" max="28" step="0.5" value="9"></label>
+          <label>Densidad aire \(\rho\) [kg/m³]<input data-param="rho" type="range" min="0.95" max="1.30" step="0.005" value="1.225"></label>
+          <label>\(C_p\) diseño<input data-param="cp" type="range" min="0.25" max="0.50" step="0.01" value="0.44"></label>
+          <label>Rendimiento \(\eta\)<input data-param="eta" type="range" min="0.80" max="0.96" step="0.01" value="0.92"></label>
+          <label>\(\cos\varphi\) de red<input data-param="fp" type="range" min="0.85" max="1.00" step="0.01" value="0.95"></label>
+        </div>
+        <div data-result>
+          <div class="tabla-scroll">
+            <table>
+              <thead><tr><th>Régimen</th><th>\(P_{\text{viento}}\) [MW]</th><th>\(P_{\text{Betz}}\) [MW]</th><th>\(P_e\) [MW]</th><th>\(S\) [MVA]</th><th>\(Q\) [Mvar]</th></tr></thead>
+              <tbody><tr><td>Zona II · MPPT</td><td>5,05</td><td>2,99</td><td>2,04</td><td>2,15</td><td>0,67</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <svg data-plot="" viewBox="0 0 760 230" role="img" aria-label="Curva de potencia del aerogenerador y punto de operación"></svg>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="parque">Parques eólicos, estela y factor de capacidad</h2>
+      <p>Un parque eólico agrupa decenas de máquinas distribuidas considerando la rosa de los vientos y los <strong>efectos de estela</strong>: cada rotor extrae energía cinética y deja detrás aire más lento y turbulento. Por ello suelen espaciarse orientativamente 3–5 \(D\) perpendicular al viento dominante y 7–10 \(D\) en la dirección predominante.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 185" role="img" aria-label="Esquema unifilar de un parque eólico desde aerogeneradores hasta la red de transmisión" xmlns="http://www.w3.org/2000/svg">
+          <title>Esquema eléctrico de un parque eólico</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <rect x="14" y="32" width="122" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="75" y="54" text-anchor="middle" font-weight="700">WTG 1..n (690 V)</text>
+            <text x="75" y="70" text-anchor="middle" font-size="11">Generador + Conv.</text>
+
+            <rect x="166" y="32" width="112" height="50" rx="8" fill="var(--surface-2)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="222" y="54" text-anchor="middle" font-weight="700">Trafo bloque</text>
+            <text x="222" y="70" text-anchor="middle" font-size="11">0,69 / 33 kV</text>
+
+            <rect x="308" y="32" width="136" height="50" rx="8" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+            <text x="376" y="54" text-anchor="middle" font-weight="700">Colectora MT 33 kV</text>
+            <text x="376" y="70" text-anchor="middle" font-size="11">cables subterráneos</text>
+
+            <rect x="474" y="32" width="142" height="50" rx="8" fill="var(--info-soft)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="545" y="54" text-anchor="middle" font-weight="700">ET Parque</text>
+            <text x="545" y="70" text-anchor="middle" font-size="11">33 / 132 o 500 kV</text>
+
+            <line x1="648" y1="22" x2="648" y2="100" stroke="currentColor" stroke-width="3.5"/>
+            <text x="660" y="58" font-weight="700">LAT SADI</text>
+            <text x="660" y="74" font-size="11">Pto. conexión</text>
+
+            <path d="M136 57h28m-5-4 5 4-5 4 M278 57h28m-5-4 5 4-5 4 M444 57h28m-5-4 5 4-5 4 M616 57h32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+
+            <rect x="464" y="114" width="162" height="48" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3"/>
+            <text x="545" y="135" text-anchor="middle" font-weight="700" font-size="11">Control de Parque (PPC)</text>
+            <text x="545" y="151" text-anchor="middle" font-size="10">+ STATCOM / Cap. (Q, U, rampa)</text>
+            <path d="M545 114 V82" fill="none" stroke="var(--ok)" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> la energía de cada unidad se eleva a 33 kV, viaja por circuitos colectores subterráneos a la Estación Transformadora del parque (Tema 5) y allí se eleva a 132 kV o 500 kV. El controlador de parque (PPC) coordina \(P, Q\), rampas y cumplimiento de código de red.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Onshore vs. Offshore:</strong> en tierra (<em>onshore</em>) el acceso, las fundaciones y la conexión son mucho más económicas; en el mar (<em>offshore</em>) el viento es más intenso y uniforme (baja rugosidad) y admite rotores gigantescos (&gt; 150–230 m) sin límites viales de transporte, aunque con mayores costos de cimentación, cables submarinos y mantenimiento.</li>
+        <li><strong>Factor de capacidad:</strong> \(FC_{\mathrm{cap}} = \frac{E_{\text{neta}}}{P_{\mathrm{nom}}\,\Delta t}\), donde \(E_{\text{neta}}\) se mide en la frontera declarada (descontando estela, pérdidas eléctricas, indisponibilidad y restricciones de red). En emplazamientos terrestres buenos (como la Patagonia argentina) suele situarse en torno a 40–55 %.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="practica">Preguntas de parcial</h2>
+      <details class="pregunta">
+        <summary><span class="nivel n1">1</span>¿Qué cambia entre <em>pitch</em> y <em>yaw</em> al variar el viento?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>El <em>pitch</em> gira cada pala alrededor de su eje longitudinal para regular \(C_p\) (limitar potencia en Zona III o llevar a bandera en Zona IV). El <em>yaw</em> gira toda la góndola sobre la torre para alinear el eje del rotor con la dirección del viento.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>Si se duplica la velocidad del viento, ¿qué ocurre con la potencia disponible y con la salida eléctrica?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>La potencia disponible en el viento se multiplica por \(2^3 = 8\). Sin embargo, la salida eléctrica depende del tramo de la curva: en Zona II sube aproximadamente al cubo; en Zona III el <em>pitch</em> la recorta a \(P_n\); y si supera \(v_{\text{corte}}\) cae a cero por parada de protección.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>¿Por qué no se puede calcular la energía eólica anual evaluando la curva de potencia en la velocidad media \(\bar{v}\)?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Porque la potencia es cúbica en la velocidad (\(P \propto v^3\)). Los períodos de viento fuerte aportan mucho más que lo que restan los vientos bajos, de modo que \(\overline{v^3} &gt; (\bar{v})^3\). Se debe integrar la curva de potencia con la distribución estadística de velocidades (Weibull/Rayleigh) o usar la velocidad cúbica eficaz \(v_{\text{ef}} = \sqrt[3]{\overline{v^3}}\).</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>Compare un aerogenerador Tipo 3 (DFIG) con un Tipo 4 (Convertidor completo).<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>En el DFIG (Tipo 3) el estator va directo a la red y un convertidor de ~30 % de \(P_n\) alimenta el rotor bobinado, logrando velocidad variable de \(\pm 30\,\%\) con menor costo electrónico. En el Tipo 4 toda la potencia (100 %) pasa por el convertidor, desacoplando por completo la frecuencia mecánica (permite eliminar la multiplicadora en <em>direct-drive</em>) y ofreciendo mayor inmunidad frente a huecos de tensión.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n3">3</span>¿Por qué una turbina eólica real no alcanza el 100 % de la potencia del viento y por qué su transformador se dimensiona en MVA?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Aerodinámicamente está acotada por el límite de Betz (\(C_{p,\max}=16/27 \approx 0{,}593\)) más pérdidas de punta y estela (\(C_p\) real \(\approx 0{,}42\text{–}0{,}48\)) y rendimientos mecánico-eléctricos. Además, el transformador y convertidor deben entregar \(Q\) para soporte de tensión en red (por ejemplo hasta \(\cos\varphi=0{,}95\)), por lo que se especifican por potencia aparente \(S = \sqrt{P^2+Q^2} = P/\cos\varphi\) en MVA.</p></div>
+      </details>
+    </section>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="rev-partes" data-clave="tema-4/09-aerogeneradores.html:partes"><label for="rev-partes">Distingo HAWT vs. VAWT y ubico rotor, multiplicadora, generador y convertidor.</label></li>
+      <li><input type="checkbox" id="rev-topo" data-clave="tema-4/09-aerogeneradores.html:topo"><label for="rev-topo">Comparo las topologías IEC Tipo 1 (SCIG), Tipo 3 (DFIG) y Tipo 4 (Full Converter).</label></li>
+      <li><input type="checkbox" id="rev-control" data-clave="tema-4/09-aerogeneradores.html:control"><label for="rev-control">Dibujo la curva \(P(v)\) y \(C_p(\lambda,\beta)\) con Betz, y explico velocidad eficaz y \(S = P/\cos\varphi\).</label></li>
+    </ul>
+    <div data-pie></div>
+  </main>
+</div>
+</body>
+</html>

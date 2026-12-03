@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operación: SIR, SADI y CAMMESA · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/04-operacion-sadi.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 4 de 6</span>
+<h1>Operación: SIR, SADI y CAMMESA</h1>
+<p class="bajada">Cómo se divide el sistema argentino, cómo se lo dibuja y quién lo opera, desde la ET hasta Rosario. Apunte, páginas 6 a 9 y 13.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#subredes">Subredes y niveles de operación</a></li>
+    <li><a href="#regiones">Las 9 regiones eléctricas (SIR)</a></li>
+    <li><a href="#representacion">Cómo se representa un sistema</a></li>
+    <li><a href="#cuyo">Cuyo y sus tres CTZ</a></li>
+    <li><a href="#sadi">SADI y CAMMESA</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#modelos-falla">Ampliación: dibujar y calcular son decisiones diferentes</a></li></ol>
+</nav>
+
+<h2 id="subredes">Subredes y niveles de operación</h2>
+<p>Por razones técnico-administrativas, los sistemas se separan en <strong>subredes</strong> <span class="chip">p. 6</span>:</p>
+<ul>
+  <li><strong>500 kV:</strong> nivel principal del SADI.</li>
+  <li><strong>220, 132, 66 y 33 kV:</strong> subredes de transmisión.</li>
+  <li><strong>13,2 kV:</strong> generación y distribución.</li>
+  <li><strong>220/380 V, 50 Hz:</strong> alimentadores finales a los usuarios, como en la mayoría de los sistemas del mundo.</li>
+</ul>
+
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: “110/200 V a 60 Hz”</span>
+  El apunte dice que algunos países usan 110/200 V a 60 Hz. Los valores habituales en esos sistemas son 120/208 V o 120/240 V (por ejemplo, EE. UU.). Lo que importa para el examen es la idea: <strong>Argentina usa 220/380 V y 50 Hz</strong>; otros países, tensiones menores a 60 Hz.
+</div>
+
+<h2 id="regiones">Las 9 regiones eléctricas (SIR)</h2>
+<p>Históricamente se interconectaron primero las centrales y ciudades cercanas entre sí. Así nacieron las <strong>“islas eléctricas”</strong>, oficialmente <strong>regiones eléctricas</strong> o Sistemas Interconectados Regionales <span class="chip">p. 6</span>.</p>
+
+<div class="grilla" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+  <div class="tarjeta"><span class="num-grande">Norte · 2</span><p><strong>NOA</strong> Noroeste<br><strong>NEA</strong> Noreste</p></div>
+  <div class="tarjeta"><span class="num-grande">Centro · 3</span><p><strong>CEN</strong> Centro<br><strong>LIT</strong> Litoral<br><strong>CY</strong> Cuyo</p></div>
+  <div class="tarjeta"><span class="num-grande">Buenos Aires · 2</span><p><strong>GBA</strong> Gran Buenos Aires<br><strong>BA</strong> Buenos Aires</p></div>
+  <div class="tarjeta"><span class="num-grande">Sur · 2</span><p><strong>COM</strong> Comahue<br><strong>PAT</strong> Patagonia</p></div>
+</div>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Truco para recordarlas</span>
+  <strong>2 + 3 + 2 + 2 = 9.</strong> Recorré el mapa de arriba hacia abajo: dos del norte, tres del centro, las dos de Buenos Aires y las dos del sur.
+</div>
+
+<figure class="angosta">
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p7_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p7_2.jpeg" alt="Mapa de Argentina con las regiones eléctricas coloreadas y las líneas de 500 kV" width="302" height="650" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> cada color es una región; las líneas rojas son el sistema de 500 kV que las une. Notá que todo converge en GBA, el gran centro de consumo, y que el Comahue (hidráulicas) exporta hacia Buenos Aires. Fuente: apunte, p. 7.</figcaption>
+</figure>
+
+<h2 id="representacion">Cómo se representa un sistema</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Representación</th><th>Qué muestra</th><th>Cuándo se usa</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Geográfica</strong></td><td>Instalaciones sobre el mapa, con su ubicación real.</td><td>Vista general, trazas, planificación.</td></tr>
+    <tr><td><strong>Unifilar</strong></td><td>Las tres fases como una sola línea, con símbolos de cada equipo.</td><td>La más difundida: operación y estudios balanceados.</td></tr>
+    <tr><td><strong>Trifilar</strong></td><td>Cada fase por separado.</td><td>Cuando se necesita más detalle, por ejemplo, para analizar <strong>fallas monofásicas</strong>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>En la geográfica y en la unifilar se pueden colorear los elementos, por ejemplo, <strong>por propietario</strong> o <strong>por nivel de tensión</strong> <span class="chip">p. 7</span>.</p>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p13_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p13_2.jpeg" alt="Esquema del sistema argentino de transmisión con todas las líneas y estaciones" width="1078" height="522" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> el esquema completo del sistema argentino (el apunte lo trae girado 90°: el norte queda a la derecha). Los colores distinguen niveles de tensión y propietarios. No hace falta memorizarlo: alcanza con reconocer que es una representación geográfica coloreada. Fuente: apunte, p. 13.</figcaption>
+</figure>
+
+<h2 id="cuyo">Cuyo y sus tres CTZ</h2>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p8_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p8_2.png" alt="Esquema geográfico por propietario de la región Cuyo con centrales, estaciones y líneas" width="529" height="483" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> el esquema geográfico <strong>por propietario</strong> de Cuyo (cada color, una empresa). Buscá abajo Los Reyunos, El Tigre y P. Vargas: es la zona de tu TP3. También aparecen Cruz de Piedra y San Juan, sedes de dos CTZ. Fuente: apunte, p. 8.</figcaption>
+</figure>
+
+<p>La región Cuyo se opera desde tres <strong>Centros de Telecontrol Zonales (CTZ)</strong> <span class="chip">p. 8</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>CTZ</th><th>Ubicación</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Norte</strong></td><td>ET San Juan, ciudad de San Juan</td></tr>
+    <tr><td><strong>Centro</strong></td><td>ET Cruz de Piedra, Maipú, Mendoza</td></tr>
+    <tr><td><strong>Sur</strong></td><td>Los Reyunos, San Rafael, Mendoza</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Cada CTZ concentra la información de transmisión y recepción: <strong>telemetría, control, comando, telecomando y alarmas</strong>. La selecciona y filtra, y la envía al <strong>Centro de Telecontrol Regional (CTR)</strong> en Guaymallén, Mendoza, hoy a cargo de <strong>Distrocuyo</strong>.</p>
+
+<h2 id="sadi">SADI y CAMMESA</h2>
+<p>El <strong>Sistema Interconectado Nacional (SIN)</strong>, también llamado <strong>Sistema Argentino de Interconexión (SADI)</strong>, unió las islas eléctricas en un solo sistema. Por las grandes distancias entre regiones se eligió una tensión nominal de <strong>500 kV</strong> <span class="chip">p. 8</span>.</p>
+
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="Jerarquía de centros de control: CTZ, CTR y CND">
+  <defs><marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <rect x="20" y="20" width="150" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border)"/><text x="95" y="40" text-anchor="middle" font-weight="700">CTZ Norte</text><text x="95" y="57" text-anchor="middle" font-size="11.5" class="svg-muted">ET San Juan</text>
+    <rect x="20" y="90" width="150" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border)"/><text x="95" y="110" text-anchor="middle" font-weight="700">CTZ Centro</text><text x="95" y="127" text-anchor="middle" font-size="11.5" class="svg-muted">ET Cruz de Piedra</text>
+    <rect x="20" y="160" width="150" height="46" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="95" y="180" text-anchor="middle" font-weight="700">CTZ Sur</text><text x="95" y="197" text-anchor="middle" font-size="11.5" class="svg-muted">Los Reyunos</text>
+    <rect x="260" y="80" width="190" height="66" rx="10" fill="var(--info-soft)" stroke="var(--info)"/><text x="355" y="104" text-anchor="middle" font-weight="700">CTR Cuyo</text><text x="355" y="122" text-anchor="middle" font-size="11.5">Guaymallén · Distrocuyo</text><text x="355" y="137" text-anchor="middle" font-size="11" class="svg-muted">+ los CTR de las otras regiones</text>
+    <rect x="530" y="70" width="175" height="86" rx="10" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="617" y="98" text-anchor="middle" font-weight="700">Centro Nacional</text><text x="617" y="115" text-anchor="middle" font-weight="700">de Despacho</text><text x="617" y="135" text-anchor="middle" font-size="11.5">Rosario · CAMMESA</text>
+    <line x1="170" y1="43" x2="258" y2="100" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#f4)"/>
+    <line x1="170" y1="113" x2="258" y2="113" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#f4)"/>
+    <line x1="170" y1="183" x2="258" y2="128" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#f4)"/>
+    <line x1="450" y1="113" x2="528" y2="113" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#f4)"/>
+    <text x="214" y="222" text-anchor="middle" font-size="11" class="svg-muted">filtran y seleccionan</text>
+    <text x="490" y="104" text-anchor="middle" font-size="11" class="svg-muted">reportan</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> la información sube por niveles. Cada CTZ filtra lo de su zona; el CTR reúne la región; el Centro Nacional de Despacho recibe los datos de operación de centrales, ET y LAT de todas las regiones. Esquema propio a partir del apunte, p. 8–9.</figcaption>
+</figure>
+
+<p>Cada sistema regional tiene su <strong>CTR</strong>, que reporta los datos de operación de las centrales, estaciones transformadoras y LAT de su incumbencia al <strong>Centro Nacional de Despacho</strong>, en Rosario (Santa Fe), operado por <strong>CAMMESA</strong>, la Compañía Administradora del Mercado Mayorista Eléctrico <span class="chip">p. 9</span>.</p>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: la cadena completa</span>
+  <strong>CTZ → CTR → CND (CAMMESA).</strong> En Cuyo: 3 CTZ (San Juan, Cruz de Piedra, Los Reyunos) → CTR en Guaymallén (Distrocuyo) → Centro Nacional de Despacho en Rosario (CAMMESA). El marco regulatorio se da en otra cátedra (nota del apunte, p. 14).
+</div>
+
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Tu línea nace en Los Reyunos, sede del CTZ Sur. Las maniobras de sus campos se telecomandarían desde ese esquema de control, y la consignación de la página siguiente usa justamente una planilla de la ET Los Reyunos.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="modelos-falla">Ampliación: dibujar y calcular son decisiones diferentes</h2><p>El trifilar identifica conexiones por fase. Para una falla desequilibrada también se emplean componentes simétricas: secuencias positiva, negativa y cero. En una falla franca fase-tierra, las redes de secuencia se vinculan en serie en el punto de falla; con impedancia de falla Zf interviene 3Zf. Fuente técnica: <a href="https://selinc.com/api/download/4912">SEL, Impedance-Based Fault Location Experience, figura 6</a>.</p><p>Los mapas, propietarios y centros de control reproducen la organización del apunte, pp. 6–9 y 13; no son un inventario operativo actualizado. La operación debe respetar restricciones térmicas, de tensión, estabilidad y disponibilidad de equipos, además de la demanda.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1p4-1" id="r1"><label for="r1">Digo las subredes del SADI y su nivel principal.</label></li>
+  <li><input type="checkbox" data-clave="t1p4-2" id="r2"><label for="r2">Nombro las 9 regiones eléctricas.</label></li>
+  <li><input type="checkbox" data-clave="t1p4-3" id="r3"><label for="r3">Comparo las representaciones geográfica, unifilar y trifilar.</label></li>
+  <li><input type="checkbox" data-clave="t1p4-4" id="r4"><label for="r4">Explico la cadena CTZ → CTR → CND con los nombres de Cuyo.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

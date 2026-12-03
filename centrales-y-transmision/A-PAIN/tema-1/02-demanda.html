@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curva de carga y factor de carga · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/02-demanda.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 2 de 6</span>
+<h1>Curva de carga y factor de carga</h1>
+<p class="bajada">Cómo varía la demanda en el día, las tres potencias que la resumen y el número que describe la forma de demanda respecto de su máximo. Apunte, páginas 3 a 5.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#curva">La curva de carga diaria</a></li>
+    <li><a href="#potencias">P máxima, media y mínima</a></li>
+    <li><a href="#ficha-pmedia">Ficha: energía y potencia media</a></li>
+    <li><a href="#factor-carga">Ficha: factor de carga</a></li>
+    <li><a href="#simulador">Simulador</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#factores">Ampliación: tres denominadores distintos</a></li><li><a href="#figura-monotona">Curva cronológica y monótona</a></li></ol>
+</nav>
+
+<h2 id="curva">La curva de carga diaria</h2>
+<p>El <strong>diagrama de carga diaria</strong> grafica cómo varía en el tiempo la potencia que se le demanda al sistema <span class="chip">p. 3</span>.</p>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p3_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p3_2.png" alt="Curva de demanda real del SADI del 08/08/2017 con las líneas de P máx, P med y P mín" width="690" height="381" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> la curva roja (“Hoy”, 08/08/2017) tiene un <strong>valle</strong> de madrugada (≈ 1 a 6 h), un <strong>primer pico</strong> al mediodía (≈ 10 a 12 h) y el <strong>pico principal</strong> a la noche (≈ 20 a 22 h). Las tres rectas horizontales marcan P máx, P med y P mín. Fuente: apunte de cátedra, Tema 1, p. 3 (captura de CAMMESA).</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Dos picos:</strong> uno alrededor de las 10–12 h y otro, el mayor, entre las 20 y 22 h.</li>
+  <li><strong>Valle:</strong> la demanda cae fuerte de madrugada, por ejemplo entre la 1 y las 6.</li>
+  <li>Los horarios son generales: cambian con la época del año.</li>
+</ul>
+
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: por qué tiene esa forma</span>
+  El pico nocturno junta iluminación residencial y pública, cocción, calefacción o aire acondicionado y la actividad comercial que todavía no cerró. El valle de madrugada es casi solo industria continua y alumbrado público. Por eso el pico de invierno (calefacción + noche temprana) y el de verano (aire acondicionado) compiten por ser el máximo anual.
+</div>
+
+<h2 id="potencias">P máxima, media y mínima</h2>
+<p>Tres números que resumen la curva y que tienen consecuencias técnicas y económicas distintas <span class="chip">p. 3–4</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Potencia</th><th>Definición</th><th>Para qué sirve</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Máxima</strong></td><td>La mayor potencia que el sistema demanda cada día. Dato estadístico: cambia día a día y año a año.</td><td><strong>Proyectar el sistema:</strong> la potencia instalada tiene que superar siempre la demanda máxima de los años siguientes → plan de inversiones nacional.</td></tr>
+    <tr><td><strong>Media</strong></td><td>Energía total consumida en el día dividida por 24 h.</td><td>Mide la energía que realmente se vende; base del factor de carga.</td></tr>
+    <tr><td><strong>Mínima</strong></td><td>El menor valor de potencia activa que requiere el SADI para mantener los servicios mínimos. Se da de noche.</td><td>Define la franja que cubren las <strong>centrales de base</strong>. La componen sobre todo el alumbrado público y las industrias continuas que no admiten interrupción (por ejemplo, siderurgias).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: dos detalles del apunte</span>
+  <ol style="margin:0;padding-left:20px">
+    <li>El apunte dice que el máximo se da “en la temporada estival” y da como ejemplo el <strong>08/08/2017</strong>, que es invierno. En la práctica el máximo anual del SADI puede darse en verano o en invierno.</li>
+    <li>Los <strong>19 050 MW</strong> del título de la figura son la demanda <em>en el instante de la captura</em> (22:30). El máximo de ese día, leído en la curva roja, ronda los 20 300 MW cerca de las 21 h.</li>
+  </ol>
+  En el examen, lo importante es el concepto: <strong>la P máx dimensiona el sistema</strong>.
+</div>
+
+<h2 id="ficha-pmedia">Ficha: energía diaria y potencia media</h2>
+<article class="ficha">
+  <header><h3>Energía diaria y potencia media</h3><span class="fuente">Tema 1, p. 4</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>La energía es la integral de la potencia en el tiempo.</dd>
+    <dt>Hipótesis</dt><dd>Se toma la potencia activa demandada por todo el sistema durante un día completo.</dd>
+    <dt>Idea</dt><dd>Integrar la curva de carga de 0 a 24 h (el área bajo la curva) y repartir esa energía en partes iguales en las 24 horas.</dd>
+    <div class="final">$$E_{diaria} = \int_0^{24} P\,dt \quad [\text{kWh}]$$ $$P_{media} = \frac{E_{diaria}}{24\ \text{h}} \quad [\text{kW}]$$</div>
+    <dt>Variables</dt><dd>\(P\): potencia activa demandada [kW] · \(t\): tiempo [h] · \(E_{diaria}\): energía del día [kWh].</dd>
+    <dt>Para qué</dt><dd>La P media es la altura de un rectángulo de 24 h con la misma área que la curva: la potencia constante que entregaría la misma energía.</dd>
+    <dt>Trampas</dt><dd>La P media <strong>no</strong> es el promedio entre P máx y P mín. Cuidar unidades: kWh / h = kW.</dd>
+  </dl>
+</article>
+
+<h2 id="factor-carga">Ficha: factor de carga</h2>
+<article class="ficha">
+  <header><h3>Factor de carga</h3><span class="fuente">Tema 1, p. 4–5</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Comparar la energía realmente demandada con la que se demandaría si durante todo el período la potencia fuera la máxima.</dd>
+    <dt>Hipótesis</dt><dd>Período \(t\) dado: un día (24 h) o un año (8760 h).</dd>
+    <dt>Idea</dt><dd>Numerador: área bajo la curva. Denominador: rectángulo de altura P máx y base \(t\). Como el área es \(P_{med}\,t\), se simplifica \(t\).</dd>
+    <div class="final">$$FC = \frac{\int_0^{t} P\,dt}{P_{max}\,(t-0)} = \frac{P_{med}}{P_{max}}$$ $$FC_{diario} = \frac{\int_0^{24} P\,dt}{P_{max}\cdot 24\ \text{h}} \qquad FC_{anual} = \frac{\int_0^{8760} P\,dt}{P_{max}\cdot 8760\ \text{h}}$$</div>
+    <dt>Variables</dt><dd>\(FC\): adimensional, entre 0 y 1 · \(P_{max}\): potencia máxima del período [kW].</dd>
+    <dt>Para qué</dt><dd>Dice qué tan “plana” es la demanda. Con \(FC\) cercano a 1, la demanda se aproxima a su máximo durante más tiempo; su efecto económico depende de capacidad, costos y operación. Con \(FC\) bajo, hay mucha potencia que solo se usa unas horas.</dd>
+    <dt>Trampas</dt><dd>\(FC = 1\) solo si la demanda es constante. Cada período usa su propia energía y su propio máximo; no existe una desigualdad universal entre el FC anual y el de un día cualquiera.</dd>
+  </dl>
+</article>
+
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave</span>
+  Leyendo la figura del apunte: P máx ≈ 20 300 MW y P med ≈ 16 600 MW, así que \(FC \approx 16\,600 / 20\,300 \approx 0{,}82\). Para el sistema, <strong>subir el factor de carga es ahorrar</strong>: la misma potencia instalada vende más energía. Las centrales de bombeo hacen justamente eso (página 3).
+</div>
+
+<h2 id="simulador">Simulador: aplaná la curva</h2>
+<div class="widget">
+  <h3>Curva diaria y factor de carga</h3>
+  <p style="margin-top:0;font-size:14.5px">Perfil horario <strong>ilustrativo</strong>, aproximado a la curva roja de la figura del apunte. Mové el control para trasladar energía del pico al valle (lo que hace el bombeo) y mirá qué pasa con el factor de carga.</p>
+  <div class="controles">
+    <label>Aplanamiento de la curva <output id="o-ap">0 %</output>
+      <input type="range" id="i-ap" min="0" max="100" value="0" step="5">
+    </label>
+  </div>
+  <svg id="g-curva" viewBox="0 0 640 300" role="img" aria-label="Curva de carga ilustrativa con P máx, media y mínima"><line x1="56" x2="626" y1="266" y2="266" class="svg-grilla"></line><text x="50" y="270" text-anchor="end" font-size="11" class="svg-muted">10.000</text><line x1="56" x2="626" y1="224" y2="224" class="svg-grilla"></line><text x="50" y="228" text-anchor="end" font-size="11" class="svg-muted">12.000</text><line x1="56" x2="626" y1="182" y2="182" class="svg-grilla"></line><text x="50" y="186" text-anchor="end" font-size="11" class="svg-muted">14.000</text><line x1="56" x2="626" y1="140" y2="140" class="svg-grilla"></line><text x="50" y="144" text-anchor="end" font-size="11" class="svg-muted">16.000</text><line x1="56" x2="626" y1="98" y2="98" class="svg-grilla"></line><text x="50" y="102" text-anchor="end" font-size="11" class="svg-muted">18.000</text><line x1="56" x2="626" y1="56" y2="56" class="svg-grilla"></line><text x="50" y="60" text-anchor="end" font-size="11" class="svg-muted">20.000</text><line x1="56" x2="626" y1="14" y2="14" class="svg-grilla"></line><text x="50" y="18" text-anchor="end" font-size="11" class="svg-muted">22.000</text><text x="56" y="284" text-anchor="middle" font-size="11" class="svg-muted">0 h</text><text x="127.25" y="284" text-anchor="middle" font-size="11" class="svg-muted">3 h</text><text x="198.5" y="284" text-anchor="middle" font-size="11" class="svg-muted">6 h</text><text x="269.75" y="284" text-anchor="middle" font-size="11" class="svg-muted">9 h</text><text x="341" y="284" text-anchor="middle" font-size="11" class="svg-muted">12 h</text><text x="412.25" y="284" text-anchor="middle" font-size="11" class="svg-muted">15 h</text><text x="483.5" y="284" text-anchor="middle" font-size="11" class="svg-muted">18 h</text><text x="554.75" y="284" text-anchor="middle" font-size="11" class="svg-muted">21 h</text><text x="626" y="284" text-anchor="middle" font-size="11" class="svg-muted">24 h</text><polygon points="56,266 56,148.39999999999998 79.75,169.39999999999998 103.5,186.2 127.25,196.7 151,198.8 174.75,194.60000000000002 198.5,177.8 222.25,148.39999999999998 246,127.39999999999998 269.75,119 293.5,112.70000000000002 317.25,108.5 341,106.4 364.75,116.9 388.5,123.20000000000002 412.25,127.39999999999998 436,131.6 459.75,127.39999999999998 483.5,108.5 507.25,70.69999999999999 531,53.900000000000006 554.75,49.70000000000002 578.5,58.10000000000002 602.25,98 626,148.39999999999998 626,266" fill="var(--accent-soft)"></polygon><polyline points="56,148.39999999999998 79.75,169.39999999999998 103.5,186.2 127.25,196.7 151,198.8 174.75,194.60000000000002 198.5,177.8 222.25,148.39999999999998 246,127.39999999999998 269.75,119 293.5,112.70000000000002 317.25,108.5 341,106.4 364.75,116.9 388.5,123.20000000000002 412.25,127.39999999999998 436,131.6 459.75,127.39999999999998 483.5,108.5 507.25,70.69999999999999 531,53.900000000000006 554.75,49.70000000000002 578.5,58.10000000000002 602.25,98 626,148.39999999999998" fill="none" stroke="var(--accent)" stroke-width="2.5"></polyline><line x1="56" x2="626" y1="49.70000000000002" y2="49.70000000000002" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="6 4"></line><text x="622" y="44.70000000000002" text-anchor="end" font-size="12" font-weight="700" fill="var(--bad)">P máx</text><line x1="56" x2="626" y1="127.48750000000004" y2="127.48750000000004" stroke="var(--info)" stroke-width="1.5" stroke-dasharray="6 4"></line><text x="622" y="122.48750000000004" text-anchor="end" font-size="12" font-weight="700" fill="var(--info)">P med</text><line x1="56" x2="626" y1="198.8" y2="198.8" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="6 4"></line><text x="622" y="193.8" text-anchor="end" font-size="12" font-weight="700" fill="var(--ok)">P mín</text><text x="14" y="133" font-size="11" class="svg-muted" transform="rotate(-90 14 133)" text-anchor="middle">MW</text></svg>
+  <div class="resultados">
+    <span class="resultado">P máx <b id="r-pmax">–</b></span>
+    <span class="resultado">P med <b id="r-pmed">–</b></span>
+    <span class="resultado">P mín <b id="r-pmin">–</b></span>
+    <span class="resultado">Energía diaria <b id="r-e">–</b></span>
+    <span class="resultado">Factor de carga <b id="r-fc">–</b></span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0">Fijate: la energía diaria (el área) <strong>no cambia</strong>, pero baja la P máx y sube la P mín. Con menos potencia máxima hace falta menos potencia instalada para la misma energía.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="factores">Ampliación: tres denominadores distintos</h2><p>\(FC=E/(P_{max}T)\) describe la demanda. El factor de capacidad de una central es \(E_g/(P_{inst}T)\); el margen de reserva compara capacidad disponible y punta. No se sustituyen sus denominadores. Para una tabla horaria con potencia media por intervalo, \(E=\sum P_k\Delta t_k\). Con registros instantáneos, declarar el criterio de integración.</p><p>Ejemplo ilustrativo: 12 h a 40 MW y 12 h a 80 MW → 1440 MWh, media 60 MW, FC=0,75. Si una central de 100 MW entregara esa energía, su factor de capacidad sería 0,60. El simulador representa una redistribución ideal sin pérdidas; el bombeo real se estudia con rendimiento en <a href="../tema-4/03-embalses-bombeo-presas.html">Tema 4</a>.</p></section>
+<section><h2 id="figura-monotona">Curva cronológica y monótona</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 295" role="img" aria-label="Orden cronológico y duración de carga" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" font-family="inherit" font-size="14"><text x="110" y="28">Potencias constantes por intervalos iguales: igual suma P·Δt</text><path d="M50 45V230H330M425 45V230H705" fill="none" stroke="currentColor"/><rect x="50" y="150" width="30" height="80" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="80" y="170" width="30" height="60" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="110" y="130" width="30" height="100" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="140" y="60" width="30" height="170" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="170" y="95" width="30" height="135" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="200" y="85" width="30" height="145" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="230" y="180" width="30" height="50" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="260" y="200" width="30" height="30" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="290" y="150" width="30" height="80" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><rect x="425" y="60" width="30" height="170" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="455" y="85" width="30" height="145" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="485" y="95" width="30" height="135" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="515" y="130" width="30" height="100" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="545" y="150" width="30" height="80" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="575" y="150" width="30" height="80" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="605" y="170" width="30" height="60" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="635" y="180" width="30" height="50" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><rect x="665" y="200" width="30" height="30" fill="var(--info)" fill-opacity=".2" stroke="var(--info)"/><text x="80" y="270">Orden cronológico → tiempo</text><text x="440" y="270">Orden decreciente → duración</text></g></svg><figcaption><strong>Qué mirar:</strong> Esquema conceptual; al ordenar los mismos valores medios por intervalos iguales se conserva ΣPΔt y se pierde el momento en que ocurrieron. Las líneas unen puntos solo como guía, sin escala. Ampliación del vínculo entre Tema 1 pp. 3–5 y Tema 2 p. 3.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1p2-1" id="r1"><label for="r1">Dibujo la curva diaria con sus 2 picos y su valle, con horarios aproximados.</label></li>
+  <li><input type="checkbox" data-clave="t1p2-2" id="r2"><label for="r2">Defino P máx, P med y P mín, y digo para qué sirve cada una.</label></li>
+  <li><input type="checkbox" data-clave="t1p2-3" id="r3"><label for="r3">Escribo la energía diaria, la P media y el factor de carga diario y anual.</label></li>
+  <li><input type="checkbox" data-clave="t1p2-4" id="r4"><label for="r4">Explico por qué un factor de carga alto abarata el kWh.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  // Perfil ilustrativo [MW] al inicio de cada hora 0..23 (aproximado a la curva roja del apunte, p. 3).
+  const BASE = [15600, 14600, 13800, 13300, 13200, 13400, 14200, 15600, 16600, 17000, 17300, 17500,
+                17600, 17100, 16800, 16600, 16400, 16600, 17500, 19300, 20100, 20300, 19900, 18000];
+  const svg = document.getElementById("g-curva");
+  const entrada = document.getElementById("i-ap");
+  const W = 640, H = 300, m = { l: 56, r: 14, t: 14, b: 34 };
+  const yMin = 10000, yMax = 22000;
+  const x = (h) => m.l + (h / 24) * (W - m.l - m.r);
+  const y = (p) => H - m.b - ((p - yMin) / (yMax - yMin)) * (H - m.t - m.b);
+  const fmt = (v) => Math.round(v).toLocaleString("es-AR");
+
+  function dibujar() {
+    const a = entrada.value / 100;
+    const media0 = BASE.reduce((s, v) => s + v, 0) / 24;
+    const P = BASE.map((v) => media0 + (1 - a) * (v - media0));
+    const pmax = Math.max(...P), pmin = Math.min(...P);
+    const pmed = P.reduce((s, v) => s + v, 0) / 24;
+    const pts = P.map((v, h) => `${x(h)},${y(v)}`).concat(`${x(24)},${y(P[0])}`);
+    let g = "";
+    for (let p = yMin; p <= yMax; p += 2000) {
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p)}" y2="${y(p)}" class="svg-grilla"/>`;
+      g += `<text x="${m.l - 6}" y="${y(p) + 4}" text-anchor="end" font-size="11" class="svg-muted">${fmt(p)}</text>`;
+    }
+    for (let h = 0; h <= 24; h += 3) g += `<text x="${x(h)}" y="${H - m.b + 18}" text-anchor="middle" font-size="11" class="svg-muted">${h} h</text>`;
+    g += `<polygon points="${x(0)},${y(yMin)} ${pts.join(" ")} ${x(24)},${y(yMin)}" fill="var(--accent-soft)"/>`;
+    g += `<polyline points="${pts.join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+    const linea = (v, color, txt) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${color}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W - m.r - 4}" y="${y(v) - 5}" text-anchor="end" font-size="12" font-weight="700" fill="${color}">${txt}</text>`;
+    g += linea(pmax, "var(--bad)", "P máx") + linea(pmed, "var(--info)", "P med") + linea(pmin, "var(--ok)", "P mín");
+    g += `<text x="14" y="${(H - m.b) / 2}" font-size="11" class="svg-muted" transform="rotate(-90 14 ${(H - m.b) / 2})" text-anchor="middle">MW</text>`;
+    svg.innerHTML = g;
+    document.getElementById("o-ap").textContent = entrada.value + " %";
+    document.getElementById("r-pmax").textContent = fmt(pmax) + " MW";
+    document.getElementById("r-pmed").textContent = fmt(pmed) + " MW";
+    document.getElementById("r-pmin").textContent = fmt(pmin) + " MW";
+    document.getElementById("r-e").textContent = fmt(pmed * 24) + " MWh";
+    document.getElementById("r-fc").textContent = (pmed / pmax).toFixed(3).replace(".", ",");
+  }
+  entrada.addEventListener("input", dibujar);
+  dibujar();
+})();
+</script>
+</body>
+</html>

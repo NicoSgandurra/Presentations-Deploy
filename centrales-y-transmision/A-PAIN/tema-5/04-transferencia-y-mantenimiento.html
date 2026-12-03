@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Transferencia, mantenimiento y continuidad · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-5/04-transferencia-y-mantenimiento.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 5 · Página 4 de 6</span>
+<h1>Transferencia, mantenimiento y continuidad</h1>
+<p class="bajada">Apunte de cátedra, pp. 4–7. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#transferir">Transferencia: qué cambia además de la corriente</a>
+</li>
+<li><a href="#caso">Caso razonado de mantenimiento</a>
+</li>
+<li><a href="#fallo">Ampliación: falla de interruptor y redundancia</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="transferir">Transferencia: qué cambia además de la corriente</h2>
+<p>El esquema de principal/transferencia permite retirar un 52 de salida mientras la salida queda protegida por el interruptor de transferencia. No basta con dibujar un puente conductor. Verificar que la protección de la salida ordene abrir al interruptor que ahora conduce, y que su zona de medida y señalización correspondan al estado transferido. Fuente: p. 6.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Verificar → Sustituir función → Aislar 52 → Restituir" xmlns="http://www.w3.org/2000/svg"><title>Verificar → Sustituir función → Aislar 52 → Restituir</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Verificar</text><text x="32.0" y="87" font-size="13">topología y permisos</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Sustituir función</text><text x="212.0" y="87" font-size="13">camino y protección</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Aislar 52</text><text x="392.0" y="87" font-size="13">consignar para tarea</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">Restituir</text><text x="572.0" y="87" font-size="13">comprobar esquema</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Etapas funcionales de estudio. No es una planilla de maniobras: la secuencia depende del diseño aprobado.</figcaption>
+</figure>
+<figure data-mejora="tema5_p6_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p6_2.png" alt="Unifilar de la cátedra: barra principal con barra de transferencia" width="1060" height="672" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> ubicá el seccionador de transferencia de cada salida (el que puentea su 52) y el 52 de transferencia al centro: son los dos aparatos que entran en juego. Fuente: apunte de cátedra, Tema 5, p. 6.</figcaption></figure>
+<div class="recuadro ampliacion" data-mejora="orden-transf"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: orden típico para sacar un 52 por transferencia</span>
+<ol>
+<li>Cerrar los seccionadores del campo de transferencia y luego su <strong>52</strong>: la barra de transferencia queda con tensión (si hubiera una falla en ella, la despeja ese interruptor).</li>
+<li>Pasar las protecciones de la salida al 52 de transferencia, si la filosofía de la ET lo prevé.</li>
+<li>Cerrar el <strong>seccionador de transferencia</strong> de la salida: queda en paralelo con su 52, sin diferencia de tensión entre sus contactos.</li>
+<li>Abrir el <strong>52 de la salida</strong>; la corriente pasa por la barra de transferencia sin interrumpirse.</li>
+<li>Abrir sus seccionadores, bloquear, verificar ausencia de tensión y poner a tierra (consignación del Tema 1).</li>
+</ol>
+<p>El apunte no detalla esta secuencia: es el orden habitual que se deduce de la regla de oro (el interruptor abre y cierra con carga; los seccionadores solo sin diferencia de tensión). En cada ET manda su planilla de maniobras.</p>
+</div>
+<figure data-mejora="tema5_p6_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p6_2.png" alt="Unifilar de la cátedra: barra principal con barra de transferencia" width="1060" height="672" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> ubicá el seccionador de transferencia de cada salida (el que puentea su 52) y el 52 de transferencia al centro: son los dos aparatos que entran en juego. Fuente: apunte de cátedra, Tema 5, p. 6.</figcaption></figure>
+<figure data-mejora="tema5_p6_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p6_2.png" alt="Unifilar de la cátedra: barra principal con barra de transferencia" width="1060" height="672" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> ubicá el seccionador de transferencia de cada salida (el que puentea su 52) y el 52 de transferencia al centro: son los dos aparatos que entran en juego. Fuente: apunte de cátedra, Tema 5, p. 6.</figcaption></figure>
+<figure data-mejora="tema5_p6_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p6_2.png" alt="Unifilar de la cátedra: barra principal con barra de transferencia" width="1060" height="672" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> ubicá el seccionador de transferencia de cada salida (el que puentea su 52) y el 52 de transferencia al centro: son los dos aparatos que entran en juego. Fuente: apunte de cátedra, Tema 5, p. 6.</figcaption></figure>
+</section>
+<section>
+<h2 id="caso">Caso razonado de mantenimiento</h2>
+<ol class="pasos">
+<li>Identificar qué interruptor se retira, todas sus fuentes y la salida a mantener.</li>
+<li>Comprobar capacidad del equipo sustituto y que las protecciones, mando y medida reconocen la transferencia. Una barra energizada no demuestra que el camino sea apto.</li>
+<li>Preparar y ejecutar el camino alternativo según procedimiento, equipotencialidad, capacidad de los aparatos e interbloqueos. Los seccionadores no cortan la carga de salida como un interruptor.</li>
+<li>Separar, bloquear, verificar ausencia de tensión y poner a tierra el equipo intervenido en la zona definida; autorizar el trabajo.</li>
+<li>Finalizada la tarea, devolver autorizaciones, contabilizar tierras y personal, reponer el camino normal y restablecer la lógica de protección antes de dar por terminado el caso.</li>
+</ol>
+<p>En doble barra con un interruptor por salida, cambiar de barra no retira automáticamente ese interruptor del camino de potencia. En interruptor y medio, mantener el central afecta la estructura de protección de ambos circuitos aunque puedan continuar energizados.</p>
+</section>
+<section>
+<h2 id="fallo">Ampliación: falla de interruptor y redundancia</h2>
+<p>Si el relé ordena disparo y la corriente continúa, el sistema puede necesitar abrir otros interruptores que alimentan la zona. Esto explica por qué la selectividad no se deduce solo del aparato inmediatamente próximo. La función y los tiempos de falla de interruptor dependen del esquema; no se fijan aquí ajustes universales.</p>
+<p>Redundar barras sin independencia de CC, protección o comunicaciones puede dejar un modo común de falla. Conectar el unifilar con la arquitectura auxiliar y con Tema 6.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>El esquema con barra principal y de transferencia permite el <strong>mantenimiento de interruptores sin sacar de servicio la salida</strong>: muy práctico donde se requiere mantenimiento frecuente <span class="chip">p. 6</span>.</li>
+<li>El 52 de acoplamiento o transferencia puede usarse como reserva de los interruptores de las salidas; transferir o no las protecciones depende de la filosofía de diseño de la ET <span class="chip">p. 6</span>.</li>
+<li>Solo se puede vincular a la barra de transferencia <strong>una salida por vez</strong> <span class="chip">p. 6</span>.</li>
+<li>En doble barra con acoplamiento transversal, ante una avería en una barra la interrupción es parcial y momentánea, porque las líneas se transfieren a la otra barra <span class="chip">p. 5</span>.</li>
+</ul>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-5/04-transferencia-y-mantenimiento.html:repaso:0"><label for="rev-0">Explico qué permite la barra de transferencia y por qué solo una salida por vez.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-5/04-transferencia-y-mantenimiento.html:repaso:1"><label for="rev-1">Ordeno la maniobra para sacar un 52 por transferencia sin cortar la salida.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-5/04-transferencia-y-mantenimiento.html:repaso:2"><label for="rev-2">Justifico cada paso con la regla: el 52 corta carga, el 89 no.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

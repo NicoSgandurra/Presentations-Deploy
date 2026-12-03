@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Centrales térmicas: Rankine, Brayton y Diesel · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-4/04-termicas.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 4 · Página 4 de 6</span>
+<h1>Centrales térmicas: Rankine, Brayton y Diesel</h1>
+<p class="bajada">Apunte de cátedra, pp. 1–2 y 14. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#rankine">Central de vapor: circuito de agua y energía</a>
+</li>
+<li><a href="#balance">Ampliación: balance térmico</a>
+</li>
+<li><a href="#brayton">Turbogás y Diesel</a>
+</li>
+<li><a href="#combinado">Ampliación: ciclo combinado y comparación</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="rankine">Central de vapor: circuito de agua y energía</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Bomba → Generador vapor → Turbina → Condensador" xmlns="http://www.w3.org/2000/svg"><title>Bomba → Generador vapor → Turbina → Condensador</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Bomba</text><text x="32.0" y="87" font-size="13">eleva presión del líquido</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Generador vapor</text><text x="212.0" y="87" font-size="13">aporta calor</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Turbina</text><text x="392.0" y="87" font-size="13">entrega trabajo</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">Condensador</text><text x="572.0" y="87" font-size="13">rechaza calor</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Ciclo Rankine idealizado, siguiendo p. 14. El condensado retorna a la bomba; el eje entrega trabajo al generador.</figcaption>
+</figure>
+<p>El agua/vapor recorre un circuito cerrado. La caldera recibe combustible y transfiere calor; la turbina expande el vapor; el condensador rechaza calor a un sistema de refrigeración. La torre de refrigeración no es la chimenea de gases de combustión. El hecho de recircular agua no recupera automáticamente todo el calor rechazado ni explica por sí solo el rendimiento. Fuente: pp. 1–2 y 14.</p>
+</section>
+<section>
+<h2 id="balance">Ampliación: balance térmico</h2>
+<article class="ficha">
+<header>
+<h3>Rendimiento del ciclo</h3><span class="fuente">Ampliación termodinámica del esquema de p. 14</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Primera ley para un ciclo.</dd>
+<dt>Hipótesis</dt>
+<dd>Estados estacionarios y energías cinética/potencial despreciables.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Restar trabajo de bomba al de turbina y dividir por calor aportado.</dd>
+<div class="final">$$ \eta_{th}=\frac{w_t-w_b}{q_{in}}=1-\frac{q_{out}}{q_{in}} $$</div>
+<dt>Variables y unidades</dt>
+<dd>Trabajos y calores específicos [kJ/kg]; ηth adimensional.</dd>
+<dt>Para qué se usa</dt>
+<dd>Explicar por qué se necesita refrigeración y cómo se obtiene potencia neta.</dd>
+<dt>Trampas</dt>
+<dd>El rendimiento eléctrico neto además descuenta pérdidas de generador y consumos auxiliares.</dd>
+</dl>
+</article>
+</section>
+<section>
+<h2 id="brayton">Turbogás y Diesel</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Compresor → Combustión → Turbina gas → Generador" xmlns="http://www.w3.org/2000/svg"><title>Compresor → Combustión → Turbina gas → Generador</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Compresor</text><text x="32.0" y="87" font-size="13">consume trabajo</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Combustión</text><text x="212.0" y="87" font-size="13">aporta calor</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Turbina gas</text><text x="392.0" y="87" font-size="13">trabajo bruto</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">Generador</text><text x="572.0" y="87" font-size="13">trabajo neto</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Brayton abierto idealizado. Parte sustancial del trabajo de turbina mueve al compresor; no se supone una fracción universal pequeña.</figcaption>
+</figure>
+<p>La turbogás comprime aire, añade combustible y expande gases. En el modelo Brayton ideal, el aporte de calor se aproxima a presión constante; no se explica como una gran elevación obligatoria de presión en la cámara. La rápida respuesta y sencillez relativa son razones del uso en punta descrito en p. 14; el desempeño depende de tecnología y carga.</p>
+<p>El grupo Diesel emplea motor alternativo acoplado al generador; el apunte destaca pequeñas potencias, respaldo y tracción. Una selección de socorro considera arranque, escalones de carga, combustible, ruido, ventilación y mantenimiento. No inferir una eficiencia universal solo por llamarlo ciclo abierto o cerrado.</p>
+</section>
+<section>
+<h2 id="combinado">Ampliación: ciclo combinado y comparación</h2>
+<p>El escape de una turbogás puede entregar calor a un recuperador que alimente un ciclo de vapor. El ciclo combinado aprovecha ese flujo antes de rechazarlo al ambiente. Comparar tecnologías exige la misma frontera: potencia bruta de eje, potencia eléctrica bruta o neta. Las rampas, mínimos técnicos y tiempos de arranque influyen en el servicio además del rendimiento.</p>
+<p>Para el oral: dibujar caminos de masa, calor, eje y electricidad por separado. Un circuito de refrigeración abierto al ambiente no implica que el agua/vapor del Rankine se mezcle con él.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>Combustibles: gas, fueloil, carbón, aceite, gasoil; la fisión nuclear se trata aparte. El calor genera vapor a alta presión que se expande en turbinas según el <strong>ciclo de Rankine</strong>; en forma más directa, el ciclo <strong>Joule-Brayton</strong> (turbogás) y, en potencias chicas, el <strong>Diesel</strong> <span class="chip">p. 14</span>.</li>
+<li><strong>Central de vapor:</strong> bombas → generador de vapor (alta presión y <strong>sobrecalentado</strong>) → turbinas (eje solidario con el generador) → <strong>condensadores</strong> → depósitos → bombas de inyección. Muy difundida por su alto rendimiento: el agua circula en <strong>circuito cerrado</strong> <span class="chip">p. 14</span>.</li>
+<li>El agua de refrigeración del condensador lleva el calor a las <strong>torres de refrigeración</strong> (o a un río o al mar). Chimenea de hasta 300 m y precipitadores para cenizas y volátiles <span class="chip">p. 1</span>.</li>
+<li><strong>Turbogás:</strong> el compresor eleva la presión del aire, se quema combustible en la cámara de combustión y los gases se expanden en la turbina; parte de la energía mueve el compresor y el resto el generador. Ciclo <strong>abierto</strong>: rendimiento menor que el vapor, pero <strong>entra en servicio en muy poco tiempo</strong> (ideal para picos) e instalaciones más sencillas <span class="chip">p. 14</span>.</li>
+<li><strong>Diesel:</strong> motor acoplado directamente al generador; pequeñas potencias; respaldo en hospitales y edificios, y tracción diésel-eléctrica de barcos y trenes <span class="chip">p. 14</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=jyUFHhmwL3s" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Centrales Térmicas funcionamiento y descripción de equipos</h3><p>Rojas Maximiliano. Caldera, turbina de vapor y condensador.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=GF-70yncAVY" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés</span><h3>3D animation of industrial gas turbine working principle</h3><p>Everllence (ex MAN). Compresor, cámara de combustión y turbina.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-4/04-termicas.html:repaso:0"><label for="rev-0">Recorro el circuito de una central de vapor: bomba, caldera, turbina, condensador.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-4/04-termicas.html:repaso:1"><label for="rev-1">Comparo vapor y turbogás en rendimiento, tiempo de arranque y uso (base o punta).</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-4/04-termicas.html:repaso:2"><label for="rev-2">Digo para qué se usan los grupos Diesel según el apunte.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

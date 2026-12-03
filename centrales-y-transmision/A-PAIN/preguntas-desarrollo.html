@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Preguntas de desarrollo · A-PAIN</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/a-pain.css">
+<script defer src="assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="assets/iconos.js"></script>
+<script defer src="assets/a-pain.js">
+</script>
+<script defer src="assets/busqueda-datos.js">
+</script>
+<script defer src="assets/busqueda.js">
+</script>
+<script defer src="assets/preguntas-desarrollo.js">
+</script>
+<style>
+.pd-cabecera{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pd-cabecera .resultado{margin:0}
+.pd-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px;border-radius:18px;background:var(--surface-2);margin:0 0 8px}
+.pd-barra input[type=search]{flex:1 1 14rem;min-width:0;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.pd-chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.pd-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:600 12.5px/1 var(--font);cursor:pointer}
+.pd-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pd-chip-n{opacity:.75;font-weight:500}
+.pd-tema h2 small{font:500 13px/1 var(--font);color:var(--muted);margin-left:6px}
+details.pd summary{align-items:flex-start;line-height:1.45}
+details.pd summary .nivel{margin-top:2px}
+.pd-num{font:600 15px/1.45 var(--heading);color:var(--accent-text);min-width:2.4em;flex:none}
+.pd-enunciado{flex:1}
+details.pd.dominada{border-left:4px solid var(--ok)}
+details.pd .respuesta table{font-size:14px}
+details.pd .respuesta .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.pd-dibujo,.pd-trampa,.pd-ejemplo{border-left:3px solid var(--info);background:var(--info-soft);border-radius:10px;padding:8px 12px;font-size:14px}
+.pd-dibujo::before{content:"Esquema · ";font-weight:700}
+.pd-trampa{border-left-color:var(--warn);background:var(--warn-soft)}.pd-trampa::before{content:"Ojo · ";font-weight:700}
+.pd-ejemplo{border-left-color:var(--ok);background:var(--ok-soft)}.pd-ejemplo::before{content:"Con números · ";font-weight:700}
+.pd-pie{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-size:14px}
+.pd-pie label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.pd-pie input{width:20px;height:20px;accent-color:var(--ok)}
+.pd-vacio{display:none;color:var(--muted);padding:18px 0}
+@media(max-width:560px){.pd-cabecera{grid-template-columns:1fr 1fr}.pd-cabecera .resultado:first-child{grid-column:1/-1}}
+@media print{.pd-barra,.pd-pie{display:none!important}details.pd{break-inside:auto}}
+</style>
+</head>
+<body data-root="" data-page="preguntas-desarrollo.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los filtros y el contador necesitan JavaScript. Las preguntas y respuestas se leen igual abriendo cada título.</p>
+</noscript><span class="etiqueta-pagina">Preparación del examen</span>
+<h1>Preguntas de desarrollo resueltas</h1>
+<p>69 consignas del tipo "desarrolle…", "explique…" o "compare…", con una respuesta modelo de extensión de examen. Cubren los seis temas del material de cátedra de práctica. Leé la consigna, respondé en voz alta o en una hoja y recién después abrí la respuesta.</p>
+<div class="pd-cabecera" aria-live="polite">
+<div class="resultado"><b id="pd-dominadas">0 / 69</b><br>las sé responder</div>
+<div class="resultado"><b id="pd-pct">0 %</b><br>avance</div>
+<div class="resultado"><b id="pd-visibles">69</b><br>en pantalla</div>
+</div>
+<div class="recuadro examen"><span class="titulo-recuadro">Cómo armar una respuesta de desarrollo</span>
+<ol>
+<li><strong>Definí</strong> en una o dos líneas qué es y para qué sirve.</li>
+<li><strong>Planteá el principio</strong> físico o el criterio, con sus hipótesis.</li>
+<li><strong>Desarrollá:</strong> la deducción, la clasificación o la secuencia, en orden.</li>
+<li><strong>Escribí la ecuación final</strong> con variables y unidades, o la tabla comparativa.</li>
+<li><strong>Dibujá el esquema</strong> que la acompaña (curva, unifilar, diagrama fasorial).</li>
+<li><strong>Cerrá</strong> con la aplicación o la conclusión, y si corresponde, la trampa típica.</li>
+</ol>
+<p>Cuando la guía señala una errata del apunte, respondé con el dato de la cátedra y aclará la corrección.</p></div>
+<div class="pd-barra" role="search">
+<input type="search" id="pd-buscar" placeholder="Buscar: vano crítico, Ferranti, inrush, Pelton…" aria-label="Buscar entre las preguntas" autocomplete="off">
+<button type="button" class="boton" id="pd-abrir" aria-pressed="false">Abrir respuestas</button>
+<button type="button" class="boton" id="pd-pendientes" aria-pressed="false">Solo pendientes</button>
+<button type="button" class="boton" id="pd-azar">Una al azar</button>
+<div class="pd-chips" role="group" aria-label="Filtrar por tema">
+<button type="button" class="pd-chip" data-filtro="todos" aria-pressed="true">Todas <span class="pd-chip-n">69</span></button><button type="button" class="pd-chip" data-filtro="1" aria-pressed="false">T1 <span class="pd-chip-n">10</span></button><button type="button" class="pd-chip" data-filtro="2" aria-pressed="false">T2 <span class="pd-chip-n">12</span></button><button type="button" class="pd-chip" data-filtro="3" aria-pressed="false">T3 <span class="pd-chip-n">10</span></button><button type="button" class="pd-chip" data-filtro="4" aria-pressed="false">T4 <span class="pd-chip-n">16</span></button><button type="button" class="pd-chip" data-filtro="5" aria-pressed="false">T5 <span class="pd-chip-n">10</span></button><button type="button" class="pd-chip" data-filtro="6" aria-pressed="false">T6 <span class="pd-chip-n">11</span></button>
+</div>
+</div>
+<p class="pd-vacio" id="pd-vacio">No hay preguntas que coincidan con ese filtro.</p>
+<section class="pd-tema" data-tema="1">
+<h2 id="tema-1">Tema 1 · Sistemas eléctricos de potencia <small>10 preguntas</small></h2>
+<details class="pregunta pd" id="p1-01" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.1</span><span class="pd-enunciado">Desarrolle la estructura de un sistema eléctrico de potencia: sus etapas, los niveles de tensión de cada una y por qué se eleva la tensión para transportar.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Un sistema eléctrico de potencia tiene <strong>tres etapas técnicas</strong>:</p>
+<ul>
+<li><strong>Generación (centrales):</strong> se ubican, en general, donde está la energía primaria (un río, un yacimiento). Generan en MT: 13,2 kV, 13,8 kV o 6,5 kV, según la máquina.</li>
+<li><strong>Transmisión (LAT):</strong> es el vínculo entre los centros de generación y las redes de consumo. Usa 33, 66, 132, 220, 330, 500 y 750 kV. En Argentina el nivel troncal del SADI es <strong>500 kV</strong>.</li>
+<li><strong>Distribución:</strong> lleva la energía a cada usuario. La distribución principal va en MT (13,2 kV, también 33 kV) y la de usuario en <strong>380/220 V, 50 Hz</strong>.</li>
+</ul>
+<p><strong>Por qué se eleva la tensión:</strong> para una misma potencia \(P=\sqrt3\,U\,I\cos\varphi\), si la tensión es mayor, la corriente es menor. Las pérdidas Joule valen \(3RI^2\) y la caída de tensión crece con \(I\), así que ambas bajan. Después se rebaja la tensión para distribuir de forma segura.</p>
+<table><tr><th>Nivel</th><th>Rango</th><th>Uso</th></tr>
+<tr><td>BT</td><td>0 – 1 kV</td><td>Distribución y consumo</td></tr>
+<tr><td>MT</td><td>1 – 33 kV</td><td>Generación y distribución</td></tr>
+<tr><td>AT</td><td>33 – 220 kV</td><td>Transporte dentro de una región</td></tr>
+<tr><td>EAT</td><td>&gt; 220 kV</td><td>Transporte entre regiones</td></tr></table>
+<p class="pd-dibujo">Para dibujar: central → trafo elevador → LAT → ET de rebaje → MT → subestación → BT, con la tensión escrita en cada tramo.</p>
+<p class="pd-trampa">33 kV aparece como MT y también como transmisión: es el límite entre MT y AT y se usa para distribución troncal y para subtransmisión.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-01"> La sé responder sin mirar</label><a href="tema-1/01-sistema-electrico.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-02" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.2</span><span class="pd-enunciado">Explique la interconexión de sistemas eléctricos: sus ventajas, los problemas que genera y las condiciones necesarias para interconectar dos redes.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Al principio cada sistema funcionaba aislado. Cuando creció la demanda, los sistemas se interconectaron.</p>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>Hacen falta menos máquinas de reserva para las puntas (<em>capacidad de reserva</em>): una empresa le pide potencia a otra.</li>
+<li>Hay menos máquinas girando en vacío a la espera de subidas bruscas de consumo (<em>reserva en carga</em>).</li>
+<li>Se aprovechan las fuentes más económicas: comprar energía puede salir más barato que producirla en una central anticuada.</li>
+</ul>
+<p><strong>Problemas:</strong></p>
+<ul>
+<li><strong>Aumenta la corriente de cortocircuito:</strong> cada generador aporta a la falla. Con más fuentes en paralelo baja la \(Z_{eq}\) y sube \(I_{cc}\approx U/(\sqrt3 Z_{eq})\). Los interruptores existentes pueden quedar chicos.</li>
+<li><strong>Propagación de fallas</strong> a los sistemas vecinos, salvo que haya protecciones adecuadas (relés e interruptores) en el punto de interconexión.</li>
+</ul>
+<p><strong>Condiciones para interconectar:</strong> no basta la misma frecuencia nominal. En el interruptor que va a cerrar hay que verificar <strong>secuencia de fases compatible</strong> y diferencias admisibles de <strong>módulo de tensión, frecuencia y ángulo</strong>. Para planificar y expandir la red se hacen tres estudios: <strong>flujo de cargas, estabilidad y cortocircuito</strong>.</p>
+<p class="pd-trampa">Estar en sincronismo no significa que todos los ángulos sean iguales en servicio: la diferencia angular es justamente lo que permite intercambiar potencia.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-02"> La sé responder sin mirar</label><a href="tema-1/01-sistema-electrico.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-03" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.3</span><span class="pd-enunciado">Diferencie una línea de alta tensión, un parque de interconexión, una estación transformadora y una central eléctrica.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ul>
+<li><strong>LAT:</strong> tres conductores (sistema trifásico) a lo largo de una traza que une dos puntos. La aérea es la más usada por su bajo costo y fácil mantenimiento; la subterránea usa conductores especiales enterrados.</li>
+<li><strong>Parque de interconexión (PI):</strong> instalación electromecánica y obra civil para maniobrar LAT. Las líneas entregan energía a sus barras y se redirige hacia donde se demande. <strong>No tiene transformador de potencia</strong>: trabaja en un solo nivel de tensión.</li>
+<li><strong>Estación transformadora (ET):</strong> tiene los mismos elementos de maniobra que un PI <strong>más transformadores de potencia</strong>, así que maneja varios niveles de tensión. Puede ser de elevación (junto a las centrales) o de rebaje (en zonas urbanas o industriales).</li>
+<li><strong>Central eléctrica (CE):</strong> edificio principal o casa de máquinas con los grupos generadores, más las instalaciones anexas de control, operación y protección.</li>
+</ul>
+<div class="recuadro examen"><strong>Frase clave:</strong> lo que separa un PI de una ET es el transformador. Si hay transformador de potencia, es ET; si solo se maniobra en un nivel de tensión, es PI.</div>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-03"> La sé responder sin mirar</label><a href="tema-1/01-sistema-electrico.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-04" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.4</span><span class="pd-enunciado">Desarrolle la curva de carga diaria: su forma típica y las potencias máxima, media y mínima, indicando para qué sirve cada una.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>El diagrama de carga diaria muestra cómo varía en el tiempo la potencia que se le pide al sistema. En el SADI tiene un <strong>valle de madrugada</strong> (de 1 a 6 h, aproximadamente), un primer pico cerca del mediodía y el <strong>pico principal a la noche</strong> (de 20 a 22 h). Los horarios cambian con la época del año.</p>
+<table><tr><th>Potencia</th><th>Definición</th><th>Para qué sirve</th></tr>
+<tr><td>Máxima</td><td>Mayor demanda del día. Es un dato estadístico.</td><td><strong>Dimensionar el sistema:</strong> la potencia instalada debe superar la demanda máxima de los años siguientes (plan de inversiones).</td></tr>
+<tr><td>Media</td><td>\(P_{med}=E_{diaria}/24\ \text{h}\), con \(E=\int_0^{24}P\,dt\).</td><td>Representa la energía que realmente se vende y es la base del factor de carga.</td></tr>
+<tr><td>Mínima</td><td>Menor demanda, de noche. La forman el alumbrado público y las industrias continuas.</td><td>Define la franja que cubren las <strong>centrales de base</strong>.</td></tr></table>
+<p class="pd-dibujo">Para dibujar: la curva con sus dos picos y el valle, tres rectas horizontales (P máx, P med, P mín) y las franjas de base y punta.</p>
+<p class="pd-trampa">La P media no es \((P_{max}+P_{min})/2\). Es el área bajo la curva dividida por 24 h: la altura del rectángulo de igual área.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-04"> La sé responder sin mirar</label><a href="tema-1/02-demanda.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-05" data-tema="1" data-nivel="2">
+<summary><span class="pd-num">1.5</span><span class="pd-enunciado">Defina el factor de carga diario y anual, dedúzcalo a partir de la curva de carga y explique por qué conviene que sea alto. Diferéncielo del factor de capacidad.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Definición:</strong> es el cociente entre la energía realmente demandada en un período y la que se demandaría si la potencia fuera la máxima durante todo ese período.</p>
+<p><strong>Deducción:</strong> el numerador es el área bajo la curva. El denominador es un rectángulo de altura \(P_{max}\) y base \(t\). Como el área vale \(P_{med}\,t\), el tiempo se simplifica:</p>
+$$FC=\frac{\int_0^{t}P\,dt}{P_{max}\,t}=\frac{P_{med}}{P_{max}}\qquad t=24\ \text{h (diario)}\quad t=8760\ \text{h (anual)}$$
+<p>Es adimensional y vale entre 0 y 1. Solo es 1 si la demanda es constante.</p>
+<p><strong>Por qué conviene que sea alto:</strong> la misma potencia instalada vende más energía, de modo que los costos fijos se reparten entre más kWh y el kWh resulta más barato. Con un FC bajo hay mucha potencia que se usa pocas horas. El <strong>bombeo</strong> aplana la curva: consume en el valle, entrega en el pico y sube el FC del sistema.</p>
+<p><strong>Factor de capacidad:</strong> \(E_g/(P_{inst}\,T)\). Describe la generación de una central, no la demanda. El margen de reserva compara la capacidad disponible con la punta. Los denominadores no se intercambian.</p>
+<p class="pd-ejemplo">Ejemplo con la figura del apunte: \(P_{max}\approx20\,300\) MW y \(P_{med}\approx16\,600\) MW, entonces \(FC\approx0{,}82\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-05"> La sé responder sin mirar</label><a href="tema-1/02-demanda.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-06" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.6</span><span class="pd-enunciado">Explique qué centrales cubren la base y cuáles la punta de la curva de carga, en qué orden entran y por qué. ¿Qué papel cumple el bombeo?</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Las centrales difieren en capacidad de reacción, costo de la energía primaria y versatilidad. Eso define cuándo conviene que generen.</p>
+<p><strong>Base</strong> (cubren la potencia mínima, las 24 h):</p>
+<ul>
+<li><strong>Grandes térmicas a plena carga:</strong> así rinden al máximo y baja el costo del kWh, donde el combustible pesa mucho. Además se evitan arranques y paradas, que acortan la vida útil, y se respeta la gran inercia de los generadores de vapor.</li>
+<li><strong>Nucleares:</strong> mismo razonamiento.</li>
+<li><strong>Grandes hidráulicas de agua corriente</strong> (caudal importante y casi permanente): ayudan a lograr un precio promedio aceptable.</li>
+</ul>
+<p><strong>Punta</strong> (entran en forma progresiva):</p>
+<ol><li>Primero las <strong>hidráulicas medianas y chicas</strong>, que toman carga en pocos minutos.</li>
+<li>Al final las <strong>turbinas de gas y los motores diésel</strong>, que funcionan muy pocas horas por su alto costo de explotación y mantenimiento.</li></ol>
+<p><strong>Bombeo:</strong> de noche, cuando el valle queda por debajo de la potencia de base, la central bombea agua usando energía barata. En el pico turbina esa agua y entrega la energía cuando vale más. Así aplana la curva y deja que las térmicas trabajen siempre como base.</p>
+<div class="recuadro examen">Base: alto rendimiento, arranque lento y caro, costo variable bajo, conviene que funcione siempre. Punta: arranque rápido, costo variable alto, conviene que funcione pocas horas.</div>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-06"> La sé responder sin mirar</label><a href="tema-1/03-base-punta-costos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-07" data-tema="1" data-nivel="2">
+<summary><span class="pd-num">1.7</span><span class="pd-enunciado">Desarrolle la estructura de costos de una central (fijos y variables), deduzca el costo del kWh en función del tiempo de utilización y explique cómo se decide entre una central de base y una de punta.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Costos fijos:</strong> amortización del capital, intereses y gastos administrativos (seguros, impuestos). No dependen de la producción y son proporcionales a la potencia instalada. <strong>Costos variables:</strong> combustible, lubricantes y parte de la mano de obra de explotación y mantenimiento. Dependen de la energía generada.</p>
+$$C_f=P_i\,C_{kW}\,p\qquad C_v=P_i\,t_u\,C_c\qquad C_A=P_i\left(C_{kW}\,p+t_u\,C_c\right)$$
+<p>\(P_i\): potencia instalada [kW]. \(C_{kW}\): costo del kW instalado [$/kW]. \(p\): factor de amortización e intereses [1/año]. \(t_u\): tiempo de utilización [h/año], igual a \(E_{anual}/P_i\). \(C_c\): costo variable del kWh [$/kWh].</p>
+<p>Si se divide por la energía anual \(P_i\,t_u\):</p>
+$$c_{kWh}=\frac{C_A}{P_i\,t_u}=\frac{C_{kW}\,p}{t_u}+C_c$$
+<p><strong>Lectura:</strong> el término fijo se reparte entre más kWh cuanto más horas funciona la central. El costo del kWh baja con \(t_u\) y tiende a \(C_c\).</p>
+<p><strong>Decisión:</strong> una central de base (fijo alto, variable bajo) y una de punta (fijo bajo, variable alto) cuestan lo mismo para el tiempo de cruce</p>
+$$t_u^*=\frac{C_{kW,A}\,p_A-C_{kW,B}\,p_B}{C_{c,B}-C_{c,A}}$$
+<p>Por encima de \(t_u^*\) conviene la de base y por debajo, la de punta.</p>
+<p class="pd-ejemplo">Ejemplo ilustrativo: vapor 120 US$/kW·año y 0,04 US$/kWh; turbogás 50 US$/kW·año y 0,10 US$/kWh. Cruce: \(70/0{,}06\approx1167\) h/año.</p>
+<p class="pd-trampa">\(C_{kW}\) es una inversión, un pago único. Recién multiplicado por \(p\) se vuelve costo anual. No confundir \(c_P\) [$/kW·año] con \(c_{kWh}\) [$/kWh].</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-07"> La sé responder sin mirar</label><a href="tema-1/03-base-punta-costos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-08" data-tema="1" data-nivel="1">
+<summary><span class="pd-num">1.8</span><span class="pd-enunciado">Describa la organización del sistema eléctrico argentino: subredes, regiones eléctricas, formas de representar el sistema y la cadena de control hasta CAMMESA.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Subredes:</strong> 500 kV es el nivel principal del SADI. Las subredes de transmisión van en 220, 132, 66 y 33 kV; generación y distribución en 13,2 kV; y los usuarios finales en 220/380 V, 50 Hz.</p>
+<p><strong>Regiones eléctricas (SIR):</strong> nacieron como "islas eléctricas" que interconectaban centrales y ciudades cercanas. Son <strong>9</strong>: NOA y NEA (norte); Centro, Litoral y Cuyo (centro); GBA y Buenos Aires; Comahue y Patagonia (sur). El SADI las unió en <strong>500 kV</strong> por las grandes distancias.</p>
+<p><strong>Representación:</strong></p>
+<ul><li><strong>Geográfica:</strong> instalaciones sobre el mapa, para planificar trazas.</li>
+<li><strong>Unifilar:</strong> las tres fases como una sola línea. Es la más difundida para operación y estudios equilibrados.</li>
+<li><strong>Trifilar:</strong> cada fase por separado, cuando hace falta detalle, por ejemplo en fallas monofásicas.</li></ul>
+<p><strong>Cadena de control:</strong> <strong>CTZ → CTR → CND</strong>. En Cuyo hay tres CTZ: Norte (ET San Juan), Centro (ET Cruz de Piedra) y Sur (Los Reyunos). Concentran telemetría, control, comando, telecomando y alarmas, filtran esa información y la envían al <strong>CTR de Guaymallén</strong> (Distrocuyo). Cada CTR reporta al <strong>Centro Nacional de Despacho en Rosario</strong>, operado por <strong>CAMMESA</strong>.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-08"> La sé responder sin mirar</label><a href="tema-1/04-operacion-sadi.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-09" data-tema="1" data-nivel="2">
+<summary><span class="pd-num">1.9</span><span class="pd-enunciado">Desarrolle el procedimiento de consignación de una LAT para trabajar sin tensión: documentos, responsables y secuencia de maniobras justificando cada paso.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>La <strong>consignación</strong> es la forma administrativa de hacer una intervención segura en una instalación de AT.</p>
+<p><strong>Documentos:</strong> (1) <em>Orden de trabajo + Análisis de Trabajo Seguro</em>, días antes: tareas, personal, herramientas, EPP y riesgos. (2) <em>Autorización de trabajos</em>, el día del trabajo, por teléfono con el CTR: responsables y check list (tierras, recierre anulado, demarcación). (3) <em>Planilla de maniobras</em>, que se completa paso a paso mientras se ejecuta.</p>
+<p><strong>Responsables:</strong> el CTR telecomanda los interruptores y autoriza; el jefe de maniobras ejecuta, controla y guarda las llaves de los candados; el jefe de trabajos responde por lo que se haga hasta el cese.</p>
+<ol>
+<li><strong>Delimitar la zona</strong> con vallado y cartelería, para que nadie entre ni maniobre por error.</li>
+<li><strong>Abrir el 52 en ambos extremos</strong> por telecomando, con el personal resguardado. Es el único aparato que extingue el arco.</li>
+<li><strong>Abrir el 89 de barra</strong> y verificar el otro: da corte visible y abre sin arco porque ya no circula corriente.</li>
+<li><strong>Llave T/D en "D"</strong>, que bloquea el telecomando.</li>
+<li><strong>Bloquear los 89 de barra:</strong> candado mecánico y bloqueo eléctrico (fusibles y motores).</li>
+<li><strong>Abrir y bloquear el 89 de línea</strong> en forma local, para tener corte visible del lado de la línea.</li>
+<li><strong>Verificar ausencia de tensión</strong> con kilovoltímetro: nunca se confía solo en la posición de los aparatos.</li>
+<li><strong>Bloquear los 89 de barra de los campos vecinos</strong> y del acoplamiento.</li>
+<li><strong>Cerrar los 89T:</strong> instalación a tierra y en cortocircuito.</li>
+<li><strong>Colocar tierras portátiles</strong> donde falten, para delimitar eléctricamente la zona.</li>
+<li><strong>Carteles "No operar"</strong> con número de consignación, fecha y responsables.</li>
+</ol>
+<p>Recién entonces el jefe de maniobras autoriza al jefe de trabajos.</p>
+<p class="pd-trampa">Regla madre: el interruptor abre primero y cierra último; los seccionadores nunca maniobran con carga. La ausencia de tensión se verifica antes de poner a tierra.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-09"> La sé responder sin mirar</label><a href="tema-1/05-consignaciones.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p1-10" data-tema="1" data-nivel="2">
+<summary><span class="pd-num">1.10</span><span class="pd-enunciado">Explique la reposición de una LAT luego del cese de trabajos, diferenciando tensionado y cierre de anillo, y relacione los pasos de la consignación con las cinco reglas de oro.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Reposición:</strong></p>
+<ol><li>El jefe de trabajos declara el <strong>cese de trabajos</strong> y el jefe de maniobras vuelve a tomar la consignación.</li>
+<li>El jefe de maniobras pide la <strong>desconsignación</strong> al centro de control y avisa que no hay nadie trabajando.</li>
+<li>Se repiten los pasos <strong>en orden inverso</strong>: se retiran las tierras portátiles, se abren los 89T, se desbloquea y se cierran los seccionadores de línea y de barra.</li>
+<li><strong>Tensionado de la LAT:</strong> el centro de control cierra el 52 de un extremo. La línea queda energizada en vacío: puede absorber corriente capacitiva y presentar efecto Ferranti.</li>
+<li><strong>Cierre de anillo:</strong> se cierra el 52 del otro extremo. La línea vincula las dos ET y toma carga.</li>
+<li>El personal espera a que la línea tome carga y verifica el instrumental.</li></ol>
+<table><tr><th>Regla de oro</th><th>Pasos de la consignación</th></tr>
+<tr><td>1. Corte efectivo y visible de todas las fuentes</td><td>2, 3 y 6</td></tr>
+<tr><td>2. Bloqueo de los aparatos de corte</td><td>4, 5, 6 y 8</td></tr>
+<tr><td>3. Verificación de ausencia de tensión</td><td>7</td></tr>
+<tr><td>4. Puesta a tierra y en cortocircuito</td><td>9 y 10</td></tr>
+<tr><td>5. Señalización y delimitación</td><td>1 y 11</td></tr></table>
+<p class="pd-trampa">Línea sin carga no es línea sin tensión: con un extremo cerrado circula la corriente de carga capacitiva \(I_c\simeq\omega C_\phi U_\phi\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:1-10"> La sé responder sin mirar</label><a href="tema-1/05-consignaciones.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<section class="pd-tema" data-tema="2">
+<h2 id="tema-2">Tema 2 · Cálculo mecánico de líneas aéreas <small>12 preguntas</small></h2>
+<details class="pregunta pd" id="p2-01" data-tema="2" data-nivel="1">
+<summary><span class="pd-num">2.1</span><span class="pd-enunciado">Desarrolle las condiciones básicas que debe cumplir toda línea, las variables que puede elegir el proyectista y el problema económico de una LAT.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Cuatro condiciones básicas:</strong> tensión aproximadamente constante en el consumo; funcionamiento continuo; funcionamiento sin peligro para las personas; y rendimiento satisfactorio.</p>
+<p><strong>Variables de proyecto:</strong> nivel de tensión (define la aislación), corriente (define sección y disposición), hilo de guardia (según la importancia de la línea), soportes y vano, y trazado. <strong>Las dos que mandan son la tensión y la sección</strong>: con ellas quedan definidas la caída de tensión, las pérdidas y, en forma aproximada, la inversión.</p>
+<p><strong>Problema económico:</strong> una línea es una gran inversión que se amortiza en su vida útil. Su rendimiento depende del mantenimiento y de las pérdidas Joule anuales:</p>
+$$\Delta P_{3\phi}=3R_\phi|I|^2\qquad \eta=\frac{P_r}{P_s}\qquad \Delta E=\frac{3R_\phi|I|^2h}{1000}\ [\text{kWh}]$$
+<p>Una sección chica baja la inversión pero sube las pérdidas y la caída. Se busca el óptimo entre inversión y rendimiento.</p>
+<p><strong>Curva monótona:</strong> como la carga no es constante, se ordenan las potencias del año de mayor a menor según su duración. La potencia mínima dura las 8760 h. El área bajo la curva es la energía anual y sirve para valorizar las pérdidas.</p>
+<p class="pd-trampa">Las pérdidas crecen con \(I^2\): un intervalo con el doble de corriente pierde cuatro veces más. Por eso el factor de pérdidas no es igual al factor de carga.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-01"> La sé responder sin mirar</label><a href="tema-2/01-lat-y-elementos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-02" data-tema="2" data-nivel="1">
+<summary><span class="pd-num">2.2</span><span class="pd-enunciado">Enumere y describa los elementos de una LAT y compare los aisladores de porcelana, vidrio y poliméricos.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Elementos:</strong></p>
+<ul><li><strong>Soportes:</strong> de madera, hormigón o metálicos. Por función: suspensión, retención, angulares, terminales y de transposición.</li>
+<li><strong>Conductores:</strong> las fases R, S y T. Suelen ser ACSR: el aluminio conduce y el acero aporta resistencia mecánica.</li>
+<li><strong>Hilo de guardia:</strong> protege contra sobretensiones atmosféricas (rayos).</li>
+<li><strong>Aisladores:</strong> aislación eléctrica y soporte mecánico de los conductores.</li>
+<li><strong>Morsetería:</strong> fija los conductores a los soportes.</li>
+<li><strong>Puesta a tierra:</strong> cada estructura se conecta a tierra desde el hilo de guardia.</li>
+<li><strong>Fundaciones:</strong> según el tipo de estructura.</li></ul>
+<table><tr><th></th><th>Porcelana</th><th>Vidrio</th><th>Polimérico</th></tr>
+<tr><td>Ventajas</td><td>Excelente resistencia al envejecimiento; buen dieléctrico; tecnología madura en EAT</td><td>La falla se ve; la cadena se arma por partes; mantenimiento económico</td><td>Muy liviano; excelente en zonas contaminadas y costeras; precio competitivo</td></tr>
+<tr><td>Desventajas</td><td>Pesado; transporte e instalación caros</td><td>Pesado; expuesto al vandalismo</td><td>Un daño en las aletas puede obligar a cambiar la cadena; posible falla oculta; vida útil incierta</td></tr></table>
+<p>Los de vidrio y porcelana se eligen por resistencia a la tracción y la aislación se logra <strong>sumando discos</strong> a la cadena. Los poliméricos se eligen con los datos del fabricante de tracción y nivel de aislación.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-02"> La sé responder sin mirar</label><a href="tema-2/01-lat-y-elementos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-03" data-tema="2" data-nivel="1">
+<summary><span class="pd-num">2.3</span><span class="pd-enunciado">Desarrolle las tareas del anteproyecto de una LAT: traza, servidumbre de electroducto, datos climáticos, nivel isoceráunico y vibraciones.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Orden:</strong> primero se define <em>por dónde</em> va la línea; recién con la traza se conocen el clima, los rayos y el viento de las cuentas.</p>
+<ul>
+<li><strong>Traza:</strong> se recorre todo el terreno (rocoso, arenoso o mixto). Se hacen ensayos de suelo en terrenos agresivos (definen fundaciones), se relevan cruces de ríos y arroyos y si los predios son públicos o privados.</li>
+<li><strong>Servidumbre de electroducto:</strong> se constituye con la traza definitiva. Es una restricción al dominio de un inmueble por interés público: fija qué se puede hacer en la franja de la línea. En Mendoza: Ley 5518 (servidumbre), Ley 6497 (marco regulatorio) y Res. EPRE 11/99.</li>
+<li><strong>Clima:</strong> temperaturas, viento y hielo de la zona. Son los datos del cálculo mecánico.</li>
+<li><strong>Nivel isoceráunico:</strong> días de tormenta por año. Un valor alto justifica hilo de guardia, buena puesta a tierra y descargadores. Si los rayos son importantes se instalan contadores de descargas antes del proyecto.</li>
+<li><strong>Vibraciones:</strong> un viento suave y parejo desprende remolinos alternados que pueden coincidir con una frecuencia propia del vano. La amplitud es chica pero los ciclos son millones, y aparece fatiga cerca de la grapa. Se colocan <strong>amortiguadores Stockbridge</strong> (dos masas en un cable corto, junto a la grapa). El apunte recomienda preverlos en el pliego y montarlos tras ensayar en invierno, cuando el conductor está más tenso.</li></ul>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-03"> La sé responder sin mirar</label><a href="tema-2/02-anteproyecto.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-04" data-tema="2" data-nivel="1">
+<summary><span class="pd-num">2.4</span><span class="pd-enunciado">¿Qué son los estados de cálculo de una línea? Describa los estados típicos, qué define cada uno y cómo los fijan las normas.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Son <strong>combinaciones de carga y temperatura</strong> que fijan las reglamentaciones como base del cálculo mecánico. En general son tres o cuatro.</p>
+<table><tr><th>Estado</th><th>Temperatura</th><th>Carga</th><th>Qué define</th></tr>
+<tr><td>Mínima temperatura</td><td>La menor de la zona</td><td>Peso propio (puede haber hielo)</td><td rowspan="2">Uno de los dos da la <strong>tensión máxima</strong>, que no debe superar la admisible</td></tr>
+<tr><td>Viento máximo</td><td>Intermedia</td><td>Peso propio + viento máximo</td></tr>
+<tr><td>Máxima temperatura</td><td>La mayor</td><td>Peso propio, sin viento</td><td>La <strong>flecha máxima</strong>, que fija la altura del soporte</td></tr></table>
+<p><strong>Por qué:</strong> el frío acorta el conductor y lo tensa; el viento y el hielo lo cargan. Cualquiera de los dos lo puede llevar a la tensión máxima. El calor lo alarga y lo baja, y ahí se mide la flecha máxima.</p>
+<p><strong>Normas:</strong> AEA, Agua y Energía Eléctrica y criterios provinciales. Por ejemplo, condiciones medias de Mendoza: −15 °C sin viento; −5 °C con 50 km/h; 10 °C con 120 km/h; 45 °C sin viento. Hoy la AEA divide el país en <strong>5 zonas climáticas</strong> (A a E) con cinco estados cada una. El estado de temperatura media anual limita la tensión de todos los días (EDS), para controlar la fatiga por vibraciones.</p>
+<p>El viento también se obtiene de los <strong>mapas de isocletas</strong> (curvas de igual velocidad de referencia, en m/s).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-04"> La sé responder sin mirar</label><a href="tema-2/03-conductor-y-estados.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-05" data-tema="2" data-nivel="2">
+<summary><span class="pd-num">2.5</span><span class="pd-enunciado">Desarrolle las sobrecargas de hielo y viento sobre un conductor y cómo se obtiene la carga resultante de un estado.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Hielo</strong> (corona circular de espesor \(e\) alrededor de un conductor de diámetro \(d\)):</p>
+$$S_h=\frac{\pi}{4}\left[(d+2e)^2-d^2\right]=\pi e(d+e)\qquad q_h=\pi e(d+e)\gamma_h\quad(\gamma_h=0{,}925\ \text{g/cm}^3)$$
+<p>Con \(e\) y \(d\) en mm, \(q_h=2{,}9\,e(e+d)\) g/m (criterio de AyEE). La AEA usa la expresión empírica \(q_h=0{,}18\sqrt d\) kgf/m, con \(d\) en mm.</p>
+<p><strong>Viento</strong> (presión sobre la superficie proyectada; el cilindro deja escurrir el aire y se aplica un coeficiente 0,5):</p>
+$$q_v=0{,}5\,d\,p\quad(p\ \text{en kgf/m}^2)\qquad q_v=0{,}0045\,d\,v^2\quad(v\ \text{en km/h},\ d\ \text{en m})$$
+<p><strong>Carga resultante:</strong> el peso (con hielo) es vertical y el viento es horizontal. Se suman como vectores:</p>
+$$p=\sqrt{(p_c+q_h)^2+q_v^2}\qquad \tan\theta=\frac{q_v}{p_c+q_h}$$
+<p>\(p\) es la carga del estado que entra en la ecuación de cambio de estado. \(\theta\) es la inclinación de la cadena y del plano del conductor, y sirve para la distancia a la estructura.</p>
+<p class="pd-trampa">Los módulos no se suman. En la fórmula de viento \(d\) va en metros y en la de hielo, en milímetros. Si el viento está en m/s, se multiplica por 3,6. Duplicar \(v\) cuadruplica \(q_v\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-05"> La sé responder sin mirar</label><a href="tema-2/04-hielo-y-viento.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-06" data-tema="2" data-nivel="2">
+<summary><span class="pd-num">2.6</span><span class="pd-enunciado">Deduzca la expresión de la flecha de un conductor y la de su longitud. Explique el compromiso entre tender el conductor poco o demasiado tenso.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Compromiso:</strong> un conductor poco tenso tiene mucha flecha. Exige soportes más altos y con viento las fases se balancean y pueden tocarse (cortocircuito y arco). Uno demasiado tenso tiene poca flecha, pero con frío y sobrecargas puede superar la tensión admisible y romperse.</p>
+<p><strong>Deducción de la flecha</strong> (apoyos a igual altura, flecha chica frente al vano, catenaria aproximada por una parábola): se toman momentos en el apoyo para medio vano. El tiro \(T\), con brazo \(f\), equilibra la carga de medio vano \(pl/2\), aplicada a \(l/4\):</p>
+$$T\,f=\frac{p\,l}{2}\cdot\frac{l}{4}\;\Rightarrow\; f=\frac{p\,l^2}{8\,T}=\frac{p\,l^2}{8\,\sigma S}$$
+<p><strong>Longitud del conductor:</strong> el arco de la parábola vale \(L\approx l+\dfrac{8f^2}{3l}\). Si se reemplaza \(f=gl^2/(8\sigma)\), con \(g=p/S\):</p>
+$$L=l+\frac{g^2\,l^3}{24\,\sigma^2}$$
+<p>La flecha máxima fija la <strong>altura de los soportes</strong> y la <strong>distancia entre fases</strong>. La longitud es la pieza básica de la ecuación de cambio de estado.</p>
+<p class="pd-dibujo">Para dibujar: medio vano con el tiro horizontal en el punto bajo, la resultante \(pl/2\) a \(l/4\) y la flecha \(f\).</p>
+<p class="pd-trampa">La flecha crece con el cuadrado del vano (un vano 1,5 veces mayor da 2,25 veces más flecha). Con viento, la flecha resultante está inclinada.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-06"> La sé responder sin mirar</label><a href="tema-2/05-flecha-cambio-estado.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-07" data-tema="2" data-nivel="3">
+<summary><span class="pd-num">2.7</span><span class="pd-enunciado">Deduzca la ecuación de cambio de estado de un conductor, indicando hipótesis, significado de cada término y para qué se utiliza.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Punto de partida:</strong> el vano no cambia, pero el conductor sí. Entre dos estados, su longitud varía por dilatación térmica y por alargamiento elástico (Hooke):</p>
+$$L_2-L_1=L_1\,\alpha\,(t_2-t_1)+L_1\,\frac{\sigma_2-\sigma_1}{E}$$
+<p><strong>Hipótesis:</strong> comportamiento elástico lineal, parábola, flecha chica y \(l\approx L_1\).</p>
+<p><strong>Desarrollo:</strong> se escriben \(L_1\) y \(L_2\) con \(L=l+g^2l^3/(24\sigma^2)\). En la resta se cancelan las \(l\). Se divide por \(l\approx L_1\):</p>
+$$\alpha\,(t_2-t_1)+\frac{\sigma_2-\sigma_1}{E}=\frac{l^2}{24}\left(\frac{g_2^2}{\sigma_2^2}-\frac{g_1^2}{\sigma_1^2}\right)$$
+<p><strong>Lectura:</strong> a la izquierda, cuánto se alarga el conductor por sí mismo (calor y estiramiento). A la derecha, cuánto cambia la longitud que le exige la geometría del vano para colgar con esas cargas y tensiones.</p>
+<p><strong>Uso:</strong> a partir de un estado conocido (el que tiene la tensión admisible) se calcula la tensión y la flecha en cualquier otro: tensión máxima, flecha máxima, vano crítico y tabla de tendido.</p>
+<p class="pd-trampa">Es una <strong>cúbica en \(\sigma_2\)</strong>: se resuelve por tanteo o iteración y tiene una sola raíz positiva. Hay que usar la carga específica \(g=p/S\) junto con \(\sigma\), o bien \(p\) con el tiro \(T\). Mezclarlas da un término con dimensiones.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-07"> La sé responder sin mirar</label><a href="tema-2/05-flecha-cambio-estado.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-08" data-tema="2" data-nivel="3">
+<summary><span class="pd-num">2.8</span><span class="pd-enunciado">Deduzca el vano crítico, explique la regla de decisión que se obtiene y diferencie vano crítico, vano económico y vano regulador.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Definición:</strong> es el vano para el cual dos estados (mínima temperatura y máxima carga) dan la <strong>misma tensión</strong>, igual a la admisible.</p>
+<p><strong>Deducción:</strong> en la ecuación de cambio de estado se impone \(\sigma_1=\sigma_2=\sigma_{adm}\). Desaparece el término elástico:</p>
+$$\alpha(t_2-t_1)=\frac{l^2}{24\sigma^2}\left(g_2^2-g_1^2\right)\;\Rightarrow\;l_c=\sigma_{adm}\sqrt{\frac{24\,\alpha\,(t_2-t_1)}{g_2^2-g_1^2}}$$
+<p><strong>Regla:</strong> si el vano elegido es <strong>menor</strong> que el crítico, la tensión máxima la da el estado de <strong>menor temperatura</strong>. Si es <strong>mayor</strong>, la da el de <strong>máxima carga</strong>. Si coinciden, ambos son equivalentes. La idea es que el término de cargas crece con \(l^2\) y el térmico no depende del vano. El estado de temperatura máxima nunca da la tensión máxima.</p>
+<table><tr><th>Vano</th><th>Qué es</th></tr>
+<tr><td>Crítico</td><td>No se elige, se calcula. Indica desde qué estado partir.</td></tr>
+<tr><td>Económico</td><td>Óptimo de costo: vanos largos implican menos torres pero más altas; vanos cortos, torres bajas pero muchas. Valores orientativos: 33 kV → 170 m; 66 → 200; 132 → 260; 220 → 340; 380 → 490 m.</td></tr>
+<tr><td>Regulador</td><td>Representa un cantón entre retenciones: \(l_r=\sqrt{\sum l_i^3/\sum l_i}\). No es la media aritmética.</td></tr></table>
+<p class="pd-trampa">Si el estado de máxima carga es más frío que el otro, el radicando es negativo: no hay vano crítico y ese estado manda para cualquier vano.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-08"> La sé responder sin mirar</label><a href="tema-2/06-vano-critico-tendido.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-09" data-tema="2" data-nivel="2">
+<summary><span class="pd-num">2.9</span><span class="pd-enunciado">Explique cómo se construye una tabla de tendido y qué se controla en obra. Diferencie flecha máxima y flecha de montaje.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>En obra la temperatura cambia, y con ella la tensión y la flecha. Hay que tensar el conductor al valor que corresponde a la temperatura de ese momento.</p>
+<ol><li><strong>Estado base:</strong> el estado gobernante (el que da la tensión máxima según el vano crítico) con su temperatura, su carga completa (viento o hielo incluidos) y la tensión admisible.</li>
+<li><strong>Estado de tendido:</strong> se proponen temperaturas \(t_i\) (por ejemplo de 10 a 40 °C) con el conductor solo con peso propio, y se despeja \(\sigma_i\) de la ecuación de cambio de estado:
+$$\alpha(t_b-t_i)+\frac{\sigma_b-\sigma_i}{E}=\frac{l^2}{24}\left(\frac{g_b^2}{\sigma_b^2}-\frac{g_i^2}{\sigma_i^2}\right)$$</li>
+<li>Con cada \(\sigma_i\): tiro \(T_i=\sigma_iS\) y flecha \(f_i=p\,l^2/(8T_i)\).</li></ol>
+<p><strong>En obra</strong> no se mide la tensión unitaria: se controla el <strong>tiro con dinamómetro</strong> o la <strong>flecha visualmente</strong>. A mayor temperatura, menor tiro y mayor flecha.</p>
+<p><strong>Flecha máxima:</strong> en general en el estado de temperatura máxima sin viento. Fija la altura mínima de los soportes y la separación de fases. <strong>Flecha de montaje:</strong> temperatura del día del montaje, sin cargas adicionales. El criterio didáctico limita la tensión máxima a la mitad de la de rotura (cobre: 38/2 = 19 kgf/mm²).</p>
+<p class="pd-trampa">La referencia conserva toda su carga; solo el destino es sin viento. Quitar el viento de la referencia manteniendo \(\sigma_{adm}\) puede hacer superar la admisible cuando vuelve el viento.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-09"> La sé responder sin mirar</label><a href="tema-2/06-vano-critico-tendido.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-10" data-tema="2" data-nivel="2">
+<summary><span class="pd-num">2.10</span><span class="pd-enunciado">Explique cómo se determina la altura y la geometría de un soporte: distancia entre fases, distancia a la estructura, altura libre al suelo y empotramiento.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Primero se elige la <strong>disposición</strong>: plana horizontal, plana vertical (para servidumbres angostas) o triangular. Después se apilan las distancias:</p>
+<ul>
+<li><strong>Entre fases</strong>, con un término mecánico (balanceo según la flecha) y uno eléctrico (tensión): \(d_c=K_1\sqrt{f}+\dfrac{U^2}{20\,000}\), con \(K_1=0{,}75\) para Cu, Al/Ac y Ac y \(K_1=1\) para Al, que es más liviano.</li>
+<li><strong>A la estructura:</strong> con viento máximo la cadena se inclina \(\theta\): \(d_{es}=l_a\sin\theta+U/150\). Define el largo de la ménsula.</li>
+<li><strong>Altura libre al suelo (AEA):</strong> \(h_l=a+0{,}01\left(\dfrac{U_{max}}{\sqrt3}-22\right)\). \(a\) depende de la zona atravesada: 5,90 m en caminos rurales, 7,00 m en rutas, 8,50 m sobre vías de FF. CC. no electrificadas.</li>
+<li><strong>Altura del soporte:</strong> \(h_s=f_{max}+h_l+l_a+h_c\), donde \(h_c\) es la separación vertical entre fases si las fases van en vertical.</li>
+<li><strong>Empotramiento:</strong> \(h_e=h/k\) con \(6\le k\le8\) y \(h=h_s+h_e\), de donde \(h_e=h_s/(k-1)\). Con bloque de fundación se usan los \(k\) mayores.</li></ul>
+<p class="pd-ejemplo">132 kV sobre camino rural: \(h_l=5{,}90+0{,}01(145/\sqrt3-22)=6{,}52\) m.</p>
+<p class="pd-trampa">En la altura libre va la tensión <strong>máxima</strong> de servicio (145 kV para 132 kV), dividida por \(\sqrt3\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-10"> La sé responder sin mirar</label><a href="tema-2/07-dimensionamiento.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-11" data-tema="2" data-nivel="2">
+<summary><span class="pd-num">2.11</span><span class="pd-enunciado">Desarrolle los esfuerzos que actúan sobre los soportes de una LAT y las hipótesis de cálculo en régimen normal y de emergencia según el tipo de soporte.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Hay dos tipos principales de esfuerzo: el <strong>tiro de los conductores</strong>, \(T=\sigma S\), y el <strong>viento</strong>.</p>
+<p><strong>Viento</strong> (cada soporte recibe el de dos medios vanos):</p>
+<ul><li>Conductores: \(F_c=n\,q_v\,l\).</li>
+<li>Superficies redondeadas (poste, aisladores): coeficiente 0,0045 \(v^2\) o \(0{,}5\,p\), porque el aire escurre.</li>
+<li>Superficies planas (crucetas, perfiles): 0,007 \(v^2\) o \(p\) completa.</li>
+<li>Torre reticulada: \(F=0{,}007v^2A_e(1+A_0/A_t)\), donde el segundo término es el viento que pasa por los huecos y pega en la cara de atrás.</li></ul>
+<p>El viento sobre el poste se traslada a la cima con igual momento en el empotramiento: \(F_{pe}=F_p\,y/h_s\).</p>
+<p><strong>Regímenes:</strong> el <em>normal</em> es la línea en buen funcionamiento; el de <em>emergencia</em> es la rotura de uno o más cables. Todas las normas exigen verificar los dos.</p>
+<table><tr><th>Soporte</th><th>Emergencia (resumen AyEE)</th></tr>
+<tr><td>Suspensión</td><td>Torsión por la <strong>mitad</strong> del tiro máximo de un cable (la cadena gira y el desequilibrio que llega es menor)</td></tr>
+<tr><td>Retención</td><td>Dos conductores rotos del mismo vano; torsión por el tiro de dos conductores; guardia roto</td></tr>
+<tr><td>Terminal</td><td>Cargas normales más torsión por el tiro máximo de un cable</td></tr></table>
+<p><strong>Datos que suelen preguntar:</strong> las suspensiones no se usan para ángulos mayores de 5°; se pone una retención cada diez vanos, sin superar unos 2,5 km, para que una rotura no arrastre la línea como un dominó.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-11"> La sé responder sin mirar</label><a href="tema-2/08-esfuerzos-soportes.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p2-12" data-tema="2" data-nivel="3">
+<summary><span class="pd-num">2.12</span><span class="pd-enunciado">Explique el método de Sülzberger para verificar una fundación monobloque: principio, momentos que intervienen y criterio de verificación.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Principio:</strong> la fuerza \(F\) en la cima hace girar el bloque alrededor de un punto ubicado a \(h_e/3\) del fondo. El terreno solo reacciona si la fundación lo presiona, y eso ocurre si gira. Sülzberger fija un <strong>giro máximo admisible</strong>, \(\tan\alpha=0{,}01\), y calcula el momento que resiste el bloque con ese giro. Tiene la ventaja de un planteo totalmente racional, basado en las experiencias de Gösgen.</p>
+<p><strong>Terreno:</strong> elástico, con compresibilidad que crece con la profundidad: \(K=K_o\,h_e/h_o\), con \(h_o=2\) m.</p>
+<p><strong>Momento estabilizante</strong> = reacción lateral del terreno + peso apoyado en el fondo:</p>
+$$M_e=M_t+M_p\qquad M_t=\frac{b\,h_e^3}{36}K\tan\alpha\qquad M_p=P\,a\left[\frac12-\frac23\sqrt{\frac{P}{2a^2bK\tan\alpha}}\right]$$
+<p><strong>Momento de vuelco:</strong> el brazo va desde la cima hasta el eje de giro, \(\tfrac23h_e\) bajo el suelo:</p>
+$$M_v=F\left(h_s+\tfrac23h_e\right)\qquad C_s=\frac{M_e}{M_v}\ge1{,}5$$
+<p><strong>Si no verifica:</strong> conviene aumentar la profundidad, porque \(M_t\) crece con \(h_e^3\) y además \(K\) crece con \(h_e\). En fundaciones poco profundas se puede despreciar \(M_t\); en las profundas, \(M_p\). Simplificación: \(M_p\approx0{,}4\,P\,a\).</p>
+<p class="pd-trampa">Todo en kgf y cm. En la simplificación con 0,01 hay que conservar el \(\tan\alpha\) dentro de la raíz (errata del apunte).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:2-12"> La sé responder sin mirar</label><a href="tema-2/09-fundaciones-ambiente.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<section class="pd-tema" data-tema="3">
+<h2 id="tema-3">Tema 3 · Cálculo eléctrico de líneas aéreas <small>10 preguntas</small></h2>
+<details class="pregunta pd" id="p3-01" data-tema="3" data-nivel="1">
+<summary><span class="pd-num">3.1</span><span class="pd-enunciado">Desarrolle los parámetros eléctricos de una línea (R, L, C y G): su origen físico, cómo se representan y por qué el proyecto de una línea es iterativo entre el cálculo mecánico y el eléctrico.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Objetivo del cálculo eléctrico:</strong> determinar la caída de tensión. Si supera el porcentaje admitido, se elige una sección mayor, se vuelve a calcular mecánicamente y se verifica otra vez la caída. Por eso el proyecto es <strong>iterativo</strong>.</p>
+<table><tr><th>Parámetro</th><th>Origen físico</th><th>Rama</th></tr>
+<tr><td>Resistencia R</td><td>Material y dimensiones del conductor</td><td>Serie</td></tr>
+<tr><td>Inductancia L</td><td>Campo magnético de la corriente variable</td><td>Serie</td></tr>
+<tr><td>Capacidad C</td><td>Campo eléctrico entre conductores y con tierra (la línea es un gran capacitor)</td><td>Derivación</td></tr>
+<tr><td>Conductancia G</td><td>Aislación imperfecta: corriente de fuga por aisladores y corona</td><td>Derivación</td></tr></table>
+<p>Los parámetros están <strong>uniformemente distribuidos</strong>, por eso se expresan por km:</p>
+$$R=\frac{\rho\,l}{S}\qquad X_L=\omega L\,l\qquad B=\omega C\,l\qquad Z=R+jX\qquad Y=G+jB$$
+<p><strong>En continua</strong> (\(\omega=0\)) en régimen permanente desaparecen \(X_L\) y \(B\): queda solo la caída \(IR\), escalar. <strong>En alterna</strong> la relación es fasorial: \(U_S=U_R+IZ\), con \(|U_S|\ne|U_R|\) y un ángulo de transmisión \(\delta\).</p>
+<p class="pd-dibujo">Para dibujar: el tramo elemental por km con \(r\) y \(x\) en serie y \(g\) y \(b\) en derivación; y el diagrama fasorial \(U_R\) + \(IR\) (en fase con \(I\)) + \(jXI\) (90° adelante) = \(U_S\).</p>
+<p class="pd-trampa">La caída de tensión se calcula con módulos: \(\Delta U=|U_S|-|U_R|\), no con la resta fasorial.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-01"> La sé responder sin mirar</label><a href="tema-3/01-representacion.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-02" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.2</span><span class="pd-enunciado">Desarrolle las constantes unitarias r, x y b de una línea aérea: expresiones, de qué depende cada una y sus valores típicos.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Las líneas trifásicas se calculan como monofásicas: las constantes se refieren a <strong>un conductor</strong> y por km.</p>
+<p><strong>Resistencia:</strong> \(r=\rho\,K_{pel}/S\) [Ω/km], con \(\rho\) en Ω·mm²/km (17,6 Cu; 28,2 Al; 32,5 aldrey) y \(K_{pel}\approx1{,}02\)–\(1{,}03\) a 50 Hz por efecto pelicular: la corriente tiende a ir por la periferia y la sección efectiva baja. También aumenta con la temperatura.</p>
+<p><strong>Reactancia inductiva</strong>, con distancia media geométrica \(D=\sqrt[3]{D_{12}D_{23}D_{31}}\):</p>
+$$x=2\pi f\left(0{,}4605\log\frac{2D}{K\,d}\right)10^{-3}\ [\Omega/\text{km}]$$
+<p>\(K\) es el coeficiente de trenzado (0,726 para 7 hilos; 0,779 para alambre macizo). Valores típicos: <strong>0,38 a 0,46 Ω/km</strong>.</p>
+<p><strong>Susceptancia:</strong></p>
+$$b=2\pi f\,\frac{0{,}0241}{\log(2D/d)}\,10^{-6}\ [\text{S/km}]$$
+<p>Valores típicos: <strong>2,5 a 3 × 10⁻⁶ S/km</strong>. La capacidad usa el radio exterior real, sin \(K\).</p>
+<p><strong>Dependencias:</strong> \(x\) crece con \(\log(D/d)\) y \(b\) decrece con él. Si se separan las fases, sube la reactancia y baja la capacidad. Como todo está dentro de un logaritmo, la sección influye muy poco: por eso casi todas las líneas tienen \(x\approx0{,}4\) Ω/km.</p>
+<p class="pd-trampa">El logaritmo es decimal. \(D\) y \(d\) deben estar en las mismas unidades.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-02"> La sé responder sin mirar</label><a href="tema-3/02-constantes-r-x-b.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-03" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.3</span><span class="pd-enunciado">Desarrolle el efecto corona: qué es, qué consecuencias tiene, cómo se calculan sus pérdidas, cómo se reduce y por qué la conductancia suele despreciarse.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Qué es:</strong> la ionización del aire que rodea a un conductor en alta tensión. En la superficie hay campos eléctricos muy intensos y poco homogéneos; el aire se vuelve conductor y parte de los electrones circula por él. Se ve como un halo luminoso.</p>
+<p><strong>Consecuencias:</strong> pérdidas de energía, ruido audible, interferencia de radio y ozono.</p>
+<p><strong>Pérdidas (Peek)</strong>, que solo valen si \(U>U_{cr}\):</p>
+$$p_c=\frac{2{,}41}{\delta}(f+25)\sqrt{\frac{d}{2D}}\,(U-U_{cr})^2\,10^{-3}\ [\text{kW/km}]\qquad U_{cr}\approx\frac{67\,d}{\sqrt2}\ [\text{kV}]$$
+<p>\(U\) es la tensión fase-neutro en kV, \(d\) y \(D\) en cm y \(\delta=0{,}386\,b/(273+t)\) es la densidad relativa del aire. Más diámetro da mayor \(U_{cr}\) y menos corona. Aire menos denso (altura, calor) aumenta las pérdidas.</p>
+<p><strong>Cómo se reduce:</strong> aumentando el radio efectivo, con conductores de mayor diámetro o en <strong>haz</strong> (2, 3 o 4 subconductores por fase, habitual en 500 kV).</p>
+<p><strong>Conductancia:</strong> \(g=\dfrac{p_c+p_a}{U^2}10^{-3}\) [S/km], con pérdidas en aisladores de 2 W por aislador con buen tiempo y 15 W con tormenta. En líneas comunes \(g\approx2\)–\(10\times10^{-8}\) S/km, unas 60 veces menor que \(b\). Hasta 220 kV se desprecia: \(Y\approx jB\).</p>
+<p class="pd-ejemplo">ACSR de 28,8 mm: \(U_{cr}\approx67\cdot2{,}88/\sqrt2\approx136\) kV fase-neutro, contra 76 kV de servicio en 132 kV. El modelo no predice corona.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-03"> La sé responder sin mirar</label><a href="tema-3/03-conductancia-corona.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-04" data-tema="3" data-nivel="1">
+<summary><span class="pd-num">3.4</span><span class="pd-enunciado">Explique cómo se pasa un sistema trifásico a su equivalente monofásico y desarrolle el método de impedancia simple, indicando el tipo de error que comete.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Equivalente monofásico:</strong> el sistema trifásico equilibrado se trata como tres monofásicos fase-neutro:</p>
+$$U=\frac{U_l}{\sqrt3}\qquad P=\frac{P_t}{3}\qquad I=I_l$$
+<p><strong>Impedancia simple:</strong> se desprecian la capacidad y la conductancia. La línea es una impedancia serie \(Z=R+jX\) y la corriente es la misma en los dos extremos:</p>
+$$I_1=I_2=I\qquad U_1=U_2+IZ\qquad U\%=\frac{|U_1|-|U_2|}{|U_2|}100\qquad P\%=\frac{|I|^2R}{P_2}100$$
+<p><strong>Procedimiento:</strong> se toma \(U_2\) como referencia; se calcula \(I\) con la potencia y el cos φ del receptor; se suma \(IZ\) para obtener \(U_1\); y se calculan la caída y las pérdidas.</p>
+<p><strong>Error:</strong> con cargas inductivas da caída y pérdidas <strong>mayores que las reales</strong>, porque no considera que la corriente capacitiva de la línea compensa parte de la corriente reactiva de la carga. Sirve para líneas cortas, donde la capacidad es despreciable.</p>
+<p class="pd-trampa">El error más común es usar los 132 kV de línea en lugar de \(132/\sqrt3=76{,}2\) kV por fase. La caída porcentual se refiere a \(|U_2|\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-04"> La sé responder sin mirar</label><a href="tema-3/04-metodos-aproximados.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-05" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.5</span><span class="pd-enunciado">Compare los métodos de impedancia simple y de capacidad concentrada. ¿Por qué sus errores son de signo opuesto y qué conclusión se obtiene?</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Impedancia simple:</strong> se ignora la capacidad. \(U_1=U_2+I_2Z\).</p>
+<p><strong>Capacidad concentrada:</strong> toda la capacidad de la línea se pone junto a la carga. Por la línea circula \(I_3=I_2+I_b\), con \(I_b=jB\,U_2\), que adelanta 90° a \(U_2\):</p>
+$$U_1=U_2+(I_2+I_b)Z\qquad P_\phi=|I_3|^2R$$
+<p><strong>Errores con carga inductiva:</strong></p>
+<ul><li>La impedancia simple <strong>sobrestima</strong> la caída y las pérdidas: desprecia la reactiva capacitiva que alivia a la carga.</li>
+<li>La capacidad concentrada las <strong>subestima</strong>: al poner toda la capacidad en el receptor, la compensación resulta mayor que la real.</li></ul>
+<p><strong>Conclusión:</strong> los errores son aproximadamente iguales en módulo y de signo contrario; promediándolos se obtiene un valor cercano al real. La realidad está en el medio porque la capacidad está <strong>repartida</strong> a lo largo de la línea. Esa es la motivación de los cuadripolos π y T y del método exacto.</p>
+<p class="pd-ejemplo">Ejemplo de la guía (100 km, 132 kV, 50 MW): error en \(|U_1|\) de +0,56 % con impedancia simple y −0,52 % con capacidad concentrada.</p>
+<p class="pd-trampa">\(I_b\) no se suma en módulo a \(I_2\): es un fasor a 90°. Promediar no da una cota de error garantizada.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-05"> La sé responder sin mirar</label><a href="tema-3/04-metodos-aproximados.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-06" data-tema="3" data-nivel="3">
+<summary><span class="pd-num">3.6</span><span class="pd-enunciado">Deduzca las ecuaciones del cuadripolo π nominal y sus constantes ABCD. Compárelas con las del T nominal.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Modelo π:</strong> la impedancia serie total \(Z\) en el centro y la mitad de la admitancia, \(Y/2\), en cada extremo. Convención: fasores por fase; \(I_1\) entra por el emisor e \(I_2\) sale hacia la carga.</p>
+<p><strong>Kirchhoff:</strong></p>
+<ol><li>Nodo del receptor: \(I_3=I_2+\dfrac{Y}{2}U_2\).</li>
+<li>Rama serie: \(U_1=U_2+Z\,I_3=\left(1+\dfrac{ZY}{2}\right)U_2+Z\,I_2\).</li>
+<li>Nodo del emisor: \(I_1=I_3+\dfrac{Y}{2}U_1\). Reemplazando y agrupando:</li></ol>
+$$I_1=Y\left(1+\frac{ZY}{4}\right)U_2+\left(1+\frac{ZY}{2}\right)I_2$$
+<p>En forma matricial \(\binom{U_1}{I_1}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\binom{U_2}{I_2}\):</p>
+<table><tr><th>Modelo</th><th>A = D</th><th>B [Ω]</th><th>C [S]</th></tr>
+<tr><td>π</td><td>\(1+ZY/2\)</td><td>\(Z\)</td><td>\(Y(1+ZY/4)\)</td></tr>
+<tr><td>T</td><td>\(1+ZY/2\)</td><td>\(Z(1+ZY/4)\)</td><td>\(Y\)</td></tr></table>
+<p>En el T se divide la impedancia (\(Z/2\) a cada lado) y la admitancia completa queda en el centro.</p>
+<p><strong>Controles:</strong> \(A\) y \(D\) son adimensionales, \(B\) en Ω y \(C\) en S. \(A=D\) por simetría y \(AD-BC=1\) por reciprocidad. Si \(Z,Y\to0\), \(A\to1\) y \(B,C\to0\).</p>
+<p><strong>Pérdidas por fase:</strong> π: \(R|I_3|^2\); T: \(\tfrac{R}{2}(|I_1|^2+|I_2|^2)\). \(P\%=\Delta P/P_2\cdot100\).</p>
+<p class="pd-trampa">No confundir la constante B del cuadripolo [Ω] con la susceptancia [S]. El "2P₂" del denominador en las pp. 12 y 14 del apunte es una errata.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-06"> La sé responder sin mirar</label><a href="tema-3/05-cuadripolos-nominales.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-07" data-tema="3" data-nivel="3">
+<summary><span class="pd-num">3.7</span><span class="pd-enunciado">Desarrolle el método exacto de una línea con parámetros distribuidos: ecuaciones diferenciales, solución, constantes de propagación e impedancia característica.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Por qué:</strong> la corriente capacitiva se incorpora poco a poco a lo largo de la línea, así que la tensión y la corriente cambian en cada punto.</p>
+<p><strong>Elemento \(dx\)</strong> (x medido desde el receptor hacia el emisor): la caída serie es \(du=z\,i\,dx\) y la corriente derivada, \(di=y\,u\,dx\):</p>
+$$\frac{du}{dx}=z\,i\qquad\frac{di}{dx}=y\,u\qquad\Rightarrow\qquad\frac{d^2u}{dx^2}=zy\,u$$
+<p><strong>Solución</strong>, con \(u(0)=U_2\) e \(i(0)=I_2\), evaluada en \(x=l\):</p>
+$$U_1=U_2\cosh\theta+I_2Z_c\sinh\theta\qquad I_1=\frac{U_2}{Z_c}\sinh\theta+I_2\cosh\theta$$
+$$\gamma=\sqrt{zy}\ [1/\text{km}]\qquad Z_c=\sqrt{z/y}\ [\Omega]\qquad\theta=\gamma\,l=\sqrt{ZY}$$
+<p>Es decir: \(A=D=\cosh\theta\), \(B=Z_c\sinh\theta\), \(C=\sinh\theta/Z_c\).</p>
+<p><strong>Desarrollo en serie:</strong> \(A=1+\dfrac{ZY}{2!}+\dfrac{(ZY)^2}{4!}+\cdots\) y \(B=Z\left[1+\dfrac{ZY}{3!}+\cdots\right]\). Con el primer término se recupera el π nominal. La cantidad de términos depende de la precisión buscada.</p>
+<p><strong>Casos límite:</strong> en vacío (\(I_2=0\)), \(U_1=AU_2\) e \(I_1=CU_2\). En cortocircuito ideal (\(U_2=0\)), \(U_1=BI_2\).</p>
+<p class="pd-trampa">"Exacto" significa exacto dentro del modelo uniforme sinusoidal, no que represente todos los fenómenos físicos. Control rápido: en \(l=0\) tiene que dar \(U_1=U_2\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-07"> La sé responder sin mirar</label><a href="tema-3/06-metodo-exacto.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-08" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.8</span><span class="pd-enunciado">Explique qué ocurre en una línea en vacío. Desarrolle el efecto Ferranti y por qué una línea abierta en el receptor sigue tomando corriente.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Línea en vacío:</strong> con \(I_2=0\), las ecuaciones del cuadripolo quedan</p>
+$$U_1=A\,U_2\qquad I_1=C\,U_2$$
+<p>Aunque no haya carga, el emisor entrega la <strong>corriente de carga capacitiva</strong> de la línea, porque las derivaciones admiten corriente. Por eso una línea abierta no tiene \(I_1=0\). Para el equivalente concentrado, \(I_c\simeq\omega C_\phi U_\phi\) y \(Q_c\simeq3\omega C_\phi U_\phi^2\).</p>
+<p><strong>Efecto Ferranti:</strong> en una línea sin pérdidas, \(A=\cos(\beta l)\) con \(\beta=\sqrt{xb}\). Con la tensión del emisor fija:</p>
+$$|U_2|=\frac{|U_1|}{|A|}\quad\text{y como }|A|&lt;1\Rightarrow|U_2|>|U_1|$$
+<p>La tensión del receptor <strong>sube</strong> respecto de la del emisor. Físicamente, la corriente capacitiva adelanta 90° a la tensión y, al atravesar la reactancia serie, produce una caída \(jX\cdot jI_c\) opuesta a \(U_2\). En forma aproximada \(U_1\approx U_2(1-XB/2)\), así que \(U_1&lt;U_2\). Crece con la longitud eléctrica.</p>
+<p><strong>Importancia práctica:</strong> aparece en el tensionado de una LAT (Tema 1), en líneas largas a baja carga, y obliga a usar compensación con reactores en EAT.</p>
+<p class="pd-trampa">No se crea energía activa: hay intercambio de reactiva. No se pueden fijar las dos tensiones a la vez, porque las ecuaciones las vinculan.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-08"> La sé responder sin mirar</label><a href="tema-3/06-metodo-exacto.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-09" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.9</span><span class="pd-enunciado">Explique qué es un cuadripolo π (o T) equivalente, qué corrige respecto del nominal y con qué criterio se elige el modelo de cálculo de una línea.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Idea:</strong> conservar la comodidad del circuito π (o T), pero con constantes corregidas para que entre bornes reproduzca exactamente al modelo distribuido. Se igualan las ABCD del circuito concentrado a las del método exacto:</p>
+$$Z_\pi=Z\frac{\sinh\theta}{\theta}\qquad Y_\pi=Y\frac{\tanh(\theta/2)}{\theta/2}$$
+$$Z_T=Z\frac{\tanh(\theta/2)}{\theta/2}\qquad Y_T=Y\frac{\sinh\theta}{\theta}$$
+<p>Se usan las mismas ecuaciones del nominal, pero con \(Z'\) e \(Y'\). La topología se conserva y solo cambian los valores. Para \(\theta\to0\) los factores tienden a 1 y se recupera el nominal.</p>
+<p><strong>Alcance:</strong> reproduce la relación entre los extremos a una frecuencia, no la tensión y la corriente en puntos intermedios.</p>
+<p><strong>Elección del modelo:</strong></p>
+<ul><li>Líneas cortas: impedancia simple.</li>
+<li>Líneas medias: π o T nominal.</li>
+<li>Líneas largas o cuando se necesita precisión: exacto o π equivalente.</li></ul>
+<p>El criterio de fondo no es un número fijo de kilómetros sino \(\theta=\sqrt{zy}\,l\), la magnitud que interesa (caída bajo carga, elevación en vacío) y el error tolerado.</p>
+<p class="pd-ejemplo">100 km, 132 kV, 50 MW: \(|U_1|\) = 142,974 kV (π nominal) contra 142,944 kV (exacto = π equivalente).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-09"> La sé responder sin mirar</label><a href="tema-3/07-pi-equivalente.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p3-10" data-tema="3" data-nivel="2">
+<summary><span class="pd-num">3.10</span><span class="pd-enunciado">Describa el procedimiento completo para calcular la tensión en el emisor, la caída, las pérdidas y el rendimiento de una línea con un modelo de cuadripolo.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ol><li><strong>Pasar a valores por fase:</strong> \(U_2=U_{2l}/\sqrt3\) (referencia, ángulo 0°), \(P_2\) y \(Q_2=P_2\tan\varphi_2\).</li>
+<li><strong>Corriente del receptor:</strong> \(I_2=\dfrac{P_2-jQ_2}{3\,U_2}\). Para carga inductiva la corriente atrasa.</li>
+<li><strong>Parámetros totales:</strong> \(Z=(r+jx)\,l\), \(Y=(g+jb)\,l\approx jb\,l\).</li>
+<li><strong>Constantes ABCD</strong> del modelo elegido (π nominal, T o exacto).</li>
+<li><strong>Extremo emisor:</strong> \(U_1=AU_2+BI_2\) e \(I_1=CU_2+DI_2\).</li>
+<li><strong>Caída:</strong> \(\Delta U\%=\dfrac{|U_1|-|U_2|}{|U_2|}100\), con módulos.</li>
+<li><strong>Potencias y pérdidas:</strong> \(P_1=3\,\mathrm{Re}(U_1I_1^*)\), \(\Delta P=P_1-P_2\), \(\eta=P_2/P_1\).</li>
+<li><strong>Decisión:</strong> si la caída supera la admisible, se aumenta la sección y se repite el cálculo mecánico.</li></ol>
+<p class="pd-ejemplo">100 km, \(z=0{,}10+j0{,}40\) Ω/km, \(y=j3\) µS/km, 132 kV, 50 MW, cos φ 0,9: \(U_2=76\,210\) V, \(I_2\approx218{,}7-j105{,}9\) A, \(|U_1|\approx142{,}9\) kV de línea, \(\Delta P\approx1{,}70\) MW, \(\eta\approx96{,}7\) %.</p>
+<p class="pd-trampa">Las pérdidas se calculan con el módulo al cuadrado, \(|I|^2R\), o con \(\mathrm{Re}(UI^*)\); nunca con el cuadrado del fasor complejo.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:3-10"> La sé responder sin mirar</label><a href="tema-3/08-practica.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<section class="pd-tema" data-tema="4">
+<h2 id="tema-4">Tema 4 · Centrales <small>16 preguntas</small></h2>
+<details class="pregunta pd" id="p4-01" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.1</span><span class="pd-enunciado">Defina central eléctrica y desarrolle las dos clasificaciones de centrales: por fuente primaria y por servicio (base, punta, reserva y socorro).</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Central:</strong> instalación que transforma una forma de energía disponible en energía eléctrica. Se ubica cerca de las fuentes (ríos, yacimientos) o de los grandes consumos. El <strong>motor primario + el generador</strong> forman el <strong>grupo</strong>.</p>
+<p><strong>Por fuente primaria:</strong> convencionales (hidráulicas, térmicas y nucleares) y no convencionales (eólica, solar, geotérmica, mareomotriz, hidrotérmica). Responde a la pregunta de dónde sale la energía.</p>
+<p><strong>Por servicio</strong> (qué papel cumple en la curva de carga):</p>
+<ul>
+<li><strong>Base:</strong> funcionamiento permanente y alta potencia (nucleares, térmicas, grandes hidráulicas). Deben disponer de energía primaria igual o mayor que la que consumen.</li>
+<li><strong>Punta:</strong> picos de consumo, funcionamiento periódico, apoyo a la base (hidráulicas o turbinas de gas).</li>
+<li><strong>Reserva económica:</strong> sustituye a la base cuando falta materia prima (agua, carbón, fueloil). <strong>Reserva técnica:</strong> reemplaza centrales grandes ante fallas. Se usan hidráulicas o turbinas de gas por su rápida respuesta.</li>
+<li><strong>Socorro:</strong> pequeñas, autónomas y transportables en camiones, trenes o barcos. Suelen ser motores Diesel.</li></ul>
+<div class="recuadro examen">Las dos clasificaciones son independientes. "Es hidráulica" no alcanza para decir si es de base o de punta: eso depende del recurso, los costos y la respuesta. Una hidráulica de embalse puede guardar agua para la punta.</div>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-01"> La sé responder sin mirar</label><a href="tema-4/01-clasificacion.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-02" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.2</span><span class="pd-enunciado">Desarrolle el principio de funcionamiento de una central hidráulica: saltos, caudal instalado y expresión de la potencia.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>La potencia es proporcional al <strong>salto</strong> y al <strong>caudal</strong>.</p>
+<p><strong>Saltos:</strong></p>
+<ul><li><strong>Bruto:</strong> desde el nivel máximo aguas arriba hasta el nivel normal del río en la descarga.</li>
+<li><strong>Útil:</strong> desde la superficie libre en el punto de carga hasta el nivel de desagüe de la turbina.</li>
+<li><strong>Neto:</strong> el útil menos las pérdidas de carga en la conducción forzada. Es el que va en la fórmula.</li></ul>
+<p><strong>Caudal instalado:</strong> la suma de los caudales nominales de las turbinas. No se toma el máximo registrado, porque las turbinas trabajarían mucho tiempo lejos del nominal, con bajo rendimiento, y el equipo saldría caro. Tampoco el mínimo, porque se desperdiciaría gran parte del agua. Se elige con un estudio técnico-económico sobre las <strong>hidrógrafas</strong> (caudal en función del tiempo), el precio de las máquinas y la demanda.</p>
+<p><strong>Potencia:</strong> flujo de energía potencial (\(\rho Q\) kg/s por \(gH_n\)) multiplicado por los rendimientos:</p>
+$$P_h=\rho\,g\,Q\,H_n\ [\text{W}]\qquad P_e=\rho g Q H_n\,\eta_t\eta_m\eta_g\qquad P\,[\text{kW}]=9{,}81\,Q\,H\,\eta$$
+<p>Para tanteo, \(\eta=0{,}75\). Las turbinas modernas llegan a 85–93 %.</p>
+<p class="pd-ejemplo">\(Q=20\) m³/s, \(H_b=120\) m, pérdidas de 10 m, \(\eta=0{,}85\): \(H_n=110\) m, \(P_h=21{,}58\) MW, \(P_e=18{,}35\) MW.</p>
+<p class="pd-trampa">\(P=QH\eta\) en SI necesita \(\rho g\). No confundir potencia [MW] con energía [MWh].</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-02"> La sé responder sin mirar</label><a href="tema-4/02-hidraulicas-turbinas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-03" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.3</span><span class="pd-enunciado">Compare las turbinas Pelton, Francis y Kaplan: principio, forma de regulación y campo de aplicación.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><table><tr><th></th><th>Pelton</th><th>Francis</th><th>Kaplan</th></tr>
+<tr><td>Tipo</td><td><strong>Acción:</strong> chorro libre sobre cucharas</td><td><strong>Reacción:</strong> entrada radial y descarga axial</td><td><strong>Reacción:</strong> flujo axial, hélice</td></tr>
+<tr><td>Cómo trabaja</td><td>La energía potencial se transforma en cinética en una tobera; el chorro golpea las cucharas</td><td>Rodete rodeado por una <strong>voluta</strong> (caja espiral); admisión total por toda la periferia</td><td>Hélice de pocas palas</td></tr>
+<tr><td>Regulación</td><td><strong>Aguja</strong> que entra más o menos en la tobera; una o varias toberas</td><td><strong>Álabes directrices</strong> del distribuidor</td><td>Álabes directrices y <strong>palas del rodete orientables</strong>, para mantener el rendimiento con salto variable y carga parcial</td></tr>
+<tr><td>Salto (apunte)</td><td>100 – 2000 m (alto, caudal menor)</td><td>60 – 600 m (intermedio)</td><td>2 – 80 m (bajo, gran caudal)</td></tr></table>
+<p>Los rangos se superponen. En esas franjas deciden el caudal, la velocidad, la cavitación, la variación de carga y las curvas del fabricante.</p>
+<p class="pd-dibujo">Para dibujar: Pelton con inyector y aguja sobre la rueda; Francis con voluta, distribuidor y tubo de aspiración; Kaplan con hélice en un conducto axial.</p>
+<p class="pd-trampa">La Francis tiene admisión <strong>total</strong> y la Pelton, parcial (solo donde pega el chorro).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-03"> La sé responder sin mirar</label><a href="tema-4/02-hidraulicas-turbinas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-04" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.4</span><span class="pd-enunciado">Clasifique las centrales hidráulicas según la regulación del caudal (agua fluyente, embalse y bombeo) y explique para qué existe el embalse.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Para qué existe el embalse:</strong> el caudal del río fluctúa mucho entre épocas del año y poco en el día; la demanda, al revés. El embalse regula esas diferencias y desplaza agua de un período a otro. No crea aportes: \(dV/dt=Q_{ent}-Q_{turb}-Q_{vert}-Q_{otros}\).</p>
+<ul>
+<li><strong>Agua fluyente (de pasada):</strong> aprovecha energía que sin la central se perdería. El agua se toma del río, va por un canal a la cámara de carga y baja por la tubería forzada a la casa de máquinas. Lo que no se turbina sale por el aliviadero. Puede no tener reserva o tener reserva <strong>hebdomadal</strong> (semanal). Genera según el caudal disponible.</li>
+<li><strong>Con embalse o de regulación:</strong> la presa almacena los aportes y se turbina cuando hace falta. Incluye embalses hechos para riego o abastecimiento, que pueden limitar la operación.</li>
+<li><strong>De bombeo:</strong> dos embalses a distinto nivel. Turbina en la punta y bombea en el valle.</li></ul>
+<p class="pd-dibujo">Para dibujar: la hidrógrafa anual con la recta del caudal requerido. Lo que queda arriba se vierte o se embalsa; lo que queda abajo no alcanza.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-04"> La sé responder sin mirar</label><a href="tema-4/03-embalses-bombeo-presas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-05" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.5</span><span class="pd-enunciado">Desarrolle el funcionamiento de una central de bombeo, su balance energético y por qué es conveniente aunque sea consumidora neta de energía.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Funcionamiento:</strong> tiene dos embalses a distinto nivel y grupos motor-bomba o turbinas reversibles. En el <strong>valle</strong> nocturno usa energía barata para bombear agua al embalse superior. En la <strong>punta</strong> turbina esa agua y entrega la energía cuando vale más. Ejemplo local: Los Reyunos, que bombea desde El Tigre.</p>
+<p><strong>Balance:</strong> por la doble conversión obtiene menos energía de la que consume.</p>
+$$E_{pot}=\rho gVH\qquad E_{ent}=\frac{E_{pot}}{\eta_b}\qquad E_{sal}=\eta_t E_{pot}\qquad\eta_{ciclo}=\eta_b\,\eta_t&lt;1$$
+<p class="pd-ejemplo">\(V=100\,000\) m³ y \(H=100\) m: \(E_{pot}=27{,}25\) MWh. Con \(\eta_b=\eta_t=0{,}9\): entran 30,28 MWh, salen 24,53 MWh y \(\eta_{ciclo}=0{,}81\). (J → kWh: dividir por 3,6×10⁶.)</p>
+<p><strong>Por qué conviene:</strong></p>
+<ul><li>Compra energía barata en el valle y la vende cara en el pico.</li>
+<li><strong>Arranque muy corto y regulación fácil</strong>, ideal para puntas.</li>
+<li>Al consumir en el valle <strong>nivela la curva de carga</strong>: sube el factor de carga del sistema y permite que las térmicas trabajen como base, con mayor utilización y menor costo del kWh.</li></ul>
+<p class="pd-trampa">Es consumidora neta. La conveniencia es económica y del sistema, y tiene que cubrir las pérdidas del ciclo y sus costos.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-05"> La sé responder sin mirar</label><a href="tema-4/03-embalses-bombeo-presas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-06" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.6</span><span class="pd-enunciado">Describa las partes de una presa y los distintos tipos de presas según cómo resisten el empuje del agua.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Partes:</strong> dique o muro, coronación (con camino), base o cimiento, paramentos, aliviadero de crecidas, órganos de evacuación y, a veces, pasos de peces. El aliviadero conduce las crecidas y no es la toma de las turbinas.</p>
+<table><tr><th>Tipo</th><th>Cómo resiste</th><th>Detalles</th></tr>
+<tr><td><strong>Materiales sueltos</strong></td><td>Peso y geometría</td><td>Piedras, gravas, arenas, limos y arcillas compactados. De escollera si más del 50 % es piedra, de tierra si es más fino. Homogéneas o heterogéneas (núcleo impermeable al centro). <strong>No admiten ser sobrepasadas por una crecida.</strong></td></tr>
+<tr><td><strong>Gravedad (hormigón)</strong></td><td>Peso propio y reacción del suelo</td><td>El agua tiende a deslizar y volcar la presa; el peso lo impide.</td></tr>
+<tr><td><strong>Arco o bóveda</strong></td><td>La curvatura lleva el empuje a las laderas (estribos)</td><td>"Cáscara de huevo": muy esbeltas, curvatura simple o doble. Exigen roca muy sana.</td></tr>
+<tr><td><strong>Aligeradas</strong></td><td>Columnas, losas y vigas en vez de hormigón en masa</td><td>Las más conocidas son de contrafuertes verticales.</td></tr></table>
+<p>El <strong>ORSEP</strong> (Organismo Regulador de Seguridad de Presas) supervisa a las concesionarias.</p>
+<p class="pd-dibujo">Para dibujar: en la presa de gravedad, el empuje E horizontal equilibrado por el peso y la reacción F; en la de arco, el empuje repartido hacia los estribos E₁ y E₂ (vista en planta).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-06"> La sé responder sin mirar</label><a href="tema-4/03-embalses-bombeo-presas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-07" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.7</span><span class="pd-enunciado">Describa una central térmica de vapor: circuito agua-vapor, componentes principales y función del condensador. Escriba su rendimiento.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Ciclo Rankine</strong> en circuito cerrado:</p>
+<ol><li><strong>Bombas de alimentación:</strong> elevan la presión del agua.</li>
+<li><strong>Caldera o generador de vapor:</strong> el combustible (carbón, fueloil o gas) entrega calor y produce vapor a alta presión y sobrecalentado en los tubos que tapizan la caldera.</li>
+<li><strong>Turbina:</strong> el vapor se expande y mueve el eje, solidario con el generador.</li>
+<li><strong>Condensador:</strong> el vapor de escape vuelve a ser agua y el ciclo se cierra (depósitos y bombas de inyección).</li></ol>
+<p><strong>Condensador:</strong> cierra el circuito, rechaza calor y fija la presión de salida de la turbina. El agua de refrigeración lleva ese calor a las <strong>torres de refrigeración</strong> (que emiten vapor de agua, no contaminante), a un río o al mar.</p>
+<p><strong>Otras instalaciones:</strong> chimenea de hasta 300 m y precipitadores de cenizas, que se reutilizan en metalurgia y construcción.</p>
+$$\eta_{th}=\frac{w_t-w_b}{q_{in}}=1-\frac{q_{out}}{q_{in}}$$
+<p>Es muy difundida por su <strong>alto rendimiento</strong>. Trabaja como base: arranque lento y gran inercia térmica.</p>
+<p class="pd-trampa">La torre de refrigeración no es la chimenea. El agua del ciclo no se mezcla con la de refrigeración, y recircular agua no recupera el calor rechazado.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-07"> La sé responder sin mirar</label><a href="tema-4/04-termicas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-08" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.8</span><span class="pd-enunciado">Compare las centrales de vapor, turbogás y Diesel: ciclo, rendimiento, tiempo de arranque y servicio en el sistema. Explique el ciclo combinado.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Turbogás (Joule-Brayton, ciclo abierto):</strong> el compresor eleva la presión del aire, se quema combustible en la cámara de combustión y los gases se expanden en la turbina. <strong>Parte importante del trabajo mueve al compresor</strong> y el resto, al generador. El rendimiento es menor que el del vapor, pero <strong>entra en servicio en muy poco tiempo</strong> y la instalación es más sencilla: ideal para puntas y reserva.</p>
+<p><strong>Diesel:</strong> motor alternativo acoplado directamente al generador. Pequeñas potencias; respaldo en hospitales y edificios; tracción diésel-eléctrica de barcos y trenes; centrales de socorro.</p>
+<table><tr><th></th><th>Vapor</th><th>Turbogás</th><th>Diesel</th></tr>
+<tr><td>Ciclo</td><td>Rankine, cerrado</td><td>Brayton, abierto</td><td>Motor alternativo</td></tr>
+<tr><td>Rendimiento</td><td>Alto</td><td>Menor (solo)</td><td>Según tamaño</td></tr>
+<tr><td>Arranque</td><td>Lento</td><td>Muy rápido</td><td>Rápido</td></tr>
+<tr><td>Servicio</td><td>Base</td><td>Punta y reserva</td><td>Socorro y respaldo</td></tr></table>
+<p><strong>Ciclo combinado:</strong> los gases de escape de la turbogás todavía están muy calientes. Se aprovechan en una caldera de recuperación que alimenta un ciclo de vapor. Se aprovecha ese calor antes de rechazarlo y el rendimiento conjunto sube.</p>
+<p class="pd-dibujo">Para dibujar: Rankine (bomba → caldera → turbina → condensador) y Brayton (compresor → cámara → turbina → escape), marcando la entrada de calor, el trabajo útil y los consumos internos.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-08"> La sé responder sin mirar</label><a href="tema-4/04-termicas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-09" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.9</span><span class="pd-enunciado">Explique el principio de una central nuclear de fisión, los combustibles que utiliza y en qué se diferencia de una térmica convencional.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Principio:</strong> en el reactor ocurre una <strong>fisión en cadena</strong>: los núcleos pesados se dividen y liberan energía en forma de calor. Ese calor genera vapor que se expande en turbinas, igual que en una central de vapor.</p>
+<p><strong>Diferencia con la térmica:</strong> el <strong>uranio y el reactor reemplazan al combustible y a la caldera</strong>. Además tiene sistemas de refrigeración, barreras y seguridad propios. La cantidad de circuitos y la forma de generar vapor dependen de la tecnología.</p>
+<p><strong>Combustibles fisionables:</strong> U-235, Pu-239 y U-233. <strong>Solo el U-235 existe en la naturaleza.</strong></p>
+<p><strong>Ubicación:</strong> necesitan <strong>caudales de agua regulares</strong> para refrigerar, también después de la parada. Por eso se instalan junto a ríos, lagos o el mar.</p>
+<p><strong>Servicio:</strong> base, por el mismo razonamiento que las grandes térmicas: costo variable bajo y conviene no hacer arranques ni paradas.</p>
+<p class="pd-trampa">Una central de fisión no es "termonuclear", término que corresponde a la fusión.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-09"> La sé responder sin mirar</label><a href="tema-4/05-nuclear-y-otras-fuentes.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-10" data-tema="4" data-nivel="1">
+<summary><span class="pd-num">4.10</span><span class="pd-enunciado">Describa las fuentes no convencionales que presenta el apunte: mareomotriz, geotérmica, eólica, solar e hidrotérmica.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ul>
+<li><strong>Mareomotriz:</strong> se retiene agua del mar en pleamar y se turbina al bajar la marea; también puede generar en ambos sentidos. Usa el <strong>grupo-bulbo</strong>: generador y turbina tipo Kaplan de eje horizontal o inclinado. Período de unas 12 h 30 min; desnivel de unos 2 m, hasta 15 m en pocos lugares. Hay experiencia en Francia y en la ex URSS. Unos 40 sitios viables, con cerca de 350 000 GWh/año.</li>
+<li><strong>Geotérmica:</strong> vapor natural a unos 200 °C que mueve turbinas de vapor. Reserva casi inagotable pero de difícil acceso.</li>
+<li><strong>Eólica:</strong> aprovechable desde unos 6 m/s en centrales de tamaño considerable. El apunte las considera de costo elevado y difícil regulación; hoy el control de paso (pitch) y la electrónica de potencia permiten regularlas, pero no generar sin viento.</li>
+<li><strong>Solar:</strong> la radiación se transforma en electricidad en células fotovoltaicas, con unos 1 kW/m² con cielo despejado. Producción irregular según la hora, la estación y la nubosidad. La solar térmica concentra calor para un ciclo térmico y es otra cosa.</li>
+<li><strong>Hidrotérmica:</strong> aprovecha la energía térmica de grandes masas de agua (gradiente térmico en mares y océanos). No confundir con hidráulica.</li></ul>
+<p>Según el apunte, estas fuentes tienen bajo rendimiento, alto costo y escasa prestación. Conviene aclarar que es una caracterización histórica y que la integración de fuentes variables exige pronóstico, reserva y, a veces, almacenamiento.</p>
+<p class="pd-trampa">La energía anual va en GWh, no en "GW/h" como figura en el apunte.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-10"> La sé responder sin mirar</label><a href="tema-4/05-nuclear-y-otras-fuentes.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-11" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.11</span><span class="pd-enunciado">Explique la relación entre la turbina y el generador eléctrico: velocidad síncrona, número de polos, rotor cilíndrico vs. polos salientes y control de P/f y Q/U.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>En generación síncrona acoplada a una red de frecuencia \(f\) (50 Hz en Argentina), la velocidad del eje y los polos del rotor quedan ligados por:</p>
+$$n_s = \frac{120\,f}{p}\quad[\text{rpm}]$$
+<ul>
+<li><strong>Rotor cilíndrico (polos lisos):</strong> 2 o 4 polos (3000 o 1500 rpm), diámetro compacto y gran longitud axial para soportar esfuerzos centrífugos. Se acopla a turbinas de vapor y gas.</li>
+<li><strong>Rotor de polos salientes:</strong> muchos polos (6 a 80 polos, 1000 a 75 rpm), gran diámetro y corta longitud axial con alta inercia. Se acopla a turbinas hidráulicas.</li></ul>
+<p><strong>Lazos de control:</strong> el <strong>gobernador</strong> de la turbina regula la admisión de agua, vapor o gas, gobernando el par mecánico, la potencia activa \(P\) y la frecuencia \(f\) (mediante estatismo \(R\)). El <strong>regulador automático de tensión (AVR)</strong> varía la corriente de excitación \(I_f\) del rotor, gobernando la f.e.m. interna \(E\), la tensión \(U\) y el intercambio de potencia reactiva \(Q\).</p>
+<p class="pd-dibujo">Para dibujar: cadena Recurso → Turbina (+ Gobernador P/f) → Eje → Generador (+ AVR Q/U) → 52G → Trafo elevador → Red AT.</p>
+<p class="pd-trampa">Subir la excitación sin abrir admisión no aumenta \(P\): solo cambia \(Q\) y \(\cos\varphi\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-11"> La sé responder sin mirar</label><a href="tema-4/10-turbinas-generadores-potencias.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-12" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.12</span><span class="pd-enunciado">Diferencie potencia instantánea, valores máximos y eficaces, potencia activa, reactiva, aparente, potencia máxima estática P(δ) y curva de capabilidad P–Q.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ul>
+<li><strong>Valor máximo vs. eficaz:</strong> en onda sinusoidal \(U_{\max}=\sqrt{2}\,U_{\text{ef}}\). El pico solicita la aislación dieléctrica; el eficaz determina el efecto térmico \(I^2R\) y la transferencia de energía.</li>
+<li><strong>Potencia instantánea \(p(t)\):</strong> en monofásica oscila a \(2\omega\) alrededor de \(P\); en trifásica equilibrada la suma es constante (\(p_{3\phi}(t)=P\)), produciendo par suave en el eje.</li>
+<li><strong>Activa \(P\), reactiva \(Q\) y aparente \(S\):</strong> \(P=\sqrt{3}U_L I_L\cos\varphi\) [W] (trabajo real de la turbina), \(Q=\sqrt{3}U_L I_L\sin\varphi\) [var] (campos magnéticos/soporte de tensión) y \(S=\sqrt{3}U_L I_L=\sqrt{P^2+Q^2}\) [VA] (dimensiona alternadores, trafos y conductores).</li>
+<li><strong>Estabilidad estática:</strong> en polos lisos \(P(\delta)=\frac{EU}{X_s}\sin\delta\), con máximo teórico \(P_{\max}=\frac{EU}{X_s}\) en \(\delta=90^\circ\).</li>
+<li><strong>Curva de capabilidad \(P\text{–}Q\):</strong> limita la operación simultánea por potencia de turbina, corriente de estator (\(S_n\)), corriente máxima de excitación (\(I_{f,\max}\)) en sobreexcitación y estabilidad/calentamiento de núcleo en subexcitación.</li></ul>
+<p class="pd-ejemplo">\(S_n=60\text{ MVA}\), \(\cos\varphi=0{,}85\), \(U_L=13{,}2\text{ kV}\), \(p=24\): \(n_s=250\text{ rpm}\), \(P=51{,}0\text{ MW}\), \(Q=31{,}61\text{ Mvar}\), \(I_L=2624\text{ A}\), \(U_{L,\max}=18{,}67\text{ kV}\).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-12"> La sé responder sin mirar</label><a href="tema-4/10-turbinas-generadores-potencias.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-13" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.13</span><span class="pd-enunciado">Compare aerogeneradores de eje horizontal (HAWT) y vertical (VAWT), describa las topologías eléctricas IEC (SCIG, DFIG y Tipo 4) y explique el límite de Betz.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>HAWT vs. VAWT:</strong> los HAWT tripala a barlovento trabajan por sustentación, requieren orientación <em>yaw</em>, logran \(C_p \approx 0{,}42\text{–}0{,}48\) y dominan los parques de potencia (el rotor de 3 palas equilibra la inercia al orientar). Los VAWT (Darrieus por sustentación, Savonius por arrastre) son omnidireccionales y llevan el generador en la base, pero tienen menor \(C_p\) y captan viento más turbulento cerca del suelo.</p>
+<p><strong>Topologías eléctricas:</strong></p>
+<ul><li><strong>Tipo 1 (SCIG):</strong> jaula de ardilla directo a red, velocidad casi fija, consume \(Q\) (exige capacitores).</li>
+<li><strong>Tipo 3 (DFIG):</strong> estator directo a red y rotor bobinado con convertidor parcial (~30 % de \(P_n\)); velocidad variable \(\pm 30\,\%\) y control independiente de \(P\) y \(Q\).</li>
+<li><strong>Tipo 4 (Full Converter):</strong> PMSG o EESG con convertidor del 100 % de \(P_n\); permite <em>direct-drive</em> sin multiplicadora y excelente respuesta ante huecos de tensión (LVRT).</li></ul>
+<p><strong>Potencia y Betz:</strong> \(P_v = \frac{1}{2}\rho A v^3\) y \(P_e = P_v\,C_p(\lambda,\beta)\,\eta\). Por conservación de masa y momento, un rotor ideal alcanza \(C_{p,\max}=16/27 \approx 0{,}593\) (límite de Betz).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-13"> La sé responder sin mirar</label><a href="tema-4/09-aerogeneradores.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-14" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.14</span><span class="pd-enunciado">Dibuje la curva de potencia P(v) de un aerogenerador con sus regiones de control y explique por qué la velocidad media subestima la energía eólica.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Zonas de la curva \(P(v)\):</strong></p>
+<ol><li><strong>Zona I (\(&lt; v_{\text{arr}}\), ~3 m/s):</strong> parado o giro libre; las pérdidas superan al par aerodinámico.</li>
+<li><strong>Zona II (\(v_{\text{arr}}\) a \(v_{\text{nom}}\), ~3–12 m/s):</strong> seguimiento <strong>MPPT</strong>; el control de par ajusta \(\omega\) para mantener \(\lambda_{\text{opt}}\) y \(C_{p,\max}\) (\(\beta=0^\circ\)), creciendo la potencia como \(v^3\).</li>
+<li><strong>Zona III (\(v_{\text{nom}}\) a \(v_{\text{corte}}\), ~12–25 m/s):</strong> el control <strong><em>pitch</em></strong> gira las palas reduciendo \(C_p\) para limitar \(P = P_n\) y proteger generador/multiplicadora.</li>
+<li><strong>Zona IV (\(&gt; v_{\text{corte}}\), &gt;25 m/s):</strong> parada de seguridad llevando palas a bandera (\(\beta \approx 90^\circ\)).</li></ol>
+<p><strong>Velocidad media vs. velocidad cúbica eficaz:</strong> como \(P\propto v^3\), \(\overline{v^3} &gt; (\bar{v})^3\). Evaluar \(P(\bar{v})\) subestima fuertemente la generación; debe integrarse la curva con la distribución de vientos o usar \(v_{\text{ef}}=\sqrt[3]{\overline{v^3}}\) (en distribución de Rayleigh, \(K_e = \overline{v^3}/(\bar{v})^3 \approx 1{,}91\)).</p>
+<p class="pd-trampa">No olvidar dimensionar el trafo y convertidor en MVA (\(S = P_n/\cos\varphi_{\min}\)) cuando la red exige soporte de reactiva.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-14"> La sé responder sin mirar</label><a href="tema-4/09-aerogeneradores.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-15" data-tema="4" data-nivel="2">
+<summary><span class="pd-num">4.15</span><span class="pd-enunciado">Detalle el corte completo de una central hidroeléctrica, los volúmenes de un embalse, la cadena de rendimientos y las curvas de rendimiento a carga parcial de las turbinas.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Circuito hidráulico y eléctrico:</strong> toma con reja y compuerta → desarenador → galería/canal → cámara de carga o chimenea de equilibrio → tubería forzada → válvula de admisión → turbina + generador → tubo de aspiración (en reacción) → canal de fuga; en paralelo, aliviadero de crecidas y descarga de fondo; eléctricamente, 52G → transformador elevador → playa AT.</p>
+<p><strong>Volúmenes del embalse:</strong> volumen muerto (bajo toma, sedimentos), <strong>volumen útil</strong> (entre nivel mínimo operativo y máximo normal, produce energía), volumen de atenuación de crecidas y resguardo libre.</p>
+<p><strong>Cadena de rendimientos:</strong> \(\eta_{\text{global}} = \eta_{\text{cond}}\cdot(\eta_h\eta_v\eta_m)\cdot\eta_g\cdot\eta_{\text{tr}} \approx 75\text{–}88\,\%\) (tanteo cátedra: 0,75).</p>
+<p><strong>Rendimiento a carga parcial \(\eta(Q/Q_n)\):</strong> Pelton y Kaplan de doble regulación conservan curvas muy planas (&gt;85 % desde ~25–30 % de \(Q_n\)); Francis tiene el pico más alto (~93 % cerca de nominal) pero cae fuerte bajo 50 %; la hélice fija tiene curva muy estrecha.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-15"> La sé responder sin mirar</label><a href="tema-4/07-centrales-hidroelectricas.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p4-16" data-tema="4" data-nivel="3">
+<summary><span class="pd-num">4.16</span><span class="pd-enunciado">Explique el golpe de ariete, la cavitación (criterio de Thoma) y por qué las centrales hidroeléctricas son la referencia para el arranque en negro (black start).</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ul>
+<li><strong>Golpe de ariete:</strong> ante un rechazo brusco de carga, cerrar rápido el caudal produce una onda de sobrepresión \(\Delta H = \frac{c\,\Delta v}{g}\). Se mitiga con leyes de cierre coordinadas, <strong>chimenea de equilibrio</strong> (corta el tramo a presión) o <strong>deflector Pelton</strong> (aparta el chorro al instante mientras la aguja cierra lento).</li>
+<li><strong>Cavitación:</strong> cuando la presión local cae hasta la presión de vapor se forman burbujas que implotan erosionando el rodete. Se verifica mediante el coeficiente de Thoma \(\sigma = \frac{H_{\text{atm}} - H_v - H_s}{H_n} &gt; \sigma_{\text{crít}}\), lo que exige baja cota de implantación \(H_s\) en turbinas rápidas de reacción.</li>
+<li><strong>Arranque en negro (<em>black start</em>):</strong> tras un apagón total, una hidráulica arranca en minutos usando solo sus baterías de CC (TSACC) y energía potencial del agua para abrir compuertas/válvulas, sincroniza tensión y frecuencia y energiza líneas para alimentar los grandes consumos auxiliares de centrales térmicas.</li></ul>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:4-16"> La sé responder sin mirar</label><a href="tema-4/07-centrales-hidroelectricas.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<section class="pd-tema" data-tema="5">
+<h2 id="tema-5">Tema 5 · Circuitos principales de centrales y ET <small>10 preguntas</small></h2>
+<details class="pregunta pd" id="p5-01" data-tema="5" data-nivel="1">
+<summary><span class="pd-num">5.1</span><span class="pd-enunciado">Clasifique las estaciones de un sistema eléctrico y describa las áreas de una estación transformadora: campo, playa de AT y edificio de comando.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Clasificación:</strong></p>
+<ul><li><strong>Parque de interconexión o estación de maniobra:</strong> aumenta las ramas de la red de AT. No tiene transformador: un solo nivel de tensión.</li>
+<li><strong>ET de elevación:</strong> en las centrales o cerca de ellas; eleva la tensión de generación a la de transmisión.</li>
+<li><strong>ET de rebaje:</strong> en zonas urbanas o industriales; baja a distribución, normalmente 13,2 kV y en menor medida 33 kV.</li>
+<li><strong>Subestación:</strong> más chica, aérea o subterránea; secundario en 380/220 V.</li></ul>
+<p><strong>Campo o bahía:</strong> conjunto de equipos de maniobra de AT que conecta y separa una línea, un generador o un transformador del resto: seccionadores, descargadores, interruptor, TI y TV.</p>
+<p><strong>Playa de AT:</strong> ocupa la mayor parte del terreno y aloja todos los campos.</p>
+<p><strong>Edificio de comando:</strong> elementos de BT para gobernar la playa. Salas de comando (medición y control, con vista a la playa), de protecciones (tableros y medición comercial SMEC), de comunicaciones, de baterías (rectificadores y bancos de 220 o 110 Vcc para comando y 48 Vcc para comunicaciones) y de servicios auxiliares CA y CC. En ET alejadas también hay cocina, comedor y baño.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-01"> La sé responder sin mirar</label><a href="tema-5/01-estaciones-y-equipos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-02" data-tema="5" data-nivel="1">
+<summary><span class="pd-num">5.2</span><span class="pd-enunciado">Describa los equipos de un campo de línea y la función de cada uno. Explique la diferencia entre interruptor y seccionador.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><table><tr><th>Equipo (ANSI)</th><th>Función</th></tr>
+<tr><td><strong>52 · Interruptor</strong></td><td>Abre y cierra el circuito con carga y con falla porque es capaz de <strong>extinguir el arco</strong>.</td></tr>
+<tr><td><strong>89 · Seccionador</strong></td><td>Abre <strong>sin carga</strong>, pero da <strong>apertura visible</strong> y permite <strong>bloquear</strong> la maniobra.</td></tr>
+<tr><td><strong>89T · Seccionador de tierra</strong></td><td>Pone la instalación a tierra para trabajar seguro. Está enclavado mecánica y eléctricamente con el seccionador de línea.</td></tr>
+<tr><td><strong>TI / TV</strong></td><td>Reflejan en forma lineal y reducida la corriente y la tensión primarias para medición y protección.</td></tr>
+<tr><td><strong>Descargador</strong></td><td>A tensión nominal se comporta como un aislador; ante una sobretensión conduce y descarga a tierra.</td></tr>
+<tr><td><strong>Acoplamiento de onda portadora (OPLAT)</strong></td><td>Inyecta una señal de alta frecuencia en el conductor de AT para comunicaciones, telefonía y teleprotección hasta la otra ET.</td></tr></table>
+<p><strong>52 contra 89:</strong> el relé detecta y el <strong>interruptor</strong> corta la corriente. El <strong>seccionador</strong> no tiene capacidad de corte: si se abre con carga se forma un arco entre sus contactos que puede destruirlo, provocar una falla y lesionar a quien esté cerca. Su valor es dar corte visible y permitir el bloqueo para trabajar seguro. Por eso el 52 abre primero y cierra último.</p>
+<p class="pd-dibujo">Para dibujar: el campo de salida con 89 de barra, 52, TI, TV, 89 de línea con 89T, descargador y salida.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-02"> La sé responder sin mirar</label><a href="tema-5/02-campo-y-simbolos.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-03" data-tema="5" data-nivel="1">
+<summary><span class="pd-num">5.3</span><span class="pd-enunciado">Compare las configuraciones de simple barra y simple barra seccionada (acoplamiento longitudinal): esquema, ventajas y desventajas.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Simple barra</strong> (MT y AT de poca importancia). Cada salida tiene seccionador de barra, 52, TI, TV, seccionador de línea con tierra y descargador.</p>
+<ul><li><strong>Ventajas:</strong> simple y económica; maniobras y circuitos auxiliares sencillos; poco espacio.</li>
+<li><strong>Desventajas:</strong> una falla o el mantenimiento de la barra producen <strong>interrupción total</strong>; mantener un interruptor saca su salida; no hay flexibilidad; si falla un interruptor o su protección ante una falla de línea, se interrumpe todo.</li></ul>
+<p><strong>Simple barra seccionada:</strong> la barra se parte en dos secciones unidas por un acoplamiento longitudinal (un 52 y dos seccionadores más).</p>
+<ul><li><strong>Ventajas:</strong> una falla en barra, interruptor o protección causa solo una <strong>interrupción parcial</strong>; puede operar con dos fuentes independientes; facilita el mantenimiento.</li>
+<li><strong>Desventajas:</strong> más cara; las salidas no se pueden pasar de una sección a otra; mantener un interruptor saca su línea; mantener barras o seccionadores de barra produce interrupción parcial.</li></ul>
+<p class="pd-trampa">Seccionar limita la consecuencia de la falla a una sección, pero no hace que cada salida sea transferible.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-03"> La sé responder sin mirar</label><a href="tema-5/03-configuraciones-barras.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-04" data-tema="5" data-nivel="2">
+<summary><span class="pd-num">5.4</span><span class="pd-enunciado">Desarrolle la configuración de doble barra con acoplamiento transversal: esquema, ventajas, desventajas y qué ocurre ante una falla de barra y ante el mantenimiento de un interruptor.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Esquema:</strong> cada salida tiene <strong>dos seccionadores de barra</strong> (uno por barra) y <strong>un solo 52</strong>. Un campo de acoplamiento transversal (52 y seccionadores) une las dos barras. Se usa en instalaciones de importancia.</p>
+<p><strong>Ventajas:</strong></p>
+<ul><li>Cada salida puede conectarse a cualquiera de las dos barras.</li>
+<li>Ante una avería en una barra la interrupción es <strong>parcial y momentánea</strong>: las líneas se transfieren a la barra sana.</li>
+<li>El mantenimiento de una barra o de un seccionador de barra se hace sin cortar el servicio.</li>
+<li>El 52 de acoplamiento puede servir de reserva de los de línea, con o sin transferencia de protecciones según la filosofía de la ET.</li></ul>
+<p><strong>Desventajas:</strong> costo alto; <strong>mantener el 52 de una salida la saca de servicio</strong>, porque ese interruptor sigue en su único camino.</p>
+<div class="recuadro examen">Tener dos barras no equivale a tener dos interruptores por salida. Cambiar de barra no saca al 52 propio del camino de la corriente.</div>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-04"> La sé responder sin mirar</label><a href="tema-5/03-configuraciones-barras.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-05" data-tema="5" data-nivel="2">
+<summary><span class="pd-num">5.5</span><span class="pd-enunciado">Desarrolle la configuración de barra principal y barra de transferencia, y describa la maniobra para retirar el interruptor de una salida sin interrumpirla.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Esquema:</strong> cada salida tiene un <strong>seccionador de transferencia</strong> que puentea su 52 hacia la barra de transferencia. Un <strong>52 de transferencia</strong> une ambas barras y ocupa el lugar del interruptor que se retira. La barra principal tiene mayor sección.</p>
+<p><strong>Ventajas:</strong> mantenimiento de interruptores <strong>sin sacar la salida</strong>, muy útil donde el mantenimiento es frecuente; el 52 de transferencia es reserva de todos los de salida.</p>
+<p><strong>Desventajas:</strong> solo <strong>una salida por vez</strong> en transferencia; una avería en la barra principal produce interrupción total; mantener el seccionador de transferencia saca la línea.</p>
+<p><strong>Maniobra típica</strong> (regla: el 52 corta carga y el 89 solo maniobra sin diferencia de tensión):</p>
+<ol><li>Cerrar los seccionadores del campo de transferencia y luego su 52: la barra de transferencia queda con tensión. Si estuviera fallada, la despeja ese interruptor.</li>
+<li>Pasar las protecciones de la salida al 52 de transferencia, si el diseño lo prevé.</li>
+<li>Cerrar el seccionador de transferencia de la salida: queda en paralelo con su 52, sin diferencia de tensión.</li>
+<li>Abrir el 52 de la salida: la corriente pasa por la barra de transferencia sin interrumpirse.</li>
+<li>Abrir sus seccionadores, bloquear, verificar ausencia de tensión y poner a tierra.</li></ol>
+<p class="pd-trampa">No alcanza con dibujar el puente: la protección tiene que mandar a abrir al interruptor que ahora conduce.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-05"> La sé responder sin mirar</label><a href="tema-5/04-transferencia-y-mantenimiento.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-06" data-tema="5" data-nivel="2">
+<summary><span class="pd-num">5.6</span><span class="pd-enunciado">Desarrolle las configuraciones de interruptor y medio y de doble barra con doble interruptor: esquema, ventajas, desventajas y aplicación.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Interruptor y medio:</strong> entre las dos barras hay <strong>tres 52 en serie por cada par de salidas</strong> (un "diámetro"). Cada salida se conecta entre dos interruptores y el central es compartido: cada salida usa "un interruptor y medio".</p>
+<ul><li><strong>Ventajas:</strong> gran continuidad. Se puede mantener cualquier interruptor y soportar una falla de barra sin perder salidas.</li>
+<li><strong>Desventajas:</strong> costo elevado y <strong>protección compleja</strong>: el interruptor central tiene que coordinarse ante fallas en las dos salidas.</li>
+<li><strong>Uso:</strong> ET de gran potencia o donde la continuidad es fundamental, sobre todo en <strong>500 kV</strong>.</li></ul>
+<p><strong>Doble barra con doble interruptor:</strong> cada salida tiene <strong>dos 52</strong>, uno hacia cada barra. No necesita acoplamiento.</p>
+<ul><li><strong>Ventajas:</strong> máxima flexibilidad. Ante la falla de un interruptor o de una barra, el otro interruptor y la otra barra mantienen el servicio.</li>
+<li><strong>Desventajas:</strong> la más cara; hay que evaluar duplicar por salida los interruptores y los transformadores de medida.</li>
+<li><strong>Uso:</strong> instalaciones muy importantes o vínculo de centrales de gran módulo.</li></ul>
+<p class="pd-dibujo">Para dibujar: el diámetro de interruptor y medio (B1 – 52 – L1 – 52 – L2 – 52 – B2) y la salida con dos 52 hacia B1 y B2.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-06"> La sé responder sin mirar</label><a href="tema-5/03-configuraciones-barras.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-07" data-tema="5" data-nivel="3">
+<summary><span class="pd-num">5.7</span><span class="pd-enunciado">Integradora: se debe hacer el mantenimiento del interruptor de la línea L1 sin interrumpirla. Analice qué configuraciones de barras lo permiten y qué ocurre en cada una ante una falla en la barra.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><table><tr><th>Configuración</th><th>Mantener el 52 de L1</th><th>Falla en barra</th></tr>
+<tr><td>Simple barra</td><td>Sale L1 (el 52 está en su único camino)</td><td>Interrupción total</td></tr>
+<tr><td>Simple seccionada</td><td>Sale L1</td><td>Sale solo la sección afectada</td></tr>
+<tr><td>Doble barra, un 52 por salida</td><td>Sale L1 (cambiar de barra no saca su 52 del camino)</td><td>Interrupción parcial y momentánea: se transfiere a la barra sana</td></tr>
+<tr><td>Principal y transferencia</td><td><strong>Sí</strong>: el 52 de transferencia lo reemplaza, de a una salida</td><td>Interrupción total si falla la principal</td></tr>
+<tr><td>Interruptor y medio</td><td><strong>Sí</strong>: L1 sigue alimentada por el otro 52 del diámetro</td><td>Sin pérdida de salidas</td></tr>
+<tr><td>Doble interruptor</td><td><strong>Sí</strong>: el otro 52 la mantiene</td><td>Sin pérdida de salidas</td></tr></table>
+<p><strong>Conclusión:</strong> cuantos más interruptores por salida, más continuidad, pero también más costo y más complejidad de protección. La elección depende de la importancia de la instalación: simple barra en MT o AT de poca importancia; doble barra en instalaciones de importancia; interruptor y medio en 500 kV.</p>
+<p class="pd-trampa">En todos los casos la protección debe abrir los interruptores que realmente quedan en el camino, y la continuidad supone que la otra barra y sus fuentes están disponibles.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-07"> La sé responder sin mirar</label><a href="tema-5/06-practica.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-08" data-tema="5" data-nivel="2">
+<summary><span class="pd-num">5.8</span><span class="pd-enunciado">Desarrolle los servicios auxiliares de una ET o central: por qué se alimentan en corriente continua, qué tensiones se usan y cómo se organizan las barras de CA y CC.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Las ET, los parques y las centrales operan maniobras, control y protecciones en forma eléctrica, así que necesitan <strong>servicios auxiliares</strong>.</p>
+<p><strong>Por qué en CC:</strong> la única forma de acumular energía eléctrica son los <strong>bancos de baterías</strong>. Ante una falla primaria puede perderse la CA justo cuando hay que abrir el interruptor; la batería sostiene relés y bobinas de disparo. Tensiones: <strong>220 y 110 Vcc</strong> para comando, <strong>48 Vcc</strong> para comunicaciones y tensiones menores para automatismos.</p>
+<p>Los servicios menos críticos se resuelven en <strong>CA</strong> (servicios auxiliares de corriente alterna).</p>
+<p><strong>Tres niveles de continuidad:</strong></p>
+<ul><li><strong>Barra normal:</strong> desde la red o un trafo de MT, para consumos no esenciales.</li>
+<li><strong>Barra asegurada:</strong> con un generador de respaldo, para consumos esenciales que admiten cortes breves y para los rectificadores.</li>
+<li><strong>Barra libre de interrupción:</strong> desde el banco de baterías y el inversor, para los consumos críticos.</li></ul>
+<p><strong>Cadena de disparo ante pérdida de CA:</strong> batería → barra CC → protección/relé → bobina de disparo → mecanismo del 52 (que tiene energía acumulada propia).</p>
+<p class="pd-trampa">La batería no resuelve un cable cortado, una bobina averiada ni un mecanismo sin energía.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-08"> La sé responder sin mirar</label><a href="tema-5/05-servicios-auxiliares.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-09" data-tema="5" data-nivel="2">
+<summary><span class="pd-num">5.9</span><span class="pd-enunciado">Explique cómo se estima la capacidad de un banco de baterías de una ET y qué información adicional hace falta para seleccionarlo.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Punto de partida:</strong> la carga eléctrica que debe entregar el banco es la integral de la corriente en el tiempo. Se arma un <strong>ciclo de servicio</strong> separando las cargas continuas (relés, señalización, comunicaciones), las temporales (iluminación de emergencia) y los impulsos (bobinas de cierre y disparo).</p>
+$$Q_{req}=\sum I_k\,\Delta t_k\ [\text{Ah}]\qquad E\simeq U_{CC}\,Q\ [\text{Wh}]$$
+<p class="pd-ejemplo">Banco de 110 Vcc: 10 A durante 2 h y una bobina de 8 A durante 0,2 s. \(Q=10\cdot2+8\cdot0{,}2/3600\approx20{,}0004\) Ah, unos 2200 Wh. La bobina aporta pocos Ah, pero exige corriente y tensión instantáneas.</p>
+<p><strong>Lo que falta para seleccionar:</strong> curva de descarga del fabricante, tensión final admisible, temperatura, envejecimiento, capacidad de dar los picos de corriente y caída de tensión en los cables hasta la bobina. Además, el rectificador debe alimentar la carga permanente y recargar el banco.</p>
+<p class="pd-trampa">No se elige directamente una batería de 20 Ah nominales: los Ah nominales dependen del régimen de descarga.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-09"> La sé responder sin mirar</label><a href="tema-5/05-servicios-auxiliares.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p5-10" data-tema="5" data-nivel="1">
+<summary><span class="pd-num">5.10</span><span class="pd-enunciado">Diferencie los documentos que representan una estación (unifilar, trifilar, funcionales) y explique la función de los enclavamientos.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ul><li><strong>Unifilar:</strong> las tres fases como una línea, con los equipos y su código ANSI. Es el más difundido para reconocer la conectividad, las tensiones y los equipos.</li>
+<li><strong>Trifilar:</strong> cada fase por separado. Se usa cuando hace falta detalle, por ejemplo para conexiones de TI y TV o fallas monofásicas.</li>
+<li><strong>Esquemas funcionales y de cableado:</strong> muestran bobinas, contactos, interbloqueos y alimentación CC. Explican cómo se ejecuta realmente una orden.</li></ul>
+<p>Para estudiar una falla hay que relacionar documentos: un símbolo de interruptor en el unifilar no demuestra que su bobina de disparo esté disponible.</p>
+<p><strong>Enclavamientos:</strong> impiden combinaciones de maniobra no permitidas. Por ejemplo, el seccionador de tierra (89T) está enclavado mecánica y eléctricamente con el seccionador de línea para que no puedan cerrarse a la vez; y un seccionador no puede abrirse con el 52 cerrado. Se supervisan además la posición, el motor y el mando local o remoto.</p>
+<p class="pd-trampa">Un enclavamiento no autoriza un trabajo: no prueba ausencia de tensión ni reemplaza la consignación. "Abierto", "sin tensión" y "puesto a tierra" son estados distintos.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:5-10"> La sé responder sin mirar</label><a href="tema-5/02-campo-y-simbolos.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<section class="pd-tema" data-tema="6">
+<h2 id="tema-6">Tema 6 · Aparatos de maniobra y protección <small>11 preguntas</small></h2>
+<details class="pregunta pd" id="p6-01" data-tema="6" data-nivel="1">
+<summary><span class="pd-num">6.1</span><span class="pd-enunciado">Desarrolle las características de los interruptores de potencia de AT: función, accionamiento por polos, energía de accionamiento y secuencia de maniobras.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Función:</strong> equipos mecánicos de maniobra que <strong>cierran e interrumpen</strong> las corrientes de trabajo y de falla y, cerrados, conducen la nominal. Soportan la corriente de falla durante un tiempo especificado. Se abren a voluntad o en forma automática por orden de los relés.</p>
+<p><strong>Polos:</strong> en AT tienen tres polos con <strong>mando tripolar</strong> (los tres juntos) o <strong>por polos individuales</strong> (cada fase por separado). El mando por polo permite el recierre monofásico y el cierre sincronizado de líneas, trafos o generadores.</p>
+<p><strong>Energía de accionamiento:</strong> tienen que poder maniobrar aun sin servicios auxiliares, así que la energía se acumula al pie del interruptor:</p>
+<ul><li><strong>Neumático:</strong> aire comprimido.</li><li><strong>Hidráulico:</strong> aceite a presión.</li><li><strong>Mecánico:</strong> resortes.</li></ul>
+<p><strong>Secuencia:</strong> por los recierres (en general monofásicos) deben hacer varias maniobras seguidas sin recargar: en general <strong>3 (apertura – cierre – apertura)</strong> y algunos hasta 5. <strong>La última maniobra disponible es siempre una apertura</strong>, para poder despejar si el recierre encuentra la falla todavía presente.</p>
+<p class="pd-trampa">Que el mecanismo tenga energía no prueba que el circuito de disparo esté sano: también dependen de la batería, el cableado y la bobina.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-01"> La sé responder sin mirar</label><a href="tema-6/01-interruptores.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-02" data-tema="6" data-nivel="1">
+<summary><span class="pd-num">6.2</span><span class="pd-enunciado">Explique el problema de la extinción del arco en un interruptor y describa los medios de extinción.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>El problema:</strong> al separar los contactos con corriente se forma un <strong>arco</strong>, un canal de gas ionizado que mantiene la conducción. En CA, la interrupción aprovecha el <strong>paso por cero</strong> de la corriente. En ese instante el medio tiene que recuperar rigidez dieléctrica más rápido que la tensión que reaparece entre los contactos; si no, el arco se reenciende.</p>
+<p><strong>Formas de extinguirlo</strong> según el apunte: <strong>aumentar bruscamente la resistencia del arco</strong> (enfriándolo y desionizándolo con medios especiales) o <strong>alargarlo</strong> separando los electrodos.</p>
+<table><tr><th>Medio</th><th>Principio</th></tr>
+<tr><td>Gran volumen de aceite</td><td>El arco descompone el aceite y genera gases (hidrógeno) que lo enfrían</td></tr>
+<tr><td>Pequeño volumen de aceite</td><td>Lo mismo, en cámaras de extinción con menos aceite</td></tr>
+<tr><td>Aire comprimido</td><td>Soplado que enfría y alarga el canal</td></tr>
+<tr><td>SF₆</td><td>Gas electronegativo con muy buena rigidez dieléctrica y capacidad de extinción</td></tr>
+<tr><td>Vacío</td><td>Sin gas que ionizar; recuperación dieléctrica muy rápida (usual en MT)</td></tr></table>
+<p><strong>Selección:</strong> no solo por corriente nominal. Importan la capacidad de cortocircuito, el tiempo soportado, la capacidad de cierre, la secuencia de operación y la tensión de restablecimiento.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-02"> La sé responder sin mirar</label><a href="tema-6/01-interruptores.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-03" data-tema="6" data-nivel="1">
+<summary><span class="pd-num">6.3</span><span class="pd-enunciado">Desarrolle los seccionadores de AT: función, tipos constructivos, mandos y enclavamientos.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Función:</strong> abren y cierran circuitos de AT <strong>sin capacidad de extinguir el arco</strong>, es decir, sin carga. Se usan porque dan <strong>apertura visible</strong> y permiten <strong>bloquear</strong> la maniobra: trabajo seguro.</p>
+<p><strong>Tipos:</strong></p>
+<ul><li><strong>Columna giratoria central</strong> (tres columnas por polo): la central gira con la cuchilla y da <strong>doble interrupción</strong>. De 13,2 a 245 kV.</li>
+<li><strong>Dos columnas giratorias:</strong> ambas giran y hay una sola interrupción a mitad de recorrido. Hasta 245 kV.</li>
+<li><strong>Pantógrafo:</strong> une barras y líneas a distinta altura; el contacto fijo es un trapecio colgado de la barra superior. La presión de contacto no depende de la posición final. De 132 a 550 kV.</li>
+<li><strong>Semipantógrafo o rodilla:</strong> brazo articulado en un plano vertical; cierre confiable aunque cambie el tiro de los conductores.</li></ul>
+<p><strong>Mandos:</strong> por pértiga; mecánico a distancia (bielas, árboles, cadenas); por servomotor eléctrico, hidráulico o neumático. Los dos primeros son los más usados en MT; el servomotor, en columnas giratorias y pantógrafos, con contactos auxiliares de posición y fines de carrera.</p>
+<p><strong>Enclavamientos:</strong> el seccionador de línea y el de tierra están enclavados mecánica y eléctricamente para que no puedan cerrarse a la vez.</p>
+<p class="pd-trampa">Abrir un seccionador con carga establece un arco que puede destruirlo y lesionar al operador. Cerrar la tierra sobre una parte energizada provoca una falla franca.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-03"> La sé responder sin mirar</label><a href="tema-6/02-seccionadores.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-04" data-tema="6" data-nivel="2">
+<summary><span class="pd-num">6.4</span><span class="pd-enunciado">Desarrolle el principio de funcionamiento de la protección de distancia (21): qué mide, qué señales recibe y cuáles son sus ventajas.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Principio:</strong> es un relé de <strong>subimpedancia</strong> direccional. Mide \(Z=U/I\) (módulo y ángulo) con las tensiones de los TV y las corrientes de los TI. En servicio normal la impedancia vista es alta (la de la carga); ante una falla la tensión cae y la corriente sube, así que la impedancia baja. Si el valor medido es <strong>menor que el ajustado</strong>, dispara. Como la impedancia de la línea es proporcional a su longitud, el relé estima la <strong>distancia a la falla</strong> en % o en km.</p>
+<p><strong>Lazos de medida:</strong> entre fases, \(Z_{ab}=\dfrac{U_a-U_b}{I_a-I_b}\); a tierra, con compensación homopolar, \(Z_{ag}=\dfrac{U_a}{I_a+k_0I_{res}}\) con \(k_0=\dfrac{Z_0-Z_1}{3Z_1}\).</p>
+<p><strong>Señales que recibe:</strong></p>
+<ul><li>Tensiones (TV) y corrientes (TI).</li>
+<li><strong>Guardamotor del TV:</strong> avisa que actuó, para que el relé no interprete \(U=0\) como una falla de impedancia nula. Además protege al TV.</li>
+<li><strong>Estado del interruptor:</strong> sin presión de aire, resorte descargado o falta de SF₆ no puede recerrar.</li>
+<li><strong>Posición del interruptor:</strong> habilita o no el recierre.</li></ul>
+<p><strong>Ventajas:</strong> <strong>velocidad</strong> (milisegundos), <strong>sensibilidad</strong> y <strong>selectividad</strong>. Tiene de 2 a 5 zonas.</p>
+<p class="pd-dibujo">Para dibujar: el plano R-X con la impedancia de la línea Z<sub>L</sub>, las zonas como círculos o polígonos, el corrimiento por resistencia de falla y la zona de carga afuera.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-04"> La sé responder sin mirar</label><a href="tema-6/03-distancia-y-recierre.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-05" data-tema="6" data-nivel="2">
+<summary><span class="pd-num">6.5</span><span class="pd-enunciado">Explique las zonas de la protección de distancia, sus alcances y tiempos, y por qué la zona 1 no se ajusta al 100 % de la línea.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><table><tr><th>Zona</th><th>Alcance (ejemplo de cátedra)</th><th>Actuación</th></tr>
+<tr><td><strong>1</strong></td><td>80 % de la línea</td><td><strong>Instantánea</strong>. Falla monofásica: recierre y, si persiste, apertura tripolar definitiva. Falla bi o trifásica: tripolar definitiva.</td></tr>
+<tr><td><strong>2</strong></td><td>Hasta el 120 %</td><td>Con retardo; tripolar sin recierre</td></tr>
+<tr><td><strong>3, 4, 5</strong></td><td>Mayores</td><td>Misma lógica, con retardos crecientes: respaldo</td></tr></table>
+<p><strong>Por qué no al 100 %:</strong> los errores de TI y TV, de los parámetros y la resistencia de falla pueden hacer que una falla al comienzo de la línea siguiente se vea dentro del 100 %, y la zona 1 dispararía sin selectividad. El 80 % deja margen: la zona 1 nunca supera el extremo remoto.</p>
+<p><strong>Zona 2:</strong> cubre el 20 % final de la línea propia y parte de la siguiente, con retardo para que primero actúe la protección de esa línea.</p>
+<p><strong>Escalonamiento tiempo-distancia:</strong> a más distancia, más tiempo. Así se logra la selectividad y cada zona superior hace de respaldo.</p>
+<p class="pd-trampa">La zona 2 no es solo la franja del 80 al 120 %: su alcance incluye también la región de la zona 1, y la lógica prioriza el disparo más rápido. Los porcentajes son del ejemplo de cátedra, no ajustes universales.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-05"> La sé responder sin mirar</label><a href="tema-6/03-distancia-y-recierre.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-06" data-tema="6" data-nivel="3">
+<summary><span class="pd-num">6.6</span><span class="pd-enunciado">Desarrolle el recierre automático asociado a la protección de distancia: secuencia, tiempos, condiciones de habilitación y el papel de la teleprotección.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Fundamento:</strong> la mayoría de las fallas en líneas aéreas son <strong>monofásicas y transitorias</strong>, como una descarga atmosférica que contornea una cadena. Si se abre la fase y se espera que el arco se desionice, se puede reconectar con éxito.</p>
+<p><strong>Secuencia</strong> (ejemplo del apunte):</p>
+<ol><li>Falla monofásica en zona 1: <strong>apertura unipolar</strong> de la fase fallada en ambos extremos.</li>
+<li>Tiempo muerto de unos <strong>300 ms</strong>: el arco se extingue y el aire se desioniza.</li>
+<li><strong>Recierre</strong> de ambos extremos y bloqueo de la función durante <strong>10 s</strong>.</li>
+<li>Si la falla persiste: <strong>apertura tripolar definitiva</strong>.</li></ol>
+<p><strong>Condiciones para habilitarlo:</strong> llave C/S en "C" (se pone en "S" para bloquear el recierre cuando se trabaja con la línea en servicio); interruptor cerrado al menos 10 s; interruptor listo, sin alarmas de aire, resorte o SF₆.</p>
+<p><strong>Teleprotección (caso F2):</strong> una falla cerca del extremo B está en zona 1 del relé de B pero en zona 2 del de A, que esperaría su retardo. Con <strong>teleprotección selectiva</strong>, B le avisa a A por el canal de comunicaciones (OPLAT, fibra) que vio la falla en zona 1, y A abre y recierra <strong>sin esperar</strong>. Así se logra un despeje rápido en el 100 % de la línea.</p>
+<p class="pd-trampa">El 300 ms y los 10 s son valores del ejemplo. Recerrar sobre una falla permanente provoca otro disparo, por eso la última maniobra del 52 es una apertura.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-06"> La sé responder sin mirar</label><a href="tema-6/03-distancia-y-recierre.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-07" data-tema="6" data-nivel="2">
+<summary><span class="pd-num">6.7</span><span class="pd-enunciado">Desarrolle el principio de la protección diferencial (87) aplicada a transformadores y a líneas. ¿Qué diferencias de corriente son normales en cada caso?</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Principio:</strong> aplica Kirchhoff a una zona delimitada por TI. En servicio normal o con una falla externa, lo que entra es igual a lo que sale y la diferencia es nula. Ante una <strong>falla interna</strong> aparece una corriente diferencial y el relé dispara.</p>
+$$I_d=|I_1+I_2|\qquad I_r=\frac{|I_1|+|I_2|}{2}\qquad\text{dispara si }I_d>\max(I_{min},\,s\,I_r)$$
+<p><strong>Características:</strong> protege <strong>solo la zona entre TI</strong>, no coordina con otros relés (es selectiva por naturaleza) y su orden es <strong>apertura tripolar definitiva</strong> de todos los extremos que aportan a la falla.</p>
+<p><strong>Diferencias normales:</strong></p>
+<ul><li><strong>Transformador (87T):</strong> la corriente de magnetización, que circula solo por el bobinado que aporta. Además hay que referir las corrientes a un mismo nivel con las relaciones del trafo y de los TI, y compensar el grupo de conexión.</li>
+<li><strong>Línea (87L):</strong> el drenaje capacitivo a tierra. Como los extremos están lejos, se comparan por comunicaciones con sincronización temporal.</li></ul>
+<p>Esas diferencias conocidas se cubren con la zona de restricción de la característica.</p>
+<p class="pd-dibujo">Para dibujar: la zona entre dos TI con las corrientes entrantes; falla externa (corriente que pasa, \(I_d=0\)) y falla interna (ambas aportan, \(I_d\) grande).</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-07"> La sé responder sin mirar</label><a href="tema-6/04-diferencial.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-08" data-tema="6" data-nivel="3">
+<summary><span class="pd-num">6.8</span><span class="pd-enunciado">Explique por qué la protección diferencial de un transformador puede operar indebidamente ante la corriente de inserción (inrush), una falla externa o una sobreexcitación, cómo se estabiliza en cada caso y cómo es su característica.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Inrush:</strong> al energizar el trafo aparece una gran corriente de magnetización, solo en el bobinado que se conecta, que el relé ve como diferencial. Depende de la potencia y el diseño, de la impedancia de la red, del flujo remanente y del punto de la onda en que se cierra. Aparece en todas las fases, vale de <strong>5 a 10 In</strong> y es rica en <strong>2.º armónico</strong> (normalmente 13–20 %). <strong>Estabilización:</strong> se filtra o bloquea por contenido de 2.º armónico.</p>
+<p><strong>Falla externa:</strong> la gran corriente de paso hace que los TI saturen en forma desigual. Una falla de 10 In puede producir una diferencial de hasta 2 veces la nominal. <strong>Estabilización:</strong> un porcentaje de la corriente circula por un <strong>circuito de restricción</strong>, y el relé solo dispara si la diferencial supera cierto porcentaje de la corriente de paso (característica con pendiente).</p>
+<p><strong>Sobreexcitación:</strong> el flujo supera al de diseño por sobretensión o baja frecuencia (\(\Phi\propto V/f\)). No es una falla interna. Tiene mucho <strong>5.º armónico</strong>, así que se estabiliza ajustando la relación \(I_1/I_5\).</p>
+<p><strong>Característica Id–Ir</strong> (tres zonas):</p>
+<ul><li><strong>Operación incondicional:</strong> diferencia muy elevada, falla interna segura.</li>
+<li><strong>Condicional:</strong> dispara salvo que detecte inrush o sobreexcitación.</li>
+<li><strong>Restricción:</strong> diferencias conocidas (magnetizante del trafo, drenaje capacitivo de la línea), con pendientes que crecen para cubrir la saturación.</li></ul>
+<p class="pd-trampa">El flujo es proporcional a V/f, no a "dV/df" como figura en el apunte.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-08"> La sé responder sin mirar</label><a href="tema-6/04-diferencial.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-09" data-tema="6" data-nivel="2">
+<summary><span class="pd-num">6.9</span><span class="pd-enunciado">Desarrolle las protecciones de sobrecorriente (50/51): clasificación, problema del escalonamiento a tiempo definido y aplicaciones de las curvas de tiempo inverso.</span><span class="nivel n2">Desarrollo</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p>Detectan sobreintensidades mono, bi o trifásicas y actúan cuando una o más corrientes superan el umbral \(I_s\).</p>
+<p><strong>Clasificación:</strong></p>
+<ul><li><strong>Instantáneos (50):</strong> sin demora intencional, aunque ningún relé es realmente instantáneo. Sirven contra cortocircuitos cuando hay diferencia clara de nivel de falla entre escalones.</li>
+<li><strong>Temporizados (51) de tiempo definido:</strong> \(I_s\) y \(T\) ajustables. Superado \(I_s\), siempre esperan \(T\).</li>
+<li><strong>Temporizados de tiempo dependiente (inverso):</strong> a mayor corriente, menor tiempo. \(I_s\) es la asíntota vertical y \(T\) el retardo para 10 \(I_s\) (IEC 60255-3): \(t=\mathrm{TMS}\dfrac{k}{M^\alpha-1}\), con \(M=I/I_s\).</li></ul>
+<p><strong>Problema del tiempo definido:</strong> la selectividad se logra escalonando tiempos desde la carga hacia la fuente. Con 0,5 s por escalón, la cabecera queda en unos <strong>2 s</strong>, justo donde la corriente de cortocircuito es mayor y la línea puede no soportarla. Por eso se usan relés de tiempo inverso, que actúan más rápido cuanto mayor es la falla.</p>
+<p><strong>Aplicaciones de las curvas:</strong></p>
+<ul><li><strong>Inversa:</strong> uso general; distribución (fase y neutro); respaldo de trafos y de protecciones de distancia.</li>
+<li><strong>Muy inversa:</strong> alta potencia de cortocircuito en la fuente y líneas largas; troncales y alimentadores primarios.</li>
+<li><strong>Extremadamente inversa:</strong> alimentadores con fusibles (la que mejor coordina con ellos); respaldo de tierra para fallas muy resistivas.</li></ul>
+<p class="pd-trampa">Coordinar exige \(t_{arriba}\ge t_{abajo}+t_{52}+\text{margen}\) en todo el rango de corrientes, no en un solo punto.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-09"> La sé responder sin mirar</label><a href="tema-6/05-sobrecorriente.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-10" data-tema="6" data-nivel="1">
+<summary><span class="pd-num">6.10</span><span class="pd-enunciado">Defina descargador de sobretensiones, describa su principio de funcionamiento y su ubicación en la instalación.</span><span class="nivel n1">Concepto</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><p><strong>Definición:</strong> aparato que protege a los equipos de las <strong>tensiones transitorias elevadas</strong> (rayos, maniobras) y limita la duración y, a menudo, la amplitud de la corriente subsiguiente.</p>
+<p><strong>Principio:</strong> los modernos son de <strong>óxido metálico (óxido de zinc, ZnO) sin espinterómetros en serie</strong>. Tienen una característica tensión-corriente fuertemente <strong>no lineal</strong>:</p>
+<ul><li>A tensión nominal y hasta un 45 % por encima (según el apunte) se comportan como un <strong>aislador soporte</strong>: solo circula una corriente de fuga muy pequeña.</li>
+<li>Superada la tensión de protección, su resistencia cae bruscamente y <strong>descargan a tierra</strong> la corriente de impulso, limitando la tensión en bornes (tensión residual).</li>
+<li>Al pasar la sobretensión vuelven a aislar.</li></ul>
+<p><strong>Ubicación:</strong> en las entradas de línea de las ET y junto a los transformadores. La conexión a tierra debe ser corta y de baja impedancia, porque la caída en los cables se suma a la tensión residual. Trabaja junto con el hilo de guardia y la puesta a tierra de las estructuras (coordinación de aislación).</p>
+<p class="pd-dibujo">Para dibujar: la curva U–I con la zona de servicio (casi vertical, corriente mínima) y la zona de descarga (casi horizontal, tensión limitada).</p>
+<p class="pd-trampa">No es un interruptor: no despeja una falla permanente.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-10"> La sé responder sin mirar</label><a href="tema-6/06-descargadores-y-sistema.html">Repasar en la guía</a></div>
+</div>
+</details>
+<details class="pregunta pd" id="p6-11" data-tema="6" data-nivel="3">
+<summary><span class="pd-num">6.11</span><span class="pd-enunciado">Integradora: describa paso a paso qué ocurre desde que se produce una falla monofásica transitoria en el 50 % de una LAT de 132 kV hasta que la línea queda nuevamente en servicio. Indique equipos, señales y alimentaciones que intervienen.</span><span class="nivel n3">Integradora</span><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><ol>
+<li><strong>Falla:</strong> por ejemplo, un rayo contornea la cadena de una fase. Baja la tensión de esa fase y sube su corriente.</li>
+<li><strong>Medición:</strong> los TV y TI de cada extremo entregan señales reducidas a los relés de distancia (21).</li>
+<li><strong>Detección:</strong> cada relé calcula la impedancia del lazo fase-tierra (con compensación homopolar). Al 50 %, la falla queda en <strong>zona 1 de ambos extremos</strong> (alcance del 80 %). Disparo instantáneo.</li>
+<li><strong>Orden de disparo:</strong> el relé, alimentado desde la <strong>barra de CC</strong> (batería de 110/220 Vcc), energiza la bobina de apertura del polo de la fase fallada.</li>
+<li><strong>Apertura unipolar:</strong> el mecanismo del 52, con su energía acumulada (resorte, aire u óleo), abre el polo y el arco se extingue en el medio del interruptor (por ejemplo SF₆) en un paso por cero.</li>
+<li><strong>Tiempo muerto</strong> (unos 300 ms): el arco de falla se desioniza. Las otras dos fases siguen transmitiendo.</li>
+<li><strong>Recierre:</strong> habilitado porque la llave está en "C", el 52 estaba cerrado hace más de 10 s y no tiene alarmas. Se cierra el polo en ambos extremos y el recierre se bloquea 10 s.</li>
+<li><strong>Resultado:</strong> como la falla era transitoria, la línea queda en servicio. Si persistiera, la zona 1 ordenaría apertura <strong>tripolar definitiva</strong>, y la última maniobra del 52 sería esa apertura.</li></ol>
+<p><strong>Respaldo:</strong> si un 52 no abre, actúan las zonas superiores de los relés remotos o la falla de interruptor. Si la falla estuviera cerca de un extremo (zona 2 del otro), la <strong>teleprotección</strong> acelera el disparo.</p>
+<div class="pd-pie"><label><input type="checkbox" data-clave="pd:6-11"> La sé responder sin mirar</label><a href="tema-6/07-practica.html">Repasar en la guía</a></div>
+</div>
+</details>
+</section>
+<p class="herramientas-acciones"><a class="boton" href="simulacros/index.html">Simulacros</a> <a class="boton" href="formulario.html">Formulario</a> <a class="boton" href="repaso-global.html">Repaso global</a></p>
+</main>
+</div>
+</body>
+</html>

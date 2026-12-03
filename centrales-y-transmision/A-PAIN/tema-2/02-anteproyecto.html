@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteproyecto · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/02-anteproyecto.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 2 de 10</span>
+<h1>Anteproyecto: traza, clima, rayos y vibraciones</h1>
+<p class="bajada">Lo que hay que relevar antes de hacer una sola cuenta. Apunte, páginas 6 a 8.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#secuencia">La secuencia del anteproyecto</a></li>
+    <li><a href="#traza">Traza de la línea</a></li>
+    <li><a href="#servidumbre">Servidumbre de electroducto</a></li>
+    <li><a href="#clima">Clima y descargas atmosféricas</a></li>
+    <li><a href="#vibraciones">Vibraciones y amortiguadores Stockbridge</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#entradas">Ampliación: de la traza al cálculo</a></li><li><a href="#figura-stockbridge">Dónde trabaja el Stockbridge</a></li></ol>
+</nav>
+
+<h2 id="secuencia">La secuencia del anteproyecto</h2>
+<figure>
+<svg viewBox="0 0 740 120" role="img" aria-label="Secuencia del anteproyecto: traza, servidumbre, clima, descargas y vibraciones">
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12.5" class="svg-texto">
+    <rect x="5" y="20" width="130" height="60" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="70" y="45" text-anchor="middle" font-weight="700">1 · Traza</text><text x="70" y="63" text-anchor="middle" font-size="11">recorrido · suelos</text>
+    <rect x="155" y="20" width="130" height="60" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="220" y="45" text-anchor="middle" font-weight="700">2 · Servidumbre</text><text x="220" y="63" text-anchor="middle" font-size="11">restricción al dominio</text>
+    <rect x="305" y="20" width="130" height="60" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="370" y="45" text-anchor="middle" font-weight="700">3 · Clima</text><text x="370" y="63" text-anchor="middle" font-size="11">T · viento · hielo</text>
+    <rect x="455" y="20" width="130" height="60" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="520" y="45" text-anchor="middle" font-weight="700">4 · Rayos</text><text x="520" y="63" text-anchor="middle" font-size="11">nivel isoceráunico</text>
+    <rect x="605" y="20" width="130" height="60" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="670" y="45" text-anchor="middle" font-weight="700">5 · Vibraciones</text><text x="670" y="63" text-anchor="middle" font-size="11">antivibradores</text>
+    <g stroke="var(--accent)" stroke-width="2" marker-end="url(#fa)"><line x1="136" y1="50" x2="153" y2="50"/><line x1="286" y1="50" x2="303" y2="50"/><line x1="436" y1="50" x2="453" y2="50"/><line x1="586" y1="50" x2="603" y2="50"/></g>
+    <text x="370" y="108" text-anchor="middle" font-size="11.5" class="svg-muted">El clima de la traza es el dato de entrada de todo el cálculo mecánico (estados de cálculo, hielo, viento)</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> el orden. Primero se define <em>dónde</em> va la línea; recién con la traza se conocen el clima, los rayos y el viento que van a entrar en las cuentas. Esquema propio a partir del apunte, p. 6–8.</figcaption>
+</figure>
+
+<h2 id="traza">Traza de la línea</h2>
+<p>Se recorre la traza en toda su longitud observando cada terreno: rocoso, arenoso o mixto. En terrenos agresivos se extraen muestras para <strong>ensayos de suelos</strong>, que definen cómo hacer las fundaciones (por ejemplo, la relación cemento-agua). También se releva si la traza cruza arroyos o ríos y si los terrenos son públicos o privados <span class="chip">p. 6</span>.</p>
+
+<h2 id="servidumbre">Servidumbre de electroducto</h2>
+<p>Se constituye una vez definida la traza definitiva. Es una <strong>restricción al derecho real de dominio</strong> de un inmueble en mira al interés público: fija qué se puede y qué no se puede hacer en la franja que ocupa la línea, en predios rurales o urbanos. La regla es que el servicio eléctrico se preste por la vía pública <span class="chip">p. 6</span>.</p>
+<p>Normas aplicables que cita el apunte (Mendoza):</p>
+<ul>
+  <li>Ley Provincial N.º 5518, “Servidumbre administrativa de electroducto”.</li>
+  <li>Ley Provincial N.º 6497, “Marco regulatorio eléctrico provincial”.</li>
+  <li>Contratos de concesión de las distribuidoras.</li>
+  <li>Resolución EPRE N.º 11/99 (Especificación Técnica N.º 90 y concordantes).</li>
+</ul>
+
+<h2 id="clima">Clima y descargas atmosféricas</h2>
+<p>Con la traza definida se obtienen las <strong>temperaturas, el viento y la presencia de hielo</strong> de la zona: son los datos del cálculo mecánico <span class="chip">p. 7</span>. Si los rayos son importantes en la zona, en la etapa previa se instalan <strong>detectores con contadores de descargas</strong> para un estudio posterior de sobretensiones.</p>
+<figure class="angosta">
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p7_3.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p7_3.jpeg" alt="Mapa de Argentina con curvas de niveles isoceráunicos anuales" width="301" height="592" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> las curvas unen puntos con igual nivel isoceráunico anual. Los valores altos están en el noreste y el centro del país; bajan hacia el oeste y el sur (en Patagonia, curvas de 1,5 a 5). Fuente: apunte, p. 7.</figcaption>
+</figure>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: qué es el nivel isoceráunico</span>
+  Es la cantidad de días de tormenta (días en que se oye tronar) por año en un lugar. Cuanto mayor es, más probable es que caigan rayos sobre la línea, y más se justifican el hilo de guardia, una buena puesta a tierra de cada estructura y los descargadores.
+</div>
+
+<h2 id="vibraciones">Vibraciones y amortiguadores Stockbridge</h2>
+<p>Por bien proyectada y montada que esté una LAT, <strong>es muy difícil evitar que vibre</strong>. Por eso se recomienda dejar previstos en el pliego los elementos antivibrantes, y montarlos después de la puesta en marcha industrial, una vez hechos los <strong>ensayos de vibraciones</strong> en las zonas y épocas más críticas: el invierno más frío y las zonas de viento <span class="chip">p. 8</span>.</p>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p8_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p8_2.jpeg" alt="Amortiguador Stockbridge aislado y montado sobre un conductor cerca de la grapa" width="742" height="356" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> el amortiguador Stockbridge son dos masas en los extremos de un cable corto, colgado del conductor <strong>cerca de la grapa de suspensión</strong>, que es donde se concentra la fatiga. Fuente: apunte, p. 8.</figcaption>
+</figure>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: por qué vibra y por qué en invierno</span>
+  Un viento suave y parejo (unos pocos m/s) desprende remolinos alternados detrás del conductor (estela de von Kármán) a una frecuencia que crece con la velocidad del viento y baja con el diámetro. Si coincide con una frecuencia propia del vano, el cable vibra con amplitud chica pero millones de ciclos, y los hilos se fatigan en la grapa. Con frío el conductor está más tenso y amortigua menos: por eso los ensayos se hacen en invierno. El Stockbridge disipa esa energía con el movimiento de sus masas.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="entradas">Ampliación: de la traza al cálculo</h2><div class="tabla-scroll"><table><tr><th>Relevamiento</th><th>Alimenta</th></tr><tr><td>Perfil, cruces, ángulos y servidumbre</td><td>Vanos, gálibos, suspensiones/retenciones y accesos.</td></tr><tr><td>Clima y temperatura del conductor</td><td>Cargas y estados; no sustituir temperatura del conductor por ambiente sin criterio.</td></tr><tr><td>Suelos y nivel de agua</td><td>Fundaciones y puesta a tierra.</td></tr><tr><td>Actividad de rayos y contaminación</td><td>Aislación, hilo de guardia y protección contra sobretensiones.</td></tr></table></div><p>Vibración eólica: pequeña amplitud y muchos ciclos, fatiga cerca de grapas. Galope: movimiento de gran amplitud asociado a inestabilidad aerodinámica, frecuentemente con hielo. En haces puede haber oscilación entre subconductores. No se resuelven necesariamente con el mismo dispositivo.</p><p>El montaje posterior a ensayos se relata en el apunte, p. 8. La protección antivibratoria del proyecto se define mediante estudio y especificación; no se adopta como regla esperar a la puesta en servicio. Ver <a href="https://www.mosdorfer.com/en/solution/damping-systems/">sistemas de amortiguación del fabricante</a>.</p></section>
+<section><h2 id="figura-stockbridge">Dónde trabaja el Stockbridge</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 290" role="img" aria-label="Detalle funcional de suspensión y amortiguador" xmlns="http://www.w3.org/2000/svg"><title>Detalle funcional de suspensión y amortiguador</title><g font-family="inherit" font-size="15" fill="currentColor"><path d="M40 115H720" stroke="var(--muted)" stroke-width="9"/><path d="M200 20v75" stroke="currentColor" stroke-width="5"/><rect x="165" y="95" width="70" height="40" rx="10" fill="var(--surface-2)" stroke="currentColor"/><rect x="420" y="102" width="28" height="40" fill="var(--surface-2)" stroke="currentColor"/><path d="M434 142v35M344 196Q434 160 524 196" fill="none" stroke="currentColor" stroke-width="4"/><rect x="320" y="182" width="48" height="40" rx="8" fill="var(--muted)"/><rect x="500" y="182" width="48" height="40" rx="8" fill="var(--muted)"/><text x="80" y="65">Suspensión</text><text x="405" y="80">Abrazadera</text><text x="385" y="250">Mensajero flexible y dos masas</text></g></svg><figcaption><strong>Qué mirar:</strong> La grapa de suspensión sostiene el conductor; otra abrazadera fija el amortiguador junto a ella. Las masas y el mensajero disipan vibración. Sin escala ni distancia de montaje; la posición exige estudio. Esquema propio basado en p. 8.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p2-1" id="r1"><label for="r1">Ordeno los 5 pasos del anteproyecto y digo qué sale de cada uno.</label></li>
+  <li><input type="checkbox" data-clave="t2p2-2" id="r2"><label for="r2">Defino servidumbre de electroducto y cito la ley provincial.</label></li>
+  <li><input type="checkbox" data-clave="t2p2-3" id="r3"><label for="r3">Explico para qué sirve el mapa isoceráunico.</label></li>
+  <li><input type="checkbox" data-clave="t2p2-4" id="r4"><label for="r4">Explico cuándo y cómo se instalan los Stockbridge.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

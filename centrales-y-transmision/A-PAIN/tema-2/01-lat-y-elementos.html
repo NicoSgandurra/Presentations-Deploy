@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La LAT y sus elementos · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/01-lat-y-elementos.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 1 de 10</span>
+<h1>La LAT: criterios de proyecto y elementos</h1>
+<p class="bajada">Qué condiciones tiene que cumplir toda línea, de dónde salen sus pérdidas y de qué partes está hecha. Apunte, páginas 1 a 6.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#clasificacion">Clasificación y condiciones básicas</a></li>
+    <li><a href="#variables">Qué se puede elegir en una línea</a></li>
+    <li><a href="#perdidas">Ficha: pérdidas y rendimiento</a></li>
+    <li><a href="#monotona">Curva monótona de carga</a></li>
+    <li><a href="#elementos">Los elementos de una LAT</a></li>
+    <li><a href="#aisladores">Aisladores: porcelana, vidrio o polimérico</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#perdidas-anuales">Ampliación: pérdidas anuales y convenciones</a></li><li><a href="#figura-acsr">Reconocer un conductor compuesto</a></li></ol>
+</nav>
+
+<h2 id="clasificacion">Clasificación y condiciones básicas</h2>
+<p>Las líneas son en general trifásicas de 50 Hz (60 Hz en otros países). Transportar energía en gran escala es lo que permite usar centrales hidráulicas alejadas del consumo y poner las térmicas junto al combustible: hasta cierta distancia, transmitir electricidad es más barato que transportar el combustible <span class="chip">p. 1</span>.</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Tipo de línea</th><th>Tensión entre conductores</th></tr></thead>
+  <tbody>
+    <tr><td>Baja tensión</td><td>hasta 1 kV</td></tr>
+    <tr><td>Media tensión</td><td>de 1 a 33 kV</td></tr>
+    <tr><td>Alta tensión</td><td>de 33 a 500 kV</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Toda línea, sea cual sea su función, debe cumplir cuatro condiciones básicas</strong> <span class="chip">p. 1</span>:</p>
+<ol class="pasos">
+  <li>Tensión aproximadamente constante en los lugares de consumo.</li>
+  <li>Funcionamiento continuo, sin interrupción.</li>
+  <li>Funcionamiento sin peligro para las personas que operan las instalaciones o se acercan a ellas.</li>
+  <li>Funcionamiento con rendimiento satisfactorio.</li>
+</ol>
+<p>Las líneas son inversiones grandes (en $/km) que se amortizan en su vida útil. Su rendimiento económico depende del mantenimiento y de las <strong>pérdidas anuales por efecto Joule</strong>. El problema económico es encontrar la relación óptima entre inversión y rendimiento <span class="chip">p. 1</span>.</p>
+
+<h2 id="variables">Qué se puede elegir en una línea</h2>
+<p>Las características que el proyectista puede variar son cinco <span class="chip">p. 2</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Variable</th><th>Qué define</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Nivel de tensión</strong></td><td>El nivel de aislación.</td></tr>
+    <tr><td><strong>Corriente</strong></td><td>La sección de los conductores y su disposición.</td></tr>
+    <tr><td>Hilo de guardia</td><td>Protección contra rayos; se justifica según la importancia de la línea. En general no se usa en MT y BT.</td></tr>
+    <tr><td>Soportes y vano</td><td>Forma, material y distancia entre ellos. Por ejemplo, hormigón con vanos de 120–250 m, o acero con vanos mayores.</td></tr>
+    <tr><td>Trazado</td><td>Recorrido de la línea.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: las dos que mandan</span>
+  <strong>Tensión y sección</strong> son las más importantes: con ellas quedan definidas la caída de tensión, las pérdidas y, en forma aproximada, la inversión. El tipo de soporte y el trazado no cambian de fondo la eficiencia económica, salvo en zonas no llanas o si alargan mucho la línea <span class="chip">p. 2</span>. Una sección chica baja la inversión pero sube las pérdidas y la caída de tensión.
+</div>
+
+<h2 id="perdidas">Ficha: pérdidas y rendimiento</h2>
+<article class="ficha">
+  <header><h3>Pérdidas de potencia, rendimiento y pérdidas de energía</h3><span class="fuente">Tema 2, p. 3</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>La potencia que sale del extremo emisor menos la que llega al receptor se disipa en la resistencia del conductor (efecto Joule).</dd>
+    <dt>Hipótesis</dt><dd>Solo se consideran las pérdidas Joule (las de corona y aisladores se ven en el Tema 3).</dd>
+    <dt>Idea</dt><dd>Diferencia de potencias trifásicas = \(3R_\phi|I|^2\). El rendimiento es el cociente de potencias. La energía perdida es la potencia perdida por las horas de funcionamiento.</dd>
+    <div class="final">$$\Delta P_{3\phi} = P_s - P_r = 3R_\phi |I|^2\ [W] \qquad \eta = \frac{P_r}{P_s}$$ $$\Delta E_{3\phi} = \frac{3R_\phi |I|^2 h}{1000} \ \ [\text{kWh}]$$</div>
+    <dt>Variables</dt><dd>\(P_s\): potencia de salida (emisor) · \(P_r\): potencia en el receptor · \(R_\phi\): resistencia total de un conductor de fase [Ω] · \(I\): corriente [A] · \(h\): horas.</dd>
+    <dt>Para qué</dt><dd>Valorizar las pérdidas anuales y compararlas con la inversión para elegir tensión y sección.</dd>
+    <dt>Trampas</dt><dd>La carga no es constante: para las pérdidas anuales hay que saber cómo varía (curva monótona, abajo). Las pérdidas crecen con \(I^2\): duplicar la corriente cuadruplica las pérdidas.</dd>
+  </dl>
+</article>
+
+<h2 id="monotona">Curva monótona de carga</h2>
+<p>Como 365 diagramas diarios no dan una imagen clara, se construye el <strong>diagrama ordenado de duración de cargas</strong> (curva monótona): cada potencia se representa con su duración total en el año, sin importar cuándo ocurrió. La potencia mínima o básica dura las 8760 h <span class="chip">p. 3</span>.</p>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p3_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p3_2.png" alt="Curva anual monótona de consumo del SADI: potencia en función de las horas del año ordenadas de mayor a menor" width="1115" height="443" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> la curva siempre baja de izquierda a derecha porque las potencias están ordenadas de mayor a menor. Arriba a la izquierda, la punta que dura pocas horas; abajo a la derecha, la base que dura las 8760 h. Fuente: apunte, p. 3.</figcaption>
+</figure>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Conexión con el Tema 1</span>
+  Es la misma demanda de la curva diaria, pero reordenada para todo un año. El área bajo la curva es la energía anual, y de ahí salen las horas equivalentes y el factor de carga anual.
+</div>
+
+<h2 id="elementos">Los elementos de una LAT</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Elemento</th><th>Función y tipos</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Soportes, estructuras o torres</strong></td><td>De madera, hormigón o metálicas. Tipos: suspensiones, retenciones, angulares o esquineros, terminales y transposiciones <span class="chip">p. 3</span>.</td></tr>
+    <tr><td><strong>Conductores</strong></td><td>Las tres fases R, S y T, que transportan la energía.</td></tr>
+    <tr><td><strong>Hilo o cable de guardia</strong></td><td>Protege la línea contra sobretensiones de origen atmosférico (rayos).</td></tr>
+    <tr><td><strong>Aisladores</strong></td><td>Aislamiento eléctrico y soporte mecánico de los conductores. Su elección afecta el CAPEX, el OPEX, la confiabilidad y el mantenimiento <span class="chip">p. 4</span>.</td></tr>
+    <tr><td><strong>Morsetería</strong></td><td>Elementos que fijan los conductores a los soportes, según el nivel de tensión.</td></tr>
+    <tr><td><strong>Puesta a tierra</strong></td><td>Cada estructura se conecta a tierra, desde el hilo de guardia <span class="chip">p. 6</span>.</td></tr>
+    <tr><td><strong>Fundaciones</strong></td><td>De distinto tipo según la estructura (página 9).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p4_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p4_2.jpeg" alt="Fotos de tres líneas de Mendoza: 220 kV Agua del Toro – Nihuil 2 en hormigón, 132 kV San Rafael – Pedro Vargas en tubos de acero y 220 kV Los Reyunos – Río Diamante en perfiles de acero" width="947" height="379" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> tres materiales de soporte en líneas del sur de Mendoza: hormigón armado (220 kV Agua del Toro – Nihuil 2), tubos de acero (132 kV San Rafael – Pedro Vargas) y perfiles de acero reticulados (220 kV Los Reyunos – Río Diamante). Fuente: apunte, p. 4.</figcaption>
+</figure>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Dos de esas fotos son de tu zona de estudio: la línea existente de 132 kV que llega a Pedro Vargas y la de 220 kV que sale de Los Reyunos. Tu LAT nueva une justamente esas dos estaciones.
+</div>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p6_3.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p6_3.jpeg" alt="Puesta a tierra de una estructura: conexión al pie de un poste de hormigón y jabalina de cobre con morseto" width="1064" height="366" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> la bajada de puesta a tierra al pie de un poste de hormigón y la jabalina con su morseto de conexión. Fuente: apunte, p. 6.</figcaption>
+</figure>
+
+<h2 id="aisladores">Aisladores: porcelana, vidrio o polimérico</h2>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p4_4.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p4_4.jpeg" alt="Tres aisladores: cerámico marrón, de vidrio verdoso y polimérico gris" width="714" height="470" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> la porcelana y el vidrio son pesados y con discos gruesos; el polimérico es liviano, con un núcleo de fibra de vidrio y aletas delgadas. Fuente: apunte, p. 4.</figcaption>
+</figure>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th></th><th>Cerámica (porcelana)</th><th>Vidrio</th><th>Polimérico (compuesto)</th></tr></thead>
+  <tbody>
+    <tr><th>Ventajas</th><td>Excelente resistencia al envejecimiento · buenas propiedades dieléctricas · tecnología madura en EAT</td><td><strong>Inspección visual sencilla</strong> (la falla se ve) · permite armar la cadena en partes (útil en cruces y tendido) · OPEX favorable</td><td><strong>Muy liviano</strong> (menos carga en torres) · excelente en ambientes contaminados y costeros · precio competitivo</td></tr>
+    <tr><th>Desventajas</th><td>Pesado · menor capacidad para cargas mecánicas muy altas · transporte e instalación caros</td><td>Pesado · más expuesto al vandalismo y a golpes</td><td>Un daño en las aletas obliga a cambiar toda la cadena · degradación ambiental · posible falla oculta núcleo-aletas · vida útil incierta</td></tr>
+    <tr><th>Costo</th><td>Bajo a medio, con impacto en el CAPEX estructural</td><td>Bajo a medio, excelente relación costo-mantenimiento</td><td>Bajo, pero con incertidumbre en el costo del ciclo de vida</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">Fuente: apunte, p. 4–5.</p>
+
+<section class="ampliacion-tecnica"><h2 id="perdidas-anuales">Ampliación: pérdidas anuales y convenciones</h2><p>Para corriente variable y tiempo en horas: \(\Delta E_{3\phi}=\frac{3}{1000}\int R_\phi(t)|I(t)|^2dt\) [kWh]. Si R es constante, el factor de pérdidas es \(FP=\int |I|^2dt/(I_{max}^2 T)\). No es el factor de carga: un intervalo con el doble de corriente aporta cuatro veces más pérdidas.</p><p>Comprobación ilustrativa: 1 Ω por fase, 100 A y una hora → 30 000 W trifásicos → 30 kWh. RI² corresponde a una fase y da W con Ω y A; para kWh se divide Wh por 1000. Fuente: ley de Joule aplicada al sistema equilibrado.</p><p>Los rangos de tensión de esta tabla son la clasificación amplia del Tema 2. Para usar la distinción AT/EAT del Tema 1, se separa EAT por encima de 220 kV según su tabla. No confundir clasificación de la fuente, nivel nominal y tensión más elevada del material.</p><p>La comparación de aisladores es cualitativa. Una aleta dañada no determina automáticamente el reemplazo de toda cadena: se evalúan material, lesión, criterios del fabricante y mantenimiento. La hidrofobicidad del polímero puede ser favorable en contaminación; no elimina el envejecimiento ni garantiza una vida útil universal.</p></section>
+<section><h2 id="figura-acsr">Reconocer un conductor compuesto</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 330" role="img" aria-label="Corte genérico de conductor aluminio-acero" xmlns="http://www.w3.org/2000/svg"><title>Corte genérico de conductor aluminio-acero</title><g font-family="inherit" font-size="15" fill="currentColor"><circle cx="133.0" cy="165" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="147.5" cy="190" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="162.0" cy="215" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="176.5" cy="240" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="147.5" cy="140" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="162.0" cy="165" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="176.5" cy="190" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="191.0" cy="215" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="205.5" cy="240" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="162.0" cy="115" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="176.5" cy="140" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="191.0" cy="165" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="205.5" cy="190" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="220.0" cy="215" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="234.5" cy="240" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="176.5" cy="90" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="191.0" cy="115" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="205.5" cy="140" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="220.0" cy="165" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="234.5" cy="190" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="249.0" cy="215" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="263.5" cy="240" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="205.5" cy="90" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="220.0" cy="115" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="234.5" cy="140" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="249.0" cy="165" r="13" fill="var(--muted)" stroke="currentColor"/><circle cx="263.5" cy="190" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="278.0" cy="215" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="234.5" cy="90" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="249.0" cy="115" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="263.5" cy="140" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="278.0" cy="165" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="292.5" cy="190" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="263.5" cy="90" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="278.0" cy="115" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="292.5" cy="140" r="13" fill="var(--surface-2)" stroke="currentColor"/><circle cx="307.0" cy="165" r="13" fill="var(--surface-2)" stroke="currentColor"/><path d="M220 165H490M285 90H490" stroke="currentColor"/><text x="505" y="95">Capas exteriores: aluminio</text><text x="505" y="170">Alma: acero</text><text x="75" y="300">Corte genérico: no representa la formación del 435/55</text></g></svg><figcaption><strong>Qué mirar:</strong> Se distingue función eléctrica del aluminio y contribución mecánica del acero; ambos forman un conductor compuesto. Formación y propiedades efectivas deben verificarse con fabricante. Ilustración vectorial propia, no ficha del TP3.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p1-1" id="r1"><label for="r1">Enumero las 4 condiciones básicas de toda línea.</label></li>
+  <li><input type="checkbox" data-clave="t2p1-2" id="r2"><label for="r2">Digo las 5 variables de proyecto y cuáles son las dos que mandan.</label></li>
+  <li><input type="checkbox" data-clave="t2p1-3" id="r3"><label for="r3">Escribo \(\Delta P\), \(\eta\) y \(\Delta E\), y explico la curva monótona.</label></li>
+  <li><input type="checkbox" data-clave="t2p1-4" id="r4"><label for="r4">Nombro los 7 elementos de una LAT y comparo los 3 tipos de aislador.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

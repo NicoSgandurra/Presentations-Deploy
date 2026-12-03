@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Las seis configuraciones de barras · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-5/03-configuraciones-barras.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 5 · Página 3 de 6</span>
+<h1>Las seis configuraciones de barras</h1>
+<p class="bajada">Apunte de cátedra, pp. 3–7. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#comparar">Comparar con la misma pregunta</a>
+</li>
+<li><a href="#simple">Simple barra</a>
+</li>
+<li><a href="#seccionada">Simple barra seccionada</a>
+</li>
+<li><a href="#doble">Doble barra con acoplamiento transversal</a>
+</li>
+<li><a href="#transferencia">Principal y transferencia</a>
+</li>
+<li><a href="#medio">Interruptor y medio</a>
+</li>
+<li><a href="#doble-interruptor">Doble barra y doble interruptor</a>
+</li>
+<li><a href="#laboratorio">Laboratorio de contingencias</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="comparar">Comparar con la misma pregunta</h2>
+<p>Para los seis esquemas se muestran L1 y L2. Preguntá: ¿qué desconecto ante falla de barra?, ¿qué saco de servicio para mantener un 52?, ¿qué equipo se comparte? Las consecuencias dependen de qué fuentes están disponibles, posiciones y protección; una figura de barras por sí sola no promete continuidad. Fuente: pp. 3–7.</p>
+<div class="recuadro idea" data-mejora="leer-unifilares"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Cómo leer los unifilares de la cátedra</span>
+<p>Los esquemas de esta página son los del apunte. Antes de verlos, repasá los símbolos en la <a href="02-campo-y-simbolos.html#simbolos">página anterior</a>: el cuadrado con contacto es el 52, la cuchilla suelta el 89, el círculo con arco el TV y la flecha final la salida de línea.</p>
+</div>
+</section>
+<section>
+<h2 id="simple">Simple barra</h2>
+<figure data-mejora="tema5_p3_4.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p3_4.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p3_4.png" alt="Unifilar de la cátedra: configuración en simple barra con cinco salidas" width="1078" height="594" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> una sola barra; cada salida con su seccionador de barra, 52, TI, TV, seccionador de línea con tierra y descargador. Una falla en la barra deja todo fuera de servicio. Fuente: apunte de cátedra, Tema 5, p. 3.</figcaption></figure>
+<p>Menor equipamiento y operación sencilla. Una falla de la barra común exige desconectar todas las salidas; mantener un interruptor de salida retira esa salida.</p>
+</section>
+<section>
+<h2 id="seccionada">Simple barra seccionada</h2>
+<figure data-mejora="tema5_p4_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p4_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p4_2.png" alt="Unifilar de la cátedra: simple barra con acoplamiento longitudinal" width="1112" height="612" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> la barra partida en dos secciones unidas por un acoplamiento longitudinal (un 52 y dos seccionadores). Cada sección puede tener su propia fuente. Fuente: apunte de cátedra, Tema 5, p. 4.</figcaption></figure>
+<p>El acoplamiento longitudinal permite separar secciones. Con fuentes y protección adecuadas se limita una falla a la sección afectada; no permite transferir libremente cada salida a otra sección.</p>
+</section>
+<section>
+<h2 id="doble">Doble barra con acoplamiento transversal</h2>
+<figure data-mejora="tema5_p5_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p5_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p5_2.png" alt="Unifilar de la cátedra: doble barra con acoplamiento transversal" width="1032" height="668" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> cada salida tiene dos seccionadores de barra (uno por barra) y un solo 52. El acoplamiento transversal, al centro, une las dos barras. Fuente: apunte de cátedra, Tema 5, p. 5.</figcaption></figure>
+<p>Cada salida elige barra mediante seccionadores, pero conserva un solo interruptor propio. Facilita mantenimiento de barra; el mantenimiento del interruptor de esa salida todavía requiere retirarla salvo disposiciones adicionales.</p>
+</section>
+<section>
+<h2 id="transferencia">Principal y transferencia</h2>
+<figure data-mejora="tema5_p6_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p6_2.png" alt="Unifilar de la cátedra: barra principal con barra de transferencia" width="1060" height="672" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> cada salida tiene un seccionador de transferencia que puentea su 52 hacia la barra de transferencia; el 52 de transferencia (al centro) ocupa su lugar. Fuente: apunte de cátedra, Tema 5, p. 6.</figcaption></figure>
+<p>La barra de transferencia y su interruptor pueden sustituir temporalmente un interruptor de salida. Requiere correspondencia de protección, mando y medida; el apunte considera una salida transferida cada vez.</p>
+</section>
+<section>
+<h2 id="medio">Interruptor y medio</h2>
+<figure data-mejora="tema5_p7_2.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p7_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p7_2.png" alt="Unifilar de la cátedra: interruptor y medio" width="1320" height="648" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> entre las dos barras hay tres 52 en serie para cada par de salidas: cada salida “usa” un interruptor y medio. El central es compartido. Fuente: apunte de cátedra, Tema 5, p. 7.</figcaption></figure>
+<p>Tres interruptores para dos circuitos en un diámetro. Cada circuito se conecta entre dos interruptores; el central es compartido. Permite mantener un interruptor con continuidad bajo las condiciones de diseño, a costa de mayor complejidad de protección.</p>
+</section>
+<section>
+<h2 id="doble-interruptor">Doble barra y doble interruptor</h2>
+<figure data-mejora="tema5_p7_3.png"><a class="ampliar-imagen" href="../img/tema-5/tema5_p7_3.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/tema5_p7_3.png" alt="Unifilar de la cátedra: doble barra con doble interruptor" width="1322" height="622" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> cada salida tiene dos 52, uno hacia cada barra; no hace falta acoplamiento. Fuente: apunte de cátedra, Tema 5, p. 7.</figcaption></figure>
+<p>Cada circuito dispone de dos interruptores, uno por barra. Gran flexibilidad y costo; la continuidad ante contingencia supone que la otra barra, sus equipos y la alimentación permanezcan disponibles.</p>
+</section>
+<section>
+<h2 id="laboratorio">Laboratorio de contingencias</h2>
+<div class="widget" data-lab="barras">
+<p>Modelo didáctico con L1 y L2, protecciones selectivas y alimentación disponible en las barras sanas. Se muestra el efecto de la configuración, no una secuencia ejecutable de maniobras.</p>
+<div class="controles"><label>Configuración<select data-param="tipo"><option value="1">Simple</option><option value="2">Seccionada</option><option value="3">Doble barra, un 52</option><option value="4">Principal/transferencia</option><option value="5">Interruptor y medio</option><option value="6">Doble interruptor</option></select></label><label>Situación<select data-param="caso"><option value="barra">Falla en barra A</option><option value="mantenimiento">Mantenimiento 52 de L1</option></select></label>
+</div>
+<div data-result>
+<p>La barra común fallada exige desconectar ambas salidas.</p>
+</div><svg data-plot="" viewBox="0 0 760 220" role="img" aria-label="Salidas disponibles para la contingencia elegida"><rect x="70" y="40" width="270" height="90" rx="8" fill="var(--surface-2)" stroke="var(--bad)" stroke-width="3"></rect><text x="90" y="75" fill="currentColor" font-family="inherit" font-size="14">L1</text><text x="90" y="105" fill="currentColor" font-family="inherit" font-size="14">Fuera de servicio</text><rect x="420" y="40" width="270" height="90" rx="8" fill="var(--surface-2)" stroke="var(--bad)" stroke-width="3"></rect><text x="440" y="75" fill="currentColor" font-family="inherit" font-size="14">L2</text><text x="440" y="105" fill="currentColor" font-family="inherit" font-size="14">Fuera de servicio</text><text x="70" y="175" fill="currentColor" font-family="inherit" font-size="14">Resultado funcional: revisar el unifilar de la configuración.</text></svg>
+<p>Compará doble barra con un interruptor por circuito y doble interruptor. El número de barras por sí solo no resuelve el mantenimiento de cada 52.</p>
+</div>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li><strong>Simple barra</strong> (MT y AT de poca importancia). Ventajas: simple y económica, maniobras y circuitos auxiliares sencillos, poco espacio. Desventajas: falla o mantenimiento de la barra → <strong>interrupción total</strong>; mantener un interruptor saca su salida; sin flexibilidad; la falla de un interruptor o de su protección ante una falla de línea interrumpe todo <span class="chip">p. 3–4</span>.</li>
+<li><strong>Simple barra con acoplamiento longitudinal</strong> (más cara: un 52 y dos seccionadores más). Ventajas: falla en barra, interruptor o protección → <strong>interrupción parcial</strong>; puede operar con dos fuentes independientes; facilita el mantenimiento. Desventajas: las salidas no se transfieren de barra; mantener un interruptor saca su línea; mantener barras o seccionadores de barra → interrupción parcial <span class="chip">p. 4</span>.</li>
+<li><strong>Doble barra con acoplamiento transversal</strong> (instalaciones de importancia). Ventajas: cada salida a cualquiera de las barras; avería en una barra → interrupción parcial y <strong>momentánea</strong> (se transfieren las líneas); mantenimiento de barra y seccionador de barra sin cortar; el 52 de acoplamiento puede ser reserva de los de línea (con o sin transferencia de protecciones, según la filosofía de la ET). Desventajas: costo alto; mantener el 52 de una salida la saca de servicio <span class="chip">p. 4–5</span>.</li>
+<li><strong>Barra principal y de transferencia</strong>. Ventajas: mantenimiento de interruptores <strong>sin interrumpir</strong> la salida; el 52 de transferencia es reserva de los de las salidas. Desventajas: solo <strong>una salida por vez</strong> en transferencia; avería en la barra principal → interrupción total; mantener los seccionadores de transferencia saca la línea. La barra principal es de mayor sección que la de transferencia <span class="chip">p. 6</span>.</li>
+<li><strong>Interruptor y medio</strong>: ET de gran potencia o donde la continuidad es fundamental; costo elevado. Inconveniente principal: protección compleja (coordinar el interruptor central ante fallas en las dos salidas). Se usa sobre todo en <strong>500 kV</strong> <span class="chip">p. 6–7</span>.</li>
+<li><strong>Doble barra con doble interruptor</strong>: instalaciones muy importantes o vínculo de centrales de gran módulo. Ante falla de un interruptor o una barra, el otro interruptor y la otra barra mantienen el servicio. No necesita acoplamiento; hay que evaluar duplicar por salida interruptores y transformadores de medida <span class="chip">p. 7</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=mji2xLa6crk" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Configuración de barraje simple en una subestación eléctrica</h3><p>Ingeniero JIM. Ventajas y desventajas de la barra simple.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=bjQ3IfiTqDg" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Subestaciones eléctricas: configuración barra de transferencia y doble barra</h3><p>Electroprotecciones EPRO. Recorre las configuraciones con más continuidad.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=zslPeeqPmbU" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>¿Qué son las barras de una subestación eléctrica de alta tensión?</h3><p>Nicolas Rojas. Qué es físicamente una barra en la playa.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-5/03-configuraciones-barras.html:repaso:0"><label for="rev-0">Dibujo de memoria las seis configuraciones con sus seccionadores y 52.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-5/03-configuraciones-barras.html:repaso:1"><label for="rev-1">Para cada una digo qué pasa ante una falla de barra y ante el mantenimiento de un 52.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-5/03-configuraciones-barras.html:repaso:2"><label for="rev-2">Asocio interruptor y medio con 500 kV y digo su desventaja principal.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

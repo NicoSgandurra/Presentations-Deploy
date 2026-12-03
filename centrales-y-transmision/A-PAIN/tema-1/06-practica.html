@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica y autoevaluación · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="tarjetas.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/06-practica.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 6 de 6</span>
+<h1>Práctica y autoevaluación</h1>
+<p class="bajada">Respondé en voz alta o por escrito <strong>antes</strong> de abrir cada respuesta. Si dudaste, volvé a la página indicada.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#preguntas">Preguntas de examen</a></li>
+    <li><a href="#ejercicio">Ejercicio resuelto</a></li>
+    <li><a href="#errores">Errores frecuentes</a></li>
+    <li><a href="#checklist">Checklist “lo domino si…”</a></li>
+    <li><a href="#resumen">Resumen en 10 líneas</a></li>
+    <li><a href="#flashcards">Flashcards</a></li>
+  <li><a href="#diagnostico">Preguntas de transferencia</a></li></ol>
+</nav>
+
+<h2 id="preguntas">Preguntas de examen</h2>
+<p><span class="nivel n1">básica</span><span class="nivel n2">media</span><span class="nivel n3">difícil</span></p>
+
+<details class="pregunta"><summary><span class="nivel n1">1</span>¿Qué diferencia hay entre un Parque de Interconexión y una Estación Transformadora?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Ambos tienen los mismos elementos de maniobra, pero la ET tiene <strong>transformadores de potencia</strong> y puede manejar la energía en distintos niveles de tensión. El PI solo maniobra LAT en un único nivel: redirige la energía que llega a sus barras. <a href="01-sistema-electrico.html#instalaciones">Página 1</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n1">2</span>¿Qué ventajas y qué problemas trajo la interconexión de sistemas?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><strong>Ventajas:</strong> menos máquinas de reserva para las puntas, menor reserva sincronizada necesaria, con margen para aumentar generación y la posibilidad de comprar la energía más económica. <strong>Problemas:</strong> mayor corriente de cortocircuito (interruptores más grandes) y propagación de perturbaciones si no hay protecciones en los puntos de interconexión. <strong>Condiciones:</strong> secuencia compatible y diferencias admisibles de tensión, frecuencia y ángulo en el punto de cierre. <a href="01-sistema-electrico.html#interconexion">Página 1</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n1">3</span>Definí potencia máxima, media y mínima y decí para qué sirve cada una.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta"><strong>Máxima:</strong> la mayor demanda del día; dimensiona la potencia instalada y el plan de inversiones. <strong>Media:</strong> energía diaria / 24 h; la potencia constante que daría la misma energía. <strong>Mínima:</strong> la menor demanda, de noche (alumbrado público e industrias continuas); define la franja de las centrales de base. <a href="02-demanda.html#potencias">Página 2</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n2">4</span>Definí el factor de carga, escribilo para un día y para un año, y explicá por qué conviene que sea alto.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Es el cociente entre la energía demandada en un período y la que habría si la potencia fuera siempre la máxima:
+$$FC = \frac{\int_0^{t} P\,dt}{P_{max}\,t} = \frac{P_{med}}{P_{max}},\qquad t = 24\ \text{h (diario)} \ \text{ó}\ 8760\ \text{h (anual)}$$
+Con un FC alto la potencia instalada trabaja más horas, se vende más energía con la misma inversión y baja el costo del kWh. <a href="02-demanda.html#factor-carga">Página 2</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n2">5</span>¿Por qué las grandes térmicas y las nucleares funcionan como base? ¿Qué centrales cubren la punta y en qué orden?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">A plena carga rinden al máximo, su costo variable es bajo y los arranques y paradas reducen su vida útil; además, los generadores de vapor tienen mucha inercia. En la punta entran primero las <strong>hidráulicas medianas y chicas</strong> (toman carga en minutos) y al final las <strong>turbinas de gas y diésel</strong>, que funcionan pocas horas por su alto costo de explotación. <a href="03-base-punta-costos.html#base">Página 3</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n2">6</span>Partiendo del costo anual, obtené el costo del kWh y explicá cómo depende del tiempo de utilización.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">$$C_A = P_i\,(C_{kW}\,p + t_u\,C_c) \;\Rightarrow\; c_{kWh} = \frac{C_A}{P_i\,t_u} = \frac{C_{kW}\,p}{t_u} + C_c$$
+El término fijo se reparte entre más kWh cuanto más horas funciona la central: el costo del kWh baja con \(t_u\) y tiende a \(C_c\). Por eso las centrales de costo fijo alto y variable bajo convienen como base (\(t_u\) alto), y las de costo fijo bajo y variable alto, como punta. <a href="03-base-punta-costos.html#ficha-costo-kwh">Página 3</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n2">7</span>Una central de bombeo consume más energía de la que entrega. ¿Por qué se construye?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Porque compra energía barata en el valle, cuando sobra potencia de base, y la entrega en el pico, cuando vale más. Además aplana la curva de carga: sube el factor de carga del sistema y deja que las térmicas trabajen como base. Se profundiza en el Tema 4. <a href="03-base-punta-costos.html#bombeo">Página 3</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n2">8</span>Describí cómo se opera la región Cuyo y cómo llega la información a CAMMESA.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Tres CTZ (Norte en ET San Juan, Centro en ET Cruz de Piedra, Sur en Los Reyunos) concentran telemetría, control, comando, telecomando y alarmas, la filtran y la envían al CTR de Guaymallén (Distrocuyo). Cada CTR reporta los datos de operación de centrales, ET y LAT al Centro Nacional de Despacho en Rosario, operado por CAMMESA. <a href="04-operacion-sadi.html#cuyo">Página 4</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n3">9</span>Enumerá en orden las maniobras para consignar una LAT y justificá cada una.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Ver la lista completa con justificaciones en la <a href="05-consignaciones.html#pasos">página 5</a>. Resumen: delimitar zona → abrir 52 en ambos extremos (telecomando, personal resguardado) → abrir 89 de barra y verificar el otro → T/D en D → bloquear 89 de barra (candado + fusibles y motores) → abrir y bloquear 89 de línea (local) → kilovoltímetro → bloquear 89 de barra de campos vecinos y acoplamiento → cerrar 89T → tierras portátiles → carteles “No operar”. Luego el jefe de maniobras autoriza al jefe de trabajos.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n3">10</span>Un operario propone abrir primero el seccionador de línea “para ganar tiempo”. ¿Qué pasaría?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">El seccionador no tiene capacidad de extinguir el arco: abrirlo con la línea en carga establecería un arco entre sus contactos, con riesgo de destruir el aparato, provocar una falla y lesionar a quien esté cerca. Por eso el orden es siempre <strong>interruptor primero</strong> (abre la corriente) y <strong>seccionadores después</strong> (dan corte visible y bloqueo). En la reposición es al revés: seccionadores primero, interruptor al final. <a href="05-consignaciones.html#pasos">Página 5</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n3">11</span>¿Por qué se verifica ausencia de tensión antes de cerrar el seccionador de tierra, y no después?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Si por un error la línea siguiera con tensión, cerrar el 89T provocaría un cortocircuito franco a tierra. El kilovoltímetro confirma que no hay tensión; recién entonces se pone a tierra. Es el orden de las reglas de oro: verificar → poner a tierra. <a href="05-consignaciones.html#reglas-oro">Página 5</a>.</div></details>
+
+<details class="pregunta"><summary><span class="nivel n3">12</span>Explicá la diferencia entre “tensionado de la LAT” y “cierre de anillo”.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Al reponer, el centro de control cierra primero el interruptor de un extremo: la LAT queda con tensión pero sin vincular las dos ET (tensionado). Después cierra el otro interruptor y la línea vuelve a transmitir potencia (cierre de anillo). El personal espera a que tome carga y verifica el instrumental. <a href="05-consignaciones.html#cese">Página 5</a>.</div></details>
+
+<h2 id="ejercicio">Ejercicio resuelto</h2>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Datos ilustrativos</span>
+  El apunte no trae ejercicios numéricos de este tema. Los valores de la parte b son inventados para practicar las fórmulas; la parte a usa lecturas aproximadas de la figura del apunte.
+</div>
+
+<h3>a) Factor de carga del SADI el 08/08/2017</h3>
+<p><strong>Datos</strong> (lectura de la figura, p. 3): \(P_{max} \approx 20\,300\) MW; \(P_{med} \approx 16\,600\) MW.</p>
+<ol>
+  <li>Energía del día: \(E_d = P_{med}\cdot 24\ \text{h} = 16\,600 \cdot 24 \approx 398\,400\) MWh \(\approx 398\) GWh.</li>
+  <li>Factor de carga diario: \(FC = P_{med}/P_{max} = 16\,600/20\,300 \approx 0{,}82\).</li>
+  <li><strong>Interpretación:</strong> si toda la potencia que cubre el pico estuviera disponible las 24 h, se usaría en promedio al 82 %. El 18 % restante es el complemento del factor de carga de esa demanda; no determina por sí solo la capacidad instalada ni su reserva.</li>
+</ol>
+
+<h3>b) ¿Base o punta?</h3>
+<p><strong>Datos:</strong></p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th></th><th>Central A (vapor)</th><th>Central B (turbogás)</th></tr></thead>
+  <tbody>
+    <tr><td>Costo del kW instalado \(C_{kW}\)</td><td>1200 US$/kW</td><td>500 US$/kW</td></tr>
+    <tr><td>Factor de amortización e intereses \(p\)</td><td>0,10 /año</td><td>0,10 /año</td></tr>
+    <tr><td>Costo variable \(C_c\)</td><td>0,04 US$/kWh</td><td>0,10 US$/kWh</td></tr>
+  </tbody>
+</table>
+</div>
+<ol>
+  <li>Costo fijo anual por kW: A: \(1200 \cdot 0{,}10 = 120\) US$/kW·año; B: \(500 \cdot 0{,}10 = 50\) US$/kW·año.</li>
+  <li>Tiempo de utilización de cruce: \(t_u^* = \dfrac{120 - 50}{0{,}10 - 0{,}04} = \dfrac{70}{0{,}06} \approx 1167\) h/año.</li>
+  <li>Con \(t_u = 6000\) h/año: \(c_A = 120/6000 + 0{,}04 = 0{,}060\) US$/kWh; \(c_B = 50/6000 + 0{,}10 \approx 0{,}108\) US$/kWh → <strong>conviene A</strong>.</li>
+  <li>Con \(t_u = 500\) h/año: \(c_A = 120/500 + 0{,}04 = 0{,}280\) US$/kWh; \(c_B = 50/500 + 0{,}10 = 0{,}200\) US$/kWh → <strong>conviene B</strong>.</li>
+  <li><strong>Verificación con el costo anual</strong> de una central A de 200 MW a 6000 h: \(C_A = 200\,000\ \text{kW}\cdot(120 + 6000\cdot 0{,}04) = 72 \times 10^6\) US$/año; energía \(= 200\,000 \cdot 6000 = 1{,}2\times 10^9\) kWh; \(72\times10^6 / 1{,}2\times10^9 = 0{,}060\) US$/kWh <svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-check " data-lucide="check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg>.</li>
+  <li><strong>Decisión:</strong> A para la franja de base (miles de horas por año), B para la punta (cientos de horas). Comprobalo en el <a href="03-base-punta-costos.html#simulador">simulador de la página 3</a>.</li>
+</ol>
+
+<h2 id="errores">Errores frecuentes</h2>
+<ul>
+  <li>Calcular la potencia media como \((P_{max}+P_{min})/2\). Es energía / tiempo.</li>
+  <li>Abrir un seccionador antes que el interruptor, o cerrar el interruptor antes que los seccionadores en la reposición.</li>
+  <li>Poner a tierra antes de verificar ausencia de tensión.</li>
+  <li>Decir que un Parque de Interconexión tiene transformador.</li>
+  <li>Confundir el costo por kW instalado (\(c_P\), US$/kW·año) con el costo del kWh (\(c_{kWh}\), US$/kWh), o no aclarar que \(t_u\) está en h/año.</li>
+  <li>Mezclar los niveles de la cadena de control: CTZ (zonal) → CTR (regional) → CND (nacional, CAMMESA).</li>
+  <li>Confundir representación de conexiones con modelo de cálculo: una falla monofásica también puede calcularse mediante redes de secuencia positiva, negativa y cero.</li>
+</ul>
+
+<h2 id="checklist">Checklist “lo domino si…”</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1-dom-1" id="d1"><label for="d1">Dibujo la curva de carga del SADI, ubico P máx, P med y P mín, y marco las franjas de base y punta.</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-2" id="d2"><label for="d2">Escribo la energía diaria, la P media y el factor de carga diario y anual, y explico qué significa un FC alto.</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-3" id="d3"><label for="d3">Escribo \(C_f\), \(C_v\), \(C_A\) y \(c_{kWh}\), y explico por qué el kWh baja con \(t_u\).</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-4" id="d4"><label for="d4">Explico qué centrales van de base, cuáles de punta, en qué orden entran y qué hace el bombeo.</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-5" id="d5"><label for="d5">Doy la tabla de niveles de tensión y los valores normalizados por etapa.</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-6" id="d6"><label for="d6">Nombro las 9 regiones, los 3 CTZ de Cuyo y la cadena hasta CAMMESA.</label></li>
+  <li><input type="checkbox" data-clave="t1-dom-7" id="d7"><label for="d7">Recito los 11 pasos de una consignación con su porqué, y la reposición con tensionado y cierre de anillo.</label></li>
+</ul>
+
+<h2 id="resumen">Resumen en 10 líneas</h2>
+<ol>
+  <li>El sistema tiene tres partes: generación, transmisión y distribución (13,2 kV y 380/220 V, 50 Hz).</li>
+  <li>Interconectar ahorra reserva y permite usar la energía más barata, pero sube el cortocircuito y exige protecciones, misma frecuencia y sincronismo.</li>
+  <li>PI = maniobra en un nivel; ET = maniobra + transformación; CE = casa de máquinas.</li>
+  <li>BT hasta 1 kV, MT 1–33 kV, AT 33–220 kV (en regiones), EAT más de 220 kV (entre regiones).</li>
+  <li>La curva diaria tiene valle de madrugada y picos al mediodía y a la noche.</li>
+  <li>\(P_{med} = E_d/24\) y \(FC = P_{med}/P_{max}\): un FC alto abarata la energía.</li>
+  <li>Base: térmicas grandes, nucleares e hidráulicas de pasada. Punta: hidráulicas chicas y después TG y diésel. El bombeo llena el valle.</li>
+  <li>\(C_A = P_i(C_{kW}p + t_u C_c)\) y \(c_{kWh} = C_{kW}p/t_u + C_c\): más horas de uso, kWh más barato.</li>
+  <li>SADI en 500 kV, 9 regiones; CTZ → CTR → CND de CAMMESA en Rosario.</li>
+  <li>Consignar: cerco, 52, 89 barra, T/D, candados, 89 línea, kilovoltímetro, vecinos, 89T, tierras, carteles. Reponer: al revés, tensionado y cierre de anillo.</li>
+</ol>
+
+<h2 id="flashcards">Flashcards</h2>
+<p>Tocá la tarjeta para ver la respuesta y marcá si la sabías; el progreso se guarda. Para Anki, importá <a href="../flashcards/tema-1.csv">flashcards/tema-1.csv</a> (separador punto y coma).</p>
+<div class="widget mazo" data-mazo="tema-1"></div>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> ¿Siguiente paso?</span>
+  Pedile al asistente <code>/resumen-tema quiz 1</code>: te pregunta de a una y te corrige. Cuando completes la checklist, marcá el nivel del Tema 1 en el <a href="../plan.html#dominio">plan</a>.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="diagnostico">Preguntas de transferencia</h2><details class="pregunta"><summary>¿Por qué no alcanza con decir «misma frecuencia nominal» para cerrar un acoplamiento?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="respuesta">Hay que verificar secuencia compatible y diferencias de frecuencia, tensión y ángulo en el interruptor. Una frecuencia nominal común no prueba sincronización instantánea. <a href="01-sistema-electrico.html#sincronizacion">Volver al concepto</a>.</div></details><details class="pregunta"><summary>¿Una línea con el extremo receptor abierto tiene corriente cero en el emisor?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="respuesta">No necesariamente: la capacidad distribuida admite corriente de carga y existen pérdidas. Extremo abierto no equivale a instalación consignada. <a href="05-consignaciones.html#vacio">Ver vacío</a>.</div></details><details class="pregunta"><summary>¿FC=0,8 demuestra que se usa el 80 % de la potencia instalada?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="respuesta">Solo si se adopta además Pinst=Pmax y el mismo período; en general FC caracteriza demanda y el factor de capacidad caracteriza la generación.</div></details></section>
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

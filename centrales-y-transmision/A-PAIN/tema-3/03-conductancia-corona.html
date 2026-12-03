@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conductancia, corona y aisladores · Tema 3 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-3/03-conductancia-corona.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 3 · Página 3 de 8</span>
+<h1>Conductancia: efecto corona y pérdidas en aisladores</h1>
+<p class="bajada">La pérdida “transversal” de la línea: la energía que se escapa por el aire y por los aisladores, y por qué casi siempre se desprecia. Apunte, páginas 4 a 6.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#g">Ficha: conductancia g</a></li>
+    <li><a href="#corona">El efecto corona</a></li>
+    <li><a href="#peek">Ficha: pérdidas por corona (Peek)</a></li>
+    <li><a href="#aisladores">Pérdidas en los aisladores</a></li>
+    <li><a href="#despreciar">Por qué se desprecia g</a></li>
+    <li><a href="#calculadora">Calculadora de corona</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#alcance-corona">Ampliación: límites del umbral y del haz</a></li></ol>
+</nav>
+
+<h2 id="g">Ficha: conductancia g</h2>
+<article class="ficha">
+  <header><h3>Conductancia unitaria</h3><span class="fuente">Tema 3, p. 4</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Una conductancia disipa \(p = g\,U^2\); se despeja \(g\) a partir de las pérdidas transversales por km.</dd>
+    <div class="final">$$g = \frac{p}{U^2}\,10^{-3}\ \ [\text{S/km}] \qquad p = p_c + p_a\ \ [\text{kW/km}]$$</div>
+    <dt>Variables</dt><dd>\(p_c\): pérdida por corona en un km de un conductor · \(p_a\): pérdida en los aisladores en un km de un conductor · \(U\): tensión <strong>fase-neutro</strong> [kV].</dd>
+    <dt>Trampas</dt><dd>Con \(p\) en kW y \(U\) en kV aparece el \(10^{-3}\). Se usa la tensión simple, no la de línea.</dd>
+  </dl>
+</article>
+
+<h2 id="corona">El efecto corona</h2>
+<p>Es la <strong>ionización del aire</strong> que rodea a un conductor cargado. Aparece espontáneamente en las líneas de alta tensión como un <strong>halo luminoso</strong>, que en un conductor circular toma forma de corona <span class="chip">p. 5</span>.</p>
+<ol class="pasos">
+  <li>A alta tensión, la superficie del conductor tiene campos eléctricos muy intensos y poco homogéneos.</li>
+  <li>El aire se ioniza y se vuelve conductor: parte de los electrones de la línea pasa a circular por el aire.</li>
+  <li>Esa circulación calienta el gas. El halo es <strong>rojizo</strong> en los casos leves y <strong>azulado</strong> en los severos: el color observado depende de las condiciones y no es una medición cuantitativa de severidad.</li>
+</ol>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: qué más produce y cómo se combate</span>
+  Además de pérdidas, la corona genera ruido audible (el zumbido de las líneas en días húmedos), interferencia de radio y ozono. Se combate aumentando el radio efectivo del conductor: conductores de mayor diámetro o <strong>conductores en haz</strong> (dos, tres o cuatro subconductores por fase), habituales en 500 kV.
+</div>
+
+<h2 id="peek">Ficha: pérdidas por corona (Peek)</h2>
+<article class="ficha">
+  <header><h3>Fórmula de Peek y tensión crítica</h3><span class="fuente">Tema 3, p. 5</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Fórmula experimental de Peek: las pérdidas crecen con el cuadrado del exceso de tensión sobre un valor crítico.</dd>
+    <dt>Hipótesis</dt><dd>Vale solo si \(U &gt; U_{cr}\). Debajo del umbral, este modelo estima pérdida por corona nula; no certifica ausencia de descargas locales.</dd>
+    <div class="final">$$p_c = \frac{2{,}41}{\delta}\,(f+25)\,\sqrt{\frac{d}{2D}}\,(U - U_{cr})^2\,10^{-3}\ \ [\text{kW/km}]$$ $$U_{cr} = \frac{67\,d}{\sqrt2}\ \ [\text{kV}],\ d\ \text{en cm} \qquad \delta = \frac{(273+20)\,b}{(273+t)\,760} = \frac{0{,}386\,b}{273+t}$$</div>
+    <dt>Variables</dt><dd>\(\delta\): densidad relativa del aire (1 a 20 °C y 760 mm Hg) · \(b\): presión [mm Hg] · \(t\): temperatura [°C] · \(f\): frecuencia [Hz] · \(U\): tensión fase-neutro [kV] · \(d\): diámetro [cm] · \(D\): distancia media entre conductores [cm].</dd>
+    <dt>Lectura</dt><dd>Más diámetro → mayor \(U_{cr}\) → menos corona. Aire menos denso (altura, calor) → \(\delta\) menor → más pérdidas.</dd>
+    <dt>Trampas</dt><dd>Acá \(d\) y \(D\) van en <strong>cm</strong>, a diferencia de \(x\) y \(b\). \(U_{cr}\) depende del diámetro y del estado atmosférico; la expresión de 67 es una aproximación general.</dd>
+  </dl>
+</article>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: la tensión crítica simplificada</span>
+  El apunte da \(U_{cr} = 67\,d/\sqrt2\) como valor que “en general puede aceptarse”, sin la densidad del aire ni el estado de la superficie, que sí aparecen en la fórmula completa de Peek. Usala como la da el apunte y aclará que es una aproximación.
+</div>
+
+<h2 id="aisladores">Pérdidas en los aisladores</h2>
+<p>Por dispersión en la superficie de los aisladores se estiman <span class="chip">p. 6</span>:</p>
+<ul>
+  <li><strong>2 W por aislador</strong> de la cadena, con buen tiempo.</li>
+  <li><strong>15 W por aislador</strong>, en tiempo tormentoso.</li>
+</ul>
+
+<h2 id="despreciar">Por qué se desprecia g</h2>
+<p>En líneas de transporte comunes \(g\) está entre <strong>2 y 10 × 10⁻⁸ S/km</strong>, tan bajo que <strong>puede despreciarse frente a la susceptancia</strong> en el modelo de las líneas comunes que el apunte considera hasta <strong>220 kV</strong> <span class="chip">p. 6</span>.</p>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave en números</span>
+  \(b \approx 3\times10^{-6}\) S/km contra \(g \approx 5\times10^{-8}\) S/km: la susceptancia es unas 60 veces mayor. En los cuadripolos, \(Y = G + jB \approx jB\).
+</div>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3 (ejemplo propio)</span>
+  Con el ACSR 435/55 (\(d = 2{,}88\) cm): \(U_{cr} = 67\cdot2{,}88/\sqrt2 \approx 136\) kV fase-neutro, contra \(132/\sqrt3 = 76\) kV de servicio: <strong>el modelo simplificado de cátedra no predice corona</strong>. Con unas 3 estructuras por km (vanos de unos 300 m, <span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>) y cadenas ilustrativas de 10 aisladores, las pérdidas en aisladores serían de 60 W/km con buen tiempo y 450 W/km con tormenta; \(g\) queda entre \(1\) y \(8\times10^{-8}\) S/km, dentro del rango del apunte.
+</div>
+
+<h2 id="calculadora">Calculadora de corona</h2>
+<div class="widget">
+  <h3>¿Hay corona? ¿Cuánto pierde?</h3>
+  <div class="controles">
+    <label>Tensión de línea <output id="o-U"></output><input type="range" id="i-U" min="33" max="500" step="1" value="132"></label>
+    <label>Diámetro \(d\) <output id="o-d"></output><input type="range" id="i-d" min="0.5" max="5" step="0.01" value="2.88"></label>
+    <label>Distancia media \(D\) <output id="o-D"></output><input type="range" id="i-D" min="1" max="15" step="0.1" value="6.3"></label>
+    <label>Temperatura <output id="o-t"></output><input type="range" id="i-t" min="-20" max="45" step="1" value="20"></label>
+    <label>Presión <output id="o-b"></output><input type="range" id="i-b" min="550" max="780" step="5" value="760"></label>
+  </div>
+  <div class="resultados">
+    <span class="resultado">\(U\) fase-neutro <b id="r-U">–</b></span>
+    <span class="resultado">\(U_{cr}\) <b id="r-ucr">–</b></span>
+    <span class="resultado">\(\delta\) <b id="r-delta">–</b></span>
+    <span class="resultado">\(p_c\) <b id="r-pc">–</b></span>
+    <span class="resultado">\(g_{corona}\) <b id="r-g">–</b></span>
+  </div>
+  <p id="veredicto" style="font-weight:700;margin:8px 0 0"></p>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0"><strong>Probá:</strong> llevá la tensión a 500 kV con el mismo conductor: aparecen pérdidas de decenas de kW por km y conductor. Ahora subí el diámetro (sin interpretarlo como un modelo completo de haz): la tensión crítica sube y el modelo puede predecir pérdida nula. Bajá la presión (una línea en altura): \(\delta\) baja y las pérdidas suben.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="alcance-corona">Ampliación: límites del umbral y del haz</h2><p>La aproximación Ucrit=67d/√2 omite geometría completa, densidad y rugosidad en su umbral. La presión del control modifica pérdidas a través de δ, pero no desplaza ese umbral simplificado. En un estudio físico completo, altura, superficie, humedad y campo máximo local también importan. No concluir ausencia de corona a partir de este único cálculo.</p><p>Un haz reduce el campo superficial mediante una distribución de cargas entre subconductores; requiere calcular geometría y campo máximo. La ilustración de un halo es contextual y no representa un campo calculado. Los 2 W y 15 W por aislador son estimaciones del apunte, p. 6, no valores garantizados para cualquier cadena.</p></section>
+<figure id="geometria-haz" class="figura-tecnica"><svg viewBox="0 0 760 230" role="img" aria-label="Conductor simple y haz de subconductores" xmlns="http://www.w3.org/2000/svg"><title>Conductor simple y haz de subconductores</title><g fill="currentColor" font-size="15" font-family="inherit"><circle cx="180" cy="110" r="38" fill="var(--surface-2)" stroke="currentColor" stroke-width="2"/><path d="M180 110h38" stroke="var(--accent)"/><text x="195" y="98">r</text><text x="95" y="195">Un conductor por fase</text><circle cx="520" cy="65" r="16" fill="var(--surface-2)" stroke="currentColor"/><circle cx="470" cy="150" r="16" fill="var(--surface-2)" stroke="currentColor"/><circle cx="570" cy="150" r="16" fill="var(--surface-2)" stroke="currentColor"/><path d="M520 65L470 150H570Z" stroke="var(--info)" stroke-dasharray="4 4" fill="none"/><text x="532" y="115">a</text><text x="590" y="155">r sub</text><text x="435" y="195">Tres subconductores de una fase</text><text x="180" y="30">Geometría ilustrativa; sin escala ni campo calculado</text></g></svg><figcaption><strong>Qué mirar:</strong> El haz introduce cantidad, separación a y radio de cada subconductor. Un diámetro mayor en una fórmula de conductor simple no reproduce automáticamente el campo superficial ni el radio equivalente de un haz. Esquema geométrico propio como ampliación; no representa líneas de campo ni umbrales de corona.</figcaption></figure><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t3p3-1" id="r1"><label for="r1">Escribo \(g = p/U^2 \cdot 10^{-3}\) con \(p = p_c + p_a\) y U fase-neutro.</label></li>
+  <li><input type="checkbox" data-clave="t3p3-2" id="r2"><label for="r2">Explico el efecto corona y por qué el color del halo no cuantifica la severidad.</label></li>
+  <li><input type="checkbox" data-clave="t3p3-3" id="r3"><label for="r3">Escribo Peek, la tensión crítica y la densidad relativa del aire.</label></li>
+  <li><input type="checkbox" data-clave="t3p3-4" id="r4"><label for="r4">Recuerdo 2 W y 15 W por aislador, y por qué \(g\) se desprecia hasta 220 kV.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const ids = ["U", "d", "D", "t", "b"];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById("i-" + k)]));
+  const f = (x, n) => x.toLocaleString("es-AR", { minimumFractionDigits: n, maximumFractionDigits: n });
+  function calc() {
+    const Ul = +el.U.value, d = +el.d.value, D = +el.D.value * 100, t = +el.t.value, b = +el.b.value;
+    const U = Ul / Math.sqrt(3), ucr = 67 * d / Math.SQRT2, delta = 0.386 * b / (273 + t);
+    const pc = U > ucr ? (2.41 / delta) * (50 + 25) * Math.sqrt(d / (2 * D)) * (U - ucr) ** 2 * 1e-3 : 0;
+    const g = pc / (U * U) * 1e-3;
+    document.getElementById("o-U").textContent = Ul + " kV";
+    document.getElementById("o-d").textContent = f(d, 2) + " cm";
+    document.getElementById("o-D").textContent = f(D / 100, 1) + " m";
+    document.getElementById("o-t").textContent = t + " °C";
+    document.getElementById("o-b").textContent = b + " mm Hg";
+    document.getElementById("r-U").textContent = f(U, 1) + " kV";
+    document.getElementById("r-ucr").textContent = f(ucr, 1) + " kV";
+    document.getElementById("r-delta").textContent = f(delta, 3);
+    document.getElementById("r-pc").textContent = f(pc, 2) + " kW/km";
+    document.getElementById("r-g").textContent = g > 0 ? (g * 1e8).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "×10⁻⁸ S/km" : "0";
+    const v = document.getElementById("veredicto");
+    v.textContent = U > ucr ? "El modelo predice corona: U supera el umbral simplificado." : "Modelo simplificado: pérdida nula; no certifica ausencia de corona local.";
+    v.style.color = U > ucr ? "var(--bad)" : "var(--ok)";
+  }
+  ids.forEach((k) => el[k].addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

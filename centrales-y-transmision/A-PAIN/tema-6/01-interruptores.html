@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Interruptores: energía, polos y extinción · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-6/01-interruptores.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 6 · Página 1 de 7</span>
+<h1>Interruptores: energía, polos y extinción</h1>
+<p class="bajada">Apunte de cátedra, pp. 1–2. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#funcion">Quién detecta y quién interrumpe</a>
+</li>
+<li><a href="#accionamiento">Energía de accionamiento y polos</a>
+</li>
+<li><a href="#arco">Qué debe ocurrir con el arco</a>
+</li>
+<li><a href="#seleccion">Ampliación: cadena de verificación</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="funcion">Quién detecta y quién interrumpe</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="TI/TV → Relé → Circuito CC → 52" xmlns="http://www.w3.org/2000/svg"><title>TI/TV → Relé → Circuito CC → 52</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">TI/TV</text><text x="32.0" y="87" font-size="13">señales secundarias</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">Relé</text><text x="212.0" y="87" font-size="13">decide disparo</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">Circuito CC</text><text x="392.0" y="87" font-size="13">alimenta bobina</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">52</text><text x="572.0" y="87" font-size="13">interrumpe potencia</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Fuente: Tema 6, pp. 1–2 y 8–13; cadena funcional propia. La energía mecánica almacenada y el circuito CC cumplen funciones diferentes.</figcaption>
+</figure>
+<p>El interruptor conduce corriente en servicio y debe cerrar, soportar e interrumpir las corrientes asignadas a su servicio. La protección puede ordenar su apertura; el 52 también admite maniobras operativas. No elegirlo solo por corriente nominal: importa cortocircuito, duración soportada, capacidad de cierre, secuencia de operación, tensión y condiciones de recuperación.</p>
+</section>
+<section>
+<h2 id="accionamiento">Energía de accionamiento y polos</h2>
+<p>El apunte presenta mecanismos neumáticos, hidráulicos y de resortes, y operación tripolar o por polos individuales. La reserva de energía permite la secuencia apertura–cierre–apertura prevista. Esa secuencia y sus tiempos son capacidades del equipo, no una cantidad universal de maniobras. La última apertura debe estar disponible conforme al diseño. Fuente: pp. 1–2.</p>
+<p>La falta de resorte cargado, presión o condición del medio puede bloquear recierre o disparar alarmas según el fabricante. «Mecanismo con energía» no demuestra «circuito de disparo sano»: faltan batería, cableado, contactos y bobina.</p>
+<figure data-mejora="tema6_p1_2.jpeg" style="max-width:420px;margin-inline:auto"><a class="ampliar-imagen" href="../img/tema-6/tema6_p1_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p1_2.jpeg" alt="Interruptor de potencia tripolar de alta tensión con sus tres polos y la caja de mando" width="548" height="675" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> los tres polos (A, B, C) sobre una misma estructura y la caja de mando al pie, donde se acumula la energía de accionamiento. Fuente: apunte de cátedra, Tema 6, p. 1.</figcaption></figure>
+<figure class="figura-tecnica" data-mejora="svg-oco"><svg viewBox="0 0 760 224" role="img" aria-label="Secuencia apertura, cierre, apertura con la energía acumulada del accionamiento" xmlns="http://www.w3.org/2000/svg"><g font-family="inherit" fill="currentColor" font-size="14"><rect x="20" y="20" width="160" height="62" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="100" y="46" text-anchor="middle" font-weight="700">En servicio</text><text x="100" y="68" text-anchor="middle" font-size="12" opacity="0.85">accionamiento cargado</text><rect x="40" y="104" width="120" height="16" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5"/><rect x="40" y="104" width="120" height="16" rx="4" fill="var(--accent)" opacity="0.75"/><rect x="205" y="20" width="160" height="62" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="285" y="46" text-anchor="middle" font-weight="700">A · apertura</text><text x="285" y="68" text-anchor="middle" font-size="12" opacity="0.85">falla monofásica</text><path d="M183 51h18m-6-6 6 6-6 6" fill="none" stroke="currentColor"/><rect x="225" y="104" width="120" height="16" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5"/><rect x="225" y="104" width="84" height="16" rx="4" fill="var(--accent)" opacity="0.75"/><rect x="390" y="20" width="160" height="62" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="470" y="46" text-anchor="middle" font-weight="700">C · recierre</text><text x="470" y="68" text-anchor="middle" font-size="12" opacity="0.85">tras ~300 ms (p. 10)</text><path d="M368 51h18m-6-6 6 6-6 6" fill="none" stroke="currentColor"/><rect x="410" y="104" width="120" height="16" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5"/><rect x="410" y="104" width="48" height="16" rx="4" fill="var(--accent)" opacity="0.75"/><rect x="575" y="20" width="160" height="62" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="655" y="46" text-anchor="middle" font-weight="700">A · apertura</text><text x="655" y="68" text-anchor="middle" font-size="12" opacity="0.85">si la falla persiste</text><path d="M553 51h18m-6-6 6 6-6 6" fill="none" stroke="currentColor"/><rect x="595" y="104" width="120" height="16" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5"/><rect x="595" y="104" width="12" height="16" rx="4" fill="var(--accent)" opacity="0.75"/><text x="20" y="146" font-size="13">Energía acumulada al pie del interruptor (resorte, aire o aceite a presión):</text><text x="20" y="164" font-size="13">alcanza para la secuencia completa aunque falten los servicios auxiliares.</text><text x="20" y="188" font-size="13" font-weight="700">El diseño garantiza que la última maniobra disponible sea siempre una apertura.</text><text x="20" y="210" font-size="12" opacity="0.75">Niveles de energía ilustrativos. El apunte cita hasta 5 maniobras en algunos equipos y, en general, 3 (A–C–A).</text></g></svg><figcaption><strong>Qué mirar:</strong> por qué el interruptor guarda energía propia y por qué la secuencia termina en apertura. Esquema propio con los datos del apunte, Tema 6, pp. 1–2 y 10.</figcaption></figure>
+</section>
+<section>
+<h2 id="arco">Qué debe ocurrir con el arco</h2>
+<p>Separar contactos crea un arco que puede mantener la corriente. En CA, la interrupción aprovecha el paso por cero de la corriente y debe recuperar rigidez dieléctrica suficiente para soportar la tensión que reaparece. Enfriamiento, desionización y geometría de la cámara intervienen. No basta con alargar el espacio de contactos mientras el arco sigue siendo conductor. Es ampliación física del tratamiento de p. 2.</p>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Medio citado</th><th>Principio general</th><th>Criterio de estudio</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Aceite</td><td>El arco interactúa con el medio y genera productos que ayudan a su extinción.</td><td>Distinguir mantenimiento del medio y capacidad asignada.</td>
+</tr>
+<tr><td>Aire a presión</td><td>Soplado/enfriamiento del canal.</td><td>Presión y secuencia disponible.</td>
+</tr>
+<tr><td>SF₆</td><td>Medio con propiedades dieléctricas y de extinción.</td><td>Estado, densidad y condiciones del equipo.</td>
+</tr>
+<tr><td>Vacío</td><td>Interrupción en cámara al vacío y recuperación dieléctrica.</td><td>Aplicación y capacidad según equipo; no extrapolar rangos.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="seleccion">Ampliación: cadena de verificación</h2>
+<p>Red y estudio de falla → corriente y tensión de solicitación → capacidades asignadas del 52 → mando, energía y secuencia → coordinación con relés y mantenimiento. El tiempo de despeje suma detección/lógica, circuito de disparo y apertura/interrupción; no equivale únicamente al tiempo ajustado del relé.</p>
+<p>Para el oral, explicar por qué una mayor interconexión puede exigir revisar capacidad de cortocircuito de interruptores existentes (Tema 1).</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>Equipos mecánicos de maniobra que <strong>interrumpen y cierran</strong> los circuitos (corrientes de trabajo y de falla) y, cerrados, conducen la nominal. Soportan corrientes de falla durante un tiempo específico. Apertura manual/voluntaria o automática por relés <span class="chip">p. 1</span>.</li>
+<li>En AT son de <strong>tres polos</strong>: mando tripolar (los tres juntos) o polos individuales (cada fase por separado, con comando sincronizado para conectar en paralelo líneas, trafos o generadores) <span class="chip">p. 1</span>.</li>
+<li>Deben maniobrar aun <strong>sin servicios auxiliares</strong>: la energía se acumula al pie del interruptor. <strong>Neumático</strong> (aire comprimido), <strong>hidráulico</strong> (aceite a presión) o <strong>mecánico</strong> (resortes) <span class="chip">p. 1</span>.</li>
+<li>Por los recierres (en general monofásicos) deben hacer varias maniobras con la misma carga: algunos hasta <strong>5</strong>, en general <strong>3 (apertura–cierre–apertura)</strong>. La <strong>última maniobra posible es siempre una apertura</strong> <span class="chip">p. 2</span>.</li>
+<li>Extinguir el arco: aumentar bruscamente la resistencia (medios especiales: aceite, SF₆) o alargar el arco separando los electrodos. Métodos: <strong>gran volumen de aceite, aceite (pequeño volumen), vacío, soplado de aire a presión y SF₆</strong> <span class="chip">p. 2</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=d3wVzRDM_j8" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés</span><h3>SF6 Circuit Breaker Part 1: Operation, arc quenching inside interrupter</h3><p>Electro Globe. Contactos principales y de arco en la cámara.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=wCWOoTmfvEI" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Diferencia entre seccionador eléctrico e interruptores de potencia SF6</h3><p>Nicolas Rojas. Qué hace cada uno en una subestación.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-6/01-interruptores.html:repaso:0"><label for="rev-0">Explico por qué el interruptor acumula energía propia y las tres formas de hacerlo.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-6/01-interruptores.html:repaso:1"><label for="rev-1">Digo cuántas maniobras admite (3 en general, hasta 5) y por qué la última es apertura.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-6/01-interruptores.html:repaso:2"><label for="rev-2">Nombro los cinco métodos de extinción del arco del apunte.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

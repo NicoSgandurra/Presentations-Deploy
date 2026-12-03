@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundaciones y gestión ambiental · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/09-fundaciones-ambiente.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 9 de 10</span>
+<h1>Fundaciones (Sülzberger) y gestión ambiental</h1>
+<p class="bajada">Cómo se verifica que la torre no vuelque y qué impactos ambientales tiene una línea. Apunte, páginas 29 a 32.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#metodos">Métodos de cálculo de fundaciones</a></li>
+    <li><a href="#giro">Cómo trabaja una fundación monobloque</a></li>
+    <li><a href="#estabilizante">Ficha: momento estabilizante</a></li>
+    <li><a href="#vuelco">Ficha: momento de vuelco y coeficiente de seguridad</a></li>
+    <li><a href="#calculadora">Calculadora de Sülzberger</a></li>
+    <li><a href="#ambiente">Gestión ambiental</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#errata">Errata y alcance de la comprobación</a></li><li><a href="#figura-fundacion">Lectura de fuerzas y brazos</a></li></ol>
+</nav>
+
+<h2 id="metodos">Métodos de cálculo de fundaciones</h2>
+<p>Los más difundidos por su exactitud son: antiguo y moderno de Fröhlich, de Andreé (modificado por Norsa), francés de Valensi, francés del Ferrocarril París–Orleáns, de Kleinlogel, alemán de Bürklin (VDE) y <strong>suizo de Sülzberger</strong>, basado en las experiencias de Gösgen. Este último tiene la ventaja de un <strong>planteo totalmente racional</strong> <span class="chip">p. 29</span>.</p>
+
+<h2 id="giro">Cómo trabaja una fundación monobloque</h2>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+  <figure style="margin:0"><a class="ampliar-imagen" href="../img/tema-2/tema2_p29_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p29_2.jpeg" alt="Fundación que gira un ángulo alfa bajo la fuerza F aplicada en la cima, alrededor de un eje a he/3 de la base y a/4 del costado" width="552" height="550" loading="lazy"></a><figcaption><strong>Figura A.</strong> La fuerza \(F\) en la cima hace girar el bloque un ángulo \(\alpha\) alrededor del punto 0, a \(h_e/3\) de la base y a \(a/4\) del costado hacia el que apunta \(F\). Fuente: apunte, p. 29.</figcaption></figure>
+  <figure style="margin:0"><a class="ampliar-imagen" href="../img/tema-2/tema2_p30_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p30_2.jpeg" alt="Diagrama de presiones del terreno sobre la fundación al girar: laterales de signo opuesto arriba y abajo del eje, y presión en la base" width="775" height="676" loading="lazy"></a><figcaption><strong>Figura B.</strong> Al girar, el bloque empuja el terreno: presiones laterales de un lado arriba del eje y del otro lado abajo, más la reacción en la base. Fuente: apunte, p. 30.</figcaption></figure>
+</div>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave</span>
+  El terreno solo reacciona si la fundación lo presiona, y eso ocurre <strong>si gira</strong>. Por eso Sülzberger fija un giro máximo admisible y calcula cuánto momento resiste el bloque con ese giro.
+</div>
+
+<h2 id="estabilizante">Ficha: momento estabilizante</h2>
+<article class="ficha">
+  <header><h3>Momento estabilizante de Sülzberger</h3><span class="fuente">Tema 2, p. 29–31</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>El momento que resiste el vuelco tiene dos partes: la <strong>reacción lateral del terreno</strong> (\(M_t\)) y el <strong>peso</strong> de la estructura con su fundación apoyado en el fondo (\(M_p\)).</dd>
+    <dt>Hipótesis</dt><dd>Terreno elástico con coeficiente de compresibilidad \(K\) que crece proporcional a la profundidad: \(K = K_o\,h_e/h_o\), con \(h_o = 2\) m. Giro máximo \(\alpha = 0^\circ 34' 22''\), es decir \(\tan\alpha = 0{,}01\).</dd>
+    <dt>Idea</dt><dd>Se integran las presiones de la figura B para el giro admisible. Con \(\tan\alpha = 0{,}01\), el 36 del denominador de \(M_t\) pasa a 3600.</dd>
+    <div class="final">$$M_e = M_t + M_p$$ $$M_t = \frac{b\,h_e^3}{36}\,K\,\tan\alpha \qquad M_p = P\,a\left[\frac12 - \frac23\sqrt{\frac{P}{2\,a^2\,b\,K\,\tan\alpha}}\right]$$ $$\tan\alpha = 0{,}01:\quad M_e = \frac{b\,h_e^3}{3600}\,K + P\,a\left[\frac12 - \frac23\sqrt{\frac{P}{2\,a^2\,b\,K\cdot0{,}01}}\right]\ [\text{kgf}\cdot\text{cm}]$$</div>
+    <dt>Variables</dt><dd>\(b\): ancho [cm] · \(a\): largo [cm] · \(h_e\): profundidad [cm] · \(P\): peso total [kgf] · \(K\): compresibilidad del terreno a la profundidad \(h_e\) [kgf/cm³] · \(\alpha\): giro.</dd>
+    <dt>Simplificaciones</dt><dd>En terrenos normales y formas comunes, \(M_p \approx 0{,}4\,P\,a\), parecido al apoyo sobre terreno rígido, \(M_p' = 0{,}5\,P\,a\).</dd>
+    <dt>Trampas</dt><dd>Todo en <strong>kgf y cm</strong>; el kg es masa y no debe sustituir a una fuerza. \(M_t\) crece con \(h_e^3\) (y además \(K\) crece con \(h_e\)): en fundaciones poco profundas se puede despreciar \(M_t\); en las profundas, \(M_p\) <span class="chip">p. 31</span>.</dd>
+  </dl>
+</article>
+
+<h2 id="vuelco">Ficha: momento de vuelco y coeficiente de seguridad</h2>
+<article class="ficha">
+  <header><h3>Momento de vuelco y coeficiente de seguridad</h3><span class="fuente">Tema 2, p. 31–32</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Las fuerzas externas (tiro de los cables y viento) se resumen en una resultante \(F\) en la cima. Su brazo hasta el eje de giro es la altura libre más los dos tercios de la profundidad.</dd>
+    <div class="final">$$h_m = h_s + \frac23\,h_e \qquad M_v = F\left(h_s + \frac23\,h_e\right)$$ $$C_s = \frac{M_e}{M_v} \ge 1{,}5$$</div>
+    <dt>Variables</dt><dd>\(F\): resultante en la cima [kgf] · \(h_s\): altura del soporte sobre el terreno [cm] · \(h_e\): profundidad [cm].</dd>
+    <dt>Para qué</dt><dd>Verificar la fundación: si \(C_s\) no llega, se aumenta sobre todo la profundidad (por el \(h_e^3\)) o el ancho.</dd>
+    <dt>Trampas</dt><dd>El eje de giro está a \(h_e/3\) del fondo, es decir a \(\frac23 h_e\) <strong>bajo el nivel del suelo</strong>: de ahí el \(\frac23\). La norma da \(C_s\) mínimo en un gráfico; sin gran exactitud, se toma <strong>1,5</strong> como mínimo.</dd>
+  </dl>
+</article>
+
+<h2 id="calculadora">Calculadora de Sülzberger</h2>
+<div class="widget">
+  <h3>¿Vuelca o no vuelca?</h3>
+  <p style="margin-top:0;font-size:14.5px">Valores iniciales <strong>ilustrativos</strong> (no del apunte): poste de 12 m con fundación monobloque. \(K_o\) depende del suelo; en el examen te lo dan como dato.</p>
+  <div class="controles">
+    <label>Largo \(a\) <output id="o-a"></output><input type="range" id="i-a" min="60" max="300" step="5" value="120"></label>
+    <label>Ancho \(b\) <output id="o-b"></output><input type="range" id="i-b" min="60" max="300" step="5" value="120"></label>
+    <label>Profundidad \(h_e\) <output id="o-he"></output><input type="range" id="i-he" min="80" max="400" step="5" value="220"></label>
+    <label>Peso total \(P\) <output id="o-P"></output><input type="range" id="i-P" min="1000" max="30000" step="250" value="8000"></label>
+    <label>\(K_o\) a 2 m <output id="o-K"></output><input type="range" id="i-K" min="1" max="20" step="0.5" value="6"></label>
+    <label>Fuerza en la cima \(F\) <output id="o-F"></output><input type="range" id="i-F" min="200" max="5000" step="50" value="1500"></label>
+    <label>Altura \(h_s\) <output id="o-hs"></output><input type="range" id="i-hs" min="6" max="40" step="0.5" value="12"></label>
+  </div>
+  <div class="resultados">
+    <span class="resultado">\(K\) <b id="r-K">–</b></span>
+    <span class="resultado">\(M_t\) <b id="r-Mt">–</b></span>
+    <span class="resultado">\(M_p\) <b id="r-Mp">–</b></span>
+    <span class="resultado">\(M_e\) <b id="r-Me">–</b></span>
+    <span class="resultado">\(M_v\) <b id="r-Mv">–</b></span>
+    <span class="resultado">\(C_s\) <b id="r-Cs">–</b></span>
+  </div>
+  <div class="barra-progreso" style="margin-top:10px;height:12px"><i id="b-cs"></i></div>
+  <p id="veredicto" style="font-weight:700;margin:8px 0 0"></p>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0"><strong>Probá:</strong> con los valores iniciales no llega a 1,5. Subí la profundidad de a 10 cm y mirá cuánto más rinde que agrandar la base: es el \(h_e^3\) en acción. Después hacé el bloque muy chico y liviano y fijate cuándo \(M_p\) deja de valer.</p>
+</div>
+
+<h2 id="ambiente">Gestión ambiental</h2>
+<p>Hay <strong>impacto ambiental</strong> cuando una acción produce una alteración, favorable o desfavorable, en el medio o en alguno de sus componentes. Las líneas son instalaciones lineales que afectan recursos naturales y socioculturales <span class="chip">p. 32</span>:</p>
+<ul>
+  <li>Cuanto más <strong>larga</strong> la línea, mayores los impactos; ocurren sobre todo dentro o cerca del <strong>derecho de vía</strong>.</li>
+  <li>Cuanto mayor la <strong>tensión</strong>, más grandes las estructuras y la franja, y mayores los impactos operacionales.</li>
+  <li>Causas principales en la construcción: <strong>desbroce</strong> de la vegetación, <strong>caminos de acceso</strong>, cimientos de las torres y subestaciones.</li>
+</ul>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Tema</th><th>Lo que dice el apunte</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Desbroce y control de vegetación</strong></td><td>Preferible el desbroce <strong>selectivo</strong> con medios mecánicos o herbicidas, analizado en la evaluación ambiental. Evitar el rocío aéreo de herbicidas: no es selectivo, es impreciso y contamina aguas y cadenas alimentarias.</td></tr>
+    <tr><td><strong>Electrocución</strong></td><td>Líneas bajas o cerca de actividades humanas (rutas, edificios) aumentan el riesgo; las normas técnicas lo reducen.</td></tr>
+    <tr><td><strong>Campos electromagnéticos</strong></td><td>Disminuyen con la distancia a la línea. No hay consenso científico sobre efectos biológicos específicos, pero se sugiere posible riesgo. En Argentina, una comisión técnica (Salud, Ciencia y Técnica, Energía y ENRE) llevó a la <strong>Resolución SE N.º 77/98</strong>, que fija los límites de campo a los que pueden estar sometidas las personas.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  En la revisión 14 se recalcularon los campos electromagnéticos y las fundaciones de tu línea (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Geometria_CEM.md</code></span> y las familias de torres y fundaciones pendientes en <span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>).
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="errata">Errata y alcance de la comprobación</h2><p>En la p. 31 del PDF, la simplificación de \(M_p\) elimina \(\tan\alpha\) dentro de la raíz. Al sustituir 0,01 debe conservarse ese factor. Esta página, el formulario y la calculadora usan la forma general coherente. Con los datos del ejercicio de práctica, \(M_p=360\,142\) kgf·cm; a 220 cm se obtiene \(C_s=1{,}338\), y a 230 cm, 1,557. Son datos ilustrativos de <a href="10-practica.html#ejercicio-fundacion">ese ejercicio</a>.</p><p>La estabilidad al vuelco no verifica por sí sola capacidad portante, deslizamiento, levantamiento, asentamientos, armaduras ni interacción suelo-estructura. El valor 1,5 es el criterio didáctico de pp. 31–32; su uso en diseño requiere la especificación aplicable.</p><p>El apartado ambiental resume el apunte. Las referencias regulatorias allí citadas requieren verificar vigencia y ámbito; no se deriva de ellas una conclusión sanitaria general. Identificar exposición, frecuencia, magnitud, punto de evaluación y fuente al estudiar campos electromagnéticos.</p></section>
+<section><h2 id="figura-fundacion">Lectura de fuerzas y brazos</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 390" role="img" aria-label="Sülzberger: fuerza, peso, reacción y eje" xmlns="http://www.w3.org/2000/svg"><title>Sülzberger: fuerza, peso, reacción y eje</title><g font-family="inherit" font-size="15" fill="currentColor"><defs><marker id="flecha-fuerza" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="currentColor"/></marker></defs><path d="M30 100H730" stroke="var(--muted)" stroke-width="3"/><rect x="270" y="100" width="230" height="230" fill="var(--surface-2)" stroke="currentColor"/><rect x="365" y="30" width="20" height="70" fill="var(--muted)"/><path d="M375 40h130" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/><text x="490" y="30">F</text><path d="M385 130v130" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/><text x="400" y="180">P</text><circle cx="440" cy="253" r="6" fill="var(--accent)"/><text x="455" y="253">O</text><path d="M255 140h-70M255 175h-50M515 280h65M515 305h90" stroke="var(--info)" stroke-width="3" marker-end="url(#flecha-fuerza)"/><text x="40" y="170">Reacciones laterales</text><text x="540" y="350">Reacción de base</text><path d="M550 100v153M540 100h20M540 253h20" stroke="var(--accent)"/><text x="570" y="210">2he/3</text><path d="M240 100v230M230 100h20M230 330h20" stroke="currentColor"/><text x="205" y="260">he</text><path d="M290 350l25-15m20 15 25-15m20 15 25-15m20 15 25-15" stroke="var(--info)"/></g></svg><figcaption><strong>Qué mirar:</strong> O se representa a he/3 sobre la base y a a/4 del lado de F, como en la idealización de cátedra. El brazo de F suma hs+2he/3. Flechas de reacción cualitativas, no un diagrama calculado de presiones. Fuente: pp. 29–31; trazado propio.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p9-1" id="r1"><label for="r1">Explico por qué el terreno solo reacciona si la fundación gira, y dónde está el eje de giro.</label></li>
+  <li><input type="checkbox" data-clave="t2p9-2" id="r2"><label for="r2">Escribo \(M_t\), \(M_p\) y \(M_e\), con \(\tan\alpha = 0{,}01\) y \(K = K_o h_e/h_o\).</label></li>
+  <li><input type="checkbox" data-clave="t2p9-3" id="r3"><label for="r3">Escribo \(M_v\) y \(C_s \ge 1{,}5\), y explico qué conviene agrandar si no verifica.</label></li>
+  <li><input type="checkbox" data-clave="t2p9-4" id="r4"><label for="r4">Resumo los impactos ambientales y cito la Res. SE 77/98.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const ids = ["a", "b", "he", "P", "K", "F", "hs"];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById("i-" + k)]));
+  const f = (x, d = 0) => x.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const kgm = (x) => Number.isFinite(x) ? f(x / 100) + " kgf·m" : "fuera del dominio";
+  function calc() {
+    const a = +el.a.value, b = +el.b.value, he = +el.he.value, P = +el.P.value, Ko = +el.K.value, F = +el.F.value, hs = +el.hs.value * 100;
+    const K = Ko * he / 200, tg = 0.01;
+    const Mt = b * he ** 3 * K * tg / 36;
+    const corch = 0.5 - (2 / 3) * Math.sqrt(P / (2 * a * a * b * K * tg));
+    const valido = corch >= 0;
+    const Mp = valido ? P * a * corch : NaN;
+    const Me = Mt + Mp, Mv = F * (hs + 2 * he / 3), Cs = Me / Mv;
+    document.getElementById("o-a").textContent = a + " cm";
+    document.getElementById("o-b").textContent = b + " cm";
+    document.getElementById("o-he").textContent = he + " cm";
+    document.getElementById("o-P").textContent = f(P) + " kgf";
+    document.getElementById("o-K").textContent = f(Ko, 1) + " kgf/cm³";
+    document.getElementById("o-F").textContent = f(F) + " kgf";
+    document.getElementById("o-hs").textContent = f(+el.hs.value, 1) + " m";
+    document.getElementById("r-K").textContent = f(K, 2) + " kgf/cm³";
+    document.getElementById("r-Mt").textContent = kgm(Mt);
+    document.getElementById("r-Mp").textContent = kgm(Mp) + (corch < 0 ? " (corchete < 0)" : "");
+    document.getElementById("r-Me").textContent = kgm(Me);
+    document.getElementById("r-Mv").textContent = kgm(Mv);
+    document.getElementById("r-Cs").textContent = (valido ? f(Cs, 2) : "no evaluable");
+    const barra = document.getElementById("b-cs");
+    barra.style.width = (valido ? Math.min(100, (Cs / 3) * 100) : 0) + "%";
+    barra.style.background = Cs >= 1.5 ? "var(--ok)" : "var(--bad)";
+    document.getElementById("veredicto").textContent = valido ? (Cs >= 1.5 ? "Verifica el criterio didáctico Cs ≥ 1,5" : "No verifica: Cs < 1,5. Agrandá la fundación (sobre todo la profundidad).") : "Fuera del dominio de la expresión de Mp: revisar geometría y modelo del terreno. No se emite verificación.";
+    document.getElementById("veredicto").style.color = Cs >= 1.5 ? "var(--ok)" : "var(--bad)";
+  }
+  ids.forEach((k) => el[k].addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

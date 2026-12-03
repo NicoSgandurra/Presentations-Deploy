@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esfuerzos y soportes · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/08-esfuerzos-soportes.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 8 de 10</span>
+<h1>Esfuerzos sobre los soportes e hipótesis de cálculo</h1>
+<p class="bajada">Qué fuerzas recibe una torre y en qué combinaciones hay que verificarla según su función. Apunte, páginas 24 a 29.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#tiro">Tiro de los conductores</a></li>
+    <li><a href="#viento">Ficha: viento sobre cada elemento</a></li>
+    <li><a href="#equivalente">Ficha: fuerza equivalente en la cima</a></li>
+    <li><a href="#direccion">Dirección más desfavorable del viento</a></li>
+    <li><a href="#regimenes">Régimen normal y de emergencia</a></li>
+    <li><a href="#hipotesis">Hipótesis por tipo de soporte</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#vanos-esfuerzos">Ampliación: lo que recibe realmente el apoyo</a></li><li><a href="#figura-fuerzas">Tiros según función del apoyo</a></li></ol>
+</nav>
+
+<p>Los soportes reciben dos tipos principales de esfuerzos: los debidos al <strong>tiro de los conductores</strong> y los debidos al <strong>viento</strong> <span class="chip">p. 24</span>.</p>
+
+<h2 id="tiro">Tiro de los conductores</h2>
+<p>Un conductor sometido a la tensión \(\sigma\) en un estado dado transmite a los soportes de retención un esfuerzo total \(T = \sigma\,S\) <span class="chip">p. 24</span>. En una suspensión de alineación con vanos iguales los tiros se equilibran; en retenciones, ángulos y terminales no.</p>
+
+<h2 id="viento">Ficha: viento sobre cada elemento</h2>
+<p>Cada soporte soporta el viento sobre los conductores de los <strong>dos medios vanos adyacentes</strong>, que con vanos iguales suman un vano completo <span class="chip">p. 24</span>.</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Elemento</th><th>Con velocidad \(v\) [km/h]</th><th>Con presión \(p\) [kgf/m²]</th><th>Comentario</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Conductores</strong></td><td colspan="2">\(F_c = n\,q_v\,l\)</td><td>\(n\): número de conductores; \(q_v\) de la página 4</td></tr>
+    <tr><td><strong>Poste</strong> (tronco de cono)</td><td>\(F_p = 0{,}0045\,\dfrac{d_M + d_m}{2}\,h_s\,v^2\)</td><td>\(F_p = 0{,}5\,\dfrac{d_M + d_m}{2}\,h_s\,p\)</td><td>Superficie proyectada trapecial; escurre como un cilindro (coef. 0,5)</td></tr>
+    <tr><td><strong>Crucetas o brazos</strong></td><td>\(F_b = 0{,}007\,S_b\,v^2\)</td><td>\(F_b = S_b\,p\)</td><td>Superficie plana (rectángulo o triángulo): sin reducción</td></tr>
+    <tr><td><strong>Aisladores</strong></td><td>\(F_a = 0{,}0045\,S_a\,v^2\)</td><td>\(F_a = 0{,}5\,S_a\,p\)</td><td>Sólidos de revolución: como un cilindro</td></tr>
+    <tr><td><strong>Torres reticuladas</strong></td><td>\(F = 0{,}007\,v^2 A_e\left(1 + \dfrac{A_0}{A_t}\right)\)</td><td>\(F = p\,A_e\left(1 + \dfrac{A_0}{A_t}\right)\)</td><td>\(A_e\): área expuesta · \(A_0\): huecos de la cara · \(A_t\): suma de ambas</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">Fuente: apunte, p. 24–26. Todas las fuerzas en kgf; superficies en m².</p>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave: plano vs. redondeado</span>
+  Las superficies <strong>planas</strong> (crucetas, perfiles de torre) frenan todo el viento: coeficiente 0,007 con velocidad o \(p\) completa. Las <strong>redondeadas</strong> (conductores, postes, aisladores) dejan escurrir el aire: coeficiente 0,0045 o la mitad de \(p\). En la torre reticulada, el término \(A_0/A_t\) suma el viento que pasa por los huecos y pega en la cara de atrás.
+</div>
+
+<h2 id="equivalente">Ficha: fuerza equivalente en la cima</h2>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:center">
+<figure style="margin:0">
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p25_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p25_2.png" alt="Superficie trapecial del poste expuesta al viento con su baricentro W a una altura y de la base mayor" width="434" height="416" loading="lazy" style="max-height:300px;width:auto"></a>
+  <figcaption><strong>Qué mirar:</strong> la superficie proyectada del poste es un trapecio (base mayor \(d_M\) abajo, menor \(d_m\) arriba); el viento se concentra en su baricentro \(W\), a altura \(y\). Fuente: apunte, p. 25.</figcaption>
+</figure>
+<article class="ficha" style="margin:0">
+  <header><h3>Viento del poste trasladado a la cima</h3><span class="fuente">Tema 2, p. 25–26</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Para componer todos los esfuerzos conviene aplicarlos en un mismo punto, la cima. La fuerza equivalente debe producir el <strong>mismo momento flector en el empotramiento</strong> (nivel del suelo).</dd>
+    <dt>Idea</dt><dd>Baricentro del trapecio a \(y\) de la base mayor; se igualan \(M_1 = F_p\,y\) y \(M_2 = F_{pe}\,h_s\).</dd>
+    <div class="final">$$y = \frac{2 d_m + d_M}{d_m + d_M}\cdot\frac{h_s}{3} \qquad F_{pe} = F_p\,\frac{y}{h_s}$$</div>
+    <dt>Trampas</dt><dd>\(F_{pe} < F_p\): se lleva la fuerza más arriba, así que debe ser menor para dar el mismo momento.</dd>
+  </dl>
+</article>
+</div>
+
+<h2 id="direccion">Dirección más desfavorable del viento</h2>
+<ul>
+  <li>En alineación: viento <strong>perpendicular a la línea</strong>.</li>
+  <li>En soportes de ángulo con vanos iguales: viento en la dirección de la <strong>bisectriz</strong> del ángulo.</li>
+  <li>En general: cuando el viento coincide con la dirección de la <strong>resultante de los tiros</strong> de los cables <span class="chip">p. 26</span>.</li>
+</ul>
+
+<h2 id="regimenes">Régimen normal y de emergencia</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Régimen normal</th><th>Régimen de emergencia o de avería</th></tr></thead>
+  <tbody><tr>
+    <td>Condiciones permanentes de la línea: su estado de buen funcionamiento.</td>
+    <td>Línea accidentada: <strong>rotura de uno o más cables</strong> (conductores o hilos de guardia).</td>
+  </tr></tbody>
+</table>
+</div>
+<p>Todas las normas exigen calcular cada soporte en los <strong>dos regímenes</strong>, con los esfuerzos que fija cada una. El apunte transcribe la especificación técnica CG-IE-LR N.º 1 de Agua y Energía Eléctrica <span class="chip">p. 27</span>.</p>
+
+<h2 id="hipotesis">Hipótesis por tipo de soporte</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Soporte</th><th>Régimen normal</th><th>Régimen de emergencia</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Suspensión</strong> (alineación)</td>
+      <td><strong>H1:</strong> viento máximo normal a los cables en ambos vanos + viento sobre la estructura + pesos sin hielo (brazos con hielo). <strong>H2:</strong> conductores con hielo y su viento.</td>
+      <td><strong>Única:</strong> torsión por la <strong>mitad del tiro máximo de un cable</strong> + flexión por esa fuerza trasladada al eje. Sin viento ni hielo. Brazos con medio tiro máximo + pesos + personal de montaje (100 kg en 66 kV, 180 kg en 132 kV, 250 kg en 220 kV).</td>
+    </tr>
+    <tr>
+      <td><strong>Suspensión en ángulo</strong></td>
+      <td colspan="2">Lo mismo que en alineación más la resultante de los tiros por el desvío, con el viento en esa dirección. <strong>No se admiten suspensiones para ángulos mayores de 5°.</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Retención o anclaje</strong> (alineación)</td>
+      <td><strong>H1:</strong> viento máximo sobre estructura y medio largo de cables de ambos vanos + peso sin hielo. <strong>H2:</strong> conductores con hielo y su viento.</td>
+      <td><strong>H1:</strong> dos conductores rotos del mismo vano (flexión máxima) + viento + pesos con hielo. <strong>H2:</strong> torsión por el tiro máximo de dos conductores, sin viento ni hielo. <strong>H3:</strong> cable de guardia roto + viento y hielo. Brazos con personal de montaje: 200 kg (66 kV), 320 kg (132 kV), 500 kg (220 kV).</td>
+    </tr>
+    <tr>
+      <td><strong>Ángulo</strong></td>
+      <td><strong>Única:</strong> resultante de tiros máximos + viento en su dirección + pesos con hielo.</td>
+      <td><strong>Única:</strong> lo anterior más torsión por el tiro máximo de 2 cables.</td>
+    </tr>
+    <tr>
+      <td><strong>Cabecero</strong> (terminal)</td>
+      <td><strong>Única:</strong> tiros máximos de <strong>todos</strong> los cables + viento perpendicular + pesos con hielo y personal.</td>
+      <td><strong>Única:</strong> cargas normales sin viento ni hielo + torsión por el tiro máximo de un cable.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">Fuente: apunte, p. 27–29 (especificación CG-IE-LR N.º 1 de AyEE), resumida.</p>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: tres datos que suelen preguntar</span>
+  <ol style="margin:0;padding-left:20px">
+    <li>Siempre se calcula en <strong>régimen normal</strong> (buen funcionamiento) y de <strong>emergencia</strong> (rotura de cables).</li>
+    <li>Las <strong>suspensiones no se usan en ángulos mayores de 5°</strong>.</li>
+    <li>Se ubica una <strong>retención cada diez vanos</strong> de suspensión, sin superar unos 2,5 km entre retenciones <span class="chip">p. 28</span>. Así una rotura no “arrastra” la línea entera, como piezas de dominó.</li>
+  </ol>
+</div>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: tipeos de la transcripción</span>
+  En la p. 28 el apunte dice “2,5 kg kilómetros” (son 2,5 km) y “500 kg para 200 kV” (por la serie, corresponde a 220 kV).
+</div>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: por qué “la mitad” en la suspensión</span>
+  Cuando se corta un cable, la cadena de suspensión gira hacia el vano sano y el conductor se reacomoda; el desequilibrio que llega a la torre es bastante menor que el tiro completo. Por eso la norma toma la mitad del tiro máximo en las suspensiones, y el tiro completo en retenciones y terminales, donde la cadena está fija en la dirección de la línea.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="vanos-esfuerzos">Ampliación: lo que recibe realmente el apoyo</h2><p>El vano de viento es la mitad de la suma de vanos adyacentes para carga uniforme. El vano de peso depende de los puntos bajos de los vanos y del desnivel; puede diferir mucho del vano de viento y causar levantamiento en una suspensión. En un ángulo β con tiros horizontales iguales H, la resultante transversal es \(F_\beta=2H\sin(\beta/2)\). Un terminal recibe el tiro no equilibrado del lado de línea.</p><p>Para cada hipótesis separar cargas verticales, transversales, longitudinales y torsión, con sus brazos. Los coeficientes 0,0045 y 0,007 y el factor 0,5 provienen de expresiones empíricas de pp. 24–26: no tratarlos como transformaciones algebraicamente idénticas de una sola presión. Las reglas de 5°, diez vanos y 2,5 km son de la especificación histórica AyEE citada en pp. 27–29, no límites universales.</p></section>
+<section><h2 id="figura-fuerzas">Tiros según función del apoyo</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 330" role="img" aria-label="Alzados y planta conceptual de esfuerzos" xmlns="http://www.w3.org/2000/svg"><title>Alzados y planta conceptual de esfuerzos</title><g font-family="inherit" font-size="15" fill="currentColor"><defs><marker id="flecha-fuerza" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="currentColor"/></marker></defs><text x="135" y="30" text-anchor="middle" font-weight="700">Alineación</text><rect x="129" y="95" width="12" height="155" fill="var(--muted)"/><path d="M135 100h-85" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/><path d="M135 100h85" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/><text x="135" y="285" text-anchor="middle">Tiros iguales se equilibran</text><text x="385" y="30" text-anchor="middle" font-weight="700">Ángulo</text><rect x="379" y="95" width="12" height="155" fill="var(--muted)"/><path d="M385 100l-80 65M385 100l80 65" stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#flecha-fuerza)"/><path d="M385 100v100" stroke="var(--accent)" stroke-width="4" marker-end="url(#flecha-fuerza)"/><text x="300" y="285">Resultante = 2H·sen(β/2)</text><text x="635" y="30" text-anchor="middle" font-weight="700">Terminal</text><rect x="629" y="95" width="12" height="155" fill="var(--muted)"/><path d="M635 100h-85" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/><text x="635" y="285" text-anchor="middle">Tiro longitudinal no equilibrado</text></g></svg><figcaption><strong>Qué mirar:</strong> Vectores de tiro horizontal en tres situaciones; pesos y viento se agregan por separado. β es ángulo de desvío, no el ángulo interior entre los dos vanos. Esquema propio, ampliación del Tema 2, pp. 24–29.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p8-1" id="r1"><label for="r1">Digo los dos tipos de esfuerzos y escribo el tiro.</label></li>
+  <li><input type="checkbox" data-clave="t2p8-2" id="r2"><label for="r2">Escribo el viento sobre conductores, poste, cruceta, aisladores y torre, y explico 0,0045 vs. 0,007.</label></li>
+  <li><input type="checkbox" data-clave="t2p8-3" id="r3"><label for="r3">Traslado el viento del poste a la cima igualando momentos.</label></li>
+  <li><input type="checkbox" data-clave="t2p8-4" id="r4"><label for="r4">Distingo régimen normal y de emergencia y resumo las hipótesis de cada soporte.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

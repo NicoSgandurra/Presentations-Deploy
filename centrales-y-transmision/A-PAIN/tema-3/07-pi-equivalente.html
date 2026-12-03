@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Equivalentes π/T y comparación de modelos · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-3/07-pi-equivalente.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 3 · Página 7 de 8</span>
+<h1>Equivalentes π/T y comparación de modelos</h1>
+<p class="bajada">Apunte de cátedra, pp. 18–21. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#equivalente">Misma forma, otras constantes</a>
+</li>
+<li><a href="#comparador">Laboratorio: comparar modelos</a>
+</li>
+<li><a href="#criterio">Elegir por precisión y condición de operación</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="equivalente">Misma forma, otras constantes</h2>
+<p>Un circuito equivalente reproduce la relación entre bornes del distribuido a una frecuencia, no su tensión y corriente en cada punto interno. Para el π, igualar B con la rama serie y A con 1+Z′Y′/2. Fuente: pp. 18–21.</p>
+<article class="ficha">
+<header>
+<h3>π y T equivalentes</h3><span class="fuente">Tema 3, pp. 18–21</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Igualar ABCD del circuito concentrado a los del distribuido.</dd>
+<dt>Hipótesis</dt>
+<dd>Parámetros lineales y misma frecuencia.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Definir θ=√ZY. Corregir las constantes totales y emplear las ecuaciones nominales con las nuevas constantes.</dd>
+<div class="final">$$ Z_\pi=Z\frac{\sinh\theta}{\theta},\quad Y_\pi=Y\frac{\tanh(\theta/2)}{\theta/2}\\Y_T=Y\frac{\sinh\theta}{\theta},\quad Z_T=Z\frac{\tanh(\theta/2)}{\theta/2} $$</div>
+<dt>Variables y unidades</dt>
+<dd>Zπ y ZT [Ω]; Yπ y YT [S]. Cada brazo del T usa ZT/2; cada derivación del π usa Yπ/2.</dd>
+<dt>Para qué se usa</dt>
+<dd>Conservar la comodidad de π/T con exactitud de bornes del distribuido.</dd>
+<dt>Trampas</dt>
+<dd>En θ→0 usar límite 1; no confundir Yπ total con el valor de cada rama.</dd>
+</dl>
+</article>
+<div class="recuadro ojo">
+<span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: Y en lugar de Y′ en las pp. 19–20</span>
+<p>Al pasar del π nominal al equivalente, el apunte escribe la corriente como \(I_1 = U_2\,Y\left(1 + \frac{Z'Y'}{4}\right) + I_2\left(1 + \frac{Z'Y'}{2}\right)\): el primer factor quedó con \(Y\) sin prima. Lo correcto es</p>
+$$I_1 = U_2\,Y'\left(1 + \frac{Z'Y'}{4}\right) + I_2\left(1 + \frac{Z'Y'}{2}\right)$$
+<p>El desarrollo que sigue en la p. 20 ya usa \(Y'\) (por eso aparece \(\tanh\frac\theta2\)) y llega bien a \(I_1 = U_2\sqrt{Y/Z}\,\sinh\theta + I_2\cosh\theta\). Es solo un error de tipeo, pero en el examen conviene escribir la prima.</p>
+</div>
+</section>
+<section>
+<h2 id="comparador">Laboratorio: comparar modelos</h2>
+<div class="widget" data-lab="linea">
+<h3>Una línea, iguales entradas</h3>
+<p>Datos ilustrativos independientes del TP3: 132 kV receptores, 50 MW, cos φ=0,9 inductivo; z=0,10+j0,40 Ω/km; y=j3 µS/km, G=0. Variar l mantiene estos parámetros, no representa automáticamente otra línea real.</p>
+<div class="controles"><label>Longitud [km]<input type="range" data-param="l" min="1" max="600" step="1" value="100"></label>
+</div>
+<div data-result>
+<p><strong>Longitud: 100 km.</strong> Mismos parámetros por fase y receptor en todos los modelos.</p>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Modelo</th><th>|U1 línea| [kV]</th><th>|I1| [A]</th><th>ΔP [MW]</th><th>η [%]</th><th>Error |U1| [%]</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Serie</td><td>143,744</td><td>242,993</td><td>1,771</td><td>96,578</td><td>0,55969</td>
+</tr>
+<tr><td>Capacidad final</td><td>142,205</td><td>233,933</td><td>1,642</td><td>96,821</td><td>-0,51728</td>
+</tr>
+<tr><td>π nominal</td><td>142,974</td><td>232,522</td><td>1,703</td><td>96,707</td><td>0,02102</td>
+</tr>
+<tr><td>T nominal</td><td>142,928</td><td>232,514</td><td>1,697</td><td>96,718</td><td>-0,01127</td>
+</tr>
+<tr><td>Exacto</td><td>142,944</td><td>232,521</td><td>1,697</td><td>96,717</td><td>0,00000</td>
+</tr>
+<tr><td>π equivalente</td><td>142,944</td><td>232,521</td><td>1,697</td><td>96,717</td><td>0,00000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><svg data-plot="" viewBox="0 0 760 260" role="img" aria-label="Tensión receptora en vacío frente a longitud"><path d="M80 30V205H725" fill="none" stroke="currentColor"></path><path d="M80 30V205M80 205H725" fill="none" stroke="var(--border)"></path><text x="80" y="227" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">0</text><text x="72" y="209" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">130,0</text><path d="M241.25 30V205M80 161.25H725" fill="none" stroke="var(--border)"></path><text x="241.25" y="227" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">150</text><text x="72" y="165.25" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">142,5</text><path d="M402.5 30V205M80 117.5H725" fill="none" stroke="var(--border)"></path><text x="402.5" y="227" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">300</text><text x="72" y="121.5" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">155,0</text><path d="M563.75 30V205M80 73.75H725" fill="none" stroke="var(--border)"></path><text x="563.75" y="227" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">450</text><text x="72" y="77.75" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">167,5</text><path d="M725 30V205M80 30H725" fill="none" stroke="var(--border)"></path><text x="725" y="227" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">600</text><text x="72" y="34" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">180,0</text><polyline points="81.075,197.99972279986486 86.45,197.99002062486215 91.825,197.9664568213781 97.2,197.92902794274846 102.575,197.8777285134717 107.95,197.81255102731816 113.325,197.73348594473566 118.69999999999999,197.64052168955004 124.07499999999999,197.53364464496195 129.45,197.4128391488332 134.825,197.2780874882618 140.2,197.12936989344368 145.575,196.96666453081366 150.95,196.78994749546513 156.325,196.59919280284046 161.7,196.39437237969136 167.075,196.17545605429723 172.45,195.94241154594164 177.825,195.69520445363634 183.2,195.433798244088 188.575,195.1581542388978 193.95,194.86823160098862 199.325,194.5639873202488 204.7,194.24537619838532 210.075,193.91235083297528 215.45,193.5648616007058 220.825,193.20285663979377 226.2,192.82628183157132 231.575,192.43508078122565 236.95000000000002,192.02919479768428 242.325,191.60856287262772 247.70000000000002,191.17312165862006 253.075,190.72280544634125 258.45000000000005,190.25754614090695 263.825,189.77727323726094 269.2,189.28191379462282 274.57500000000005,188.77139240997536 279.95,188.24563119057478 285.32500000000005,187.70454972546332 290.7,187.14806505596712 296.07500000000005,186.57609164516077 301.45,185.98854134627533 306.82500000000005,185.38532337003107 312.2,184.76634425087198 317.57500000000005,184.13150781207932 322.95,183.48071512974133 328.32500000000005,182.81386449555342 333.7,182.1308513784246 339.075,181.4315683848626 344.45,180.71590521811146 349.825,179.98374863601396 355.20000000000005,179.23498240756595 360.575,178.4694872681384 365.95,177.68714087332947 371.325,176.8878177514178 376.7,176.071389254383 382.075,175.23772350745753 387.45,174.38668535717397 392.825,173.51813631787087 398.2,172.63193451661897 403.57500000000005,171.72793463652636 408.95,170.8059878583823 414.325,169.8659418005971 419.7,168.90764045739246 425.07500000000005,167.93092413519787 430.45,166.93562938720558 435.825,165.9215889460331 441.20000000000005,164.88863165444536 446.575,163.8365823940823 451.95,162.76526201213773 457.325,161.6744872459331 462.70000000000005,160.56407064532928 468.075,159.43382049291506 473.45,158.2835407219099 478.825,157.11303083171802 484.20000000000005,155.9220858010649 489.575,154.71049599865066 494.95,153.4780470912448 500.325,152.22451994915238 505.70000000000005,150.94969054897274 511.075,149.6533298735729 516.45,148.33520380919404 521.825,146.99507303960524 527.2,145.63269293721748 532.575,144.24781345106874 537.95,142.84017899158323 543.325,141.40952831201162 548.7,139.955594386447 554.075,138.47810428431626 559.45,136.97677904123938 564.825,135.45133352614005 570.2,133.90147630449889 575.575,132.32690949762434 580.95,130.72732863781994 586.325,129.1024225193192 591.7,127.45187304485502 597.0749999999999,125.77535506772513 602.45,124.07253622921462 607.825,122.34307679122192 613.2,120.58662946394003 618.5749999999999,118.80283922843435 623.95,116.99134315395047 629.325,115.15177020978138 634.7,113.2837410715246 640.0749999999999,111.38686792153538 645.45,109.46075424339736 650.825,107.50499461020846 656.1999999999999,105.5191744664813 661.5749999999999,103.50286990344514 666.95,101.45564742753434 672.325,99.3770637218346 677.6999999999999,97.26666540025302 683.075,95.12398875416976 688.45,92.94855949131836 693.825,90.73989246663355 699.1999999999999,88.49749140479634 704.575,86.22084861419549 709.95,83.9094446920146 715.325,81.5627482201431 720.6999999999999,79.18021545159749" fill="none" stroke="var(--accent)" stroke-width="2.5"></polyline><text x="725" y="253" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">Longitud [km]</text><text x="80" y="18" fill="currentColor" font-family="inherit" font-size="14">|U2 línea| en vacío [kV], U1=132 kV</text></svg>
+<p>Probá 20, 100 y 600 km. Compará error de |U1| bajo carga y la elevación en vacío con U1 fijo. El π equivalente debe coincidir con el exacto dentro de redondeo.</p>
+</div>
+</section>
+<section>
+<h2 id="criterio">Elegir por precisión y condición de operación</h2>
+<p>Para cada alternativa declarar magnitud de interés, error relativo y modelo de referencia. Una aproximación adecuada para potencia bajo carga puede no resolver energización en vacío o un estudio de protección. La dependencia con longitud se explica por θ=√(zy)l y no por un umbral universal de kilómetros.</p>
+<p>Un cuadripolo simétrico cumple A=D y AD−BC=1. La verificación adicional π equivalente=distribuido controla la implementación. El resultado exacto sigue siendo exacto dentro de las hipótesis del modelo uniforme; no incorpora automáticamente transposición imperfecta, terreno, acoplamientos múltiples o variación térmica.</p>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-3/07-pi-equivalente.html:repaso:0"><label for="rev-0">Explico el principio físico y sus hipótesis.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-3/07-pi-equivalente.html:repaso:1"><label for="rev-1">Defino cada símbolo y su unidad.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-3/07-pi-equivalente.html:repaso:2"><label for="rev-2">Resuelvo el ejemplo y justifico la decisión.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

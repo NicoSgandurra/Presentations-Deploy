@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centrales hidroeléctricas · A-PAIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/a-pain.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/iconos.js"></script>
+  <script defer src="../assets/a-pain.js"></script>
+</head>
+<body data-root="../" data-page="tema-4/07-centrales-hidroelectricas.html">
+<div class="layout">
+  <nav class="lateral" aria-label="Índice de la guía"></nav>
+  <main class="contenido" id="contenido-principal">
+    <noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+    <span class="etiqueta-pagina">Tema 4 · Ampliación para el parcial</span>
+    <h1>Centrales hidroeléctricas</h1>
+    <p class="bajada">Del río a la red: corte completo de obras civiles y electromecánicas, clasificación de centrales y tipos de embalses, presas y esfuerzos, turbinas con curvas de rendimiento y velocidad específica, cadena de rendimientos, transitorios y arranque en negro.</p>
+    <p class="fuente"><a href="index.html#ampliaciones">Volver al Tema 4</a> · Base de cátedra: <span class="fuente-local" title="Disponible solo en el repositorio local">Tema 4, pp. 4–13</span> · Ver también <a href="10-turbinas-generadores-potencias.html">Turbinas y generadores</a></p>
+
+    <nav class="indice-pagina" aria-label="En esta página">
+      <strong>En esta página</strong>
+      <ol>
+        <li><a href="#segmentos">Corte longitudinal y partes de la central</a></li>
+        <li><a href="#configuraciones">Tipos de centrales y de embalses</a></li>
+        <li><a href="#presas">Formas de presa y transmisión de esfuerzos</a></li>
+        <li><a href="#turbinas">Turbinas, velocidad específica y rendimiento parcial</a></li>
+        <li><a href="#potencia">Cadena de rendimientos, potencia y ejemplos</a></li>
+        <li><a href="#operacion">Transitorios, cavitación, <em>black start</em> y casos locales</a></li>
+        <li><a href="#practica">Preguntas de parcial</a></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2 id="segmentos">Corte longitudinal y partes de la central</h2>
+      <p>El salto de energía hidráulica hace girar la turbina; el generador convierte el trabajo de eje en electricidad y el transformador elevador evacua la potencia hacia la red. En un corte de la central, seguí primero el circuito del agua (captación → conducción → conversión → restitución) y luego el circuito eléctrico.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 310" role="img" aria-label="Corte longitudinal completo de una central hidroeléctrica con presa, conducción, chimenea de equilibrio, casa de máquinas y evacuación" xmlns="http://www.w3.org/2000/svg">
+          <title>Corte longitudinal completo de una central hidroeléctrica</title>
+          <g font-family="inherit" font-size="11.5" fill="currentColor">
+            <!-- Agua arriba -->
+            <rect x="14" y="64" width="142" height="106" fill="var(--info-soft)" stroke="none"/>
+            <line x1="14" y1="64" x2="156" y2="64" stroke="var(--info)" stroke-width="2.5"/>
+            <text x="84" y="54" text-anchor="middle" font-weight="700" fill="var(--info)">Embalse (Nivel Máx.)</text>
+
+            <!-- Presa y aliviadero -->
+            <path d="M135 170 L145 48 L175 48 L205 170 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.8"/>
+            <text x="162" y="38" text-anchor="middle" font-weight="700">Presa + Aliviadero</text>
+            <!-- Descarga de fondo -->
+            <line x1="140" y1="158" x2="202" y2="158" stroke="var(--info)" stroke-width="4"/>
+            <text x="206" y="162" font-size="10.5">Descarga fondo</text>
+
+            <!-- Terreno -->
+            <path d="M14 170 H210 L395 256 H745 V295 H14 Z" fill="var(--surface-2)" fill-opacity="0.6" stroke="currentColor" stroke-width="1.5"/>
+
+            <!-- Toma con reja y compuerta -->
+            <rect x="130" y="96" width="14" height="24" fill="var(--warn-soft)" stroke="var(--warn)"/>
+            <text x="82" y="112" text-anchor="middle" font-size="10.5">Toma / Reja</text>
+
+            <!-- Galeria de presion -->
+            <path d="M144 108 H330" fill="none" stroke="var(--info)" stroke-width="10"/>
+
+            <!-- Chimenea de equilibrio -->
+            <rect x="318" y="34" width="24" height="74" fill="var(--info-soft)" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="318" y1="64" x2="342" y2="64" stroke="var(--info)" stroke-width="2"/>
+            <text x="330" y="24" text-anchor="middle" font-weight="700">Chimenea de equilibrio</text>
+
+            <!-- Valvula de admision y tuberia forzada -->
+            <path d="M330 108 L466 234" fill="none" stroke="var(--info)" stroke-width="10"/>
+            <circle cx="358" cy="134" r="7" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+            <text x="382" y="130" font-size="10.5">Válvula</text>
+            <text x="415" y="172" font-weight="700" transform="rotate(43 415 172)">Tubería forzada</text>
+
+            <!-- Casa de maquinas -->
+            <rect x="456" y="182" width="116" height="84" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="514" y="174" text-anchor="middle" font-weight="700" fill="var(--accent)">Casa de máquinas</text>
+            <rect x="486" y="196" width="56" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="514" y="212" text-anchor="middle" font-size="10.5" font-weight="700">Generador</text>
+            <rect x="492" y="232" width="44" height="22" rx="4" fill="var(--info-soft)" stroke="var(--info)"/>
+            <text x="514" y="247" text-anchor="middle" font-size="10.5" font-weight="700">Turbina</text>
+            <line x1="514" y1="220" x2="514" y2="232" stroke="currentColor" stroke-width="2.5"/>
+
+            <!-- Tubo de aspiracion y canal de fuga -->
+            <path d="M514 254 V276 H635 L650 256 H740" fill="none" stroke="var(--info)" stroke-width="9"/>
+            <line x1="572" y1="256" x2="742" y2="256" stroke="var(--info)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="645" y="288" text-anchor="middle" font-size="10.5">Tubo de aspiración → Canal de fuga</text>
+
+            <!-- Trafo y LAT -->
+            <rect x="596" y="192" width="64" height="44" rx="6" fill="var(--surface-2)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="628" y="212" text-anchor="middle" font-weight="700" font-size="10.5">Trafo</text>
+            <text x="628" y="226" text-anchor="middle" font-size="10">MT → AT</text>
+            <path d="M542 208 H596" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M660 214 H708 V142" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M694 142 L708 112 L722 142 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="708" y1="112" x2="746" y2="112" stroke="var(--accent)" stroke-width="2"/>
+            <text x="726" y="102" text-anchor="middle" font-weight="700">LAT</text>
+
+            <!-- Acotacion de saltos -->
+            <line x1="156" y1="64" x2="670" y2="64" stroke="var(--muted)" stroke-dasharray="3 3"/>
+            <line x1="670" y1="64" x2="670" y2="256" stroke="var(--accent)" stroke-width="1.6"/>
+            <line x1="664" y1="64" x2="676" y2="64" stroke="var(--accent)"/>
+            <line x1="664" y1="256" x2="676" y2="256" stroke="var(--accent)"/>
+            <text x="680" y="158" font-weight="700" fill="var(--accent)">H_b (bruto)</text>
+            <text x="680" y="174" font-size="10.5" fill="var(--muted)">H_n = H_u − h_L</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> distinguí tres saltos: <strong>bruto</strong> (\(H_b\): nivel máximo aguas arriba a descarga normal), <strong>útil</strong> (\(H_u\): superficie libre en cámara de carga o embalse a desagüe de turbina) y <strong>neto</strong> (\(H_n = H_u - h_L\): descontando pérdidas de carga en la conducción forzada, que es el único que entra en la fórmula de potencia).</figcaption>
+      </figure>
+
+      <figure class="figura-tecnica">
+        <a class="ampliar-imagen" href="../img/tema-4/tema4_p8_1.jpeg"><img src="../img/tema-4/tema4_p8_1.jpeg" alt="Central de derivación con toma, canal, cámara de carga, tubería forzada y casa de máquinas" width="400" height="541" loading="lazy"></a>
+        <figcaption><strong>Figura de cátedra:</strong> central de derivación. Localizá el paso de conducción a superficie libre (canal) a cámara de carga y tubería a presión. Fuente: <cite>apunte de cátedra, Tema 4, p. 8</cite>.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>Captación:</strong> presa o azud, toma con rejas (retienen troncos y sólidos), compuertas de aislamiento y, en ríos de montaña con arrastre sólido, <strong>desarenador</strong> para evitar abrasión en rodetes y agujas.</li>
+        <li><strong>Conducción:</strong> canal o túnel a superficie libre hasta cámara de carga, o galería a presión con <strong>chimenea de equilibrio</strong> (amortigua golpes de ariete y provee agua en tomas rápidas de carga), válvula de admisión y tubería forzada.</li>
+        <li><strong>Conversión:</strong> casa de máquinas (en superficie, al pie de presa o en caverna) con turbina, regulador de velocidad (admisión), eje, generador síncrono y sistema de excitación (AVR).</li>
+        <li><strong>Restitución:</strong> en turbinas de reacción, el <strong>tubo de aspiración</strong> recupera parte de la energía cinética a la salida del rodete mediante expansión gradual y la devuelve al canal de fuga; en Pelton el rodete descarga libremente a presión atmosférica.</li>
+        <li><strong>Evacuación eléctrica:</strong> interruptor de máquina, transformador elevador, playa de AT y protecciones (<a href="../tema-5/01-estaciones-y-equipos.html">Tema 5</a> y <a href="../tema-6/01-interruptores.html">Tema 6</a>).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="configuraciones">Tipos de centrales y de embalses</h2>
+      <p>El embalse resuelve el desfase natural entre el régimen del río (fuerte variación estacional, poca variación diaria) y la demanda eléctrica (fuerte variación horaria diaria). No crea agua: redistribuye en el tiempo el balance \(dV/dt = Q_{\text{ent}} - Q_{\text{turb}} - Q_{\text{vert}} - Q_{\text{otros}}\).</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 255" role="img" aria-label="Niveles y volúmenes característicos de un embalse" xmlns="http://www.w3.org/2000/svg">
+          <title>Volúmenes y niveles característicos de un embalse</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <!-- Cuenca y presa -->
+            <path d="M24 220 L110 220 L480 220 L540 220" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 60 L110 220" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M475 220 L490 42 L515 42 L535 220 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.8"/>
+            <text x="502" y="32" text-anchor="middle" font-weight="700">Coronación</text>
+
+            <!-- Volumen muerto -->
+            <path d="M88 180 H479 L475 220 H110 Z" fill="var(--muted)" fill-opacity="0.22"/>
+            <!-- Volumen util -->
+            <path d="M52 104 H485 L479 180 H88 Z" fill="var(--info-soft)" fill-opacity="0.8"/>
+            <!-- Atenuacion crecidas -->
+            <path d="M36 72 H488 L485 104 H52 Z" fill="var(--warn-soft)" fill-opacity="0.8"/>
+
+            <!-- Lineas de nivel -->
+            <line x1="24" y1="42" x2="490" y2="42" stroke="var(--bad)" stroke-dasharray="3 3"/>
+            <line x1="36" y1="72" x2="488" y2="72" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <line x1="52" y1="104" x2="485" y2="104" stroke="var(--info)" stroke-width="2"/>
+            <line x1="88" y1="180" x2="479" y2="180" stroke="var(--muted)" stroke-width="1.6"/>
+
+            <!-- Toma -->
+            <rect x="478" y="164" width="14" height="16" fill="var(--accent)" stroke="currentColor"/>
+            <text x="546" y="176" font-weight="700" fill="var(--accent)">Cota de toma</text>
+
+            <!-- Etiquetas de volumenes -->
+            <text x="275" y="204" text-anchor="middle" font-weight="700">Volumen muerto (sedimentos / bajo toma)</text>
+            <text x="275" y="146" text-anchor="middle" font-weight="700" font-size="13" fill="var(--info)">VOLUMEN ÚTIL (energía almacenable V)</text>
+            <text x="275" y="92" text-anchor="middle" font-weight="700" fill="var(--warn)">Volumen de atenuación de crecidas</text>
+
+            <!-- Niveles a la derecha -->
+            <text x="546" y="46" fill="var(--bad)" font-weight="700">Resguardo libre (seguridad)</text>
+            <text x="546" y="76" fill="var(--warn)">Nivel máx. extraordinario (NAME)</text>
+            <text x="546" y="108" fill="var(--info)" font-weight="700">Nivel máx. normal (NAMO)</text>
+            <text x="546" y="188" fill="var(--muted)">Nivel mín. operativo (NAMINO)</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> solo el <strong>volumen útil</strong> (entre el nivel mínimo operativo y el nivel máximo normal) está disponible para producir energía; el volumen muerto aloja sedimentos por debajo de la toma, y el volumen superior amortigua crecidas extraordinarias sin sobrepasar la presa.</figcaption>
+      </figure>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Tipo por regulación / embalse</th><th scope="col">Capacidad de regulación</th><th scope="col">Cómo trabaja y qué limita su operación</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Agua fluyente (de pasada)</th><td>Sin reserva, reserva diaria o reserva <strong>hebdomadal</strong> (semanal)</td><td>Aprovecha el caudal del río en tiempo real; lo no turbinado se vierte por el aliviadero. Limitada por hidrología instantánea y caudal ecológico.</td></tr>
+            <tr><th scope="row">Embalse estacional / anual</th><td>Llena en época de deshielo/lluvias y eroga en estiaje</td><td>Desplaza agua entre estaciones para cubrir picos de demanda; condicionada por riego, agua potable, navegación y control de crecidas.</td></tr>
+            <tr><th scope="row">Embalse hiperanual (plurianual)</th><td>Reserva mayor a un ciclo hidrológico anual</td><td>Compensa años secos frente a años húmedos mediante grandes volúmenes útiles (ejemplo: grandes aprovechamientos de cuenca extensa).</td></tr>
+            <tr><th scope="row">Bombeo puro</th><td>Circuito cerrado entre dos embalses sin aporte natural relevante</td><td>Consume energía en el valle para bombear y genera en punta (\(\eta_{\text{ciclo}} = \eta_b\eta_t \approx 70\text{–}82\,\%\)); rol puro de almacenamiento y regulación rápida.</td></tr>
+            <tr><th scope="row">Bombeo mixto</th><td>Embalse con aporte natural + contraembalse aguas abajo</td><td>Combina generación convencional con rebombeo desde el contraembalse. <strong>Caso local: Los Reyunos – El Tigre</strong> (río Diamante, San Rafael).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Por disposición de obras:</strong> a pie de presa (casa de máquinas adosada al muro), por derivación (aprovecha la pendiente de un meandro o tramo largo mediante canal/túnel) o en caverna subterránea (protege de aludes y aprovecha macizo rocoso sano). Ver <a href="03-embalses-bombeo-presas.html#bombeo">balance del bombeo</a>.</p>
+    </section>
+
+    <section>
+      <h2 id="presas">Formas de presa y transmisión de esfuerzos</h2>
+      <p>En el parcial tenés que saber dibujar el esquema de esfuerzos de cada familia y decir adónde descarga el empuje hidrostático \(E\) del agua.</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 215" role="img" aria-label="Cuatro familias de presas y sus diagramas de esfuerzos" xmlns="http://www.w3.org/2000/svg">
+          <title>Transmisión de esfuerzos en las cuatro familias de presas</title>
+          <defs>
+            <marker id="fl-pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+          <g font-family="inherit" font-size="11.5" fill="currentColor">
+            <!-- 1. Gravedad -->
+            <text x="95" y="20" text-anchor="middle" font-weight="700" font-size="13">1. Gravedad (corte)</text>
+            <rect x="20" y="65" width="46" height="90" fill="var(--info-soft)"/>
+            <path d="M66 155 L70 42 L86 42 L134 155 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="28" y1="115" x2="64" y2="115" stroke="var(--accent)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="36" y="108" font-weight="700" fill="var(--accent)">E</text>
+            <line x1="94" y1="78" x2="94" y2="140" stroke="var(--ok)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="100" y="96" font-weight="700" fill="var(--ok)">W</text>
+            <line x1="106" y1="168" x2="106" y2="155" stroke="var(--warn)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="95" y="182" text-anchor="middle" font-size="10.5">Peso propio equilibra</text>
+            <text x="95" y="196" text-anchor="middle" font-size="10.5">vuelco, desliz. y subpresión U</text>
+
+            <line x1="190" y1="14" x2="190" y2="202" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- 2. Arco / Boveda -->
+            <text x="285" y="20" text-anchor="middle" font-weight="700" font-size="13">2. Arco / Bóveda (planta)</text>
+            <path d="M210 52 L226 140 L214 156" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M360 52 L344 140 L356 156" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M218 82 Q285 45, 352 82 L346 100 Q285 65, 224 100 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="285" y1="138" x2="285" y2="96" stroke="var(--info)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="292" y="128" fill="var(--info)" font-weight="700">E</text>
+            <line x1="255" y1="74" x2="218" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <line x1="315" y1="74" x2="352" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="285" y="182" text-anchor="middle" font-size="10.5">Transmite E a estribos</text>
+            <text x="285" y="196" text-anchor="middle" font-size="10.5">rocosos (exige roca sana)</text>
+
+            <line x1="380" y1="14" x2="380" y2="202" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- 3. Contrafuertes -->
+            <text x="475" y="20" text-anchor="middle" font-weight="700" font-size="13">3. Aligerada / Contraf.</text>
+            <rect x="402" y="65" width="44" height="90" fill="var(--info-soft)"/>
+            <path d="M446 155 L468 42 L482 42 L462 155 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M462 155 L478 60 L535 155 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <line x1="414" y1="115" x2="452" y2="115" stroke="var(--accent)" stroke-width="2" marker-end="url(#fl-pr)"/>
+            <text x="475" y="182" text-anchor="middle" font-size="10.5">Pantalla lleva carga a</text>
+            <text x="475" y="196" text-anchor="middle" font-size="10.5">contrafuertes (menos H°)</text>
+
+            <line x1="570" y1="14" x2="570" y2="202" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- 4. Materiales sueltos -->
+            <text x="665" y="20" text-anchor="middle" font-weight="700" font-size="13">4. Materiales sueltos</text>
+            <rect x="582" y="68" width="42" height="87" fill="var(--info-soft)"/>
+            <path d="M604 155 L654 46 L678 46 L736 155 Z" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M652 155 L661 48 L671 48 L680 155 Z" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.3"/>
+            <text x="666" y="108" text-anchor="middle" font-size="10" font-weight="700">Núcleo</text>
+            <text x="665" y="182" text-anchor="middle" font-size="10.5">Talud ancho + núcleo imp.</text>
+            <text x="665" y="196" text-anchor="middle" font-size="10.5" fill="var(--bad)">No admite sobrevertido</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> gravedad y materiales sueltos trabajan fundamentalmente por peso y fricción sobre la fundación (las sueltas tienen taludes tendidos y prohíben ser sobrepasadas); arco/bóveda trabajan por compresión hacia las laderas del valle; aligeradas ahorran hormigón concentrando la descarga en contrafuertes.</figcaption>
+      </figure>
+      <p>El <strong>ORSEP</strong> (Organismo Regulador de Seguridad de Presas) fiscaliza las presas concesionadas en Argentina (como Agua del Toro y Los Reyunos en el río Diamante).</p>
+    </section>
+
+    <section>
+      <h2 id="turbinas">Turbinas, velocidad específica y rendimiento a carga parcial</h2>
+      <p>La selección de la turbina combina el salto neto \(H_n\) y el caudal \(Q\), pero también la <strong>velocidad específica</strong> y cómo se comporta el rendimiento \(\eta_t\) cuando la central trabaja a carga parcial (por debajo de \(Q_n\)).</p>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Turbina</th><th scope="col">Tipo y flujo</th><th scope="col">Salto orientativo</th><th scope="col">Regulación y particularidad</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pelton</th><td><strong>Acción</strong> (chorro libre a presión atmosférica)</td><td>100 – 2000 m</td><td>Aguja en tobera(s) + deflector de chorro ante rechazo de carga. Admisión parcial; muy buen rendimiento a carga parcial (&gt;85 % desde 25 % de \(Q_n\)).</td></tr>
+            <tr><th scope="row">Francis</th><td><strong>Reacción</strong> (entrada radial/mixta, salida axial)</td><td>60 – 600 m (desde ~20 m en diseños rápidos)</td><td>Caja espiral (voluta) + álabes directrices del distribuidor; admisión total + tubo de aspiración. Máximo pico (~93 %), pero cae fuerte por debajo del 50 % de carga.</td></tr>
+            <tr><th scope="row">Kaplan</th><td><strong>Reacción</strong> (flujo axial, hélice doble regulación)</td><td>2 – 80 m</td><td>Álabes directrices + palas del rodete orientables conjugadas. Mantiene alto rendimiento en todo el rango de caudales y saltos variables.</td></tr>
+            <tr><th scope="row">Hélice fija</th><td><strong>Reacción</strong> (flujo axial, palas fijas)</td><td>2 – 30 m</td><td>Solo regula por distribuidor: curva de rendimiento estrecha; conviene en centrales multimáquina trabajando siempre cerca de su punto nominal.</td></tr>
+            <tr><th scope="row">Grupo Bulbo</th><td><strong>Reacción</strong> axial (generador encapsulado sumergido)</td><td>2 – 20 m</td><td>Compacta obra civil en grandes caudales de muy bajo salto (centrales de llanura y mareomotrices).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 280" role="img" aria-label="Plano de selección H-Q y curvas de rendimiento parcial de turbinas hidráulicas" xmlns="http://www.w3.org/2000/svg">
+          <title>Plano H-Q de selección y curvas de rendimiento a carga parcial</title>
+          <g font-family="inherit" font-size="11.5" fill="currentColor">
+            <!-- Panel izquierdo: H vs Q log-log conceptual -->
+            <text x="190" y="20" text-anchor="middle" font-weight="700" font-size="14">Campo de aplicación \(H\text{–}Q\)</text>
+            <line x1="48" y1="226" x2="356" y2="226" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="48" y1="40" x2="48" y2="230" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Ejes etiquetas -->
+            <text x="42" y="54" text-anchor="end">1000</text>
+            <text x="42" y="106" text-anchor="end">100</text>
+            <text x="42" y="162" text-anchor="end">20</text>
+            <text x="42" y="218" text-anchor="end">2 m</text>
+            <text x="64" y="242" text-anchor="middle">1</text>
+            <text x="148" y="242" text-anchor="middle">10</text>
+            <text x="242" y="242" text-anchor="middle">100</text>
+            <text x="336" y="242" text-anchor="middle">1000 m³/s</text>
+            <!-- Pelton -->
+            <polygon points="56,46 188,46 188,108 112,126 56,126" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="122" y="88" text-anchor="middle" font-weight="700" fill="var(--accent)">Pelton</text>
+            <!-- Francis -->
+            <polygon points="104,112 246,84 295,126 260,176 122,176" fill="var(--info-soft)" fill-opacity="0.85" stroke="var(--info)" stroke-width="1.6"/>
+            <text x="205" y="138" text-anchor="middle" font-weight="700" fill="var(--info)">Francis</text>
+            <!-- Kaplan / Bulbo -->
+            <polygon points="138,166 318,148 348,184 348,218 158,218" fill="var(--ok-soft)" fill-opacity="0.85" stroke="var(--ok)" stroke-width="1.6"/>
+            <text x="255" y="192" text-anchor="middle" font-weight="700" fill="var(--ok)">Kaplan / Bulbo</text>
+            <text x="195" y="264" text-anchor="middle" font-size="11" fill="var(--muted)">Caudal Q [m³/s] (escala logarítmica conceptual)</text>
+
+            <line x1="382" y1="16" x2="382" y2="268" stroke="var(--border)" stroke-dasharray="4 4"/>
+
+            <!-- Panel derecho: Rendimiento a carga parcial -->
+            <text x="575" y="20" text-anchor="middle" font-weight="700" font-size="14">Rendimiento a carga parcial \(\eta(Q/Q_n)\)</text>
+            <line x1="425" y1="226" x2="735" y2="226" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="425" y1="40" x2="425" y2="230" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="425" y1="68" x2="730" y2="68" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="419" y="72" text-anchor="end">90 %</text>
+            <text x="419" y="135" text-anchor="end">60 %</text>
+            <text x="419" y="226" text-anchor="end">0 %</text>
+            <text x="485" y="242" text-anchor="middle">25 %</text>
+            <text x="565" y="242" text-anchor="middle">50 %</text>
+            <text x="645" y="242" text-anchor="middle">75 %</text>
+            <text x="720" y="242" text-anchor="middle">100 %</text>
+
+            <!-- Pelton (plana) -->
+            <path d="M 455 150 Q 485 78, 560 72 T 720 78" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="498" y="64" font-size="11" fill="var(--accent)" font-weight="700">Pelton</text>
+            <!-- Kaplan (plana) -->
+            <path d="M 465 175 Q 505 80, 585 68 T 720 72" fill="none" stroke="var(--ok)" stroke-width="2.3"/>
+            <text x="655" y="59" font-size="11" fill="var(--ok)" font-weight="700">Kaplan</text>
+            <!-- Francis (pico) -->
+            <path d="M 475 210 Q 565 130, 655 64 Q 695 62, 720 82" fill="none" stroke="var(--info)" stroke-width="2.3"/>
+            <text x="615" y="114" font-size="11" fill="var(--info)" font-weight="700">Francis</text>
+            <!-- Helice fija (pico estrecho) -->
+            <path d="M 540 220 Q 645 140, 682 70 Q 705 70, 720 112" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-dasharray="5 3"/>
+            <text x="688" y="142" font-size="11" fill="var(--muted)">Hélice fija</text>
+            <text x="580" y="264" text-anchor="middle" font-size="11" fill="var(--muted)">Caudal relativo Q / Qₙ</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> Pelton y Kaplan conservan un rendimiento alto en un amplio rango de caudales (curvas planas), ideal si el caudal varía mucho; Francis alcanza el mayor rendimiento pico (~92–94 %) cerca de su nominal pero sufre vibración/caída de \(\eta\) bajo 50 %; la hélice fija exige operar casi a caudal constante.</figcaption>
+      </figure>
+
+      <article class="ficha">
+        <header>
+          <h3>Velocidad específica \(n_q\) y \(n_s\) (criterio de semejanza)</h3>
+          <span class="fuente">Ampliación hidráulica · Vínculo con polos del generador</span>
+        </header>
+        <dl>
+          <dt>Definición</dt>
+          <dd>Número que identifica la geometría hidráulica del rodete con independencia del tamaño físico de la máquina.</dd>
+          <div class="final">$$n_q = n\,\frac{\sqrt{Q}}{H_n^{3/4}}\quad(\text{con }Q\text{ [m}^3/\text{s]}),\qquad n_s = n\,\frac{\sqrt{P_{\text{CV}}}}{H_n^{5/4}} \approx 3{,}65\,n_q\sqrt{\eta_t}$$</div>
+          <dt>Rangos orientativos de \(n_q\)</dt>
+          <dd><strong>Pelton:</strong> \(n_q \approx 4\text{–}30\) (1 inyector) hasta ~60 (multiinyector) → máquina lenta. <strong>Francis:</strong> \(n_q \approx 30\text{–}110\) → media. <strong>Kaplan / Hélice:</strong> \(n_q \approx 110\text{–}300+\) → máquina rápida.</dd>
+          <dt>Vínculo eléctrico</dt>
+          <dd>Conociendo \(n_q, Q, H_n\) se despeja la velocidad \(n\) de proyecto y se la ajusta a la velocidad síncrona \(n_s = 120f/p\) más cercana (ver <a href="10-turbinas-generadores-potencias.html#acoplamiento">tabla de polos</a>).</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section>
+      <h2 id="potencia">Cadena de rendimientos, potencia y ejemplos</h2>
+      <p>Para no omitir ni duplicar pérdidas, declararse siempre la frontera donde se evalúa cada rendimiento:</p>
+
+      <figure class="figura-tecnica">
+        <svg viewBox="0 0 760 185" role="img" aria-label="Cadena de rendimientos desde el agua hasta barras de alta tensión" xmlns="http://www.w3.org/2000/svg">
+          <title>Cadena de rendimientos de una central hidroeléctrica</title>
+          <g font-family="inherit" font-size="12" fill="currentColor">
+            <rect x="12" y="34" width="128" height="70" rx="8" fill="var(--info-soft)" stroke="var(--info)" stroke-width="1.5"/>
+            <text x="76" y="60" text-anchor="middle" font-weight="700">Bruta río</text>
+            <text x="76" y="78" text-anchor="middle" font-size="11">ρ·g·Q·H_b</text>
+
+            <rect x="166" y="34" width="132" height="70" rx="8" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.5"/>
+            <text x="232" y="60" text-anchor="middle" font-weight="700">Conducción</text>
+            <text x="232" y="78" text-anchor="middle" font-size="11">η_cond = H_n/H_b</text>
+            <text x="232" y="94" text-anchor="middle" font-size="10" fill="var(--muted)">92 – 98 %</text>
+
+            <rect x="324" y="34" width="144" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="396" y="58" text-anchor="middle" font-weight="700">Turbina (η_t)</text>
+            <text x="396" y="75" text-anchor="middle" font-size="11">η_h · η_v · η_m</text>
+            <text x="396" y="92" text-anchor="middle" font-size="10" fill="var(--muted)">85 – 93 %</text>
+
+            <rect x="494" y="34" width="124" height="70" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="556" y="60" text-anchor="middle" font-weight="700">Generador (η_g)</text>
+            <text x="556" y="78" text-anchor="middle" font-size="11">96 – 98,5 %</text>
+
+            <rect x="644" y="34" width="104" height="70" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="696" y="60" text-anchor="middle" font-weight="700">Trafo (η_tr)</text>
+            <text x="696" y="78" text-anchor="middle" font-size="11">98,5 – 99,5 %</text>
+
+            <path d="M140 69h24m-5-4 5 4-5 4 M298 69h24m-5-4 5 4-5 4 M468 69h24m-5-4 5 4-5 4 M618 69h24m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+
+            <rect x="110" y="124" width="540" height="44" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="380" y="151" text-anchor="middle" font-weight="700">Rendimiento global típico η_total = η_cond · η_t · η_g · η_tr ≈ 75 – 88 % (tanteo apunte p. 5: 0,75)</text>
+          </g>
+        </svg>
+        <figcaption><strong>Qué mirar:</strong> \(\eta_t = \eta_h \cdot \eta_v \cdot \eta_m\) descompone las pérdidas hidráulicas internas, volumétricas (fugas por sellos) y mecánicas (cojinetes). Si la fórmula parte de \(H_n\), ya descontaste la conducción (\(\eta_{\text{cond}}\)) y multiplicás solo por \(\eta_t \eta_g \eta_{\text{tr}}\).</figcaption>
+      </figure>
+
+      <div class="recuadro">
+        <p>\[H_n=H_b-h_L,\qquad P_e=\rho g Q_t H_n\eta_t\eta_g\ [\text{W}],\qquad P\,[\text{kW}]=9{,}81\,Q_t\,H_n\,\eta\]</p>
+        <p>Diferenciar <strong>potencia instalada</strong> (suma de potencias nominales de placa), <strong>potencia firme</strong> (disponible con alta probabilidad incluso en estiaje), <strong>hidrógrafa cronológica</strong> (conserva orden temporal para simular embalse) y <strong>curva de duración de caudales</strong> (ordena de mayor a menor para estimar cuántas horas al año se supera un caudal).</p>
+      </div>
+
+      <p><strong>Ejemplo 1 (didáctico básico):</strong> salto bruto \(H_b=48\,\mathrm{m}\), pérdidas externas \(h_L=3\,\mathrm{m}\) a \(Q_t=30\,\mathrm{m^3/s}\), \(\eta_t=0{,}90\), \(\eta_g=0{,}97\), \(\rho=1000\,\mathrm{kg/m^3}\). Con \(H_n=45\,\mathrm{m}\), \(P_e = 1000\cdot 9{,}81\cdot 30\cdot 45\cdot 0{,}90\cdot 0{,}97 = \mathbf{11{,}56\text{ MW}}\) en bornes. Durante 4 h constantes, \(E = \mathbf{46{,}25\text{ MWh}}\).</p>
+      <p><strong>Ejemplo 2 (desglose de rendimientos hasta red AT):</strong> usando el mismo aprovechamiento, si el transformador elevador rinde \(\eta_{\text{tr}} = 0{,}99\) y el rendimiento de conducción fue \(\eta_{\text{cond}} = H_n/H_b = 45/48 = 0{,}9375\), la potencia inyectada en barras AT resulta \(P_{\text{AT}} = 11{,}56\cdot 0{,}99 = \mathbf{11{,}45\text{ MW}}\) y el rendimiento global desde la potencia bruta del río (\(14{,}13\text{ MW}\)) es \(\eta_{\text{global}} = 0{,}9375\cdot 0{,}90\cdot 0{,}97\cdot 0{,}99 = \mathbf{81{,}0\,\%}\).</p>
+    </section>
+
+    <section>
+      <h2 id="operacion">Transitorios, cavitación, <em>black start</em> y casos argentinos</h2>
+      <ul>
+        <li><strong>Rechazo de carga y golpe de ariete:</strong> al abrir el interruptor bajo carga cae el par eléctrico y el grupo tiende a embalar. Un cierre demasiado rápido de la admisión genera una sobrepresión brusca (<strong>golpe de ariete</strong>, ecuación de Joukowsky \(\Delta H = \frac{c\,\Delta v}{g}\), donde \(c\) es la celeridad de onda en el conducto). Para conciliar sobrevelocidad y presión se coordinan leyes de cierre lento, <strong>chimenea de equilibrio</strong> o, en Pelton, el <strong>deflector</strong> (desvía el chorro al instante mientras la aguja cierra lentamente).</li>
+        <li><strong>Cavitación y coeficiente de Thoma:</strong> si la presión local cae por debajo de la presión de vapor del agua, se forman burbujas que implotan sobre el rodete causando picado (<em>pitting</em>), ruido y vibración. Se controla verificando \(\sigma = \frac{H_{\text{atm}} - H_v - H_s}{H_n} &gt; \sigma_{\text{crít}}\), lo que explica por qué las turbinas rápidas (Kaplan/Francis de alto \(n_q\)) suelen implantarse con altura de succión \(H_s\) muy baja o sumergidas por debajo del nivel de restitución.</li>
+        <li><strong>Servicios al SADI y arranque en negro (<em>black start</em>):</strong> gracias a su arranque en minutos y regulación ágil, las hidráulicas cubren puntas, aportan regulación primaria/secundaria de frecuencia y son la referencia para <strong>arranque en negro</strong> tras un colapso total (<em>blackout</em>): pueden energizar sus propios auxiliares desde baterías CC (<a href="../tema-5/05-servicios-auxiliares.html">TSACC</a>), abrir válvulas por gravedad/acumulador hidráulico, sincronizar y formar isla para reenergizar líneas hacia centrales térmicas.</li>
+      </ul>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th scope="col">Complejo argentino</th><th scope="col">Tipo / Presa</th><th scope="col">Turbina típica</th><th scope="col">Rol en el sistema</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Los Reyunos – El Tigre (Mendoza)</th><td>Bombeo mixto · materiales sueltos (+ presa arco auxiliar)</td><td>Francis reversible</td><td>Punta y bombeo en valle; cabecera del <span class="fuente-local" title="Disponible solo en el repositorio local">TP3 (LAT 132 kV)</span> y sede CTZ Sur.</td></tr>
+            <tr><th scope="row">Agua del Toro (Mendoza)</th><td>Embalse · bóveda de hormigón</td><td>Francis</td><td>Regulación del río Diamante aguas arriba de Los Reyunos.</td></tr>
+            <tr><th scope="row">El Chocón / Piedra del Águila (Comahue)</th><td>Embalse · materiales sueltos / gravedad</td><td>Francis</td><td>Grandes masas de energía y potencia exportadas al GBA en 500 kV.</td></tr>
+            <tr><th scope="row">Yacyretá / Salto Grande (Litoral)</th><td>Pasada con reserva · bajo salto, gran caudal</td><td>Kaplan</td><td>Generación de base con grandes caudales del Paraná y Uruguay.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="practica">Preguntas de parcial</h2>
+      <details class="pregunta">
+        <summary><span class="nivel n1">1</span>Dibujá una central de derivación. ¿Por qué el vertedero y el tubo de aspiración cumplen funciones distintas?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Marcá toma, conducción, cámara de carga, tubería forzada, turbina y canal de fuga. El vertedero (aliviadero) evacua crecidas fuera del circuito de generación para proteger la presa. El tubo de aspiración va a la salida de una turbina de reacción y recupera parte de la energía cinética antes de restituir el agua al río.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>Un río de llanura ofrece poco salto y mucho caudal. ¿Qué máquina evaluarías y qué verificarías?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Evaluaría una Kaplan o un grupo bulbo (flujo axial, alto \(n_q\)). Comprobaría salto neto, rendimiento a carga parcial, cavitación (cota de implantación \(H_s\) según Thoma), número de polos del generador y compatibilidad de la toma y restitución.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>Explicá qué volúmenes componen un embalse y qué diferencia hay entre bombeo puro y bombeo mixto.<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>De abajo hacia arriba: volumen muerto (bajo toma, para sedimentos), volumen útil (entre nivel mínimo operativo y máximo normal, disponible para generar), volumen de atenuación de crecidas y resguardo libre hasta coronación. El bombeo puro recicla casi solo el agua bombeada entre dos vasos; el bombeo mixto (como Los Reyunos–El Tigre) recibe además caudal natural del río.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n3">3</span>¿Qué dos transitorios hay que conciliar cuando se pierde la carga eléctrica y cómo interviene el deflector Pelton o la chimenea de equilibrio?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>El embalamiento del rotor (por pérdida del par resistente eléctrico) y el golpe de ariete (\(\Delta H = c\,\Delta v/g\)) al cerrar el caudal. La chimenea de equilibrio acorta la longitud sujeta a onda de presión en conducciones largas; el deflector Pelton aparta el chorro instantáneamente de las cucharas para frenar la aceleración mientras la aguja cierra despacio.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary><span class="nivel n2">2</span>¿Por qué las centrales hidráulicas son clave para el arranque en negro (<em>black start</em>) tras un apagón?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Porque requieren muy poca potencia auxiliar para arrancar (basta energía de baterías CC para mando/protección y apertura hidráulica de válvulas), toman carga en minutos y regulan tensión y frecuencia con estabilidad para energizar líneas y alimentar los grandes consumos auxiliares de calderas térmicas.</p></div>
+      </details>
+    </section>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="rev-segmentos" data-clave="tema-4/07-centrales-hidroelectricas.html:segmentos"><label for="rev-segmentos">Dibujo el corte completo de la central (salto bruto/útil/neto) y los volúmenes del embalse.</label></li>
+      <li><input type="checkbox" id="rev-seleccion" data-clave="tema-4/07-centrales-hidroelectricas.html:seleccion"><label for="rev-seleccion">Justifico presa (esfuerzos) y turbina (\(H, Q, n_q\), rendimiento a carga parcial y cavitación).</label></li>
+      <li><input type="checkbox" id="rev-rend" data-clave="tema-4/07-centrales-hidroelectricas.html:rend"><label for="rev-rend">Descompongo la cadena \(\eta_{\text{cond}}\cdot\eta_t\cdot\eta_g\cdot\eta_{\text{tr}}\) y explico golpe de ariete y <em>black start</em>.</label></li>
+    </ul>
+    <div data-pie></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Campo de línea: símbolos y funciones · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-5/02-campo-y-simbolos.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 5 · Página 2 de 6</span>
+<h1>Campo de línea: símbolos y funciones</h1>
+<p class="bajada">Apunte de cátedra, pp. 2–3. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#simbolos">Aparatos y función</a>
+</li>
+<li><a href="#cadena">Dibujar un campo de línea</a>
+</li>
+<li><a href="#enclavamientos">Ampliación: estados e interbloqueos</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="simbolos">Aparatos y función</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Equipo</th><th>Función</th><th>Confusión a evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>52, interruptor de CA</td><td>Conducir e interrumpir corriente según su capacidad asignada.</td><td>El relé detecta; el interruptor abre potencia.</td>
+</tr>
+<tr><td>89, seccionador</td><td>Aislar y permitir bloqueo; maniobras permitidas según su capacidad.</td><td>No sustituye al interruptor para cortar carga o cortocircuito.</td>
+</tr>
+<tr><td>89T, tierra del ejemplo</td><td>Conectar a tierra y cortocircuitar la zona correspondiente.</td><td>No cerrar sobre parte energizada como procedimiento normal.</td>
+</tr>
+<tr><td>TI/TC</td><td>Transformar corriente para medida/protección.</td><td>Saturación y polaridad afectan la protección.</td>
+</tr>
+<tr><td>TV/TT</td><td>Transformar tensión para medida/protección.</td><td>La pérdida de señal no es necesariamente una falla primaria.</td>
+</tr>
+<tr><td>Descargador</td><td>Limitar sobretensiones mediante característica no lineal.</td><td>No es un interruptor de cortocircuito.</td>
+</tr>
+<tr><td>Acoplamiento OPLAT</td><td>Acoplar comunicaciones a la línea y separar frecuencias.</td><td>La trampa de onda y el acoplamiento no son el mismo elemento.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Fuente: pp. 2–3; ampliaciones de límites funcionales. Los códigos se usan como en el apunte; 89T es la identificación de su seccionador de tierra, no una afirmación sobre todas las convenciones de etiquetado.</p>
+<figure data-mejora="simbolos-ansi-catedra.png"><a class="ampliar-imagen" href="../img/tema-5/simbolos-ansi-catedra.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-5/simbolos-ansi-catedra.png" alt="Símbolos del apunte: interruptor 52, seccionador 89, seccionador de tierra 89T, descargador, TV, TI y acoplamiento de onda portadora" width="2080" height="540" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> estos son los símbolos que usan todos los unifilares de la cátedra (configuraciones de barras, servicios auxiliares). Aprendelos antes de mirar la página siguiente. Fuente: apunte de cátedra, Tema 5, p. 2–3.</figcaption></figure>
+</section>
+<section>
+<h2 id="cadena">Dibujar un campo de línea</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Barra → 52 y TI → 89 de línea → LAT" xmlns="http://www.w3.org/2000/svg"><title>Barra → 52 y TI → 89 de línea → LAT</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Barra</text><text x="32.0" y="87" font-size="13">89 de barra</text><rect x="200.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="212.0" y="58" font-weight="700">52 y TI</text><text x="212.0" y="87" font-size="13">corte y corriente</text><path d="M184.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="380.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="392.0" y="58" font-weight="700">89 de línea</text><text x="392.0" y="87" font-size="13">aislamiento</text><path d="M364.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="560.0" y="25" width="162.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="572.0" y="58" font-weight="700">LAT</text><text x="572.0" y="87" font-size="13">TV, descarga, tierra</text><path d="M544.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Orden conceptual; la ubicación de TI, TV y descargador varía con diseño. No usar esta figura como secuencia operativa.</figcaption>
+</figure>
+<p>Para delimitar la zona de protección, señalar dónde están los TI y qué interruptores pueden cortar cada fuente. Una falla entre TI e interruptor puede cambiar la selectividad prevista. Un descargador deriva corriente de impulso a la puesta a tierra; necesita una conexión adecuada, no únicamente un símbolo al lado del equipo.</p>
+</section>
+<section>
+<h2 id="enclavamientos">Ampliación: estados e interbloqueos</h2>
+<p>El enclavamiento impide una combinación no permitida, pero no sustituye verificar la instalación ni la autorización. El ejemplo seccionador de línea/tierra excluye su cierre simultáneo. Además se supervisan posición, motor, energía de accionamiento y mando local/remoto. «Abierto», «sin tensión» y «puesto a tierra» describen propiedades distintas.</p>
+<p>Conexión con <a href="../tema-1/05-consignaciones.html">consignaciones</a>: primero se interrumpe mediante el aparato apto; después se obtiene aislamiento, bloqueo, verificación y tierra según el procedimiento de la instalación.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li><strong>52 · Interruptor de potencia:</strong> abre y cierra el circuito porque es capaz de extinguir el arco <span class="chip">p. 2</span>.</li>
+<li><strong>89 · Seccionador:</strong> abre el circuito <strong>no bajo carga</strong>, pero permite <strong>bloquear</strong> la apertura y tener <strong>apertura visible</strong> <span class="chip">p. 2</span>.</li>
+<li><strong>89T · Seccionador de tierra:</strong> conecta la instalación a tierra para trabajar seguro; está <strong>enclavado mecánica y eléctricamente</strong> con el seccionador de línea <span class="chip">p. 2</span>.</li>
+<li><strong>Descargador:</strong> a tensión nominal se comporta como aislador; ante sobretensiones se vuelve conductor y descarga a tierra <span class="chip">p. 2</span>.</li>
+<li><strong>TV:</strong> refleja en forma lineal la tensión primaria. <strong>TI:</strong> igual, pero con la corriente <span class="chip">p. 2–3</span>.</li>
+<li><strong>Acoplamiento de onda portadora:</strong> permite inyectar una onda de alta frecuencia (comunicaciones, telefonía, teleprotecciones) en el conductor de AT y transmitirla hasta la otra ET <span class="chip">p. 3</span>.</li>
+<li>Los circuitos principales se representan en forma trifilar y, más difundida, unifilar; en las ET el unifilar detalla los equipos de maniobra con su código ANSI <span class="chip">p. 2</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=u7Wt_eKrS1s" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Interruptores y Seccionadores de una Subestación Eléctrica</h3><p>Jairo Ramírez. Los dos aparatos en campo, lado a lado.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=wCWOoTmfvEI" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Diferencia entre seccionador eléctrico e interruptores de potencia SF6</h3><p>Nicolas Rojas. Por qué el seccionador no abre con carga.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-5/02-campo-y-simbolos.html:repaso:0"><label for="rev-0">Dibujo de memoria los símbolos de 52, 89, 89T, descargador, TV y TI.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-5/02-campo-y-simbolos.html:repaso:1"><label for="rev-1">Explico la diferencia entre 52 y 89 y las dos ventajas del seccionador.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-5/02-campo-y-simbolos.html:repaso:2"><label for="rev-2">Digo para qué sirve el acoplamiento de onda portadora.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

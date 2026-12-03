@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-PAIN · Centrales</title>
+<meta name="description" content="Guía de estudio unificada para el examen de Centrales y Sistemas de Transmisión: plan, temas, formulario y práctica.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/a-pain.css">
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/plan-datos.js"></script>
+<script defer src="assets/iconos.js"></script>
+<script defer src="assets/a-pain.js"></script>
+<script defer src="assets/laboratorios.js"></script><script defer src="assets/busqueda-datos.js"></script><script defer src="assets/busqueda.js"></script></head>
+<body data-root="" data-page="index.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<section class="hero">
+  <span class="etiqueta-pagina">Centrales y Sistemas de Transmisión · UTN FRSR</span>
+  <h1>A-PAIN</h1>
+  <p class="bajada" style="margin-bottom:0">Todo lo que necesitás para el examen en un solo lugar: el plan día por día, los 6 temas del apunte de cátedra divididos en páginas cortas, el formulario y la práctica. Sin dolor (o con el mínimo indispensable).</p>
+  <div class="contadores">
+    <div class="contador"><b id="c-dias">–</b><span id="c-dias-txt">días al examen</span></div>
+    <div class="contador"><b id="c-progreso">0 %</b><span>páginas estudiadas</span></div>
+    <div class="contador"><b id="c-temas">–</b><span>temas disponibles</span></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Examen parcial: <strong>miércoles 09/12/2026</strong> (plan sprint 03/12 al 09/12).</p>
+</section>
+
+<section id="ampliaciones-parcial" class="recuadro examen" aria-labelledby="titulo-ampliaciones">
+  <h2 id="titulo-ampliaciones">Ampliaciones para el parcial</h2>
+  <ul>
+    <li><a href="tema-4/07-centrales-hidroelectricas.html">Centrales hidroeléctricas</a> · corte completo, embalses, presas, turbinas, rendimientos y <em>black start</em>.</li>
+    <li><a href="tema-4/08-parques-fotovoltaicos.html">Parques fotovoltaicos</a> · del módulo al inversor y a la red.</li>
+    <li><a href="tema-4/09-aerogeneradores.html">Aerogeneradores y parques eólicos</a> · HAWT/VAWT, generadores IEC 1–4, Betz, curva de potencia y simulador.</li>
+    <li><a href="tema-4/10-turbinas-generadores-potencias.html">Turbinas, generadores y potencias eléctricas</a> · \(n_s = 120f/p\), gobernador vs. AVR, \(P, Q, S, P_{\max}\), capabilidad \(P\text{–}Q\) y simulador.</li>
+  </ul>
+</section>
+
+<section id="imprimir" class="recuadro ampliacion"><span class="titulo-recuadro">Para imprimir en hojas A4</span><p>Podés imprimir cualquier página, el formulario o los simulacros directamente desde el botón <strong>Imprimir</strong> de la barra superior (<code>Ctrl + P</code>); las vistas de impresión ocultan los controles interactivos y ajustan tablas y esquemas a A4.</p></section>
+
+<section class="hoy" id="hoy" hidden>
+  <h3 id="hoy-titulo">Hoy toca</h3>
+  <ul id="hoy-tareas"></ul>
+  <p style="margin:8px 0 0;font-size:14px"><a href="plan.html">Ver el plan completo <svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-arrow-right " data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a> <span id="hoy-enlace"></span></p>
+</section>
+
+<h2 id="temas" style="border-top:0;margin-top:0">Los 6 temas</h2>
+<p>Cada tema está dividido en páginas de 20–40 minutos. Cada página termina con un botón para marcarla como estudiada; el progreso se guarda en este navegador.</p>
+<div class="grilla" id="grilla-temas"></div>
+
+<section aria-labelledby="buscar-titulo"><h2 id="buscar-titulo">Buscar un concepto</h2><label>Buscar en los seis temas <input type="search" data-buscar placeholder="Ej.: flecha, bombeo, 87T"></label><p data-buscar-estado role="status"></p><ol data-buscar-resultados></ol></section><h2 id="accesos">Accesos directos</h2>
+
+<h3>Tema 1 · Sistemas Eléctricos de Potencia</h3>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Página</th><th>Secciones</th></tr></thead>
+  <tbody>
+    <tr><td><a href="tema-1/index.html">Portada</a></td><td><a href="tema-1/index.html#gancho">Por qué importa</a> · <a href="tema-1/index.html#mapa">Mapa del tema</a> · <a href="tema-1/index.html#ruta">Ruta de estudio</a></td></tr>
+    <tr><td><a href="tema-1/01-sistema-electrico.html">1 · El sistema y los niveles de tensión</a></td><td><a href="tema-1/01-sistema-electrico.html#partes">Partes del sistema</a> · <a href="tema-1/01-sistema-electrico.html#interconexion">Interconexión</a> · <a href="tema-1/01-sistema-electrico.html#instalaciones">LAT, PI, ET y CE</a> · <a href="tema-1/01-sistema-electrico.html#niveles">Niveles de tensión</a></td></tr>
+    <tr><td><a href="tema-1/02-demanda.html">2 · Curva de carga y factor de carga</a></td><td><a href="tema-1/02-demanda.html#curva">Curva diaria</a> · <a href="tema-1/02-demanda.html#potencias">P máx, media y mín</a> · <a href="tema-1/02-demanda.html#factor-carga">Factor de carga</a> · <a href="tema-1/02-demanda.html#simulador">Simulador</a></td></tr>
+    <tr><td><a href="tema-1/03-base-punta-costos.html">3 · Base, punta y costos del kWh</a></td><td><a href="tema-1/03-base-punta-costos.html#base">Centrales de base</a> · <a href="tema-1/03-base-punta-costos.html#punta">Centrales de punta</a> · <a href="tema-1/03-base-punta-costos.html#costos">Costos fijos y variables</a> · <a href="tema-1/03-base-punta-costos.html#ficha-costo-kwh">Costo del kWh</a> · <a href="tema-1/03-base-punta-costos.html#simulador">Simulador de cruce</a></td></tr>
+    <tr><td><a href="tema-1/04-operacion-sadi.html">4 · Operación: SIR, SADI y CAMMESA</a></td><td><a href="tema-1/04-operacion-sadi.html#subredes">Subredes</a> · <a href="tema-1/04-operacion-sadi.html#regiones">9 regiones</a> · <a href="tema-1/04-operacion-sadi.html#representacion">Representaciones</a> · <a href="tema-1/04-operacion-sadi.html#cuyo">Cuyo y sus CTZ</a> · <a href="tema-1/04-operacion-sadi.html#sadi">SADI y CAMMESA</a></td></tr>
+    <tr><td><a href="tema-1/05-consignaciones.html">5 · Consignaciones y maniobras</a></td><td><a href="tema-1/05-consignaciones.html#documentos">Los 3 documentos</a> · <a href="tema-1/05-consignaciones.html#simulador">Simulador de maniobras</a> · <a href="tema-1/05-consignaciones.html#pasos">Los 11 pasos</a> · <a href="tema-1/05-consignaciones.html#cese">Cese y reposición</a> · <a href="tema-1/05-consignaciones.html#reglas-oro">5 reglas de oro</a></td></tr>
+    <tr><td><a href="tema-1/06-practica.html">6 · Práctica y autoevaluación</a></td><td><a href="tema-1/06-practica.html#preguntas">Preguntas de examen</a> · <a href="tema-1/06-practica.html#ejercicio">Ejercicio resuelto</a> · <a href="tema-1/06-practica.html#errores">Errores frecuentes</a> · <a href="tema-1/06-practica.html#checklist">Checklist</a> · <a href="tema-1/06-practica.html#flashcards">Flashcards</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Tema 2 · Cálculo Mecánico de Líneas Aéreas</h3>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Página</th><th>Secciones</th></tr></thead>
+  <tbody>
+    <tr><td><a href="tema-2/index.html">Portada</a></td><td><a href="tema-2/index.html#gancho">Por qué importa</a> · <a href="tema-2/index.html#mapa">Mapa del tema</a> · <a href="tema-2/index.html#ruta">Ruta de estudio</a></td></tr>
+    <tr><td><a href="tema-2/01-lat-y-elementos.html">1 · La LAT y sus elementos</a></td><td><a href="tema-2/01-lat-y-elementos.html#clasificacion">Condiciones básicas</a> · <a href="tema-2/01-lat-y-elementos.html#perdidas">Pérdidas y rendimiento</a> · <a href="tema-2/01-lat-y-elementos.html#monotona">Curva monótona</a> · <a href="tema-2/01-lat-y-elementos.html#elementos">Elementos</a> · <a href="tema-2/01-lat-y-elementos.html#aisladores">Aisladores</a></td></tr>
+    <tr><td><a href="tema-2/02-anteproyecto.html">2 · Anteproyecto</a></td><td><a href="tema-2/02-anteproyecto.html#traza">Traza</a> · <a href="tema-2/02-anteproyecto.html#servidumbre">Servidumbre</a> · <a href="tema-2/02-anteproyecto.html#clima">Clima y rayos</a> · <a href="tema-2/02-anteproyecto.html#vibraciones">Vibraciones y Stockbridge</a></td></tr>
+    <tr><td><a href="tema-2/03-conductor-y-estados.html">3 · Conductor y estados de cálculo</a></td><td><a href="tema-2/03-conductor-y-estados.html#corriente">Corriente de proyecto</a> · <a href="tema-2/03-conductor-y-estados.html#estados">Estados típicos</a> · <a href="tema-2/03-conductor-y-estados.html#normas">Estados por norma</a> · <a href="tema-2/03-conductor-y-estados.html#aea">Zonas AEA</a> · <a href="tema-2/03-conductor-y-estados.html#isocletas">Isocletas</a></td></tr>
+    <tr><td><a href="tema-2/04-hielo-y-viento.html">4 · Hielo y viento</a></td><td><a href="tema-2/04-hielo-y-viento.html#resultante">Carga resultante</a> · <a href="tema-2/04-hielo-y-viento.html#hielo">Hielo</a> · <a href="tema-2/04-hielo-y-viento.html#viento">Viento</a> · <a href="tema-2/04-hielo-y-viento.html#calculadora">Calculadora</a></td></tr>
+    <tr><td><a href="tema-2/05-flecha-cambio-estado.html">5 · Flecha y cambio de estado</a></td><td><a href="tema-2/05-flecha-cambio-estado.html#flecha">Flecha</a> · <a href="tema-2/05-flecha-cambio-estado.html#longitud">Longitud del conductor</a> · <a href="tema-2/05-flecha-cambio-estado.html#cambio">Ecuación de cambio de estado</a> · <a href="tema-2/05-flecha-cambio-estado.html#unidades">Unidades</a> · <a href="tema-2/05-flecha-cambio-estado.html#materiales">Materiales</a></td></tr>
+    <tr><td><a href="tema-2/06-vano-critico-tendido.html">6 · Vano crítico y tendido</a></td><td><a href="tema-2/06-vano-critico-tendido.html#critico">Vano crítico</a> · <a href="tema-2/06-vano-critico-tendido.html#regla">Regla de decisión</a> · <a href="tema-2/06-vano-critico-tendido.html#economico">Vano económico</a> · <a href="tema-2/06-vano-critico-tendido.html#tendido">Tabla de tendido</a> · <a href="tema-2/06-vano-critico-tendido.html#laboratorio">Laboratorio del vano</a></td></tr>
+    <tr><td><a href="tema-2/07-dimensionamiento.html">7 · Dimensionamiento</a></td><td><a href="tema-2/07-dimensionamiento.html#seccion">Sección económica</a> · <a href="tema-2/07-dimensionamiento.html#tension">Tensión económica</a> · <a href="tema-2/07-dimensionamiento.html#distancias">Distancias</a> · <a href="tema-2/07-dimensionamiento.html#altura-libre">Altura libre</a> · <a href="tema-2/07-dimensionamiento.html#altura-soporte">Altura del soporte</a></td></tr>
+    <tr><td><a href="tema-2/08-esfuerzos-soportes.html">8 · Esfuerzos y soportes</a></td><td><a href="tema-2/08-esfuerzos-soportes.html#viento">Viento sobre cada elemento</a> · <a href="tema-2/08-esfuerzos-soportes.html#equivalente">Fuerza en la cima</a> · <a href="tema-2/08-esfuerzos-soportes.html#regimenes">Regímenes</a> · <a href="tema-2/08-esfuerzos-soportes.html#hipotesis">Hipótesis por soporte</a></td></tr>
+    <tr><td><a href="tema-2/09-fundaciones-ambiente.html">9 · Fundaciones y ambiente</a></td><td><a href="tema-2/09-fundaciones-ambiente.html#estabilizante">Momento estabilizante</a> · <a href="tema-2/09-fundaciones-ambiente.html#vuelco">Vuelco y Cs</a> · <a href="tema-2/09-fundaciones-ambiente.html#calculadora">Calculadora</a> · <a href="tema-2/09-fundaciones-ambiente.html#ambiente">Gestión ambiental</a></td></tr>
+    <tr><td><a href="tema-2/10-practica.html">10 · Práctica y autoevaluación</a></td><td><a href="tema-2/10-practica.html#preguntas">Preguntas</a> · <a href="tema-2/10-practica.html#ejercicio">Ejercicio integrador</a> · <a href="tema-2/10-practica.html#ejercicio-fundacion">Ejercicio de fundación</a> · <a href="tema-2/10-practica.html#errores">Errores</a> · <a href="tema-2/10-practica.html#flashcards">Flashcards</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Tema 3 · Cálculo eléctrico de líneas aéreas</h3><div class="tabla-scroll"><table><thead><tr><th>Página</th><th>Acceso</th></tr></thead><tbody><tr><td>Cálculo Eléctrico de Líneas Aéreas</td><td><a href="tema-3/index.html">Abrir página</a></td></tr><tr><td>Representación de la línea: R, L, C y G</td><td><a href="tema-3/01-representacion.html">Abrir página</a></td></tr><tr><td>Constantes unitarias: r, x y b</td><td><a href="tema-3/02-constantes-r-x-b.html">Abrir página</a></td></tr><tr><td>Conductancia: efecto corona y pérdidas en aisladores</td><td><a href="tema-3/03-conductancia-corona.html">Abrir página</a></td></tr><tr><td>Métodos aproximados: impedancia simple y capacidad concentrada</td><td><a href="tema-3/04-metodos-aproximados.html">Abrir página</a></td></tr><tr><td>Cuadripolos π y T nominales</td><td><a href="tema-3/05-cuadripolos-nominales.html">Abrir página</a></td></tr><tr><td>Línea distribuida, método exacto y Ferranti</td><td><a href="tema-3/06-metodo-exacto.html">Abrir página</a></td></tr><tr><td>Equivalentes π/T y comparación de modelos</td><td><a href="tema-3/07-pi-equivalente.html">Abrir página</a></td></tr><tr><td>Práctica y autoevaluación</td><td><a href="tema-3/08-practica.html">Abrir página</a></td></tr></tbody></table></div><h3>Tema 4 · Centrales</h3><div class="tabla-scroll"><table><thead><tr><th>Página</th><th>Acceso</th></tr></thead><tbody><tr><td>Centrales</td><td><a href="tema-4/index.html">Abrir página</a></td></tr><tr><td>Centrales: fuente y función en el sistema</td><td><a href="tema-4/01-clasificacion.html">Abrir página</a></td></tr><tr><td>Hidráulicas: saltos, potencia y turbinas</td><td><a href="tema-4/02-hidraulicas-turbinas.html">Abrir página</a></td></tr><tr><td>Embalses, bombeo y presas</td><td><a href="tema-4/03-embalses-bombeo-presas.html">Abrir página</a></td></tr><tr><td>Centrales térmicas: Rankine, Brayton y Diesel</td><td><a href="tema-4/04-termicas.html">Abrir página</a></td></tr><tr><td>Nuclear, otras fuentes e integración</td><td><a href="tema-4/05-nuclear-y-otras-fuentes.html">Abrir página</a></td></tr><tr><td>Práctica y autoevaluación</td><td><a href="tema-4/06-practica.html">Abrir página</a></td></tr><tr><td>Ampliación · Centrales hidroeléctricas</td><td><a href="tema-4/07-centrales-hidroelectricas.html">Abrir página</a></td></tr><tr><td>Ampliación · Parques fotovoltaicos</td><td><a href="tema-4/08-parques-fotovoltaicos.html">Abrir página</a></td></tr><tr><td>Ampliación · Aerogeneradores y parques eólicos</td><td><a href="tema-4/09-aerogeneradores.html">Abrir página</a></td></tr><tr><td>Ampliación · Turbinas, generadores y potencias</td><td><a href="tema-4/10-turbinas-generadores-potencias.html">Abrir página</a></td></tr></tbody></table></div><h3>Tema 5 · Circuitos principales de centrales y ET</h3><div class="tabla-scroll"><table><thead><tr><th>Página</th><th>Acceso</th></tr></thead><tbody><tr><td>Circuitos principales de centrales y ET</td><td><a href="tema-5/index.html">Abrir página</a></td></tr><tr><td>Estaciones: funciones, áreas y documentos</td><td><a href="tema-5/01-estaciones-y-equipos.html">Abrir página</a></td></tr><tr><td>Campo de línea: símbolos y funciones</td><td><a href="tema-5/02-campo-y-simbolos.html">Abrir página</a></td></tr><tr><td>Las seis configuraciones de barras</td><td><a href="tema-5/03-configuraciones-barras.html">Abrir página</a></td></tr><tr><td>Transferencia, mantenimiento y continuidad</td><td><a href="tema-5/04-transferencia-y-mantenimiento.html">Abrir página</a></td></tr><tr><td>Servicios auxiliares CA/CC y baterías</td><td><a href="tema-5/05-servicios-auxiliares.html">Abrir página</a></td></tr><tr><td>Práctica y autoevaluación</td><td><a href="tema-5/06-practica.html">Abrir página</a></td></tr></tbody></table></div><h3>Tema 6 · Maniobra y protección</h3><div class="tabla-scroll"><table><thead><tr><th>Página</th><th>Acceso</th></tr></thead><tbody><tr><td>Maniobra y protección</td><td><a href="tema-6/index.html">Abrir página</a></td></tr><tr><td>Interruptores: energía, polos y extinción</td><td><a href="tema-6/01-interruptores.html">Abrir página</a></td></tr><tr><td>Seccionadores: tipos, mandos y enclavamientos</td><td><a href="tema-6/02-seccionadores.html">Abrir página</a></td></tr><tr><td>Protección de distancia, recierre y teleprotección</td><td><a href="tema-6/03-distancia-y-recierre.html">Abrir página</a></td></tr><tr><td>Diferenciales 87L/87T: operación y estabilidad</td><td><a href="tema-6/04-diferencial.html">Abrir página</a></td></tr><tr><td>Sobrecorriente 50/51 y coordinación</td><td><a href="tema-6/05-sobrecorriente.html">Abrir página</a></td></tr><tr><td>Descargadores y protección como sistema</td><td><a href="tema-6/06-descargadores-y-sistema.html">Abrir página</a></td></tr><tr><td>Práctica y autoevaluación</td><td><a href="tema-6/07-practica.html">Abrir página</a></td></tr></tbody></table></div><h2 id="herramientas">Herramientas</h2>
+<div class="grilla">
+  <a class="tarjeta" href="plan.html"><span class="num-grande"><span class="icono-seccion"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-calendar-days " data-lucide="calendar-days" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg></span>Plan</span><h3>Plan de estudio</h3><p>Calendario sprint del 03/12 al 09/12 con casillas, método de estudio y checklist de dominio.</p></a>
+  <a class="tarjeta" href="formulario.html"><span class="num-grande"><span class="icono-seccion"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-calculator " data-lucide="calculator" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></span>Formulario</span><h3>Todas las ecuaciones</h3><p>Cada ecuación final con su punto de partida, para la prueba de hoja en blanco.</p></a>
+  <a class="tarjeta" href="tema-4/06-practica.html#flashcards"><span class="num-grande"><span class="icono-seccion"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-layers " data-lucide="layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></span>Anki</span><h3>Flashcards</h3><p>Un CSV por tema para importar en Anki (separador punto y coma). También se pueden usar en la página de práctica de cada tema.</p></a>
+</div>
+
+<p class="herramientas-acciones"><a class="boton primario" href="preguntas-desarrollo.html">69 preguntas de desarrollo</a> <a class="boton" href="repaso-global.html">Repaso global</a> <a class="boton" href="simulacros/index.html">Dos simulacros</a> <a class="boton" href="progreso.html">Exportar/importar progreso</a></p><h2 id="metodo">Cómo usar la guía</h2>
+<ol class="pasos">
+  <li><strong>Leé una página con el PDF al lado.</strong> Cada dato cita la página del apunte de cátedra.</li>
+  <li><strong>Cerrá todo y reconstruí las fichas en hoja en blanco:</strong> punto de partida, hipótesis, idea del desarrollo, ecuación final, para qué sirve y trampas.</li>
+  <li><strong>Usá los simuladores.</strong> Mover los controles y anticipar qué va a pasar fija los conceptos mejor que releer.</li>
+  <li><strong>Cerrá el tema en su página de práctica:</strong> preguntas de examen, checklist y flashcards.</li>
+  <li><strong>Pedile al asistente</strong> <code>/resumen-tema quiz N</code> para que te pregunte de a una y te corrija.</li>
+</ol>
+
+<div class="recuadro">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-info " data-lucide="info" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Recuadros que vas a encontrar</span>
+  <span class="chip" style="border-left:4px solid var(--accent)">Para el examen</span>
+  <span class="chip" style="border-left:4px solid var(--warn)">Ojo: error o ambigüedad del apunte</span>
+  <span class="chip" style="border-left:4px solid var(--muted)">Ampliación: no está en el apunte</span>
+  <span class="chip" style="border-left:4px solid var(--ok)">Idea clave</span>
+  <span class="chip" style="border-left:4px solid var(--info)">Conexión con tu TP3</span>
+</div>
+
+<p style="font-size:14px;color:var(--muted)">Fuente principal: apuntes de cátedra de práctica, Ing. Gastón Sosa, en <span class="fuente-local" title="Disponible solo en el repositorio local">Practica/material-de-catedra</span>. Las ecuaciones y herramientas usan recursos locales. Los PDF y enlaces externos requieren conservar sus rutas o disponer de conexión según corresponda.</p>
+
+</main>
+</div>
+
+<script>
+const DESCRIPCIONES = {
+  1: "Partes del sistema, niveles de tensión, curva de carga, base y punta, costos del kWh, SADI y consignaciones.",
+  2: "Aisladores, vibraciones, flecha, cambio de estado, vano crítico, hielo y viento, soportes y Sülzberger.",
+  3: "Constantes r, x, b, g, corona, cuadripolos π y T, funciones hiperbólicas y efecto Ferranti.",
+  4: "Clasificación, hidráulicas (saltos, turbinas, embalses, bombeo, presas), térmicas y no convencionales.",
+  5: "Tipos de ET, áreas y salas, símbolos ANSI, las 6 configuraciones de barras y servicios auxiliares.",
+  6: "Interruptores, seccionadores, protecciones 21, 87 y 50/51, recierre y descargadores.",
+};
+
+document.addEventListener("apain:listo", () => {
+  const dias = diasHasta(SITIO.examen);
+  document.getElementById("c-dias").textContent = dias >= 0 ? dias : "—";
+  if (dias === 0) document.getElementById("c-dias-txt").textContent = "¡hoy es el examen!";
+  if (dias < 0) document.getElementById("c-dias-txt").textContent = "examen rendido";
+
+  const todas = SITIO.temas.flatMap((t) => t.paginas);
+  const hechas = todas.filter((p) => estudiada(p.href)).length;
+  document.getElementById("c-progreso").textContent = (todas.length ? Math.round((100 * hechas) / todas.length) : 0) + " %";
+  document.getElementById("c-temas").textContent = SITIO.temas.filter((t) => t.listo).length + " / 6";
+
+  const grilla = document.getElementById("grilla-temas");
+  grilla.innerHTML = SITIO.temas.map((t) => {
+    const pct = progresoTema(t);
+    const cuerpo = `<span class="num-grande"><span class="icono-seccion">${icono(ICONOS_TEMA[t.n])}</span>Tema ${t.n}</span><h3>${t.titulo}</h3><p>${DESCRIPCIONES[t.n]}</p>
+      <div class="pie">${t.listo ? `${t.paginas.length - 1} páginas · ${pct} % estudiado<div class="barra-progreso" role="progressbar" aria-label="Avance del tema ${t.n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="margin-top:8px"><i style="width:${pct}%"></i></div>` : `Pendiente · pedilo con <code>/resumen-tema ${t.n}</code>`}</div>`;
+    return t.listo ? `<a class="tarjeta" href="${t.paginas[0].href}">${cuerpo}</a>` : `<div class="tarjeta bloqueada">${cuerpo}</div>`;
+  }).join("");
+
+  if (typeof PLAN !== "undefined") {
+    const hoy = hoyISO();
+    const dia = PLAN.find((d) => d.fecha === hoy) || PLAN.find((d) => d.fecha > hoy);
+    if (dia) {
+      const caja = document.getElementById("hoy");
+      caja.hidden = false;
+      const f = new Date(dia.fecha + "T00:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "numeric" });
+      document.getElementById("hoy-titulo").textContent = `${dia.fecha === hoy ? "Hoy toca" : "Próximo día del plan"} · ${f} · ${dia.titulo}${dia.horas ? " (" + dia.horas + ")" : ""}`;
+      document.getElementById("hoy-tareas").innerHTML = dia.tareas.map((t) => `<li>${iconoTarea(t)}<span>${t}</span></li>`).join("");
+      if (dia.enlace) document.getElementById("hoy-enlace").innerHTML = ` · <a href="${dia.enlace}">Ir al material de hoy ${icono("arrow-right")}</a>`;
+    }
+  }
+});
+</script>
+</body>
+</html>

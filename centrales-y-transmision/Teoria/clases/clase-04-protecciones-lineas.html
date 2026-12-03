@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protecciones en líneas de transmisión — Clase 4</title>
+  <style>
+    :root{
+      --bg:#0c1017;
+      --card:#121824;
+      --elev:#182234;
+      --hover:#1e2942;
+      --border:#202d44;
+      --subtle:#182235;
+      --white:#f1f5f9;
+      --text:#e2e8f0;
+      --dim:#94a3b8;
+      --comment:#64748b;
+      --mint:#34d399;
+      --cyan:#38bdf8;
+      --pink:#f472b6;
+      --purple:#c084fc;
+      --amber:#fbbf24;
+      --orange:#fb923c;
+      --red:#f87171;
+      --font:ui-monospace,"Cascadia Code","Source Code Pro",Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-padding-top:125px;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.62 var(--font)}
+    a{color:var(--cyan);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:sticky;top:0;z-index:10;background:rgba(12,16,23,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .top{max-width:1220px;margin:auto;padding:16px 22px 10px}
+    .prompt{color:var(--white);font-weight:700}
+    .prompt .u{color:var(--mint)}
+    .prompt .path{color:var(--cyan)}
+    .prompt .sig{color:var(--pink)}
+    .meta{color:var(--dim);font-size:.78rem;margin-top:4px}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+    .tabs a,.tag{font-size:.72rem;padding:3px 8px;border:1px solid var(--border);border-radius:3px;color:var(--dim);background:rgba(56,189,248,.05)}
+    .tabs a:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(56,189,248,.12)}
+    .search{max-width:1220px;margin:0 auto;padding:10px 22px;border-top:1px solid var(--subtle)}
+    #q{width:100%;padding:9px 12px;background:#080b11;border:1px solid var(--border);border-radius:6px;color:var(--text);font:inherit}
+    #q:focus{outline:none;border-color:var(--cyan)}
+    main{max-width:1220px;margin:26px auto;padding:0 22px}
+    .hero{border-left:4px solid var(--mint);background:linear-gradient(90deg,rgba(52,211,153,.07) 0%,transparent 100%);padding:14px 20px;margin-bottom:24px;border-radius:0 8px 8px 0}
+    .hero h1{font-size:1.18rem;color:var(--white);margin:0 0 6px}
+    .hero p{margin:0;color:var(--dim);font-size:.88rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:10px;padding:20px;transition:.15s}
+    .card:hover{background:var(--hover);border-color:var(--cyan)}
+    .card.alert-card{border-left-color:var(--amber)}
+    .card.diff-card{border-left-color:var(--mint)}
+    .card.comm-card{border-left-color:var(--purple)}
+    .card.disc-card{border-left-color:var(--red)}
+    .card h2{font-size:1rem;color:var(--white);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+    .card h3{font-size:.82rem;color:var(--amber);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+    .card p{margin:8px 0;font-size:.87rem;color:#cbd5e1}
+    .card ul{margin:8px 0;padding-left:20px;font-size:.87rem;color:#cbd5e1}
+    .card li{margin:5px 0}
+    .badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.05em}
+    .b-blue{background:rgba(56,189,248,.15);color:var(--cyan);border:1px solid rgba(56,189,248,.3)}
+    .b-green{background:rgba(52,211,153,.15);color:var(--mint);border:1px solid rgba(52,211,153,.3)}
+    .b-amber{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+    .b-red{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+    .b-purple{background:rgba(192,132,252,.15);color:var(--purple);border:1px solid rgba(192,132,252,.3)}
+    .note{padding:10px 12px;border:1px solid rgba(251,191,36,.3);border-radius:6px;background:rgba(251,191,36,.06);color:var(--text);font-size:.82rem;margin-top:10px}
+    .note-info{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.06)}
+    .note-danger{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
+    table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px}
+    th{text-align:left;background:var(--elev);color:var(--dim);text-transform:uppercase;letter-spacing:.04em;padding:8px}
+    th,td{padding:8px 9px;border-bottom:1px solid var(--subtle);vertical-align:top}
+    tr:nth-child(even){background:rgba(255,255,255,.015)}
+    code{color:var(--mint);background:#070a10;padding:2px 5px;border-radius:4px;border:1px solid #162033;font-size:.9em}
+    .formula-box{background:#070a10;border:1px solid #1c273c;border-left:3px solid var(--mint);padding:9px 12px;margin:9px 0;border-radius:4px;color:#a7f3d0;font-size:.88rem;overflow-x:auto}
+    footer{max-width:1220px;margin:30px auto;padding:18px 22px;color:var(--comment);border-top:1px solid var(--border);font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    @media(max-width:768px){main{padding:0 14px}.top{padding:12px 14px 8px}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="prompt"><span class="u">estudiante</span><span class="sig">@</span><span class="path">centrales:~/clase-04</span><span class="sig">$</span> estudiar protecciones --lineas-at</div>
+      <div class="meta">Clase 4 · 2026-09-16 · Documento técnico de cátedra · SADI (132 kV / 220 kV / 500 kV)</div>
+      <nav class="tabs">
+        <a href="#sobrecorriente">[01] Sobrecorriente</a>
+        <a href="#distancia">[02] Distancia Z=U/I</a>
+        <a href="#discordancia">[03] Discordancia polos</a>
+        <a href="#diferencial">[04] Diferencial 87L</a>
+        <a href="#teleproteccion">[05] Teleprotección</a>
+        <a href="#iec61850">[06] Norma IEC 61850</a>
+        <a href="#proximas">[07] Próximas</a>
+      </nav>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="/ filtrar tarjetas, funciones ANSI (50, 51, 67, 21, 62PD, 87L), GOOSE, OPGW…" aria-label="Filtrar contenido">
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Esquemas de Protección en Líneas de Transmisión (AT y EAT)</h1>
+      <p>Desarrollo técnico exhaustivo: sobrecorriente, impedancia aparente escalonada, problemática de accionamientos monopolares, principio diferencial unitario de Kirchhoff y arquitectura digital de comunicaciones bajo IEC 61850.</p>
+    </section>
+
+    <div class="grid" id="cards">
+      <!-- 01: Sobrecorriente -->
+      <article class="card" id="sobrecorriente">
+        <h2>
+          <span>[01] Sobrecorriente en Líneas</span>
+          <span class="badge b-amber">ANSI 50 / 51 / 67</span>
+        </h2>
+        <p>Monitorea el módulo eficaz de la corriente de fase o neutro. En alta tensión (132 a 500 kV) se emplea casi exclusivamente como <strong>respaldo (backup)</strong> debido a su dependencia del nivel de cortocircuito.</p>
+        
+        <h3>Funciones normalizadas</h3>
+        <ul>
+          <li><strong>ANSI 50 (Instantánea):</strong> sin retardo intencional (<code>t &lt; 30 ms</code>). Se ajusta por encima del 120% del cortocircuito máximo de la barra remota (<code>I_arranque ≥ 1.20 · Icc_remoto</code>) para evitar sobrealcance. Protege sólo el 60–80% inicial de la línea.</li>
+          <li><strong>ANSI 51 (Temporizada):</strong> curvas de tiempo inverso según IEC 60255 / IEEE C37.112:
+            <div class="formula-box">t(I) = [ A / ((I / I_s)^p - 1) + B ] · TMS</div>
+            Curvas: Inversa Estándar (p=0.02), Muy Inversa (p=1.0), Extremadamente Inversa (p=2.0 para I²t térmico).
+          </li>
+          <li><strong>ANSI 50N / 51N (Tierra):</strong> corriente residual calculada <code>3I₀ = I_A + I_B + I_C</code>. Elevada sensibilidad ante fallas monofásicas de alta impedancia.</li>
+          <li><strong>ANSI 67 / 67N (Direccional):</strong> compara fase de <code>I_falla</code> contra magnitud polarizante (tensión de línea cruzada o <code>3V₀</code> de neutro). Esencial en líneas en anillo o doble terna mallada.</li>
+        </ul>
+
+        <div class="note note-danger">
+          <strong>Limitación en AT:</strong> los tiempos escalonados aguas arriba pueden superar 1 segundo en subestaciones cercanas a centrales, violando el tiempo crítico de estabilidad angular (CCT).
+        </div>
+      </article>
+
+      <!-- 02: Impedancia / Distancia -->
+      <article class="card" id="distancia">
+        <h2>
+          <span>[02] Impedancia / Distancia</span>
+          <span class="badge b-blue">ANSI 21 / 21N (Z = U / I)</span>
+        </h2>
+        <p>Mide simultáneamente tensión <code>U</code> y corriente <code>I</code>. Dado que la impedancia de la línea es proporcional a su longitud (<code>Z_L = z_l · d</code>), calcula la distancia geométrica al cortocircuito independientemente de la potencia de cortocircuito de la red.</p>
+        
+        <h3>Compensación Homopolar (21N)</h3>
+        <p>En fallas fase-tierra, la corriente de neutro <code>3I₀</code> genera caída inductiva adicional. Para medir exactamente la impedancia de secuencia directa <code>Z₁</code>, se ajusta el factor de compensación:</p>
+        <div class="formula-box">K₀ = (Z₀ - Z₁) / (3 · Z₁) &nbsp;→&nbsp; Z_A = U_A / [ I_A + K₀ · (3I₀) ]</div>
+
+        <h3>Zonificación Escalonada Típica</h3>
+        <table>
+          <thead><tr><th>Zona</th><th>Alcance</th><th>Tiempo</th><th>Criterio</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Zona 1</strong></td><td>80% – 85% Z_L</td><td>0 ms (15–30 ms)</td><td>Evita sobrealcance por errores de TC/TV y transitorios.</td></tr>
+            <tr><td><strong>Zona 2</strong></td><td>120% Z_L</td><td>300 – 500 ms</td><td>Cubre el 100% de la línea + barra remota.</td></tr>
+            <tr><td><strong>Zona 3</strong></td><td>150% – 250% Z_L</td><td>800 – 1200 ms</td><td>Respaldo de línea adyacente más larga.</td></tr>
+            <tr><td><strong>Reversa</strong></td><td>Hacia la barra</td><td>1000 – 1500 ms</td><td>Respaldo de barra local y teleprotección.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Características en Plano R-X</h3>
+        <ul>
+          <li><strong>Mho:</strong> circular autorrestringida con memoria para fallas con <code>U=0</code>.</li>
+          <li><strong>Cuadrilátero:</strong> ajuste independiente de <code>X_set</code> (reactancia/longitud) y <code>R_set</code> (resistencia de arco y pie de torre <code>R_f</code>).</li>
+          <li><strong>Bloqueo por oscilación de potencia (ANSI 68 - PSB):</strong> discrimina oscilaciones lentas entre generadores (0.5 a 2 Hz) de cortocircuitos francos.</li>
+          <li><strong>Falla fusible TV (ANSI 60):</strong> bloquea el relé si cae <code>U</code> a cero sin corriente de falla.</li>
+        </ul>
+      </article>
+
+      <!-- 03: Discordancia de Polos -->
+      <article class="card disc-card" id="discordancia">
+        <h2>
+          <span>[03] Discordancia de Polos</span>
+          <span class="badge b-red">ANSI 62PD</span>
+        </h2>
+        <p>En líneas de 132 a 500 kV los interruptores poseen <strong>mandos unipolares independientes</strong> para habilitar el <strong>recierre unipolar (ANSI 79)</strong> ante fallas monofásicas transitorias (desionización del arco en 0.5 a 1 s mientras las dos fases sanas siguen transmitiendo potencia).</p>
+
+        <h3>Riesgos del Polo Abierto Permanente</h3>
+        <ul>
+          <li><strong>Secuencia Negativa (I₂):</strong> induce corrientes parásitas de 100 Hz en el rotor de generadores, causando calentamiento catastrófico de cuñas y devanados amortiguadores (límite térmico <code>I₂² · t = K</code> según IEEE C37.102).</li>
+          <li><strong>Secuencia Cero (I₀):</strong> sobrecalienta transformadores, induce tensiones en líneas contiguas y genera disparos intempestivos en relés 51N/67N de respaldo de toda la región.</li>
+        </ul>
+
+        <h3>Lógica de Detección y Acción</h3>
+        <div class="formula-box">Lógica: [ (52a_A ≠ 52a_B) O (52a_B ≠ 52a_C) O (I₂ &gt; I₂_set Y I_fase &gt; 0) ] con t_PD ≈ 0.5 a 1.5 s</div>
+        <p>Si la condición persiste por encima del tiempo muerto del recierre, el relé 62PD emite <strong>disparo trifásico definitivo</strong>, activa bloqueo de recierre (ANSI 86 Lockout) y envía <strong>Disparo Transferido Directo (DTT)</strong> al extremo opuesto.</p>
+      </article>
+
+      <!-- 04: Diferencial de Línea -->
+      <article class="card diff-card" id="diferencial">
+        <h2>
+          <span>[04] Diferencial de Línea</span>
+          <span class="badge b-green">ANSI 87L (1ª Ley de Kirchhoff)</span>
+        </h2>
+        <p>Protección unitaria absoluta delimitada estrictamente entre los TCs de ambos terminales de la línea. Compara vectorialmente la corriente que entra con la que sale.</p>
+
+        <div class="formula-box">Normal / Falla externa: |I_A + I_B| = 0 &nbsp;|&nbsp; Falla interna: I_d = |I_A + I_B| = I_falla &gt; 0</div>
+
+        <h3>Característica Porcentual con Retención</h3>
+        <p>Para tolerar saturación de TCs y errores de relación en fallas pasantes, evalúa la corriente de retención <code>I_r = (|I_A| + |I_B|) / 2</code> mediante curva con dos pendientes: <code>Slope 1 (20–40%)</code> para fallas internas y <code>Slope 2 (80–150%)</code> para máxima estabilidad externa.</p>
+
+        <h3>Desafíos Técnicos Resueltos</h3>
+        <ul>
+          <li><strong>Compensación capacitiva:</strong> descuenta en tiempo real la corriente de carga transversal <code>I_c = ω·C·V</code> (150–300 A en 500 kV).</li>
+          <li><strong>Sincronización temporal estricta:</strong> a 50 Hz, un desvío de solo 1 ms equivale a 18° de error fasoral. Se resuelve por <em>Ping-Pong</em> (canales simétricos) o sincronización GPS satelital con <strong>IEEE 1588 PTP</strong> (exactitud &lt; 1 µs).</li>
+          <li><strong>Ventaja crítica:</strong> disparo simultáneo ultrarrápido (15–25 ms) en el 100% de la línea e inmunidad absoluta a oscilaciones de potencia y mutuas de tierra.</li>
+        </ul>
+      </article>
+
+      <!-- 05: Teleprotección -->
+      <article class="card comm-card" id="teleproteccion">
+        <h2>
+          <span>[05] Comunicaciones y Teleprotección</span>
+          <span class="badge b-purple">PLC / OPGW / Radio</span>
+        </h2>
+        <p>Interconecta relés de ambos extremos para despejar instantáneamente fallas en los extremos de la línea (evitando esperar el retardo de Zona 2 de 400 ms).</p>
+
+        <h3>Esquemas Asistidos</h3>
+        <ul>
+          <li><strong>POTT (Permissive Overreach):</strong> sobrealcance al 120%. Si ambos extremos ven falla hacia adelante, intercambian permiso y disparan simultáneamente en &lt; 30 ms.</li>
+          <li><strong>PUTT (Permissive Underreach):</strong> Zona 1 al 80% dispara local y envía permiso para acelerar la Zona 2 remota.</li>
+          <li><strong>Bloqueo Direccional:</strong> zona reversa detecta falla detrás y bloquea al extremo opuesto.</li>
+          <li><strong>DTT (Direct Transfer Trip):</strong> disparo directo sin confirmación (usado en 62PD y 50BF).</li>
+        </ul>
+
+        <h3>Medios Físicos de Transmisión</h3>
+        <table>
+          <thead><tr><th>Medio</th><th>Principio</th><th>Ventajas / Limitaciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OPLAT / PLC</strong></td><td>Radiofrecuencia (30–500 kHz) sobre fases con trampa de onda (Line Trap) y capacitor CVT.</td><td>Usa el conductor existente; ancho de banda muy bajo (&lt; 64 kbps), ruido corona.</td></tr>
+            <tr><td><strong>Fibra OPGW</strong></td><td>Fibras monomodo dentro del cable de guardia de la torre.</td><td>Ancho de banda ilimitado, inmune a rayos/ruido; habilita ANSI 87L y SV digital.</td></tr>
+            <tr><td><strong>Radioenlace</strong></td><td>Microondas punto a punto en línea de vista directa.</td><td>Respaldo redundante; susceptible a atenuación por lluvia intensa (rain fade).</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- 06: IEC 61850 -->
+      <article class="card comm-card" id="iec61850">
+        <h2>
+          <span>[06] Norma IEC 61850</span>
+          <span class="badge b-purple">Subestación Digital</span>
+        </h2>
+        <p>Estandariza la digitalización y comunicación en redes Ethernet sobre fibra óptica, eliminando el cableado masivo de cobre entre patio y relés.</p>
+
+        <h3>Protocolos de Mensajería</h3>
+        <ul>
+          <li><strong>GOOSE (IEC 61850-8-1):</strong> disparos y enclavamientos ultrarrápidos (&lt; 3–4 ms). Corre directamente sobre <strong>Capa 2 Ethernet</strong> (sin TCP/IP, Ethertype <code>0x88B8</code>) con priorización VLAN 802.1Q/p y retransmisiones en ráfaga.</li>
+          <li><strong>Sampled Values (SV / IEC 61850-9-2LE):</strong> flujo periódico de muestras digitalizadas de <code>U</code> e <code>I</code> enviadas por las Merging Units a 80 muestras/ciclo (4 kHz) para protección y 256 muestras/ciclo para oscilografía.</li>
+          <li><strong>MMS (IEC 61850-8-1):</strong> cliente/servidor sobre TCP/IP para monitoreo SCADA, comandos e historial.</li>
+        </ul>
+
+        <h3>Sincronismo y Redundancia</h3>
+        <ul>
+          <li><strong>IEEE 1588v2 PTP:</strong> sincronización horaria submicrosegundo (&lt; 1 µs) sobre Ethernet para Sampled Values y 87L.</li>
+          <li><strong>PRP y HSR (IEC 62439-3):</strong> redundancia de red con tiempo de conmutación cero (<em>zero recovery time</em>).</li>
+        </ul>
+      </article>
+
+      <!-- 07: Próximas Incorporaciones -->
+      <article class="card alert-card" id="proximas">
+        <h2>
+          <span>[07] Próximas Incorporaciones</span>
+          <span class="badge b-amber">En desarrollo</span>
+        </h2>
+        <p>Espacio reservado para las funciones que se dictarán correlativamente en las próximas clases:</p>
+        <ul>
+          <li><strong>ANSI 50BF (Breaker Failure):</strong> supervisión de corriente tras orden de disparo para despeje por falla de interruptor.</li>
+          <li><strong>ANSI 59 / 27:</strong> sobretensiones (rechazo de carga, Ferranti en 500 kV) y subtensiones.</li>
+          <li><strong>ANSI 79 / 25:</strong> automatismo de recierre y verificación de sincronismo angular.</li>
+          <li><strong>Compensación reactiva:</strong> protección de reactores de línea y capacitores serie.</li>
+        </ul>
+      </article>
+    </div>
+
+    <p style="margin-top:28px;color:var(--dim);font-size:.85rem">
+      Apunte completo detallado en Markdown: <span class="fuente-local" title="Disponible solo en el repositorio local">clase-04-protecciones-en-lineas-de-transmision.md</span> | Portal de la materia: <a href="../../index.html">index.html</a>.
+    </p>
+  </main>
+
+  <footer>
+    <div>Centrales y Sistemas de Transmisión · Apunte interactivo de cátedra</div>
+    <div>Basado en Procedimientos Técnicos CAMMESA e IEEE C37 / IEC 60255 / IEC 61850</div>
+  </footer>
+
+  <script>
+    const q=document.querySelector('#q'), cards=[...document.querySelectorAll('.card')];
+    q.addEventListener('input',()=>{
+      const s=q.value.trim().toLowerCase();
+      cards.forEach(c=>{
+        c.hidden = s && !c.innerText.toLowerCase().includes(s);
+      });
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='/' && document.activeElement!==q){
+        e.preventDefault();
+        q.focus();
+      }
+      if(e.key==='Escape'){
+        q.value='';
+        q.dispatchEvent(new Event('input'));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿¿Qué distingue PI de ET?;"En la terminología del apunte, ET transforma potencia entre niveles; PI maniobra en un nivel."
+¿Campo y playa son lo mismo?;"Campo es el conjunto funcional de una conexión; playa reúne campos y equipamiento AT."
+¿Por qué dos barras no equivalen a dos interruptores por salida?;Cada circuito puede elegir barra y conservar un solo 52, que sigue siendo necesario para la salida.
+¿Qué pierde simple barra con falla en la barra común?;"Las salidas conectadas a ella; el esquema mostrado obliga a desconectar ambas."
+¿Qué aporta seccionar longitudinalmente?;Limita consecuencias por sección con fuentes y protección adecuadas, sin hacer cada salida transferible.
+¿Qué se comparte en interruptor y medio?;El interruptor central entre dos circuitos del diámetro.
+¿Qué debe transferirse con una salida?;Camino de corriente y correspondencia de protección, mando, medida y señalización según diseño.
+¿Por qué una batería ayuda a despejar falla?;Sostiene relé y circuito de disparo cuando la fuente CA falla.
+¿Ah bastan para elegir el banco?;No: ciclo, tensión final, temperatura, envejecimiento, corriente de impulsos y curva del fabricante.
+¿Por qué un enclavamiento no autoriza trabajo?;No prueba ausencia de tensión ni resuelve todas las fuentes y responsabilidades de consignación.
+ET elevadora;Adecuar tensión de generación a transmisión.
+ET de rebaje;Bajar tensión hacia otro nivel de red o distribución.
+52;Interruptor de CA con capacidades asignadas de conducción e interrupción.
+89;"Seccionador; aislamiento y bloqueo, no corte de carga como un 52."
+89T del apunte;Seccionador de puesta a tierra enclavado con el de línea.
+TI y TV;Transforman corriente y tensión para medir/proteger.
+Descargador;Limita sobretensiones mediante conducción no lineal.
+Simple barra;"Sencilla y económica; la barra común concentra indisponibilidad."
+Principal/transferencia;Puede sustituir temporalmente un 52 de salida mediante el de transferencia.
+Doble interruptor;Dos 52 por circuito, asociados a dos barras.
+Rectificador;Alimenta CC y carga el banco según criterio de diseño.
+Función de CC;Sostener cargas críticas, mando y disparo durante pérdida de CA.
+Balance de Ah;\(Q=\sum I_k\Delta t_k\), corrientes en A y tiempos en h.
+Carga impulsiva;Pocos Ah no equivalen a baja exigencia instantánea de corriente y tensión.
+Zona diferencial;"Delimitada por posiciones de TI y esquema de corriente; no solo por las barras dibujadas."

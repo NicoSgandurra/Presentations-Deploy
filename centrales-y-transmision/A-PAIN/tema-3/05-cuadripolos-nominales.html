@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadripolos π y T nominales · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-3/05-cuadripolos-nominales.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 3 · Página 5 de 8</span>
+<h1>Cuadripolos π y T nominales</h1>
+<p class="bajada">Apunte de cátedra, pp. 8–14. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#convencion">Convención y circuitos</a>
+</li>
+<li><a href="#pi">Deducción del π nominal</a>
+</li>
+<li><a href="#t">Deducción del T nominal</a>
+</li>
+<li><a href="#abcd">Constantes ABCD y comprobaciones</a>
+</li>
+<li><a href="#perdidas">Pérdidas y diagrama fasorial</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="convencion">Convención y circuitos</h2>
+<p>La admitancia representa los caminos transversales de la línea y permite que las corrientes de ambos extremos sean diferentes. La impedancia representa la caída longitudinal. Trabajamos con fasores eficaces por fase: I1 entra al cuadripolo por el emisor e I2 sale hacia la carga. U1 y U2 se miden respecto del neutro equivalente. Z=R+jX [Ω] e Y=G+jBs [S] son totales de una fase.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 330" role="img" aria-label="Circuitos nominales π y T" xmlns="http://www.w3.org/2000/svg"><title>Circuitos nominales π y T</title><g font-family="inherit" font-size="15" fill="currentColor"><text x="20" y="55" font-weight="700">π nominal</text><path d="M200 45H680M200 135H680" stroke="currentColor" fill="none"/><rect x="400" y="32" width="85" height="26" fill="var(--surface)" stroke="currentColor"/><text x="442" y="51" text-anchor="middle">Z</text><path d="M280 45v25m0 38v27" stroke="currentColor"/><rect x="262" y="70" width="36" height="38" fill="var(--surface)" stroke="currentColor"/><text x="305" y="97">Y/2</text><path d="M600 45v25m0 38v27" stroke="currentColor"/><rect x="582" y="70" width="36" height="38" fill="var(--surface)" stroke="currentColor"/><text x="625" y="97">Y/2</text><text x="20" y="205" font-weight="700">T nominal</text><path d="M200 195H680M200 285H680" stroke="currentColor" fill="none"/><rect x="300" y="182" width="80" height="26" fill="var(--surface)" stroke="currentColor"/><text x="340" y="201" text-anchor="middle">Z/2</text><rect x="540" y="182" width="80" height="26" fill="var(--surface)" stroke="currentColor"/><text x="580" y="201" text-anchor="middle">Z/2</text><path d="M460 195v25m0 38v27" stroke="currentColor"/><rect x="442" y="220" width="36" height="38" fill="var(--surface)" stroke="currentColor"/><text x="490" y="247">Y</text></g></svg>
+<figcaption><strong>Qué mirar:</strong> En π se divide Y; en T se divide Z. Los rectángulos identifican impedancias o admitancias equivalentes, no aparatos reales. Fuente: Tema 3, pp. 10–14; trazado propio.</figcaption>
+</figure>
+</section>
+<section>
+<h2 id="pi">Deducción del π nominal</h2>
+<article class="ficha">
+<header>
+<h3>π nominal</h3><span class="fuente">Tema 3, pp. 10–12</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Kirchhoff en la rama serie y en los dos nodos.</dd>
+<dt>Hipótesis</dt>
+<dd>Parámetros concentrados; dos derivaciones Y/2.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>I3=I2+YU2/2; U1=U2+ZI3; I1=I3+YU1/2. Sustituir y agrupar U2 e I2.</dd>
+<div class="final">$$ U_1=(1+ZY/2)U_2+ZI_2\qquad I_1=Y(1+ZY/4)U_2+(1+ZY/2)I_2 $$</div>
+<dt>Variables y unidades</dt>
+<dd>U [V], I [A], Z [Ω], Y [S].</dd>
+<dt>Para qué se usa</dt>
+<dd>Calcular el emisor desde la carga deseada.</dd>
+<dt>Trampas</dt>
+<dd>Y/2 es media admitancia; no media impedancia capacitiva.</dd>
+</dl>
+</article>
+</section>
+<section>
+<h2 id="t">Deducción del T nominal</h2>
+<article class="ficha">
+<header>
+<h3>T nominal</h3><span class="fuente">Tema 3, pp. 13–14</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Kirchhoff en el punto medio.</dd>
+<dt>Hipótesis</dt>
+<dd>Dos impedancias Z/2 y una derivación Y.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>U3=U2+ZI2/2; I1=I2+YU3; U1=U3+ZI1/2.</dd>
+<div class="final">$$ U_1=(1+ZY/2)U_2+Z(1+ZY/4)I_2\qquad I_1=YU_2+(1+ZY/2)I_2 $$</div>
+<dt>Variables y unidades</dt>
+<dd>Mismas unidades del π.</dd>
+<dt>Para qué se usa</dt>
+<dd>Comparar otro reparto de las constantes concentradas.</dd>
+<dt>Trampas</dt>
+<dd>π y T nominales no tienen idénticas B y C para los mismos Z e Y.</dd>
+</dl>
+</article>
+</section>
+<section>
+<h2 id="abcd">Constantes ABCD y comprobaciones</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Modelo</th><th>A=D [1]</th><th>B [Ω]</th><th>C [S]</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>π</td><td>1+ZY/2</td><td>Z</td><td>Y(1+ZY/4)</td>
+</tr>
+<tr><td>T</td><td>1+ZY/2</td><td>Z(1+ZY/4)</td><td>Y</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La representación matricial es \(\binom{U_1}{I_1}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\binom{U_2}{I_2}\). No confundir B del cuadripolo [Ω] con Bs, susceptancia total [S]. En ambos casos AD−BC=1, por reciprocidad; A=D expresa simetría. Si Z,Y→0, A,D→1 y B,C→0. Son controles de transcripción, no pruebas de precisión del modelo.</p>
+</section>
+<section>
+<h2 id="perdidas">Pérdidas y diagrama fasorial</h2>
+<p>Para π: dibujar U2 como referencia, I2 según el factor de potencia, sumar YU2/2 para hallar I3, y sumar ZI3 para hallar U1. Finalmente sumar YU1/2 a I3 para I1. Con G=0, \(\Delta P_{3\phi}=3R|I_3|^2\). Para T, \(\Delta P_{3\phi}=3(R/2)(|I_1|^2+|I_2|^2)\). Si G≠0, sumar las pérdidas en las ramas de conductancia.</p>
+<p>Control general: \(P_1=3\Re(U_1 I_1^*)\), \(P_2=3\Re(U_2 I_2^*)\), \(\Delta P=P_1-P_2\). La p. 14 imprime una expresión con el cuadrado de una suma de corrientes que no reemplaza la suma de pérdidas reales en las dos resistencias. Aquí se usa el balance físico.</p>
+<div class="recuadro ojo">
+<span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: el divisor “2 P₂” de las pp. 12 y 14</span>
+<p>En la capacidad concentrada (p. 8) el apunte escribe \(P\% = I_3^2 R / P_2 \cdot 100\). En el π nominal (p. 12) pasa a \(I_3^2 R / (2P_2)\cdot 100\) y en la T (p. 14), a \((I_1+I_2)^2 R / (2P_2)\cdot 100\). Ese 2 en el denominador no sale de ninguna deducción: la pérdida porcentual es siempre pérdida sobre potencia recibida.</p>
+<p>En el examen escribí \(P\% = \dfrac{\Delta P}{P_2}\,100\), con \(\Delta P = R\,|I_3|^2\) por fase en el π y \(\Delta P = \frac R2\left(|I_1|^2 + |I_2|^2\right)\) por fase en la T, y aclará que el apunte lo imprime distinto.</p>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-3/05-cuadripolos-nominales.html:repaso:0"><label for="rev-0">Dibujo π y T con I1 e I2 en el sentido adoptado.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-3/05-cuadripolos-nominales.html:repaso:1"><label for="rev-1">Deduzco ABCD y compruebo unidades y AD−BC.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-3/05-cuadripolos-nominales.html:repaso:2"><label for="rev-2">Calculo pérdidas con módulos cuadrados y balance de potencia.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

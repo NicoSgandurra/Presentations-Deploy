@@ -1,0 +1,27 @@
+﻿¿Quién abre la corriente de falla?;"El interruptor; relé, CC y bobina forman la cadena que lo ordena."
+¿Instantáneo equivale a cero segundos?;"No; significa sin retardo intencional, con tiempo propio y de interruptor."
+¿Por qué el 89 no reemplaza al 52?;"No se presume capacidad de extinguir carga o cortocircuito; sirve para aislamiento y bloqueo."
+¿Qué mide una 21?;"Impedancia aparente de un lazo y su dirección/característica; no distancia física universal sin hipótesis."
+¿Zona 2 es solo 80–120 %?;"No: tiene alcance hasta el valor ajustado e incluye normalmente la región de zona 1; se escalona tiempo/lógica."
+¿Qué condiciones habilitan recierre?;"La filosofía adoptada, habilitación, disponibilidad y estado del 52 y supervisiones; tiempos del PDF son ejemplos."
+¿Por qué una falla externa puede producir diferencial?;"Saturación y errores de TI; restricción y lógica deben asegurar estabilidad."
+¿Qué distingue inrush de falla interna?;"La magnetización de energización tiene rasgos de onda/armónicos; el relé aplica su algoritmo, no un valor universal."
+¿Qué magnitud se relaciona con flujo excesivo?;V/f para excitación sinusoidal con N fijo, no dV/df.
+¿Cómo comprobar coordinación 51?;Comparar tiempo superior con relé inferior, interruptor y margen, en todo el intervalo relevante.
+¿Qué hace un descargador ZnO?;"Conduce impulso y limita tensión; la respuesta es no lineal, no un umbral ideal único."
+¿La pérdida de canal permite asumir misma protección?;No: el modo degradado y los respaldos dependen del esquema y deben conocerse.
+Energía de mecanismo;"Resortes, presión hidráulica o neumática según equipo; verificar secuencia asignada."
+Interrupción CA;Extinguir arco y recuperar rigidez dieléctrica frente a tensión de recuperación.
+Pantógrafo;Contacto móvil articulado se eleva hacia la barra superior.
+Señal perdida de TV;"Puede simular baja impedancia; requiere supervisión."
+Lazo fase-fase;\(Z_{ab}=(U_a-U_b)/(I_a-I_b)\).
+Diferencial ilustrativa;\(I_d=|I_1+I_2|\), referencias entrando a la zona.
+Restricción ilustrativa;"\(I_r=(|I_1|+|I_2|)/2\); no es única convención de fabricante."
+87L y capacidad;"La corriente capacitiva puede requerir compensación; necesita comunicaciones/alineación."
+Múltiplo de arranque 51;\(M=I/I_s\), M>1 para la curva usada.
+Inversa estándar del laboratorio;"k=0,14 y α=0,02; verificar manual del equipo."
+Muy inversa del laboratorio;k=13,5 y α=1.
+Extremadamente inversa del laboratorio;k=80 y α=2.
+Tiempo de despeje;Detección/lógica + mando/disparo + apertura/interrupción.
+Falla de interruptor;Puede requerir abrir otros equipos que eliminan aportes a la zona.
+Tensión residual;"Tensión del descargador durante una corriente de descarga especificada; no tensión continua admisible."

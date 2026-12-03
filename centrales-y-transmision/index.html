@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal completo de Centrales y Sistemas de Transmisión: plan sprint al 09/12, generación eléctrica, eólica, hidroeléctrica, teoría SADI/protecciones y mantenimiento AT/MT.">
+  <title>Centrales y sistemas de transmisión · Portal de estudio</title>
+  <link rel="stylesheet" href="A-PAIN/assets/vendor/katex/katex.min.css">
+  <script defer src="A-PAIN/assets/vendor/katex/katex.min.js"></script>
+  <script defer src="A-PAIN/assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="A-PAIN/assets/plan-datos.js"></script>
+  <script defer src="A-PAIN/assets/iconos.js"></script>
+  <style>
+    @font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url("A-PAIN/assets/vendor/fonts/Outfit-Variable.ttf") format("truetype")}
+    @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("A-PAIN/assets/vendor/fonts/Manrope-Variable.ttf") format("truetype")}
+
+    :root,[data-accent="cobre"]{
+      --hue:18;--a-main:#b73d0b;--a-bright:#ffb08a;--a-deep:#642b15;
+      --a-soft:#fcece4;--a-soft-dark:#3d2b23;--a-on-bright:#36180b;
+      --a-line:#ffd0b7;--a-pastel:#f5d5c4;
+    }
+    :root{
+      --bg:hsl(var(--hue) 7% 94.5%);--surface:#fff;--surface-2:hsl(var(--hue) 10% 94%);
+      --text:hsl(var(--hue) 8% 14.5%);--muted:hsl(var(--hue) 6% 41%);--border:hsl(var(--hue) 12% 88%);--input:hsl(var(--hue) 8% 55%);
+      --accent:var(--a-main);--accent-text:var(--a-main);--accent-soft:var(--a-soft);--on-accent:#fff;--deep:var(--a-deep);--deep-line:var(--a-deep);
+      --ok:#14734e;--ok-soft:#e3f3ea;--warn:#875608;--warn-soft:#fff1db;--bad:#b42332;--bad-soft:#fbe9eb;--info:#1d6488;--info-soft:#e4f1f8;
+      --shadow:0 1px 2px rgb(0 0 0 / .05);--font:Manrope,"Segoe UI",sans-serif;--heading:Outfit,Manrope,sans-serif;--mono:Consolas,ui-monospace,monospace;
+      color-scheme:light;
+    }
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+      --bg:hsl(var(--hue) 18% 7%);--surface:hsl(var(--hue) 15% 10%);--surface-2:hsl(var(--hue) 12% 16%);
+      --text:hsl(var(--hue) 12% 92%);--muted:hsl(var(--hue) 8% 68%);--border:hsl(var(--hue) 12% 23%);--input:hsl(var(--hue) 8% 48%);
+      --accent:var(--a-bright);--accent-text:var(--a-bright);--accent-soft:var(--a-soft-dark);--on-accent:var(--a-on-bright);--deep-line:var(--a-line);
+      --ok:#6ed6a4;--ok-soft:#17352a;--warn:#e5b85b;--warn-soft:#392e18;--bad:#f08794;--bad-soft:#3a1e22;--info:#82c9ed;--info-soft:#17303d;--shadow:0 1px 2px rgb(0 0 0 / .16);color-scheme:dark;
+    }}
+    :root[data-theme="dark"]{
+      --bg:hsl(var(--hue) 18% 7%);--surface:hsl(var(--hue) 15% 10%);--surface-2:hsl(var(--hue) 12% 16%);
+      --text:hsl(var(--hue) 12% 92%);--muted:hsl(var(--hue) 8% 68%);--border:hsl(var(--hue) 12% 23%);--input:hsl(var(--hue) 8% 48%);
+      --accent:var(--a-bright);--accent-text:var(--a-bright);--accent-soft:var(--a-soft-dark);--on-accent:var(--a-on-bright);--deep-line:var(--a-line);
+      --ok:#6ed6a4;--ok-soft:#17352a;--warn:#e5b85b;--warn-soft:#392e18;--bad:#f08794;--bad-soft:#3a1e22;--info:#82c9ed;--info-soft:#17303d;--shadow:0 1px 2px rgb(0 0 0 / .16);color-scheme:dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    html{scroll-behavior:smooth}
+    body{overflow:hidden;background:var(--bg);color:var(--text);font:500 15.5px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent-text);text-underline-offset:3px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .skip{position:fixed;z-index:100;top:8px;left:24px;transform:translateY(-180%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none}
+    .skip:focus{transform:none}
+
+    /* Marco flotante */
+    .topbar{position:relative;z-index:40;display:flex;align-items:center;gap:16px;height:68px;min-height:68px;margin:16px auto;width:calc(100% - 32px);max-width:1600px;padding:0 22px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
+    .marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:600 22px/1 var(--heading);letter-spacing:-.03em;white-space:nowrap}
+    .marca .rayo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+    .migas{font-size:12px;color:var(--muted);border-left:1px solid var(--border);padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+    .pill-estado{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap}
+    .pill-estado .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    .boton-icono{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);cursor:pointer;flex:none}
+    .boton-icono:hover{color:var(--accent);background:var(--accent-soft)}
+    #btn-menu{display:none}
+
+    .layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:16px;max-width:1600px;width:calc(100% - 32px);height:calc(100dvh - 116px);margin:0 auto 16px}
+    .lateral{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding:16px 12px 24px;border-radius:26px;background:var(--surface);box-shadow:var(--shadow);font-size:13px}
+    .lateral h4{font:700 10.5px/1.4 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 12px 8px}
+    .lateral h4:first-child{margin-top:6px}
+    .lateral ul{list-style:none;margin:0;padding:0}
+    .lateral li a{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border-radius:12px;color:var(--muted);text-decoration:none;line-height:1.35;transition:background .15s,color .15s}
+    .lateral li a:hover{background:var(--surface-2);color:var(--text)}
+    .lateral li a.activo{background:var(--accent-soft);color:var(--accent-text);font-weight:700}
+
+    main.contenido{min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scroll-padding:24px;padding:34px clamp(22px,3.4vw,54px) 64px;border-radius:28px;background:var(--surface);box-shadow:var(--shadow)}
+    .fondo-menu{display:none}
+
+    h1,h2,h3,h4,.num-kpi{font-family:var(--heading);font-weight:600}
+    h1{font-size:clamp(28px,3.1vw,40px);line-height:1.12;letter-spacing:-.03em;margin:4px 0 12px}
+    h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:0 0 14px}
+    h3{font-size:18px;line-height:1.35;margin:0 0 10px}
+    h4{font-size:15px;margin:14px 0 6px}
+    p{margin:0 0 14px;max-width:78ch}
+    ul,ol{margin:0 0 14px;padding-left:1.25rem;max-width:78ch}
+    li+li{margin-top:5px}
+    code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+
+    .etiqueta{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;background:var(--accent-soft);color:var(--accent-text);font:700 11px/1.5 var(--font);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+    .bajada{font-size:16px;color:var(--muted);line-height:1.7;max-width:74ch;margin-bottom:22px}
+
+    /* Hero + única superficie focal */
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:18px;margin-bottom:30px;align-items:stretch}
+    .hero-panel{background:var(--surface-2);border-radius:26px;padding:28px}
+    .tarjeta-focal{position:relative;overflow:hidden;border-radius:26px;background:var(--deep);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+    .tarjeta-focal .micro{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+    .tarjeta-focal .num-kpi{font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+    .tarjeta-focal .sub-kpi{font-size:13px;opacity:.9;margin-bottom:16px}
+    .track{display:block;height:6px;border-radius:999px;background:rgb(255 255 255 / .22);overflow:hidden;margin-bottom:10px}
+    .track>i{display:block;height:100%;width:0;border-radius:999px;background:#fff;transition:width .25s}
+    .focal-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.92;gap:8px}
+    .focal-svg{position:absolute;right:-18px;bottom:8px;width:130px;height:130px;opacity:.11;pointer-events:none}
+
+    .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .boton{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border:1px solid var(--input);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px/1.4 var(--font);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+    .boton:hover{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent)}
+    .boton:active{transform:scale(.975)}
+    .boton.primario{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .boton.primario:hover{filter:brightness(.95)}
+
+    .section{margin-top:42px;padding-top:26px;border-top:1px solid var(--border);scroll-margin-top:20px}
+    .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .kicker{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-text);margin:0 0 4px}
+    .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:700}
+    .chip.ok{background:var(--ok-soft);color:var(--ok)}
+    .chip.warn{background:var(--warn-soft);color:var(--warn)}
+    .chip.info{background:var(--info-soft);color:var(--info)}
+
+    .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+    .grilla-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px 22px}
+    a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);transition:border-color .15s,background .15s,transform .15s}
+    a.card:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+    .card .ico-box{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--surface-2);color:var(--accent);margin-bottom:4px}
+    .card .meta-card{margin-top:auto;font-size:12px;color:var(--muted)}
+
+    .recuadro{border:1px solid var(--border);border-left:3px solid var(--info);border-radius:16px;background:var(--info-soft);padding:16px 20px;margin:16px 0;font-size:14.5px}
+    .recuadro.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+    .recuadro.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+    .recuadro.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+    .recuadro.examen{border-left-color:var(--accent);background:var(--accent-soft)}
+    .recuadro strong.titulo-rec{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+
+    .tabla-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:18px;margin:14px 0}
+    table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface)}
+    th,td{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+    th{background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+    tr:last-child td{border-bottom:0}
+
+    /* Plan sprint */
+    .plan-grid{display:grid;gap:12px;margin:16px 0}
+    .dia{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 20px}
+    .dia.es-hoy{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .dia.completo{background:var(--ok-soft);border-color:var(--ok)}
+    .dia header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:10px}
+    .dia header .f{font-size:12px;font-weight:700;color:var(--accent-text);font-variant-numeric:tabular-nums;text-transform:uppercase}
+    .dia header b{font-family:var(--heading);font-size:16.5px}
+    .dia header .h{margin-left:auto;font-size:12.5px;color:var(--muted)}
+    ul.checklist{list-style:none;padding-left:0;margin:0}
+    ul.checklist li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14px}
+    ul.checklist input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none;cursor:pointer}
+    ul.checklist label{cursor:pointer}
+
+    .timeline{display:grid;gap:8px;margin:12px 0}
+    .step{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+    .step-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font:700 13px/1 var(--heading)}
+    .step-body{padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+
+    svg.icono-lucide{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-.18em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .footer{margin-top:42px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+
+    @media(max-width:1100px){.hero-grid,.grilla-2{grid-template-columns:1fr}.migas{display:none}}
+    @media(max-width:1040px){
+      #btn-menu{display:grid}
+      .layout{grid-template-columns:minmax(0,1fr)}
+      .lateral{position:fixed;z-index:35;top:96px;left:16px;width:min(85vw,310px);height:calc(100dvh - 112px);transform:translateX(calc(-100% - 32px));transition:transform .2s}
+      body.menu-abierto .lateral{transform:none}
+      .fondo-menu{position:fixed;z-index:30;inset:96px 0 0;border:0;background:rgb(0 0 0 / .35)}
+      body.menu-abierto .fondo-menu{display:block}
+    }
+    @media(max-width:600px){
+      .topbar{height:60px;min-height:60px;margin:8px;width:calc(100% - 16px);padding:0 12px}
+      .pill-estado{display:none}
+      .layout{width:calc(100% - 16px);height:calc(100dvh - 84px);margin:0 8px 8px}
+      main.contenido{padding:22px 16px 48px;border-radius:22px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Ir al contenido</a>
+
+  <header class="topbar">
+    <button id="btn-menu" class="boton-icono" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="nav-lateral">
+      <svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+    </button>
+    <a class="marca" href="#overview">
+      <span class="rayo">
+        <svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>
+      </span>
+      Centrales y Transmisión
+    </a>
+    <span class="migas">Materia 02 · UTN FRSR · Parcial 09/12/2026</span>
+    <div class="top-actions">
+      <span class="pill-estado" role="status"><span class="dot" aria-hidden="true"></span>Sprint 03/12 → 09/12</span>
+      <button id="btn-tema" class="boton-icono" type="button" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="nav-lateral" class="lateral" aria-label="Navegación de la materia">
+      <h4>Ruta del parcial</h4>
+      <ul>
+        <li><a href="#overview" class="activo">Panorama y acceso A-PAIN</a></li>
+        <li><a href="#plan-sprint">Plan sprint (03/12 → 09/12)</a></li>
+        <li><a href="#generacion-nueva">Generación: turbinas, eólica e hidro</a></li>
+        <li><a href="#recomendaciones">Estrategia para aprobar 10/10</a></li>
+      </ul>
+      <h4>Teoría de clases</h4>
+      <ul>
+        <li><a href="#theory">SADI y conexión</a></li>
+        <li><a href="#demand">Demanda, MEM y EPRE</a></li>
+        <li><a href="#storage">Baterías y TSACC (Clase 3)</a></li>
+        <li><a href="#protections">Protecciones 87L/87T (Clase 4)</a></li>
+      </ul>
+      <h4>Práctica y campo</h4>
+      <ul>
+        <li><a href="#practice">Mantenimiento AT/MT</a></li>
+        <li><a href="#safety">Seguridad y distancias T-80</a></li>
+        <li><a href="#maintenance">Inspección y consignación</a></li>
+        <li><a href="#mapping">Planimetría, PLS-CADD y flecha</a></li>
+        <li><a href="#pending">Fuentes y pendientes</a></li>
+      </ul>
+      <h4>Accesos rápidos</h4>
+      <ul>
+        <li><a href="A-PAIN/index.html">Guía A-PAIN completa</a></li>
+        <li><a href="A-PAIN/formulario.html">Formulario (modo tapado)</a></li>
+        <li><a href="A-PAIN/preguntas-desarrollo.html">69 preguntas de desarrollo</a></li>
+        <li><a href="A-PAIN/simulacros/index.html">Simulacros 1 y 2</a></li>
+        <li><a href="resumenes/resumen-parcial-temas-2-3-5.html">Resumen Temas 2, 3 y 5</a></li>
+        <li><a href="Teoria/clases/clase-04-protecciones-87L-87T.html">Simulador 87L/87T (Clase 4)</a></li>
+      </ul>
+    </aside>
+
+    <main class="contenido" id="main-content" tabindex="-1">
+      <div class="hero-grid" id="overview">
+        <section class="hero-panel">
+          <span class="etiqueta">Materia 02 · Actualización integral 03/12/2026</span>
+          <h1>Centrales, generación y sistemas de transmisión</h1>
+          <p class="bajada">Centro unificado de estudio para el parcial del <strong>09/12/2026</strong>: conecta la guía interactiva A-PAIN (con las nuevas ampliaciones de turbinas, generadores, eólica e hidroeléctricas), el plan día por día sincronizado, la teoría SADI/TSACC/protecciones y el cálculo/mantenimiento de líneas AT/MT.</p>
+          <div class="acciones">
+            <a class="boton primario" href="A-PAIN/index.html">
+              <svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
+              Abrir guía A-PAIN
+            </a>
+            <a class="boton" href="A-PAIN/tema-4/10-turbinas-generadores-potencias.html">Turbinas y generadores</a>
+            <a class="boton" href="A-PAIN/formulario.html">Formulario</a>
+            <a class="boton" href="A-PAIN/preguntas-desarrollo.html">69 preguntas modelo</a>
+            <a class="boton" href="A-PAIN/simulacros/index.html">Simulacros</a>
+          </div>
+        </section>
+
+        <aside class="tarjeta-focal" aria-label="Cuenta regresiva al parcial">
+          <div>
+            <div class="micro">Parcial · Miércoles 09/12/2026</div>
+            <div class="num-kpi" id="kpi-dias">—</div>
+            <div class="sub-kpi" id="kpi-dias-txt">días restantes desde hoy</div>
+          </div>
+          <div>
+            <span class="track" aria-hidden="true"><i id="kpi-barra"></i></span>
+            <div class="focal-foot">
+              <span id="kpi-avance">0 % del plan sprint</span>
+              <span id="kpi-hechas">0 / 0 tareas</span>
+            </div>
+          </div>
+          <svg class="focal-svg" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M6 34 C14 34, 16 14, 24 22 S34 36, 42 12"/>
+          </svg>
+        </aside>
+      </div>
+
+      <section class="section" id="plan-sprint">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Cronograma 03/12 → 09/12</p>
+            <h2>Plan de estudio sprint (sincronizado con A-PAIN)</h2>
+          </div>
+          <a class="boton" href="A-PAIN/plan.html">Ver vista completa en A-PAIN</a>
+        </div>
+        <p>Plan pensado para arrancar hoy <strong>jueves 03/12</strong> y llegar sólido al <strong>miércoles 09/12</strong>. Las casillas se guardan en el navegador y se sincronizan automáticamente con <a href="A-PAIN/plan.html">A-PAIN/plan.html</a>.</p>
+        <div class="plan-grid" id="contenedor-plan-sprint"></div>
+      </section>
+
+      <section class="section" id="generacion-nueva">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Tema 4 ampliado · Generación eléctrica</p>
+            <h2>Turbinas, generadores, eólica e hidroeléctricas</h2>
+          </div>
+          <span class="chip ok">Esquemas SVG + Simuladores</span>
+        </div>
+        <p>Módulos desarrollados con diagramas SVG estilo cátedra, ecuaciones en SI con sus hipótesis, ejemplos numéricos resueltos, simuladores interactivos y preguntas tipo parcial.</p>
+
+        <div class="grilla">
+          <a class="card" href="A-PAIN/tema-4/10-turbinas-generadores-potencias.html">
+            <div class="ico-box"><svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg></div>
+            <h3>Turbinas, generadores y potencias</h3>
+            <p>Sincronismo \(n_s = 120f/p\), gobernador (\(P/f\)) vs. AVR (\(Q/U\)), rotor cilíndrico vs. polos salientes, potencia instantánea, máxima, eficaz, aparente, \(P(\delta)\), curva de capabilidad \(P\text{–}Q\) y simulador.</p>
+            <span class="meta-card">Nuevo módulo · con simulador y 4 preguntas</span>
+          </a>
+          <a class="card" href="A-PAIN/tema-4/09-aerogeneradores.html">
+            <div class="ico-box"><svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
+            <h3>Aerogeneradores y parques eólicos</h3>
+            <p>HAWT vs. VAWT, corte de góndola, topologías IEC 1–4 (SCIG, DFIG, PMSG), límite de Betz, velocidad cúbica eficaz \(v_{\text{ef}}\), potencia aparente/reactiva, curvas \(P(v)\) y \(C_p(\lambda,\beta)\) + simulador.</p>
+            <span class="meta-card">Ampliado · 5 SVG y simulador</span>
+          </a>
+          <a class="card" href="A-PAIN/tema-4/07-centrales-hidroelectricas.html">
+            <div class="ico-box"><svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg></div>
+            <h3>Centrales hidroeléctricas</h3>
+            <p>Corte completo, niveles y volúmenes de embalse, bombeo puro vs. mixto, presas con vectores de empuje, curvas \(\eta(Q/Q_n)\), velocidad específica \(n_q\), cadena de rendimientos, ariete, cavitación y <em>black start</em>.</p>
+            <span class="meta-card">Ampliado · 5 SVG y casos argentinos</span>
+          </a>
+          <a class="card" href="A-PAIN/tema-4/08-parques-fotovoltaicos.html">
+            <div class="ico-box"><svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg></div>
+            <h3>Parques fotovoltaicos</h3>
+            <p>Módulos y strings en CC, MPPT, inversores centrales vs. de cadena, relación CC/CA, efecto térmico \(\gamma\) y recorte (<em>clipping</em>).</p>
+            <span class="meta-card">Ampliación FV · con ejemplo resuelto</span>
+          </a>
+        </div>
+
+        <h3>Los 6 temas completos de la guía A-PAIN</h3>
+        <div class="grilla">
+          <a class="card" href="A-PAIN/tema-1/index.html"><strong>Tema 1 · Sistemas de potencia</strong><p>Curva de carga, FC, costos kWh, SADI/CAMMESA y los 11 pasos de consignación.</p></a>
+          <a class="card" href="A-PAIN/tema-2/index.html"><strong>Tema 2 · Cálculo mecánico LAT</strong><p>Aisladores, hielo/viento, flecha, cambio de estado, vano crítico, soportes y Sülzberger.</p></a>
+          <a class="card" href="A-PAIN/tema-3/index.html"><strong>Tema 3 · Cálculo eléctrico LAT</strong><p>r, x, b, g, corona, cuadripolos \(\pi\)/T nominales, método exacto y efecto Ferranti.</p></a>
+          <a class="card" href="A-PAIN/tema-4/index.html"><strong>Tema 4 · Centrales</strong><p>Hidráulicas, embalses, bombeo, Rankine, Brayton, nuclear y las 4 ampliaciones.</p></a>
+          <a class="card" href="A-PAIN/tema-5/index.html"><strong>Tema 5 · Circuitos de centrales y ET</strong><p>Campos de línea, símbolos ANSI y las 6 configuraciones de barras + SSAA CC/CA.</p></a>
+          <a class="card" href="A-PAIN/tema-6/index.html"><strong>Tema 6 · Maniobra y protección</strong><p>Interruptores, seccionadores, distancia 21, recierre, 87L/87T, 50/51 y ZnO.</p></a>
+        </div>
+      </section>
+
+      <section class="section" id="recomendaciones">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Táctica de examen</p>
+            <h2>Cómo llegar 10/10 y aprobar el 09/12</h2>
+          </div>
+          <span class="chip warn">6 días · Pareto 80/20</span>
+        </div>
+        <div class="grilla-2">
+          <article class="card">
+            <h3>Los 6 dibujos que tenés que hacer de memoria</h3>
+            <ol>
+              <li><strong>Curva de carga diaria:</strong> picos, valle, \(P_{\max}/P_{\text{med}}/P_{\min}\), franja de base, punta y bombeo.</li>
+              <li><strong>Central hidroeléctrica + 4 presas:</strong> saltos \(H_b, H_u, H_n\), volúmenes del embalse y vectores \(E, W\) en gravedad, arco, contrafuertes y tierra.</li>
+              <li><strong>Eólica y generación eléctrica:</strong> curva \(P(v)\) con 4 zonas + límite de Betz + triángulo \(P, Q, S\) y curva de capabilidad \(P\text{–}Q\).</li>
+              <li><strong>Las 6 configuraciones de barras de ET:</strong> barra simple, seccionada, doble barra, con transferencia, interruptor y medio y doble interruptor.</li>
+              <li><strong>Protecciones 21 y 87:</strong> plano R-X con Z1/Z2/Z3 y curva de doble pendiente \(I_d\text{–}I_r\) con bloqueo 2° armónico.</li>
+              <li><strong>Cuadripolo \(\pi\) y cambio de estado:</strong> esquema \(\pi\) (\(Z, Y/2\)) con \(I_1, I_2, U_1, U_2\) y parábola de flecha \(f = pl^2/8T\).</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Reglas para no perder puntos fáciles</h3>
+            <ul>
+              <li><strong>Declarar fronteras y unidades siempre:</strong> no escribir \(P = QH\eta\) sin \(\rho g\) en SI (o factor \(9{,}81\) para kW); distinguir MW de MWh y MVA de MW.</li>
+              <li><strong>Verificar órdenes de magnitud:</strong> antes de cerrar una cuenta, chequeá mentalmente el valor (ej. un salto de 300 m con 2 m³/s da ~5 MW, nunca 80 MW).</li>
+              <li><strong>No releer pasivo:</strong> cerrá cada bloque de 50 min con 10 min de hoja en blanco usando <a href="A-PAIN/formulario.html">Formulario en modo tapado</a> y <a href="A-PAIN/tema-4/06-practica.html#flashcards">Flashcards</a>.</li>
+              <li><strong>Simulacro obligatorio el lunes 07/12:</strong> cronometrado de 90–120 min sin mirar apuntes, para detectar huecos mientras todavía tenés todo el 08/12 para taparlos.</li>
+              <li><strong>Protocolo del 08/12 a la noche:</strong> cortar a las 20:00 h y dormir 7–8 horas. Llegar lucido evita errores de signos, raíces y conversiones.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="theory">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Bloque 01 · Teoría de cátedra</p>
+            <h2>Del sistema eléctrico al usuario (SADI, MEM y EPRE)</h2>
+          </div>
+          <span class="chip">Clase 1 y Clase 2</span>
+        </div>
+        <p>La cadena eléctrica separa funciones técnicas, económicas y regulatorias: el transporte interconecta regiones (SADI), la distribución entrega el servicio dentro de un área concesionada y el MEM coordina el despacho y la demanda.</p>
+        <div class="grilla-2">
+          <article class="card" id="system">
+            <h3>Arquitectura del sistema argentino</h3>
+            <ul>
+              <li><strong>Generación:</strong> producción de energía eléctrica (convencional y renovable).</li>
+              <li><strong>Transporte:</strong> red de alta tensión en niveles de 500 kV, 220 kV y 132 kV integrada al SADI.</li>
+              <li><strong>Distribución:</strong> entrega a usuarios finales dentro de un área de concesión (13,2 / 33 kV y 380/220 V).</li>
+              <li><strong>Comercialización y demanda:</strong> compra según potencia, energía y modalidad contractual.</li>
+              <li><strong>CAMMESA / OED:</strong> coordinación del despacho y administración del Mercado Eléctrico Mayorista.</li>
+            </ul>
+            <p><a href="Teoria/clases/Clase_01_Introduccion_Lineas_Alta_Tension.html">Abrir Clase 1 · Introducción a LAT (HTML)</a></p>
+          </article>
+          <article class="card">
+            <h3>Conexión del usuario</h3>
+            <div class="tabla-scroll">
+              <table>
+                <thead><tr><th>Modalidad</th><th>Idea central</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>On-grid</strong></td><td>Conectado a la red; recibe energía y, según régimen aplicable, puede inyectar excedentes.</td></tr>
+                  <tr><td><strong>Off-grid</strong></td><td>Operación aislada con generación y almacenamiento propios.</td></tr>
+                  <tr><td><strong>Free-grid</strong></td><td>Definición tratada en clase; alcance regulatorio pendiente de verificar.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="demand">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Teoría aplicada</p>
+            <h2>Demanda, MEM, EPRE y VAD</h2>
+          </div>
+          <span class="chip">Clase 2 · MEM y EPRE</span>
+        </div>
+        <div class="grilla-2">
+          <article class="card">
+            <h3>Demandas individuales del MEM</h3>
+            <div class="tabla-scroll">
+              <table>
+                <thead><tr><th>Categoría</th><th>Relación con la red</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Distribuidor</strong></td><td>Compra energía para abastecer a los usuarios de su área de concesión.</td></tr>
+                  <tr><td><strong>GUDI</strong></td><td>Gran demanda conectada al distribuidor; no es necesariamente agente del MEM.</td></tr>
+                  <tr><td><strong>GUMA / GUME / GUPA</strong></td><td>Grandes usuarios con contratación y umbrales a verificar según normativa vigente.</td></tr>
+                  <tr><td><strong>Autogenerador</strong></td><td>Cubre demanda propia y puede inyectar excedentes según régimen aplicable.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card">
+            <h3>EPRE y Valor Agregado de Distribución (VAD)</h3>
+            <ul>
+              <li>El <strong>EPRE</strong> provincial controla el servicio eléctrico en su jurisdicción (tarifas, calidad, reclamos y sanciones; en Mendoza, Ley N.º 6.497).</li>
+              <li>La tarifa combina costo de energía, transporte y <strong>VAD</strong>.</li>
+              <li>El VAD remunera operación, mantenimiento, inversiones y costos propios de la distribución.</li>
+              <li>La mala calidad técnica o comercial genera multas o bonificaciones a usuarios.</li>
+            </ul>
+            <div class="recuadro warn"><strong class="titulo-rec">Por verificar:</strong> base vigente de valorización de sanciones del EPRE Mendoza y alcance regulatorio de <em>free-grid</em>.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="storage">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Bloque 01B · Almacenamiento y respaldo</p>
+            <h2>Baterías en centrales y subestaciones (TSACC)</h2>
+          </div>
+          <span class="chip info">Clase 3 · 09/09/2026</span>
+        </div>
+        <p>Los sistemas de corriente continua garantizan el disparo de interruptores, mando motorizado, señalización crítica, PLC y telecomunicaciones incluso ante el colapso total de corriente alterna (<em>blackout</em>).</p>
+        <div class="grilla">
+          <article class="card">
+            <h3>Régimen de operación</h3>
+            <p><strong>Flote continuo:</strong> el rectificador alimenta el consumo permanente y mantiene cargadas las celdas; la batería descarga solo ante emergencias o picos de maniobra.</p>
+            <p><strong>Ciclado (BESS):</strong> bancos para desplazamiento de carga, regulación primaria o <em>peak shaving</em>, con control térmico y vida útil en ciclos.</p>
+          </article>
+          <article class="card">
+            <h3>Tecnologías usuales</h3>
+            <p><strong>Plomo-Ácido abierta (OpzS):</strong> celdas de ≈ 2 V, vida calendario &gt; 15–20 años; requiere reposición de agua y ventilación anti-hidrógeno.</p>
+            <p><strong>VRLA (AGM/Gel):</strong> libre mantenimiento pero sensible al embalamiento térmico sobre 25 °C.</p>
+            <p><strong>Níquel-Cadmio (Ni-Cd):</strong> ≈ 1,2 V/celda, tolera descargas profundas y rango −20 °C a +50 °C.</p>
+          </article>
+          <article class="card">
+            <h3>Arquitectura del TSACC</h3>
+            <p><strong>Tensiones normalizadas:</strong> 110 Vcc y 220 Vcc para bobinas de apertura/cierre de interruptores; 48 Vcc para RTU/teleprotección; 24 Vcc para PLC.</p>
+            <p><strong>Redundancia N+1:</strong> rectificadores en paralelo con diodos de desacople, doble barra CC y supervisión continua de aislación contra tierra (+ / −).</p>
+          </article>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="Teoria/clases/clase-03-baterias-centrales.html">Abrir Clase 3 · Baterías en Centrales (HTML)</a>
+          
+        </div>
+      </section>
+
+      <section class="section" id="protections">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Bloque 01C · Protecciones de líneas y transformadores</p>
+            <h2>Esquemas, algoritmos y telecomunicaciones IEC 61850</h2>
+          </div>
+          <span class="chip">Clase 4 · 16/09/2026</span>
+        </div>
+        <p>En líneas de 132 a 500 kV y grandes transformadores se combinan selectividad absoluta, despeje ultrarrápido (&lt; 20–30 ms) y respaldo escalonado.</p>
+        <div class="grilla-2">
+          <article class="card">
+            <span class="chip">01 · Sobrecorriente · ANSI 50/51/67</span>
+            <p>Primaria en MT radial y respaldo direccional (67/67N) en AT. Curvas inversas IEC/IEEE:</p>
+            <p>\(t = \text{TMS}\cdot \dfrac{A}{(I/I_{\text{pickup}})^p - 1}\)</p>
+            <p>La direccionalidad usa tensión de secuencia positiva o polarización homopolar (\(3U_0\)).</p>
+          </article>
+          <article class="card">
+            <span class="chip warn">02 · Distancia / Impedancia · ANSI 21 / 21N</span>
+            <p>Mide \(Z = U/I\) con compensación homopolar \(K_0 = (Z_0 - Z_1)/(3Z_1)\):</p>
+            <ul>
+              <li><strong>Zona 1 (Z1):</strong> 80–85 % de la línea, instantánea (\(t_1 = 0\text{ ms}\)).</li>
+              <li><strong>Zona 2 (Z2):</strong> 120–130 %, temporizada (300–400 ms) para extremo remoto.</li>
+              <li><strong>Zona 3 (Z3):</strong> 150–200 %, respaldo remoto (800–1200 ms).</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="chip info">03 · Discordancia de polos · ANSI 62PD</span>
+            <p>Tras un recierre unipolar (79), si un polo no abre o no cierra mecánicamente, aparecen corrientes de secuencia negativa (\(I_2\)) que recalientan rotores a 100 Hz y homopolar (\(I_0\)). El relé 62PD ordena disparo tripolar definitivo tras 150–250 ms.</p>
+          </article>
+          <article class="card">
+            <span class="chip ok">04 · Diferenciales · 87L / 87T / 87U / 87N</span>
+            <ul>
+              <li><strong>Doble pendiente:</strong> \(I_d = |I_A + I_B|\) frente a restricción \(I_r = (|I_A|+|I_B|)/2\) (\(S_1 \approx 20\,\%\), \(S_2 \approx 60\,\%\)).</li>
+              <li><strong>87L (línea):</strong> sincronismo GPS PTP o Ping-Pong por OPGW y compensación capacitiva \(I_c = \omega C V\).</li>
+              <li><strong>87T (trafo):</strong> compensación Dyn11 y filtro \(I_0\); bloqueo por <strong>2° armónico (&gt;15 %)</strong> ante <em>inrush</em> y <strong>5° armónico (&gt;25 %)</strong> ante sobreexcitación, más zona incondicionada instantánea <strong>87U</strong> ante saturación de TCs.</li>
+              <li><strong>87N / 64R (REF):</strong> cubre 95–98 % del devanado estrella aterrada frente a fallas cercanas al neutro; redundancia Main 1 / Main 2 con doble bobina TC1/TC2 y 50BF.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Medio de transmisión</th><th>Protocolo / Estándar</th><th>Latencia</th><th>Aplicación principal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OPGW (Fibra óptica)</strong></td><td>IEC 61850-8-1 (GOOSE) / IEEE C37.94</td><td>&lt; 2–4 ms</td><td>Diferencial 87L, teledisparo directo (DTT), esquemas POTT.</td></tr>
+              <tr><td><strong>OPLAT / PLC</strong></td><td>Canal analógico FSK (50–500 kHz)</td><td>10–25 ms</td><td>Teleprotección por conductores AT (CVT + trampa de onda + LMU).</td></tr>
+              <tr><td><strong>Bus de proceso / estación</strong></td><td>IEC 61850-9-2LE (SV) + PRP/HSR</td><td>Determinístico (PTP)</td><td>Digitalización con Merging Units ópticas y redundancia 0 ms.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="acciones">
+          <a class="boton primario" href="Teoria/clases/clase-04-protecciones-87L-87T.html">Abrir Laboratorio Interactivo 87L/87T (Clase 4)</a>
+          
+          <a class="boton" href="Teoria/clases/clase-04-protecciones-lineas.html">Vista alternativa HTML</a>
+        </div>
+      </section>
+
+      <section class="section" id="practice">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Bloque 02 · Práctica de líneas AT/MT</p>
+            <h2>Mantenimiento, seguridad pública y planimetría</h2>
+          </div>
+          <span class="chip">Práctica · Líneas AT/MT</span>
+        </div>
+        <div class="grilla">
+          <article class="card"><h3>Inspeccionar</h3><p>Recorridos lentos y rápidos, termografías (con registro de carga, ambiente, emisividad, distancia y fecha) y revisión histórica.</p></article>
+          <article class="card"><h3>Diagnosticar</h3><p>Perfilado de aisladores con divisor resistivo (0 V indica posible aislador pinchado), medición de PAT y verificación de herrajes.</p></article>
+          <article class="card"><h3>Intervenir</h3><p>Cambios de aisladores con o sin tensión (personal habilitado), poda preventiva, consignaciones y obras civiles de acceso.</p></article>
+        </div>
+
+        <h3 id="safety">Seguridad pública y distancias horizontales (ET T-80)</h3>
+        <div class="recuadro bad"><strong class="titulo-rec">Incendios bajo líneas de AT:</strong> el humo caliente y las partículas degradan la rigidez dieléctrica del aire. Coordinar de inmediato con operación y bomberos; nadie debe acercarse a conductores caídos hasta declarar segura la instalación.</div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Tensión nominal</th><th>Zona rural</th><th>Zona urbana</th><th>Referencia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>13,2 / 33 / 66 kV</strong></td><td>3,00 m</td><td>4,20 m</td><td rowspan="4">ET T-80 (Res. ENRE 382/2015), medida desde conductor declinado por viento máximo hasta parte más saliente.</td></tr>
+              <tr><td><strong>132 kV</strong></td><td>3,15 m</td><td>4,35 m</td></tr>
+              <tr><td><strong>220 kV</strong></td><td>3,75 m</td><td>4,95 m</td></tr>
+              <tr><td><strong>500 kV</strong></td><td>5,60 m</td><td>6,80 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="maintenance">Las 5 reglas de oro en campo y puesta a tierra</h3>
+        <div class="grilla-2">
+          <div class="timeline">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Corte efectivo:</strong> separar todas las fuentes de tensión (interruptor primero).</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Bloqueo y señalización:</strong> candados, fusibles/motores y llave T/D en «D».</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Ausencia de tensión:</strong> verificar siempre con kilovoltímetro / detector.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><strong>PAT y cortocircuito:</strong> cerrar 89T y colocar tierras portátiles.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><strong>Delimitar:</strong> vallado, cintas y tarjetas «No operar».</div></div>
+          </div>
+          <article class="card">
+            <h4>PAT, obras civiles y mantenimiento</h4>
+            <p>Todas las estructuras de AT deben estar puestas a tierra (en clase se mencionó \(R_{\text{PAT}} &lt; 10\,\Omega\), criterio a contrastar con diseño y jurisdicción). Los caminos, drenajes y defensas aluvionales reducen costos y tiempos de reposición ante emergencias.</p>
+            <p>Para la secuencia completa de 11 pasos en ET con doble barra (caso Los Reyunos), practicá con el <a href="A-PAIN/tema-1/05-consignaciones.html#simulador">Simulador de consignación</a>.</p>
+          </article>
+        </div>
+
+        <h3 id="mapping">Planimetría, GIS, PLS-CADD y mecánica del conductor</h3>
+        <div class="grilla-2">
+          <article class="card">
+            <h4>Documentación y software (PLS-CADD)</h4>
+            <p>La ficha única por estructura vincula coordenadas, progresivas, tipología, dimensiones, PAT y evidencias en el <strong>GIS</strong> con los planos de <strong>módulos DIN</strong> y perfil longitudinal. Software como <strong>PLS-CADD</strong> resuelve hipótesis climáticas, tiros, flechas y tablas de tendido.</p>
+          </article>
+          <article class="card">
+            <h4>Cargas climáticas, flecha y cambio de estado</h4>
+            <p>\(p_r = \sqrt{p_v^2 + p_h^2}\), \(q_v \approx 0{,}0045\,v^2\), \(p_h = q_v C_d d\). Para apoyos a nivel: \(f = \frac{p\,a^2}{8\,T}\) (o \(Tf = p\,a^2/8\)). La ecuación de cambio de estado conserva compatibilidad térmica y elástica entre estados (ver <a href="A-PAIN/tema-2/05-flecha-cambio-estado.html">Tema 2 en A-PAIN</a>).</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="pending">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Trazabilidad</p>
+            <h2>Fuentes, trabajos prácticos y pendientes</h2>
+          </div>
+        </div>
+        <div class="grilla-2">
+          <article class="card">
+            <h3>Archivos y recursos de la materia</h3>
+            <ul>
+              <li><a href="A-PAIN/index.html">Guía integral A-PAIN (Temas 1 a 6 + 4 ampliaciones)</a></li>
+              <li><a href="resumenes/resumen-parcial-temas-2-3-5.html">Resumen Parcial Temas 2, 3 y 5 (HTML)</a> · <span class="fuente-local" title="Disponible solo en el repositorio local">Markdown</span></li>
+              <li><a href="Teoria/clases/Clase_01_Introduccion_Lineas_Alta_Tension.html">Teoría Clase 1 · LAT</a> · <span class="fuente-local" title="Disponible solo en el repositorio local">Clase 2 · MEM/EPRE</span></li>
+              <li><a href="Teoria/clases/clase-03-baterias-centrales.html">Teoría Clase 3 · Baterías/TSACC</a> · <a href="Teoria/clases/clase-04-protecciones-87L-87T.html">Clase 4 · 87L/87T</a></li>
+              <li><span class="fuente-local" title="Disponible solo en el repositorio local">Práctica · Seguridad y mantenimiento AT/MT</span></li>
+              <li><span class="fuente-local" title="Disponible solo en el repositorio local">TP3 · LAT 132 kV Los Reyunos–Pedro Vargas</span> · <span class="fuente-local" title="Disponible solo en el repositorio local">Informe web TP1</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Datos pendientes de contraste con la cátedra</h3>
+            <ul>
+              <li>Ediciones y jurisdicciones vigentes de AEA (95301 / 95201) y Agua y Energía.</li>
+              <li>Alcance regulatorio de <em>free-grid</em>, umbrales vigentes de GUME/GUPA y sanciones EPRE Mendoza.</li>
+              <li>Criterios de hielo sobre 1000 m s. n. m., EDS, <em>creep</em> y vano regulador propios de la cátedra.</li>
+              <li>Alcance oficial de temas incluidos en la mesa del 09/12/2026 (formato escrito/oral y uso de formulario).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Portal de estudio de <strong>Centrales y sistemas de transmisión</strong> · Fuentes de teoría, práctica y guía A-PAIN consolidadas al 03/12/2026. No reemplaza normas vigentes ni procedimientos operativos oficiales.
+      </footer>
+    </main>
+  </div>
+
+  <button class="fondo-menu" id="fondo-menu" type="button" tabindex="-1" aria-label="Cerrar navegación"></button>
+
+  <script>
+    (() => {
+      const almacen = {
+        leer(clave, defecto = null) {
+          try { const v = localStorage.getItem("apain:" + clave); return v === null ? defecto : JSON.parse(v); } catch { return defecto; }
+        },
+        guardar(clave, valor) {
+          try { localStorage.setItem("apain:" + clave, JSON.stringify(valor)); } catch {}
+        }
+      };
+
+      function actualizarTemaBtn() {
+        const btn = document.getElementById("btn-tema");
+        const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+        btn.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+        btn.setAttribute("aria-label", btn.title);
+        btn.innerHTML = dark
+          ? '<svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+          : '<svg class="icono-lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
+      }
+
+      const savedTheme = almacen.leer("tema", null);
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        actualizarTemaBtn();
+        document.getElementById("btn-tema").addEventListener("click", () => {
+          const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+          const next = dark ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          almacen.guardar("tema", next);
+          actualizarTemaBtn();
+        });
+
+        // Drawer movil
+        const btnMenu = document.getElementById("btn-menu");
+        const fondo = document.getElementById("fondo-menu");
+        const toggleMenu = (abrir) => {
+          document.body.classList.toggle("menu-abierto", abrir);
+          btnMenu.setAttribute("aria-expanded", String(abrir));
+        };
+        btnMenu.addEventListener("click", () => toggleMenu(!document.body.classList.contains("menu-abierto")));
+        fondo.addEventListener("click", () => toggleMenu(false));
+        document.getElementById("nav-lateral").addEventListener("click", (e) => {
+          if (e.target.closest("a")) toggleMenu(false);
+        });
+
+        // Cuenta regresiva al 09/12/2026
+        const hoy = new Date(); hoy.setHours(0,0,0,0);
+        const examen = new Date("2026-12-09T00:00:00");
+        const dias = Math.round((examen - hoy) / 86400000);
+        document.getElementById("kpi-dias").textContent = dias >= 0 ? dias : "0";
+        document.getElementById("kpi-dias-txt").textContent = dias === 0 ? "hoy es el parcial" : dias === 1 ? "día restante al parcial" : dias > 1 ? "días restantes al parcial" : "fecha del parcial alcanzada";
+
+        // Renderizar plan sprint sincronizado con apain:check:plan:...
+        const caja = document.getElementById("contenedor-plan-sprint");
+        if (typeof PLAN !== "undefined" && caja) {
+          const p = (n) => String(n).padStart(2, "0");
+          const hoyISO = `${hoy.getFullYear()}-${p(hoy.getMonth()+1)}-${p(hoy.getDate())}`;
+          caja.innerHTML = PLAN.map((d) => {
+            const f = new Date(d.fecha + "T00:00:00").toLocaleDateString("es-AR", { weekday: "short", day: "2-digit", month: "2-digit" });
+            const link = d.enlace ? ` · <a href="A-PAIN/${d.enlace}">ir al material</a>` : "";
+            return `<article class="dia${d.fecha === hoyISO ? " es-hoy" : ""}" data-fecha="${d.fecha}">
+              <header><span class="f">${f}</span><b>${d.titulo}</b><span class="h">${d.horas}${link}</span></header>
+              <ul class="checklist">${d.tareas.map((t, i) => `<li><input type="checkbox" id="root-p-${d.fecha}-${i}" data-clave="plan:${d.fecha}:${i}"><label for="root-p-${d.fecha}-${i}">${t}</label></li>`).join("")}</ul>
+            </article>`;
+          }).join("");
+
+          const actualizarProgreso = () => {
+            const checks = [...caja.querySelectorAll("input[type=checkbox]")];
+            const hechas = checks.filter(c => c.checked).length;
+            const pct = checks.length ? Math.round((100 * hechas) / checks.length) : 0;
+            document.getElementById("kpi-barra").style.width = pct + "%";
+            document.getElementById("kpi-avance").textContent = pct + " % del plan sprint";
+            document.getElementById("kpi-hechas").textContent = `${hechas} / ${checks.length} tareas`;
+            caja.querySelectorAll(".dia").forEach(art => {
+              const cs = [...art.querySelectorAll("input")];
+              art.classList.toggle("completo", cs.length > 0 && cs.every(x => x.checked));
+            });
+          };
+
+          caja.querySelectorAll("input[type=checkbox][data-clave]").forEach(c => {
+            c.checked = almacen.leer("check:" + c.dataset.clave, false);
+            c.addEventListener("change", () => {
+              almacen.guardar("check:" + c.dataset.clave, c.checked);
+              actualizarProgreso();
+            });
+          });
+          actualizarProgreso();
+        }
+
+        // KaTeX
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

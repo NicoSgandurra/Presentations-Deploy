@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métodos aproximados · Tema 3 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-3/04-metodos-aproximados.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 3 · Página 4 de 8</span>
+<h1>Métodos aproximados: impedancia simple y capacidad concentrada</h1>
+<p class="bajada">Los dos modelos más sencillos, y por qué uno se equivoca para arriba y el otro para abajo. Apunte, páginas 6 a 8.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#formas">Formas de cálculo</a></li>
+    <li><a href="#monofasico">Sistema monofásico equivalente</a></li>
+    <li><a href="#simple">Ficha: impedancia simple</a></li>
+    <li><a href="#concentrada">Ficha: capacidad concentrada</a></li>
+    <li><a href="#errores">Errores opuestos</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#alcance-error">Ampliación: condiciones de la comparación</a></li></ol>
+</nav>
+
+<h2 id="formas">Formas de cálculo</h2>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p6_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p6_2.png" alt="Esquema de formas de cálculo: aproximado con impedancia simple, capacidad concentrada, Pi y Te nominal; exacto con funciones hiperbólicas, desarrollos en serie, Pi y Te equivalente" width="1098" height="344" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> comparación calculada con las mismas entradas del laboratorio de <a href="07-pi-equivalente.html#comparador">T3.7</a>: z=0,10+j0,40 Ω/km, y=j3 µS/km. El distribuido es la referencia dentro de sus hipótesis. El orden y los errores dependen del caso; el valor exacto no se obtiene promediando aproximaciones. Figura propia.</figcaption>
+</figure>
+
+<h2 id="monofasico">Sistema monofásico equivalente</h2>
+<p>Todo sistema trifásico se considera formado por <strong>tres monofásicos simultáneos</strong> entre fase y neutro. Las tensiones de cálculo son simples y las potencias, por fase <span class="chip">p. 6</span>:</p>
+$$U = \frac{U_l}{\sqrt3} \qquad P = \frac{P_t}{3} \qquad I = I_l$$
+<p>\(U\): tensión simple · \(U_l\): tensión de línea · \(P\): potencia por fase · \(P_t\): potencia trifásica · \(I = I_l\): corriente de línea.</p>
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen</span>
+  Arrancá todo ejercicio pasando a valores por fase. El error más común es usar los 132 kV de línea en lugar de los \(132/\sqrt3 = 76{,}2\) kV de fase.
+</div>
+
+<h2 id="simple">Ficha: impedancia simple</h2>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p7_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p7_2.png" alt="Circuito con R y X en serie alimentando la carga Zc y su diagrama fasorial" width="702" height="524" loading="lazy" style="max-height:360px;width:auto"></a>
+  <figcaption><strong>Qué mirar:</strong> la línea es solo \(R\) y \(X\) en serie; la corriente es la misma en los dos extremos. Fuente: apunte, p. 7.</figcaption>
+</figure>
+<article class="ficha">
+  <header><h3>Método de la impedancia simple</h3><span class="fuente">Tema 3, p. 7</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Se ignora la capacidad (y la conductancia): la línea es una impedancia serie con la carga.</dd>
+    <div class="final">$$I_1 = I_2 = I \qquad U_1 = U_2 + I\,Z$$ $$\Delta U = |U_1| - |U_2| \qquad U\% = \frac{|U_1| - |U_2|}{|U_2|}\,100$$ $$P_\phi = |I|^2 R \qquad P\% = \frac{|I|^2 R}{P_2}\,100 \qquad P_2 = |U_2|\,|I|\cos\varphi_2$$</div>
+    <dt>Error</dt><dd>Con cargas inductivas da una caída de tensión y una pérdida de potencia <strong>mayores que las verdaderas</strong>: no considera la compensación parcial de la corriente reactiva de carga que produce la corriente capacitiva de la línea <span class="chip">p. 7</span>.</dd>
+    <dt>Trampas</dt><dd>La caída porcentual se refiere a \(|U_2|\), la tensión del receptor.</dd>
+  </dl>
+</article>
+
+<h2 id="concentrada">Ficha: capacidad concentrada</h2>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-3/tema3_p8_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-3/tema3_p8_2.png" alt="Circuito con la capacidad B concentrada en el extremo receptor junto a la carga, y su diagrama fasorial" width="684" height="474" loading="lazy" style="max-height:360px;width:auto"></a>
+  <figcaption><strong>Qué mirar:</strong> toda la capacidad está junto a la carga. Por la línea circula \(I_3 = I_2 + I_b\), donde \(I_b\) adelanta a \(U_2\) y compensa parte de la componente inductiva de \(I_2\). Fuente: apunte, p. 8.</figcaption>
+</figure>
+<article class="ficha">
+  <header><h3>Método de la capacidad concentrada</h3><span class="fuente">Tema 3, p. 7–8</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Se considera la capacidad de la línea, pero toda concentrada en el extremo receptor.</dd>
+    <div class="final">$$I_1 = I_3 = I_2 + I_b \qquad U_1 = U_2 + I_3\,Z = U_2 + (I_2 + I_b)\,Z$$ $$P_\phi = |I_3|^2 R \qquad P\% = \frac{|I_3|^2 R}{P_2}\,100$$</div>
+    <dt>Error</dt><dd>Con cargas inductivas da caída y pérdida <strong>menores que las verdaderas</strong>: al poner toda la capacidad en la carga, la compensación de corriente inductiva resulta mayor que la real <span class="chip">p. 8</span>.</dd>
+    <dt>Trampas</dt><dd>\(I_b = U_2\,B\) adelanta 90° a \(U_2\): no se suma en módulo a \(I_2\).</dd>
+  </dl>
+</article>
+
+<h2 id="errores">Errores opuestos</h2>
+<figure>
+<svg viewBox="0 0 760 200" role="img" aria-label="Comparación numérica de modelos para el ejemplo de 100 km" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" font-family="inherit" font-size="14"><text x="40" y="28">Ejemplo de T3.7: 100 km, 132 kV receptores, 50 MW, cos φ=0,9 inductivo</text><path d="M50 100H710" stroke="var(--border)" stroke-width="2"/><circle cx="145" cy="100" r="8" fill="var(--info)"/><circle cx="365" cy="100" r="8" fill="var(--ok)"/><circle cx="625" cy="100" r="8" fill="var(--bad)"/><text x="145" y="72" text-anchor="middle">Capacidad final</text><text x="365" y="72" text-anchor="middle">Exacto distribuido</text><text x="625" y="72" text-anchor="middle">Serie</text><text x="145" y="135" text-anchor="middle">142,205</text><text x="365" y="135" text-anchor="middle">142,944</text><text x="625" y="135" text-anchor="middle">143,744</text><text x="50" y="177">|U1 línea| [kV] · posiciones esquemáticas; no regla universal ni promedio exacto</text></g></svg>
+<figcaption><strong>Qué mirar:</strong> los errores sistemáticos de los dos métodos son aproximadamente iguales en valor absoluto y de signo contrario; <strong>promediándolos</strong> se obtiene un valor bastante cercano al verdadero <span class="chip">p. 8</span>. En el ejercicio de la página 8 lo vas a comprobar con números.</figcaption>
+</figure>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave</span>
+  La capacidad de la línea genera reactiva que “ayuda” a la carga inductiva. Ignorarla (impedancia simple) exagera la caída; ponerla toda al final (capacidad concentrada) la subestima. La verdad está en el medio porque la capacidad está <strong>repartida</strong>: ese es el puente hacia los cuadripolos.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="alcance-error">Ampliación: condiciones de la comparación</h2><p>El argumento de pp. 7–8 se refiere a cargas inductivas y a las condiciones usuales consideradas por el apunte. Con vacío, carga capacitiva o parámetros distintos, no se presupone la misma ordenación de errores. Promediar modelos no proporciona una cota de error certificada. Compará con el exacto y definí si se mide error de módulo de tensión, fasor, corriente o pérdidas.</p><p>Las pérdidas activas son reales: usar |I|²R, no el cuadrado algebraico de un fasor. Si se agrega conductancia G, incluir su disipación. El equivalente monofásico presupone equilibrio; para fallas desequilibradas usar el modelo correspondiente.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t3p4-1" id="r1"><label for="r1">Nombro los 4 métodos aproximados y los 4 exactos.</label></li>
+  <li><input type="checkbox" data-clave="t3p4-2" id="r2"><label for="r2">Paso de valores trifásicos a monofásicos equivalentes.</label></li>
+  <li><input type="checkbox" data-clave="t3p4-3" id="r3"><label for="r3">Escribo las ecuaciones de la impedancia simple y de la capacidad concentrada.</label></li>
+  <li><input type="checkbox" data-clave="t3p4-4" id="r4"><label for="r4">Explico por qué una sobrestima y la otra subestima la caída.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Hidráulicas: saltos, potencia y turbinas · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-4/02-hidraulicas-turbinas.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 4 · Página 2 de 6</span>
+<h1>Hidráulicas: saltos, potencia y turbinas</h1>
+<p class="bajada">Apunte de cátedra, pp. 4–7. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<p>Para ubicar la turbina dentro de la central, seguí <a href="07-centrales-hidroelectricas.html#segmentos">el recorrido del agua y de la electricidad</a>.</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#saltos">Cotas, caudal y salto</a>
+</li>
+<li><a href="#potencia">De la energía del agua a la potencia eléctrica</a>
+</li>
+<li><a href="#turbinas">Pelton, Francis y Kaplan</a>
+</li>
+<li><a href="#laboratorio">Laboratorio hidráulico</a>
+</li>
+<li><a href="#figura-turbinas">Tres caminos de agua</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="saltos">Cotas, caudal y salto</h2>
+<p>Cota es altura respecto de una referencia. Q es caudal volumétrico [m³/s]. El caudal instalado es la suma de nominales de los grupos; no coincide necesariamente con un extremo de la serie del río. La hidrógrafa conserva el orden cronológico de los caudales y permite estudiar estacionalidad y regulación. Fuente: pp. 4–5.</p>
+<p>El apunte distingue salto bruto, útil y neto según niveles del aprovechamiento. Para calcular potencia se necesita salto neto Hn disponible entre entrada y salida hidráulica de la turbina, descontando las pérdidas que correspondan a la frontera definida. Declarar puntos y niveles evita descontar dos veces una pérdida.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 290" role="img" aria-label="Perfil hidráulico y fronteras del salto" xmlns="http://www.w3.org/2000/svg"><title>Perfil hidráulico y fronteras del salto</title><g font-family="inherit" font-size="15" fill="currentColor"><path d="M30 55H210L480 230H720" stroke="var(--muted)" stroke-width="3" fill="none"/><path d="M30 55H200V85H30Z" fill="var(--info-soft)"/><path d="M200 75L480 215" stroke="var(--info)" stroke-width="10"/><rect x="470" y="190" width="100" height="65" fill="var(--surface-2)" stroke="currentColor"/><text x="485" y="229">Turbina</text><path d="M570 230H720" stroke="var(--info)" stroke-width="8"/><path d="M640 55V230M630 55h20M630 230h20" stroke="var(--accent)" fill="none"/><text x="650" y="140">H bruto</text><text x="40" y="35">Nivel aguas arriba</text><text x="580" y="270">Nivel aguas abajo</text><text x="260" y="115">Conducción: pérdida hL</text></g></svg>
+<figcaption><strong>Qué mirar:</strong> El nivel cambia con embalse y descarga; la energía hidráulica disponible depende además de pérdidas. Esquema propio a partir de pp. 4–5, sin escala.</figcaption>
+</figure>
+<figure data-mejora="tema4_p5_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p5_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p5_1.jpeg" alt="Curva hidrógrafa anual con caudal diario, caudal medio mensual y caudal requerido" width="1132" height="816" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> la hidrógrafa tiene los días del año en abscisas y los caudales en ordenadas. La línea verde es el caudal requerido: lo que queda arriba se vierte o se embalsa; lo que queda abajo no alcanza. Fuente: apunte de cátedra, Tema 4, p. 5.</figcaption></figure>
+</section>
+<section>
+<h2 id="potencia">De la energía del agua a la potencia eléctrica</h2>
+<article class="ficha">
+<header>
+<h3>Potencia hidroeléctrica en SI</h3><span class="fuente">Tema 4, pp. 4–5; corrección dimensional</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Energía potencial m·g·H y flujo másico ρQ.</dd>
+<dt>Hipótesis</dt>
+<dd>Régimen cuasi estacionario; densidad y salto neto definidos.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Multiplicar el flujo de energía hidráulica por rendimientos de turbina, transmisión y generador.</dd>
+<div class="final">$$ P_h=\rho g Q H_n\quad[W]\qquad P_e=\rho g Q H_n\eta_t\eta_m\eta_g $$</div>
+<dt>Variables y unidades</dt>
+<dd>ρ [kg/m³]; g [m/s²]; Q [m³/s]; Hn [m]; η adimensionales.</dd>
+<dt>Para qué se usa</dt>
+<dd>Dimensionar potencia y comparar variaciones de recurso.</dd>
+<dt>Trampas</dt>
+<dd>La p. 5 imprime P=QHη sin unidades que justifiquen omitir ρg. En SI, conservarlos. No confundir potencia de eje con eléctrica.</dd>
+</dl>
+</article>
+</section>
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Corrección y fuente de contraste</span>La relación dimensional se contrasta con <a href="https://re.emsd.gov.hk/english/other/hydroelectric/hyd_res.html">EMSD, Hydroelectric</a>. Para agua, se adopta ilustrativamente ρ=1000 kg/m³ y g=9,81 m/s²; son aproximaciones de cálculo, no mediciones del aprovechamiento.</div>
+<section>
+<h2 id="turbinas">Pelton, Francis y Kaplan</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Turbina</th><th>Intercambio y flujo</th><th>Regulación y selección</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pelton</td><td>Acción: chorro libre desde inyector hacia cucharas.</td><td>Aguja regula caudal; saltos altos y caudales relativamente menores.</td>
+</tr>
+<tr><td>Francis</td><td>Reacción: entrada radial/mixta y descarga axial; voluta y distribuidor.</td><td>Álabes directrices regulan admisión; saltos intermedios.</td>
+</tr>
+<tr><td>Kaplan</td><td>Reacción: rodete axial con palas orientables.</td><td>Distribuidor y palas coordinados; saltos bajos y caudales grandes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Los intervalos orientativos del apunte, p. 6, se solapan: Pelton 100–2000 m, Francis 60–600 m y Kaplan 2–80 m. Son rangos de la fuente, no fronteras de selección. La elección real considera Q,H, velocidad, cavitación, variación de carga y curvas de fabricante. En una Pelton real hay pérdidas en conducción e inyector; no se transforma energía «sin pérdidas».</p>
+<figure class="figura-tecnica" data-mejora="svg-turbinas"><svg viewBox="0 0 760 290" role="img" aria-label="Rangos de salto de las turbinas Kaplan, Francis y Pelton en escala logarítmica" xmlns="http://www.w3.org/2000/svg"><g font-family="inherit" fill="currentColor" font-size="14"><line x1="120.0" y1="22" x2="120.0" y2="232" stroke="currentColor" stroke-opacity="0.25"/><text x="120.0" y="252" text-anchor="middle" font-size="12" opacity="0.8">1</text><line x1="171.9" y1="22" x2="171.9" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="171.9" y="252" text-anchor="middle" font-size="12" opacity="0.8">2</text><line x1="240.6" y1="22" x2="240.6" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="240.6" y="252" text-anchor="middle" font-size="12" opacity="0.8">5</text><line x1="292.6" y1="22" x2="292.6" y2="232" stroke="currentColor" stroke-opacity="0.25"/><text x="292.6" y="252" text-anchor="middle" font-size="12" opacity="0.8">10</text><line x1="344.5" y1="22" x2="344.5" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="344.5" y="252" text-anchor="middle" font-size="12" opacity="0.8">20</text><line x1="413.2" y1="22" x2="413.2" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="413.2" y="252" text-anchor="middle" font-size="12" opacity="0.8">50</text><line x1="465.1" y1="22" x2="465.1" y2="232" stroke="currentColor" stroke-opacity="0.25"/><text x="465.1" y="252" text-anchor="middle" font-size="12" opacity="0.8">100</text><line x1="517.1" y1="22" x2="517.1" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="517.1" y="252" text-anchor="middle" font-size="12" opacity="0.8">200</text><line x1="585.7" y1="22" x2="585.7" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="585.7" y="252" text-anchor="middle" font-size="12" opacity="0.8">500</text><line x1="637.7" y1="22" x2="637.7" y2="232" stroke="currentColor" stroke-opacity="0.25"/><text x="637.7" y="252" text-anchor="middle" font-size="12" opacity="0.8">1000</text><line x1="689.6" y1="22" x2="689.6" y2="232" stroke="currentColor" stroke-opacity="0.1"/><text x="689.6" y="252" text-anchor="middle" font-size="12" opacity="0.8">2000</text><text x="720.0" y="278" text-anchor="end" font-size="12" opacity="0.8">salto H [m] · escala logarítmica</text><text x="108" y="53" text-anchor="end" font-weight="700">Kaplan</text><rect x="171.9" y="34" width="276.4" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="310.2" y="53" text-anchor="middle" font-size="13" font-weight="700">2–80 m</text><text x="171.9" y="80" font-size="12" opacity="0.85">saltos chicos, caudales grandes</text><text x="108" y="123" text-anchor="end" font-weight="700">Francis</text><rect x="426.8" y="104" width="172.6" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="513.1" y="123" text-anchor="middle" font-size="13" font-weight="700">60–600 m</text><text x="426.8" y="150" font-size="12" opacity="0.85">saltos medianos</text><text x="108" y="193" text-anchor="end" font-weight="700">Pelton</text><rect x="465.1" y="174" width="224.5" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="577.4" y="193" text-anchor="middle" font-size="13" font-weight="700">100–2000 m</text><text x="465.1" y="220" font-size="12" opacity="0.85">saltos grandes, chorro libre</text></g></svg><figcaption><strong>Qué mirar:</strong> los rangos del apunte se superponen (Francis comparte 60–80 m con Kaplan y 100–600 m con Pelton); en esas franjas deciden el caudal, la velocidad y el costo. Esquema propio con los rangos del apunte, Tema 4, p. 6.</figcaption></figure>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));align-items:start">
+<figure data-mejora="tema4_p5_2.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p5_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p5_2.jpeg" alt="Corte de una turbina Pelton de doble rueda y cuatro toberas" width="1092" height="656" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> rueda de cucharas con chorro libre; el inyector con aguja regula el caudal. Datos de la figura: H = 358,5 m, n = 375 rpm, P = 52 400 CV. Fuente: apunte de cátedra, Tema 4, p. 5.</figcaption></figure>
+<figure data-mejora="tema4_p6_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p6_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p6_1.jpeg" alt="Corte de una turbina Francis con caja espiral" width="826" height="725" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> la voluta (caja espiral) rodea todo el rodete: admisión total. Datos de la figura: H = 311 m, P = 7600 CV. Fuente: apunte de cátedra, Tema 4, p. 6.</figcaption></figure>
+<figure data-mejora="tema4_p7_1.jpeg"><a class="ampliar-imagen" href="../img/tema-4/tema4_p7_1.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-4/tema4_p7_1.jpeg" alt="Corte de una turbina Kaplan de eje vertical" width="536" height="750" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> rodete de hélice con pocas palas orientables, como los álabes directrices. Datos de la figura: H = 40 m, n = 200 rpm, P = 33 800 CV. Fuente: apunte de cátedra, Tema 4, p. 7.</figcaption></figure>
+</div>
+<div class="recuadro ojo" data-mejora="ojo-francis"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: el caudal de la turbina Francis de la p. 6</span>
+<p>La figura indica H = 311 m, Q = 20,35 m³/s y P = 7600 CV. Con \(P = 9{,}81\,Q\,H\,\eta\) esos datos no cierran: 20,35 m³/s darían unos 84 000 CV. Con <strong>Q = 2,035 m³/s</strong> y η ≈ 0,9 se obtienen 5,6 MW ≈ 7600 CV. Probablemente la coma está corrida. Es un buen control para el examen: verificá siempre el orden de magnitud con la fórmula de potencia.</p>
+</div>
+</section>
+<section>
+<h2 id="laboratorio">Laboratorio hidráulico</h2>
+<div class="widget" data-lab="hidraulica">
+<p>Entradas ilustrativas: ρ=1000 kg/m³, g=9,81 m/s². El rendimiento total se ingresa como dato adoptado.</p>
+<div class="controles"><label>Caudal [m³/s]<input data-param="q" type="range" min="1" max="100" value="20"></label><label>Salto bruto [m]<input data-param="h" type="range" min="10" max="400" value="120"></label><label>Pérdidas de carga [m]<input data-param="loss" type="range" min="0" max="40" value="10"></label><label>Rendimiento total<input data-param="eta" type="range" min="0.5" max="0.95" step="0.01" value="0.85"></label>
+</div>
+<div data-result>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Q [m³/s]</th><th>Hn [m]</th><th>ηtotal</th><th>Ph [MW]</th><th>Pe [MW]</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>20,000</td><td>110,000</td><td>0,850</td><td>21,582</td><td>18,345</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><svg data-plot="" viewBox="0 0 760 240" role="img" aria-label="Potencia hidráulica y eléctrica"><path d="M80 30V185H725" fill="none" stroke="currentColor"></path><path d="M80 30V185M80 185H725" fill="none" stroke="var(--border)"></path><text x="80" y="207" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">0</text><text x="72" y="189" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">0,0</text><path d="M241.25 30V185M80 146.25H725" fill="none" stroke="var(--border)"></path><text x="241.25" y="207" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">25</text><text x="72" y="150.25" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">27,0</text><path d="M402.5 30V185M80 107.5H725" fill="none" stroke="var(--border)"></path><text x="402.5" y="207" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">50</text><text x="72" y="111.5" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">54,0</text><path d="M563.75 30V185M80 68.74999999999999H725" fill="none" stroke="var(--border)"></path><text x="563.75" y="207" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">75</text><text x="72" y="72.74999999999999" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">80,9</text><path d="M725 30V185M80 30H725" fill="none" stroke="var(--border)"></path><text x="725" y="207" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">100</text><text x="72" y="34" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">107,9</text><polyline points="80,185 725,30" fill="none" stroke="var(--info)" stroke-width="2.5"></polyline><polyline points="80,185 725,53.25" fill="none" stroke="var(--accent)" stroke-width="2.5"></polyline><text x="725" y="233" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">Q [m³/s]</text><text x="80" y="18" fill="currentColor" font-family="inherit" font-size="14">Potencia [MW]: azul hidráulica; acento eléctrica</text></svg>
+<p>Duplicá Q sin cambiar Hn ni η: la potencia se duplica en este modelo. Después aumentá pérdidas de carga y explicá por qué H bruto solo no permite calcular la potencia.</p>
+</div>
+</section>
+<section>
+<h2 id="figura-turbinas">Tres caminos de agua</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 310" role="img" aria-label="Comparación funcional de turbinas hidráulicas" xmlns="http://www.w3.org/2000/svg"><title>Comparación funcional de turbinas hidráulicas</title><g font-family="inherit" font-size="15" fill="currentColor"><text x="30" y="25" font-weight="700">Pelton · chorro libre</text><text x="280" y="25" font-weight="700">Francis · flujo mixto</text><text x="540" y="25" font-weight="700">Kaplan · flujo axial</text><circle cx="130" cy="125" r="55" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 80H100M20 95H100" stroke="var(--info)" stroke-width="4"/><circle cx="130" cy="125" r="9" fill="var(--muted)"/><path d="M310 65Q450 25 465 130Q460 180 390 170" stroke="var(--info)" stroke-width="14" fill="none"/><circle cx="390" cy="125" r="35" fill="var(--surface-2)" stroke="currentColor"/><path d="M390 90v145M370 195l20 35 20-35" stroke="currentColor" stroke-width="3" fill="none"/><path d="M610 55v170M590 190l20 35 20-35" stroke="var(--info)" stroke-width="5" fill="none"/><ellipse cx="610" cy="130" rx="60" ry="18" fill="var(--surface-2)" stroke="currentColor"/><text x="60" y="275">Acción tangencial</text><text x="290" y="275">Entrada alrededor; salida axial</text><text x="555" y="275">Paso axial por rodete</text></g></svg>
+<figcaption><strong>Qué mirar:</strong> Diagramas de flujo conceptuales, no cortes de fabricación ni geometrías de álabes. Las flechas de agua distinguen chorro, flujo mixto y axial; para detalles de máquina ver las figuras del PDF, pp. 5–7. Trazado propio.</figcaption>
+</figure>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>La potencia es directamente proporcional al <strong>salto</strong> y al <strong>caudal instalado</strong> <span class="chip">p. 4</span>.</li>
+<li><strong>Caudal instalado</strong> (turbinado): suma de los caudales nominales de todas las turbinas. No se toma el máximo registrado (las turbinas trabajarían mucho tiempo lejos del nominal, con bajo rendimiento, y el equipo saldría caro) ni el mínimo (se desperdiciaría gran parte del caudal). Se elige con un estudio técnico-económico sobre las hidrógrafas diarias, mensuales y anuales, el precio de las máquinas y la demanda <span class="chip">p. 4</span>.</li>
+<li><strong>Salto bruto:</strong> del nivel máximo aguas arriba al nivel normal del río en la descarga. <strong>Útil:</strong> de la superficie libre en el punto de carga al nivel de desagüe de la turbina. <strong>Neto:</strong> útil menos las pérdidas de carga en la conducción forzada <span class="chip">p. 4</span>.</li>
+<li>\(P = Q\,H\,\eta\) (en kW: \(P = 9{,}81\,Q\,H\,\eta\), con Q en m³/s y H en m). Para tanteo, <strong>η = 0,75</strong>; las turbinas modernas llegan a <strong>85–93 %</strong>, los valores altos en las mayores potencias <span class="chip">p. 5</span>.</li>
+<li><strong>Pelton</strong> (100–2000 m): chorro libre; la energía potencial se transforma en cinética en una tobera; se regula con una <strong>aguja</strong> que entra más o menos en la tobera; una o varias toberas <span class="chip">p. 5–6</span>.</li>
+<li><strong>Francis</strong> (60–600 m): rodete rodeado por una <strong>voluta</strong>; los álabes directrices regulan el caudal; <strong>admisión total</strong> (toda la periferia recibe agua, a diferencia de la Pelton); eje vertical u horizontal <span class="chip">p. 6</span>.</li>
+<li><strong>Kaplan</strong> (2–80 m): hélice de pocas palas; álabes directrices y palas del rodete <strong>giratorios</strong> para mantener el rendimiento con saltos variables y carga parcial <span class="chip">p. 6</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=IoMU2UIaEzU" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Generación de Potencia Parte 7: Comparación de Turbinas Hidráulicas</h3><p>El Ingeniero Electricista. Comparación de Pelton, Francis y Kaplan.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=XJmgjQSfRhE" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>Turbina Pelton</h3><p>Verónica Arpi. Animación del chorro y la aguja.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=Jd5BN7SPkqI" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés, sin necesidad de audio</span><h3>Pelton wheel / Pelton turbine (3D animation)</h3><p>Thomas Schwenke. Animación 3D muy clara de la rueda.</p></a>
+<a class="tarjeta" href="https://www.youtube.com/watch?v=_eLufvzh5HU" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Inglés, sin necesidad de audio</span><h3>Kaplan turbine / Run-of-the-river hydroelectricity</h3><p>Thomas Schwenke. Kaplan en una central de agua fluyente.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-4/02-hidraulicas-turbinas.html:repaso:0"><label for="rev-0">Defino salto bruto, útil y neto, y digo cuál va en la fórmula de potencia.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-4/02-hidraulicas-turbinas.html:repaso:1"><label for="rev-1">Escribo \(P = 9{,}81\,Q\,H\,\eta\) [kW] y recuerdo η = 0,75 de tanteo y 85–93 % real.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-4/02-hidraulicas-turbinas.html:repaso:2"><label for="rev-2">Elijo la turbina por salto y explico cómo regula cada una (aguja, álabes directrices, palas orientables).</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

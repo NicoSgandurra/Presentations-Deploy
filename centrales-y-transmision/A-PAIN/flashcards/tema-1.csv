@@ -1,0 +1,40 @@
+﻿¿Cuáles son las tres partes de un Sistema Eléctrico de Potencia?;Centrales generadoras, líneas de transmisión y redes de distribución.
+¿En qué tensiones se distribuye la energía en Argentina?;Distribución principal en MT (13,2 kV) y secundaria o de usuario en 380/220 V, 50 Hz.
+Tres ventajas de interconectar sistemas;Menos máquinas de reserva para las puntas (capacidad de reserva), menor reserva sincronizada necesaria con margen de generación (reserva en carga) y acceso a las fuentes más económicas.
+Dos problemas que trae la interconexión;Sube la corriente de cortocircuito (interruptores de mayor capacidad) y una falla puede propagarse a los sistemas vecinos si no hay protecciones en el punto de interconexión.
+Condiciones eléctricas para interconectar dos redes;Secuencia compatible y diferencias admisibles de módulo de tensión, frecuencia y ángulo en el punto de cierre. Sincronismo no significa ángulos idénticos en servicio.
+¿Qué tres estudios exige planificar y expandir una red?;Estudio de cargas, estudio de estabilidad y cálculo de fallas (cortocircuitos).
+¿Qué diferencia a un Parque de Interconexión de una Estación Transformadora?;"La ET tiene transformadores de potencia y maneja varios niveles de tensión; el PI solo maniobra LAT en un único nivel."
+Rangos de BT, MT, AT y EAT según el apunte;BT 0–1000 V · MT 1–33 kV · AT 33–220 kV · EAT más de 220 kV.
+¿Para qué se usa la AT y para qué la EAT?;AT: transporte dentro de las regiones (ej. Distrocuyo, EPEN). EAT: transporte entre regiones (ej. Transener, Transnoa).
+Tensiones típicas de generación;"13,2 kV; 13,8 kV; 6,5 kV. Generalmente MT; dependen de la máquina y de la fuente primaria."
+Forma de la curva de carga diaria del SADI;Valle de madrugada (≈ 1–6 h), un pico cerca del mediodía (≈ 10–12 h) y el pico principal a la noche (≈ 20–22 h).
+¿Para qué sirve la potencia máxima?;Para proyectar el sistema: la potencia instalada debe superar la demanda máxima de los años siguientes (plan de inversiones).
+¿Qué compone la potencia mínima?;Sobre todo alumbrado público e industrias continuas que no admiten interrupción (por ejemplo, siderurgias). Se da de noche.
+Energía diaria y potencia media;\(E_d = \int_0^{24} P\,dt\) [kWh] y \(P_{med} = E_d / 24\ \text{h}\) [kW].
+Factor de carga: definición y fórmula;Energía demandada en un período sobre la que habría si la potencia fuera siempre la máxima: \(FC = \int_0^t P\,dt / (P_{max}\,t) = P_{med}/P_{max}\).
+¿Por qué conviene un factor de carga alto?;"Un perfil más plano aprovecha mejor la capacidad que cubre la demanda; FC no usa potencia instalada como denominador: se aprovecha mejor la inversión y baja el costo del kWh."
+¿Qué centrales funcionan como base y por qué?;Grandes térmicas, nucleares y grandes hidráulicas de agua corriente. Rinden más a plena carga, tienen bajo costo variable y conviene evitarles arranques y paradas (vida útil, inercia del vapor).
+¿En qué orden entran las centrales de punta?;"Primero hidráulicas medianas y chicas (toman carga en minutos); al final turbinas de gas y motores diésel (pocas horas, alto costo de explotación)."
+¿Qué hace una central de bombeo en el valle y en el pico?;"En el valle bombea agua usando energía barata; en el pico la turbina y vende esa energía más cara. Aplana la curva de carga."
+Costos fijos de una central: qué incluyen;Amortización del capital, intereses y gastos administrativos (seguros, impuestos). No dependen de la producción.
+Costos variables de una central: qué incluyen;Combustible sobre todo, lubricantes y mano de obra de explotación y mantenimiento. Dependen de la carga.
+Costo anual de una central;\(C_A = P_i\,(C_{kW}\,p + t_u\,C_c)\), con \(C_f = P_i C_{kW} p\) y \(C_v = P_i t_u C_c\).
+Costo del kWh en función del tiempo de utilización;\(c_{kWh} = C_{kW}\,p / t_u + C_c\). Cuanto mayor es \(t_u\), menor es el costo del kWh.
+¿Qué representa el tiempo de utilización \(t_u\)?;Las horas anuales equivalentes a plena potencia instalada: \(t_u = E_{anual}/P_i\) (ampliación).
+Subredes del SADI;"500 kV principal; 220, 132, 66 y 33 kV de transmisión; 13,2 kV generación y distribución; 220/380 V a los usuarios."
+Las 9 regiones eléctricas;NOA, NEA, Centro, Litoral, Cuyo, GBA, Buenos Aires, Comahue y Patagonia.
+¿Cuándo se usa una representación trifilar?;"Para representar conexiones por fase. El cálculo de fallas desequilibradas también puede hacerse con redes de secuencia; no exige exclusivamente un trifilar."
+Los tres CTZ de Cuyo;Norte: ET San Juan · Centro: ET Cruz de Piedra (Maipú) · Sur: Los Reyunos (San Rafael).
+Cadena de centros de control del SADI;CTZ → CTR regional (Cuyo: Guaymallén, Distrocuyo) → Centro Nacional de Despacho en Rosario (CAMMESA).
+¿Por qué el SADI se construyó en 500 kV?;Por las grandes distancias entre regiones y la extensión del país.
+¿Qué es una consignación?;La forma administrativa de intervenir en forma segura una instalación de alta tensión.
+Los tres documentos de una consignación;Orden de Trabajo con Análisis de Trabajo Seguro (días antes), Autorización de Trabajos (el día, con el CTR) y Planilla de maniobras (en tiempo real).
+Los 11 pasos para consignar una LAT;1 Delimitar zona · 2 Abrir 52 en ambos extremos · 3 Abrir 89 barra y verificar el otro · 4 T/D en D · 5 Bloquear 89 barra · 6 Abrir y bloquear 89 línea · 7 Verificar ausencia de tensión · 8 Bloquear 89 barra de vecinos y acoplamiento · 9 Cerrar 89T · 10 Tierras portátiles · 11 Carteles “No operar”.
+¿Por qué se abre primero el interruptor y no el seccionador?;"Solo el interruptor extingue el arco y corta corriente de carga; el seccionador no puede abrir bajo carga."
+¿Qué hace la llave T/D en posición D?;"Bloquea el telecomando del campo desde el CTR; el telecontrol y las mediciones se siguen viendo."
+¿Cómo se bloquean los seccionadores de barra?;Mecánicamente con candados (llaves del jefe de maniobras) y eléctricamente extrayendo fusibles y cortando la alimentación de los motores.
+¿Con qué se verifica la ausencia de tensión?;Con un kilovoltímetro, que detecta la presencia de campo eléctrico.
+¿Qué es el “tensionado” y qué es el “cierre de anillo”?;Tensionado: el CTR cierra el interruptor de un extremo y la LAT queda con tensión. Cierre de anillo: cierra el otro extremo y la línea queda en servicio.
+¿Quién declara el cese de trabajos y qué pasa después?;El jefe de trabajos, ante el jefe de maniobras, que pide la desconsignación al CTR y repite los pasos en orden inverso.
+Las 5 reglas de oro (ampliación);Corte efectivo · bloqueo · verificación de ausencia de tensión · puesta a tierra y en cortocircuito · señalización y delimitación.

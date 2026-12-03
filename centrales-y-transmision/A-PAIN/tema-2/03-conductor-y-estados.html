@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conductor inicial y estados de cálculo · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/03-conductor-y-estados.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 3 de 10</span>
+<h1>Conductor inicial y estados de cálculo</h1>
+<p class="bajada">Con qué conductor arrancar y en qué condiciones climáticas hay que verificarlo. Apunte, páginas 8 a 12.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#corriente">Ficha: corriente y conductor inicial</a></li>
+    <li><a href="#estados">Qué es un estado de cálculo</a></li>
+    <li><a href="#normas">Estados según cada norma</a></li>
+    <li><a href="#aea">Las 5 zonas climáticas de la AEA</a></li>
+    <li><a href="#isocletas">Mapa de isocletas</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#alcance-estados">Ampliación: cómo interpretar los estados</a></li></ol>
+</nav>
+
+<h2 id="corriente">Ficha: corriente y conductor inicial</h2>
+<p>Antes del cálculo mecánico se hace la parte inicial del cálculo eléctrico: con la potencia a transportar se estima la corriente y con ella un conductor de anteproyecto <span class="chip">p. 8</span>.</p>
+<article class="ficha">
+  <header><h3>Corriente de proyecto</h3><span class="fuente">Tema 2, p. 8</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Potencia activa trifásica: \(P = \sqrt3\,U\,I\cos\varphi\), con el dato estadístico del consumo a cubrir.</dd>
+    <dt>Hipótesis</dt><dd>Factor de potencia adoptado: \(\cos\varphi = 0{,}85\). Reserva del 25 % para el crecimiento del consumo.</dd>
+    <dt>Idea</dt><dd>Se despeja la corriente, se la mayora un 25 % y se elige en la tabla del fabricante un conductor cuya corriente admisible la supere.</dd>
+    <div class="final">$$I = \frac{P}{\sqrt3\,U\,0{,}85} \qquad\qquad I_{proyecto} = 1{,}25\,I$$</div>
+    <dt>Variables</dt><dd>\(P\): potencia trifásica [kW] · \(U\): tensión de línea [kV] · \(I\): corriente por fase [A].</dd>
+    <dt>Para qué</dt><dd>Tener una sección de partida. La elección definitiva llega después de comparar inversiones y pérdidas y de verificar la caída de tensión (Tema 3).</dd>
+    <dt>Trampas</dt><dd>Unidades: con \(P\) en kW y \(U\) en kV, \(I\) sale en A. El apunte escribe “P [MW]”: si usás MW, la corriente sale en kA.</dd>
+  </dl>
+</article>
+<p>La tabla de ejemplo del fabricante (cables de cobre según IRAM 2004) da, para cada sección, formación, diámetro, masa, carga de rotura, corriente admisible y caída de tensión <span class="chip">p. 9</span>. La corriente admisible está dada para 40 °C de ambiente, sol y viento de 0,6 m/s.</p>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ejemplo rápido (valores ilustrativos)</span>
+  100 MW en 132 kV: \(I = 100\,000 / (\sqrt3 \cdot 132 \cdot 0{,}85) \approx 515\) A; con la reserva, \(1{,}25 \cdot 515 \approx 643\) A. Ese es el valor a buscar en la columna de corriente admisible.
+</div>
+
+<h2 id="estados">Qué es un estado de cálculo</h2>
+<p>Son <strong>combinaciones de carga y temperatura</strong> que las reglamentaciones fijan como base del cálculo. En general hay tres o cuatro <span class="chip">p. 9</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Estado típico</th><th>Temperatura</th><th>Carga</th><th>Qué define</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Mínima temperatura</strong></td><td>La menor posible en la zona</td><td>Peso propio; puede haber hielo y/o viento</td><td rowspan="2">Uno u otro da la <strong>tensión máxima</strong>, que nunca debe superar la admisible</td></tr>
+    <tr><td><strong>Viento máximo</strong></td><td>Intermedia</td><td>Peso propio + viento máximo de la zona</td></tr>
+    <tr><td><strong>Máxima temperatura</strong></td><td>La mayor</td><td>Peso propio, sin viento</td><td>La <strong>flecha máxima</strong> (la más desfavorable)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave: dos peligros opuestos</span>
+  El frío acorta el conductor y lo tensa; el viento (y el hielo) lo cargan. Cualquiera de los dos puede llevarlo a la tensión máxima. El calor, en cambio, lo alarga y lo baja: ahí se mide la flecha máxima, que define la altura del soporte. La página 6 explica cómo saber cuál de los dos primeros manda.
+</div>
+
+<h2 id="normas">Estados según cada norma</h2>
+<p>En Argentina existen las normas de la Asociación Argentina de Electrotécnicos, la especificación técnica de la Administración Nacional de Agua y Energía Eléctrica y reglamentaciones provinciales <span class="chip">p. 9–10</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Organismo</th><th>Estado 1</th><th>Estado 2</th><th>Estado 3</th><th>Estado 4</th></tr></thead>
+  <tbody>
+    <tr><td>Asociación Argentina de Electrotécnicos</td><td>−20 °C · v = 0 · hielo \(0{,}18\sqrt d\) kg/m</td><td>−5 °C · 125 km/h</td><td>50 °C · v = 0</td><td>—</td></tr>
+    <tr><td>Agua y Energía Eléctrica</td><td>−5 °C · 125 km/h</td><td>50 °C · v = 0</td><td>—</td><td>—</td></tr>
+    <tr><td><strong>Condiciones medias en Mendoza</strong> (licitaciones de empresas estatales)</td><td>−15 °C · v = 0</td><td>−5 °C · 50 km/h</td><td>10 °C · 120 km/h</td><td>45 °C · v = 0</td></tr>
+    <tr><td>Climas extremos / condiciones severas</td><td>−20 °C · 130 km/h · hielo \(2{,}9\,e(e+d)\) g/m</td><td>55 °C · v = 0</td><td>50 °C · v = 0</td><td>—</td></tr>
+    <tr><td>Agua y Energía Eléctrica (condiciones medias)</td><td>−10 °C · v = 0</td><td>−10 °C · 40 km/h</td><td>10 °C · 130 km/h</td><td>50 °C · v = 0</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> El 2,9 no es mágico</span>
+  \(2{,}9\,e(e+d)\) g/m es la fórmula de hielo de AyEE de la página siguiente, \(q_h = \pi\,e\,(d+e)\,\gamma_h\), con \(\gamma_h = 0{,}925\) g/cm³: \(\pi \cdot 0{,}925 \approx 2{,}9\). Con \(e\) y \(d\) en mm, el resultado sale en g/m.
+</div>
+
+<h2 id="aea">Las 5 zonas climáticas de la AEA</h2>
+<p>Hoy la Asociación Electrotécnica Argentina divide el país en cinco zonas climáticas, con cinco estados de cálculo para cada una <span class="chip">p. 10</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Estado</th><th>Zona A</th><th>Zona B</th><th>Zona C</th><th>Zona D</th><th>Zona E</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 · T máx.</strong></td><td>50 °C · v = 0</td><td>45 °C · v = 0</td><td>45 °C · v = 0</td><td>35 °C · v = 0</td><td>35 °C · v = 0</td></tr>
+    <tr><td><strong>2 · T mín.</strong></td><td>−5 °C · v = 0</td><td>−15 °C · v = 0</td><td>−10 °C · v = 0</td><td>−20 °C · v = 0</td><td>−20 °C · v = 0</td></tr>
+    <tr><td><strong>3 · Viento máx.</strong></td><td>10 °C · 100 km/h</td><td>10 °C · 120 km/h</td><td>15 °C · 130 km/h</td><td>10 °C · 130 km/h · hielo 10 mm</td><td>10 °C · 150 km/h</td></tr>
+    <tr><td><strong>4</strong></td><td>—</td><td>−5 °C</td><td>−5 °C</td><td>−5 °C</td><td>−5 °C</td></tr>
+    <tr><td><strong>5 · T media anual</strong></td><td>20 °C · v = 0</td><td>16 °C · v = 0</td><td>16 °C · v = 0</td><td>8 °C · v = 0</td><td>9 °C · v = 0</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: para qué sirve el estado 5</span>
+  La temperatura media anual es la condición en la que el conductor pasa la mayor parte de su vida. En la práctica se usa para limitar la tensión de todos los días (EDS, <em>every day stress</em>) y así controlar la fatiga por vibraciones de la página anterior.
+</div>
+
+<h2 id="isocletas">Mapa de isocletas</h2>
+<p>Otra forma de estimar la velocidad del viento son los <strong>mapas de isocletas</strong>: curvas que unen puntos de igual velocidad de viento de referencia <span class="chip">p. 11</span>.</p>
+<figure class="angosta">
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p12_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p12_2.jpeg" alt="Mapa de isocletas de Argentina para una ráfaga de 10 minutos, con velocidades en metros por segundo" width="651" height="939" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> las velocidades están en <strong>m/s</strong>, para ráfagas de 10 minutos, período de retorno de 50 años, 10 m de altura y exposición abierta (norma CIRSOC). Fijate que crecen hacia la Patagonia (más de 45 m/s). Fuente: apunte, p. 12.</figcaption>
+</figure>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  En la revisión 14 se adoptó un viento AEA \(V_{50} = 35\) m/s, con factor orográfico en el tramo de relieve, y el estado de viento máximo (E3) gobernó el tiro en ese sector (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>calculos_revision14_mecanica.py</code></span>, encabezado; <span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>, resultados por sector).
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="alcance-estados">Ampliación: cómo interpretar los estados</h2><p>Las tablas de pp. 9–12 reúnen fuentes históricas y criterios diferentes. No forman una única norma combinable. Registrar por estado: fuente/edición, temperatura del conductor, viento y su período de promediado, hielo, combinación admitida y límite comprobado. El 25 % de crecimiento y cos φ=0,85 son hipótesis de anteproyecto de p. 8.</p><p>El mapa reproducido en p. 12 indica intervalos de 10 minutos; <a href="https://app.inti.gob.ar/greenstone3/biblio/collection/works/document/CIRSOC102-2005_pdf">CIRSOC 102-2005, figura 1</a>, usa ráfagas de 3 segundos. No intercambiar velocidades de esos mapas directamente. EDS limita esfuerzo en condiciones cotidianas para controlar vibración y fatiga; no prueba que una temperatura concreta sea la más frecuente.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p3-1" id="r1"><label for="r1">Calculo la corriente de proyecto con cos φ = 0,85 y la reserva del 25 %.</label></li>
+  <li><input type="checkbox" data-clave="t2p3-2" id="r2"><label for="r2">Describo los 3 estados típicos y qué define cada uno.</label></li>
+  <li><input type="checkbox" data-clave="t2p3-3" id="r3"><label for="r3">Recuerdo los estados de condiciones medias de Mendoza.</label></li>
+  <li><input type="checkbox" data-clave="t2p3-4" id="r4"><label for="r4">Explico qué es un mapa de isocletas y en qué unidad viene.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

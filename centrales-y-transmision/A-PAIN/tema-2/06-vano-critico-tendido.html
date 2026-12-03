@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vano crítico y tabla de tendido · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<style>
+  #t-estados td, #t-estados th { text-align: right; font-variant-numeric: tabular-nums; }
+  #t-estados td:first-child, #t-estados th:first-child { text-align: left; }
+  #t-estados tr.manda td { background: var(--accent-soft); font-weight: 700; }
+</style>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/06-vano-critico-tendido.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 6 de 10</span>
+<h1>Vano crítico, vano económico y tabla de tendido</h1>
+<p class="bajada">Cuál de los estados de cálculo define la tensión máxima, y cómo se convierte todo en una tabla que se usa en la obra. Apunte, páginas 16 a 18.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#critico">Ficha: vano crítico</a></li>
+    <li><a href="#regla">La regla de decisión</a></li>
+    <li><a href="#flecha-max">Flecha máxima y flecha de montaje</a></li>
+    <li><a href="#economico">Vano económico</a></li>
+    <li><a href="#tendido">Ficha: tabla de tendido</a></li>
+    <li><a href="#laboratorio"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-flask-conical " data-lucide="flask-conical" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg> Laboratorio del vano</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#control-tendido">Ampliación: comprobar el tendido y el cantón</a></li><li><a href="#figura-tendido">Conservar la referencia</a></li></ol>
+</nav>
+
+<h2 id="critico">Ficha: vano crítico</h2>
+<article class="ficha">
+  <header><h3>Vano crítico</h3><span class="fuente">Tema 2, p. 16</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Existe un vano para el cual dos estados distintos de carga y temperatura dan la <strong>misma tensión unitaria</strong>: \(\sigma_1 = \sigma_2 = \sigma\). Se impone eso en la ecuación de cambio de estado.</dd>
+    <dt>Hipótesis</dt><dd>Estado 1: menor temperatura (\(t_1\), carga específica \(g_1\)). Estado 2: máxima carga (\(t_2 > t_1\), \(g_2 > g_1\)). La tensión común es la admisible.</dd>
+    <dt>Idea</dt><dd>Con \(\sigma_1 = \sigma_2\) desaparece el término elástico y queda \(\alpha(t_2 - t_1) = \dfrac{l^2}{24\sigma^2}(g_2^2 - g_1^2)\). Se despeja \(l\).</dd>
+    <div class="final">$$l_c = \sigma_{adm}\,\sqrt{\frac{24\,\alpha\,(t_2 - t_1)}{g_2^2 - g_1^2}}$$</div>
+    <dt>Variables</dt><dd>\(l_c\): vano crítico [m] · \(\sigma_{adm}\): tensión admisible · \(\alpha\): dilatación [1/°C] · \(t_1,g_1\): estado de mínima temperatura · \(t_2,g_2\): estado de máxima carga.</dd>
+    <dt>Para qué</dt><dd>Saber, comparándolo con el vano elegido, <strong>qué estado define la tensión máxima</strong> y por lo tanto desde qué estado se parte para calcular todo lo demás.</dd>
+    <dt>Trampas</dt><dd>Mismas unidades que en la ecuación de estado (\(g=p/S\) como carga específica, ver página 5). Con tres estados, solo interesa el \(l_c\) de los dos que pueden dar la tensión máxima: el de temperatura máxima nunca la da. Con cuatro estados hay tres \(l_c\) posibles, pero en general interesa el que compara <strong>mínima temperatura con máxima carga</strong> <span class="chip">p. 16</span>.</dd>
+  </dl>
+</article>
+
+<h2 id="regla">La regla de decisión</h2>
+<figure>
+<svg viewBox="0 0 700 200" role="img" aria-label="Eje de vanos: a la izquierda del vano crítico manda la mínima temperatura, a la derecha la máxima carga">
+  <defs><marker id="ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <rect x="40" y="40" width="300" height="70" rx="10" fill="var(--info-soft)" stroke="var(--info)"/>
+    <rect x="360" y="40" width="300" height="70" rx="10" fill="var(--bad-soft)" stroke="var(--bad)"/>
+    <text x="190" y="68" text-anchor="middle" font-weight="800" fill="var(--info)">l &lt; l<tspan baseline-shift="sub" font-size="9">c</tspan> → manda la MÍNIMA TEMPERATURA</text>
+    <text x="190" y="90" text-anchor="middle" font-size="12">vano corto: pesa más la contracción térmica</text>
+    <text x="510" y="68" text-anchor="middle" font-weight="800" fill="var(--bad)">l &gt; l<tspan baseline-shift="sub" font-size="9">c</tspan> → manda la MÁXIMA CARGA</text>
+    <text x="510" y="90" text-anchor="middle" font-size="12">vano largo: pesa más la carga (∝ l²)</text>
+    <line x1="30" y1="140" x2="680" y2="140" stroke="var(--text)" stroke-width="2" marker-end="url(#ej)"/>
+    <line x1="350" y1="125" x2="350" y2="155" stroke="var(--accent)" stroke-width="3"/>
+    <text x="350" y="175" text-anchor="middle" font-weight="800" fill="var(--accent)">l<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+    <text x="675" y="165" text-anchor="end" class="svg-muted" font-size="12">vano l</text>
+    <text x="350" y="30" text-anchor="middle" font-size="12" class="svg-muted">l = l<tspan baseline-shift="sub" font-size="9">c</tspan>: los dos estados son equivalentes; cualquiera define la tensión máxima</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> el vano crítico divide el eje de vanos en dos regiones. La intuición: en la ecuación de estado, el término de cargas crece con \(l^2\), mientras que el térmico no depende del vano. Fuente: regla del apunte, p. 16; esquema propio.</figcaption>
+</figure>
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: la regla, textual</span>
+  Si el vano elegido es <strong>menor que el crítico</strong>, la tensión máxima la determina el estado de <strong>menor temperatura</strong>. Si es <strong>mayor</strong>, el estado de <strong>máxima carga</strong>. Si coincide, ambos estados son equivalentes <span class="chip">p. 16</span>. El vano se elige por nivel de tensión, obstáculos de la traza, etc.; el vano crítico no se elige, se calcula.
+</div>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: cuando no hay vano crítico</span>
+  Si el estado de máxima carga es además más frío, el cociente bajo la raíz es negativo; si tiene igual temperatura, el cruce es cero: no hay vano crítico y ese estado manda para cualquier vano.
+</div>
+
+<h2 id="flecha-max">Flecha máxima y flecha de montaje</h2>
+<ul>
+  <li>Conocido el estado de tensión máxima, se calcula bajo qué condiciones aparece la <strong>flecha máxima</strong>, que determina la <strong>altura mínima de los soportes</strong> y la <strong>distancia entre conductores</strong> <span class="chip">p. 17</span>. En general es el estado de temperatura máxima sin viento.</li>
+  <li>La <strong>flecha de montaje</strong> corresponde a la temperatura del día del montaje y al conductor sin cargas suplementarias (sin viento ni hielo).</li>
+  <li>El criterio didáctico del apunte limita la tensión máxima, en las condiciones más desfavorables, a <strong>la mitad de la tensión de rotura</strong> del material. Para cobre: \(38/2 = 19\) kgf/mm². La de montaje queda bastante por debajo <span class="chip">p. 17</span>.</li>
+</ul>
+
+<h2 id="economico">Vano económico</h2>
+<p>Del estudio comparativo de muchas líneas surgen estos valores aproximados <span class="chip">p. 17</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Tensión [kV]</th><td>33</td><td>66</td><td><strong>132</strong></td><td>220</td><td>380</td></tr></thead>
+  <tbody><tr><th>Vano [m]</th><td>170</td><td>200</td><td><strong>260</strong></td><td>340</td><td>490</td></tr></tbody>
+</table>
+</div>
+<p>Valen para una terna con un hilo de guardia en torres reticuladas de acero. Sirven para una predeterminación, que se mejora graficando el costo para vanos cercanos, mayores y menores.</p>
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave: por qué existe un óptimo</span>
+  Vanos largos: menos torres, pero cada una más alta (la flecha crece con \(l^2\)) y más robusta. Vanos cortos: torres más bajas, pero muchas más. El costo total por km tiene un mínimo entre ambos extremos.
+</div>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Para tu LAT de 132 kV la tabla sugiere unos 260 m. En la revisión 14 se adoptaron 300 m en relieve y 350 m en llano, con vano medio de 290 m, porque la doble terna y la topografía cambian el óptimo (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>, criterios y resultados).
+</div>
+
+<h2 id="tendido">Ficha: tabla de tendido</h2>
+<article class="ficha">
+  <header><h3>Tabla de tendido</h3><span class="fuente">Tema 2, p. 17–18</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>En obra la temperatura cambia y con ella la tensión y la flecha: hay que tensar el conductor al valor que corresponde a la temperatura de ese momento. Se aplica la ecuación de estado entre un <strong>estado base</strong> \(b\) y cada estado de tendido \(i\).</dd>
+    <dt>Estado base</dt><dd>Se selecciona el estado gobernante comprobando todos los estados. Se conserva su temperatura, su carga completa (incluidos viento/hielo) y su límite de tensión. El estado de montaje se calcula sin viento ni hielo; no se modifica la carga de la referencia.</dd>
+    <dt>Idea</dt><dd>Todo es dato salvo \(t_i\) y \(\sigma_i\): se propone \(t_i\) (por ejemplo de 10 a 40 °C, en pasos de 1 o 0,5 °C) y se despeja \(\sigma_i\). Después se calculan el tiro y la flecha.</dd>
+    <div class="final">$$\alpha\,(t_b - t_i) + \frac{\sigma_b - \sigma_i}{E} = \frac{l^2}{24}\left(\frac{g_b^2}{\sigma_b^2} - \frac{g_i^2}{\sigma_i^2}\right)$$ $$T_i = \sigma_i\,S \qquad\qquad f_i = \frac{p\,l^2}{8\,T_i}$$</div>
+    <dt>Variables</dt><dd>\(g_b=p_b/S\): carga específica completa del estado base · \(g_i=p_c/S\): carga específica de montaje · \(p_c\): peso propio lineal · \(t_b, \sigma_b\): estado base · \(t_i, \sigma_i\): estado de tendido · \(T_i\): tiro a aplicar en obra · \(f_i\): flecha a controlar.</dd>
+    <dt>Para qué</dt><dd>En obra no se mide la tensión unitaria: se controla el <strong>tiro</strong> con dinamómetro o la <strong>flecha</strong> visualmente.</dd>
+    <dt>Trampas</dt><dd>La carga del destino de tendido es solo peso propio; la referencia conserva toda su carga. A mayor temperatura, menor tiro y mayor flecha.</dd>
+  </dl>
+</article>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p18_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p18_2.png" alt="Tabla de tendido para un vano de 170 m con tensión, tiro y flecha de 5 a 25 grados" width="720" height="359" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> de 5 a 25 °C la tensión baja (2252 → 1934 kgf/cm²) y la flecha sube (1,26 → 1,47 m). Dividiendo tiro por tensión se obtiene la sección: 1126 / 2252 = 0,5 cm² = 50 mm². Fuente: apunte, p. 18.</figcaption>
+</figure>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: una sutileza del estado base</span>
+  Si manda la máxima carga, lo riguroso es partir de ese estado <em>con su viento</em> a la tensión admisible y llegar con la ecuación al estado de tendido sin viento. Así lo hace el laboratorio de abajo. Quitar el viento de la referencia y conservar la tensión admisible cambia la longitud de referencia y puede exceder ese límite al volver al viento. Es una errata de procedimiento, no una simplificación conservadora.
+</div>
+
+<h2 id="laboratorio"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-flask-conical " data-lucide="flask-conical" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg> Laboratorio del vano</h2>
+<div class="widget">
+  <h3>Cambio de estado, vano crítico y tendido con el conductor de tu TP3</h3>
+  <p style="margin-top:0;font-size:14.5px"><strong>Conductor:</strong> ACSR 435/55: \(S = 490{,}6\) mm², \(d = 28{,}8\) mm, 1,639 kgf/m, rotura 141 kN; \(E = 70\,000\) MPa y \(\alpha = 19{,}3\times10^{-6}\) /°C (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span> y <span class="fuente-local" title="Disponible solo en el repositorio local"><code>calculos_revision14_mecanica.py</code></span>). <strong>Estados:</strong> condiciones medias de Mendoza del apunte (p. 10), con viento \(q_v = 0{,}0045\,d\,v^2\). Es un ejercicio didáctico: el TP3 usó otros estados (AEA) y otros límites, así que los números no coinciden con su memoria.</p>
+  <div class="controles">
+    <label>Vano \(l\) <output id="o-l"></output><input type="range" id="i-l" min="80" max="700" step="10" value="300"></label>
+    <label>Tensión admisible (% de la rotura) <output id="o-adm"></output><input type="range" id="i-adm" min="25" max="60" step="1" value="50"></label>
+    <label>Temperatura de tendido <output id="o-t"></output><input type="range" id="i-t" min="-15" max="45" step="1" value="20"></label>
+  </div>
+  <svg id="g-vano" viewBox="0 0 660 262" role="img" aria-label="Vano con el conductor en el estado más frío, en el de tendido y en el más caliente">
+      <rect x="52" y="34" width="8" height="190" fill="var(--muted)"></rect>
+      <rect x="600" y="34" width="8" height="190" fill="var(--muted)"></rect>
+      <line x1="30" y1="224" x2="630" y2="224" stroke="var(--border)" stroke-width="3"></line>
+      <path d="M60 34 Q330 82.73226930585106 600 34" fill="none" stroke="var(--info)" stroke-width="2.5"></path>
+      <path d="M60 34 Q330 99.28787634921592 600 34" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+      <path d="M60 34 Q330 114.88144089618096 600 34" fill="none" stroke="var(--bad)" stroke-width="3"></path>
+      <line x1="330" y1="74.44072044809047" x2="330" y2="224" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+      <text x="340" y="149.22036022404524" font-size="16" fill="var(--ok)" font-weight="700">quedan 15,7 m al suelo</text>
+      <text x="60" y="20" font-size="14" class="svg-muted">torre ilustrativa de 20 m · vano 300 m (escala horizontal comprimida)</text>
+      <g font-size="16" font-weight="700">
+        <rect x="60" y="238" width="18" height="5" fill="var(--info)"></rect><text x="84" y="246" fill="var(--info)">E1 −15 °C: 2,56 m</text>
+        <rect x="260" y="238" width="18" height="5" fill="var(--accent)"></rect><text x="284" y="246" fill="var(--accent)">tendido: 3,44 m</text>
+        <rect x="440" y="238" width="18" height="5" fill="var(--bad)"></rect><text x="464" y="246" fill="var(--bad)">E4 45 °C: 4,26 m</text>
+      </g></svg>
+  <div class="resultados">
+    <span class="resultado">Vano crítico E1–E3 <b id="r-lc">–</b></span>
+    <span class="resultado">Manda <b id="r-manda">–</b></span>
+    <span class="resultado">Tendido: tiro <b id="r-tt">–</b></span>
+    <span class="resultado">flecha <b id="r-ft">–</b></span>
+  </div>
+  <p id="control-retorno" role="status"></p>
+<div class="tabla-scroll">
+  <table id="t-estados">
+    <thead><tr><th>Estado</th><th>t [°C]</th><th>v [km/h]</th><th>p lineal [kgf/m]</th><th>σ [kgf/mm²]</th><th>% rotura</th><th>T [kgf]</th><th>f [m]</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0"><strong>Probá:</strong> (1) llevá el vano de 150 m a 600 m y mirá cómo el estado que manda pasa de E1 (frío) a E3 (viento) justo al cruzar el vano crítico. (2) Bajá la tensión admisible: el conductor queda más flojo y la flecha máxima de E4 crece. (3) Mové la temperatura de tendido: esa es una fila de la tabla de tendido.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="control-tendido">Ampliación: comprobar el tendido y el cantón</h2><p><strong>Contraejemplo con las entradas del laboratorio:</strong> vano 600 m, 50 % de rotura y montaje a 20 °C. Conservando el estado E3 completo se obtiene \(\sigma_i=10{,}779\) kgf/mm². Quitando el viento de la referencia se obtendrían 13,898 kgf/mm² y, al volver a E3, 17,775 kgf/mm²: 21,30 % por encima de los 14,653 kgf/mm² admisibles del ejemplo. Fuente: cálculo independiente del <span class="fuente-local" title="Disponible solo en el repositorio local">registro de comprobaciones</span>, caso 600 m; no es un resultado del diseño real del TP3.</p><p>El vano crítico compara estados climáticos. El <strong>vano regulador</strong> representa un cantón entre retenciones, con suspensiones que pueden reacomodarse. Para vanos a igual nivel y las hipótesis usuales: \(l_r=\sqrt{\sum l_i^3/\sum l_i}\). No es la media aritmética ni reemplaza la verificación geométrica de cada vano.</p><p>El control por retorno consiste en transformar desde el tendido al estado base y recuperar su tensión, dentro de la tolerancia de la solución numérica.</p></section>
+<section><h2 id="figura-tendido">Conservar la referencia</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Base b → Montaje i → Retorno b" xmlns="http://www.w3.org/2000/svg"><title>Base b → Montaje i → Retorno b</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Base b</text><text x="32.0" y="87" font-size="13">carga completa pb</text><rect x="260.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="272.0" y="58" font-weight="700">Montaje i</text><text x="272.0" y="87" font-size="13">peso propio pc</text><path d="M244.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="500.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="512.0" y="58" font-weight="700">Retorno b</text><text x="512.0" y="87" font-size="13">recuperar σb</text><path d="M484.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg><figcaption><strong>Qué mirar:</strong> La misma referencia mecánica conecta estados. Cambia la carga de destino; no se elimina la carga de base. Corrección propia del procedimiento de pp. 17–18.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p6-1" id="r1"><label for="r1">Deduzco el vano crítico desde la ecuación de estado con \(\sigma_1 = \sigma_2\).</label></li>
+  <li><input type="checkbox" data-clave="t2p6-2" id="r2"><label for="r2">Aplico la regla: vano menor → mínima temperatura; vano mayor → máxima carga.</label></li>
+  <li><input type="checkbox" data-clave="t2p6-3" id="r3"><label for="r3">Distingo flecha máxima y flecha de montaje, y cito el límite de media rotura.</label></li>
+  <li><input type="checkbox" data-clave="t2p6-4" id="r4"><label for="r4">Explico cómo se arma una tabla de tendido y qué se controla en obra.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  /* Conductor ACSR 435/55 del TP3 (Recalculo_R14_Mecanica.md; calculos_revision14_mecanica.py) */
+  const S = 490.6;                       // mm²
+  const d = 0.0288;                      // m
+  const pc = 1.639;                      // kgf/m
+  const rot = 141000 / 9.80665;          // kgf
+  const E = 70000 / 9.80665;             // kgf/mm²
+  const alfa = 19.3e-6;                  // 1/°C
+  /* Estados de condiciones medias en Mendoza (apunte, p. 10) */
+  const EST = [
+    { n: "E1 · frío", t: -15, v: 0 },
+    { n: "E2", t: -5, v: 50 },
+    { n: "E3 · viento", t: 10, v: 120 },
+    { n: "E4 · calor", t: 45, v: 0 },
+  ].map((e) => ({ ...e, p: Math.hypot(pc, 0.0045 * d * e.v * e.v) }));
+  EST.forEach((e) => (e.g = e.p / S));   // carga específica kgf/(m·mm²)
+
+  const el = { l: document.getElementById("i-l"), adm: document.getElementById("i-adm"), t: document.getElementById("i-t") };
+  const fmt = (x, dec = 0) => x.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+  // Ecuación de cambio de estado: dado (s1, g1, t1) obtiene s2 para (g2, t2). Bisección sobre F(s) = s + C - D/s², creciente.
+  function cambio(l, s1, g1, t1, g2, t2) {
+    const C = -s1 + (E * l * l * g1 * g1) / (24 * s1 * s1) + E * alfa * (t2 - t1);
+    const D = (E * l * l * g2 * g2) / 24;
+    let a = 1e-4, b = 500;
+    for (let k = 0; k < 120; k++) {
+      const m = (a + b) / 2;
+      if (m + C - D / (m * m) > 0) b = m; else a = m;
+    }
+    return (a + b) / 2;
+  }
+
+  function calcular() {
+    const l = +el.l.value, adm = (+el.adm.value / 100) * rot / S, tt = +el.t.value;
+    document.getElementById("o-l").textContent = l + " m";
+    document.getElementById("o-adm").textContent = el.adm.value + " % → " + fmt(adm, 2) + " kgf/mm²";
+    document.getElementById("o-t").textContent = tt + " °C";
+
+    // Busca el estado que, a la tensión admisible, deja a todos los demás por debajo.
+    let manda = 0, sig = null;
+    for (const k of [0, 1, 2]) {
+      const s = EST.map((e, j) => (j === k ? adm : cambio(l, adm, EST[k].g, EST[k].t, e.g, e.t)));
+      if (s.every((x) => x <= adm * (1 + 1e-6))) { manda = k; sig = s; break; }
+    }
+    if (!sig) sig = EST.map((e, j) => cambio(l, adm, EST[0].g, EST[0].t, e.g, e.t));
+    const lc = adm * Math.sqrt((24 * alfa * (EST[2].t - EST[0].t)) / (EST[2].g ** 2 - EST[0].g ** 2));
+
+    document.getElementById("r-lc").textContent = fmt(lc) + " m";
+    document.getElementById("r-manda").textContent = EST[manda].n + (Math.abs(l-lc)<0.5 ? " (estados equivalentes)" : l < lc ? " (vano < crítico)" : " (vano > crítico)");
+    const sT = cambio(l, adm, EST[manda].g, EST[manda].t, pc / S, tt);
+    const fT = (pc / S) * l * l / (8 * sT);
+    const retorno = cambio(l,sT,pc/S,tt,EST[manda].g,EST[manda].t);
+    document.getElementById("control-retorno").textContent = "Error de retorno al estado base: " + fmt(Math.abs(retorno-adm),8) + " kgf/mm². Límite de laboratorio, no prescripción normativa.";
+    document.getElementById("r-tt").textContent = fmt(sT * S) + " kgf";
+    document.getElementById("r-ft").textContent = fmt(fT, 2) + " m";
+
+    const filas = EST.map((e, j) => {
+      const f = e.g * l * l / (8 * sig[j]);
+      e.f = f;
+      return `<tr class="${j === manda ? "manda" : ""}"><td>${e.n}${j === manda ? " ← manda" : ""}</td><td>${e.t}</td><td>${e.v}</td><td>${fmt(e.p, 3)}</td><td>${fmt(sig[j], 2)}</td><td>${fmt(100 * sig[j] * S / rot, 1)}</td><td>${fmt(sig[j] * S)}</td><td>${fmt(f, 2)}</td></tr>`;
+    }).join("");
+    document.querySelector("#t-estados tbody").innerHTML = filas;
+    dibujar(l, EST[0].f, fT, EST[3].f);
+  }
+
+  function dibujar(l, fFrio, fTend, fCalor) {
+    const svg = document.getElementById("g-vano");
+    const x1 = 60, x2 = 600, yTop = 34, H = 20;            // torre ilustrativa de 20 m al punto de suspensión
+    const esc = 190 / H;                                   // px por metro (vertical)
+    const yS = yTop, ySuelo = yTop + H * esc;
+    const curva = (f, color, w, dash = "") => {
+      const ym = yS + 2 * f * esc;                         // control cuadrático: el vértice baja f
+      return `<path d="M${x1} ${yS} Q${(x1 + x2) / 2} ${ym} ${x2} ${yS}" fill="none" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
+    };
+    const libre = H - fCalor;
+    svg.innerHTML = `
+      <rect x="${x1 - 8}" y="${yS}" width="8" height="${H * esc}" fill="var(--muted)"/>
+      <rect x="${x2}" y="${yS}" width="8" height="${H * esc}" fill="var(--muted)"/>
+      <line x1="30" y1="${ySuelo}" x2="630" y2="${ySuelo}" stroke="var(--border)" stroke-width="3"/>
+      ${curva(fFrio, "var(--info)", 2.5)}
+      ${curva(fTend, "var(--accent)", 2.5, "6 4")}
+      ${curva(fCalor, "var(--bad)", 3)}
+      <line x1="${(x1 + x2) / 2}" y1="${yS + fCalor * esc}" x2="${(x1 + x2) / 2}" y2="${ySuelo}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="${(x1 + x2) / 2 + 10}" y="${Math.min((yS + fCalor * esc + ySuelo) / 2, ySuelo - 8)}" font-size="16" fill="var(--ok)" font-weight="700">${libre > 0 ? "quedan " + fmt(libre, 1) + " m al suelo" : "¡toca el suelo!"}</text>
+      <text x="${x1}" y="${yS - 14}" font-size="14" class="svg-muted">torre ilustrativa de 20 m · vano ${l} m (escala horizontal comprimida)</text>
+      <g font-size="16" font-weight="700">
+        <rect x="${x1}" y="${ySuelo + 14}" width="18" height="5" fill="var(--info)"/><text x="${x1 + 24}" y="${ySuelo + 22}" fill="var(--info)">E1 −15 °C: ${fmt(fFrio, 2)} m</text>
+        <rect x="${x1 + 200}" y="${ySuelo + 14}" width="18" height="5" fill="var(--accent)"/><text x="${x1 + 224}" y="${ySuelo + 22}" fill="var(--accent)">tendido: ${fmt(fTend, 2)} m</text>
+        <rect x="${x1 + 380}" y="${ySuelo + 14}" width="18" height="5" fill="var(--bad)"/><text x="${x1 + 404}" y="${ySuelo + 22}" fill="var(--bad)">E4 45 °C: ${fmt(fCalor, 2)} m</text>
+      </g>`;
+  }
+
+  Object.values(el).forEach((i) => i.addEventListener("input", calcular));
+  calcular();
+})();
+</script>
+</body>
+</html>

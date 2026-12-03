@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flecha y ecuación de cambio de estado · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/05-flecha-cambio-estado.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 5 de 10</span>
+<h1>Flecha y ecuación de cambio de estado</h1>
+<p class="bajada">La página más importante del tema. Si dominás esta, el resto se ordena solo. Apunte, páginas 13 a 15.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#dilema">El dilema del tendido</a></li>
+    <li><a href="#flecha">Ficha: flecha</a></li>
+    <li><a href="#longitud">Ficha: longitud del conductor</a></li>
+    <li><a href="#cambio">Ficha: ecuación de cambio de estado</a></li>
+    <li><a href="#unidades">Ojo con las unidades</a></li>
+    <li><a href="#materiales">Constantes de los materiales</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#limites">Ampliación: alcance del modelo mecánico</a></li></ol>
+</nav>
+
+<h2 id="dilema">El dilema del tendido</h2>
+<p>El conductor colgado entre dos soportes a igual altura, separados un <strong>vano</strong> \(l\), toma la forma de una <strong>catenaria</strong>, con la <strong>flecha máxima</strong> en el medio del vano. Al tenderlo aparece un esfuerzo de tracción que no debe superar un límite prefijado <span class="chip">p. 13</span>.</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Conductor poco tenso (mucha flecha)</th><th>Conductor demasiado tenso (poca flecha)</th></tr></thead>
+  <tbody><tr>
+    <td>Necesita soportes más altos para respetar la altura mínima al suelo. Con viento fuerte los conductores se balancean y pueden tocarse: cortocircuito entre fases, interrupción y arco que daña el material. Pasa sobre todo con aluminio, por su bajo peso específico.</td>
+    <td>Peligro de rotura: el frío lo contrae y la sobrecarga de viento, nieve o hielo eleva la fatiga del material hasta superar la admisible.</td>
+  </tr></tbody>
+</table>
+</div>
+<p>En cada caso hay que calcular <strong>qué flecha darle</strong> para que, en las circunstancias más desfavorables, todavía tenga resistencia suficiente y un margen contra la rotura <span class="chip">p. 13</span>.</p>
+
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: la línea como capacitor</span>
+  El apunte menciona que el conductor y el suelo forman las dos placas de un capacitor: <em>la LAT es un gran capacitor</em> <span class="chip">p. 13</span>. Es el puente con el Tema 3: esa capacidad es la que produce la corriente de carga y el efecto Ferranti.
+</div>
+
+<h2 id="flecha">Ficha: flecha</h2>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 410" role="img" aria-label="Medio vano: fuerzas, flecha y brazos" xmlns="http://www.w3.org/2000/svg"><title>Medio vano: fuerzas, flecha y brazos</title><g font-family="inherit" font-size="15" fill="currentColor"><defs><marker id="flecha-fuerza" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="currentColor"/></marker></defs><path d="M100 55H620M100 55V240M100 55Q370 275 620 275" stroke="currentColor" fill="none" stroke-width="3"/>
+    <path d="M360 110v115M620 275h95" stroke="currentColor" stroke-width="3" marker-end="url(#flecha-fuerza)"/>
+    <path d="M100 30H620M100 20v20M620 20v20M100 315H360M100 305v20M360 305v20M660 55V275M650 55h20M650 275h20" stroke="var(--info)" fill="none"/>
+    <text x="350" y="23">l/2</text><text x="220" y="340">l/4</text><text x="375" y="175">p·l/2</text><text x="685" y="170">f</text><text x="688" y="265">H</text><text x="75" y="55">A</text><text x="170" y="380">Momento en A: H·f = (p·l/2)·(l/4)</text></g></svg><figcaption><strong>Qué mirar:</strong> La carga uniforme de medio vano se reemplaza por su resultante a l/4. H es horizontal; p es carga lineal. Rehecho a partir del Tema 2, p. 13; geometría exagerada sin escala.</figcaption></figure>
+<article class="ficha">
+  <header><h3>Flecha en la aproximación parabólica</h3><span class="fuente">Tema 2, p. 13–14</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Equilibrio de momentos respecto del apoyo A en medio vano: el momento de \(T\) (brazo \(f\)) equilibra el de la carga de medio vano (brazo \(l/4\)).</dd>
+    <dt>Hipótesis</dt><dd>Apoyos a igual altura. <strong>Flecha chica frente al vano</strong>: el conductor se separa poco de la recta AB, así que la carga de medio vano vale \(p\,l/2\) y la catenaria se aproxima por una parábola.</dd>
+    <dt>Idea</dt><dd>\(T f = \dfrac{p l}{2}\cdot\dfrac{l}{4}\). Se despeja \(f\) y se reemplaza el tiro por tensión unitaria por sección, \(T = \sigma S\).</dd>
+    <div class="final">$$T\,f = \frac{p\,l^2}{8} \;\Rightarrow\; f = \frac{p\,l^2}{8\,T} = \frac{p\,l^2}{8\,\sigma\,S}$$</div>
+    <dt>Variables</dt><dd>\(f\): flecha [m] · \(p\): carga lineal del conductor [kgf/m] · \(l\): vano [m] · \(T\): tiro [kgf] · \(\sigma\): tensión de trabajo [kgf/mm²] · \(S\): sección [mm²].</dd>
+    <dt>Para qué</dt><dd>La flecha máxima fija la <strong>altura de los soportes</strong> y la <strong>distancia entre conductores</strong>.</dd>
+    <dt>Trampas</dt><dd>La flecha crece con el <strong>cuadrado del vano</strong>: vano 1,5 veces más largo, flecha 2,25 veces mayor. Si \(p\) incluye viento, la flecha resultante está inclinada, no es vertical.</dd>
+  </dl>
+</article>
+
+<h2 id="longitud">Ficha: longitud del conductor</h2>
+<article class="ficha">
+  <header><h3>Longitud del arco de parábola</h3><span class="fuente">Tema 2, p. 15</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Longitud del arco de la parábola que describe el conductor, en función del vano y la flecha.</dd>
+    <dt>Hipótesis</dt><dd>Las mismas de la flecha (parábola, flecha chica).</dd>
+    <dt>Idea</dt><dd>La forma conocida \(L \approx l + \dfrac{8 f^2}{3 l}\), con \(f = \dfrac{g l^2}{8\sigma}\), da la expresión en función de la tensión.</dd>
+    <div class="final">$$L = l + \frac{g^2\,l^3}{24\,\sigma^2}$$</div>
+    <dt>Para qué</dt><dd>Es el ladrillo de la ecuación de cambio de estado: compara la longitud geométrica del conductor en dos estados.</dd>
+    <dt>Trampas</dt><dd>La diferencia \(L - l\) es pequeñísima (centímetros en un vano de cientos de metros), pero cambia mucho la flecha. Ver el recuadro de unidades.</dd>
+  </dl>
+</article>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: de dónde sale \(8f^2/3l\)</span>
+  Para la parábola \(y = 4 f x (l-x)/l^2\), la longitud \(\int_0^l \sqrt{1 + y'^2}\,dx \approx \int_0^l (1 + \tfrac12 y'^2)\,dx = l + \dfrac{8 f^2}{3 l}\). Reemplazando \(f\): \(\dfrac{8}{3l}\cdot\dfrac{g^2 l^4}{64\sigma^2} = \dfrac{g^2 l^3}{24\sigma^2}\).
+</div>
+
+<h2 id="cambio">Ficha: ecuación de cambio de estado</h2>
+<figure>
+<svg viewBox="0 0 680 210" role="img" aria-label="El mismo vano en dos estados: frío y tenso con poca flecha, caliente y flojo con mucha flecha">
+  <g font-size="12.5" class="svg-texto">
+    <rect x="40" y="30" width="10" height="150" fill="var(--muted)"/><rect x="630" y="30" width="10" height="150" fill="var(--muted)"/>
+    <line x1="40" y1="190" x2="640" y2="190" stroke="var(--border)" stroke-width="2"/>
+    <path d="M50 40 Q340 110 630 40" fill="none" stroke="var(--info)" stroke-width="3"/>
+    <path d="M50 40 Q340 190 630 40" fill="none" stroke="var(--bad)" stroke-width="3"/>
+    <line x1="340" y1="40" x2="340" y2="75" stroke="var(--info)" stroke-dasharray="4 3"/>
+    <line x1="340" y1="40" x2="340" y2="115" stroke="var(--bad)" stroke-dasharray="4 3"/>
+    <text x="95" y="153" fill="var(--info)" font-weight="700">Frío: tensión alta · flecha pequeña</text>
+    <text x="95" y="175" fill="var(--bad)" font-weight="700">Calor: tensión baja · flecha grande</text>
+    <line x1="50" y1="24" x2="630" y2="24" stroke="var(--muted)"/><text x="340" y="18" text-anchor="middle" class="svg-muted">vano l (fijo)</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> el vano no cambia, pero el conductor sí: se alarga con la temperatura y se estira elásticamente con la tensión. La ecuación de cambio de estado obliga a que esos dos alargamientos sean iguales al cambio de la longitud geométrica. Esquema ilustrativo, flechas exageradas.</figcaption>
+</figure>
+<article class="ficha">
+  <header><h3>Ecuación general de cambio de estado</h3><span class="fuente">Tema 2, p. 14–15</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>El cambio de longitud del conductor entre dos estados tiene dos causas: la <strong>dilatación térmica</strong> y el <strong>alargamiento elástico</strong> (ley de Hooke): \(L_2 - L_1 = L_1\,\alpha\,(t_2 - t_1) + L_1\,e\,(\sigma_2 - \sigma_1)\), con \(e = 1/E\).</dd>
+    <dt>Hipótesis</dt><dd>Comportamiento elástico lineal; parábola y flecha chica (\(l \approx L_1\)), lo que permite dividir el primer miembro por \(l\) y el segundo por \(L_1\).</dd>
+    <dt>Idea</dt><dd>
+      <ol style="margin:0;padding-left:18px">
+        <li>Escribir \(L_1\) y \(L_2\) con la fórmula de longitud del arco.</li>
+        <li>Reemplazarlas en el balance de alargamientos: las \(l\) se cancelan.</li>
+        <li>Dividir por \(l \approx L_1\) y ordenar.</li>
+      </ol>
+    </dd>
+    <div class="final">$$\alpha\,(t_2 - t_1) + \frac{\sigma_2 - \sigma_1}{E} = \frac{l^2}{24}\left(\frac{g_2^2}{\sigma_2^2} - \frac{g_1^2}{\sigma_1^2}\right)$$</div>
+    <dt>Variables</dt><dd>\(\alpha\): coeficiente de dilatación lineal [1/°C] · \(E\): módulo de Young [kgf/mm²] · \(t_1, t_2\): temperaturas de los estados [°C] · \(\sigma_1, \sigma_2\): tensiones unitarias · \(g_1,g_2\): cargas específicas de cada estado [kgf/(m·mm²)] · \(l\): vano [m].</dd>
+    <dt>Lectura</dt><dd>Izquierda: cuánto se alarga el conductor “por sí mismo” (calor + estiramiento). Derecha: cuánto cambia la longitud que le exige la geometría del vano para colgar con esas cargas y tensiones.</dd>
+    <dt>Para qué</dt><dd>Conocido un estado (por ejemplo, el que tiene la tensión admisible), calcular la tensión y la flecha en <strong>cualquier otro</strong>: tensiones máximas, flecha máxima, vano crítico y tabla de tendido.</dd>
+    <dt>Trampas</dt><dd>Es una <strong>cúbica en \(\sigma_2\)</strong>: no se despeja directo, se resuelve por tanteo o iteración. Siempre \(\sigma_2 > 0\) y hay una sola raíz positiva.</dd>
+  </dl>
+</article>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: lo que hay que poder decir sin mirar</span>
+  “Parto de que el alargamiento del conductor entre dos estados es térmico más elástico. Expreso la longitud de cada estado con la parábola, \(L = l + g^2 l^3/24\sigma^2\). Reemplazo, divido por \(l\) suponiendo \(l \approx L\), y llego a \(\alpha\Delta t + \Delta\sigma/E = \frac{l^2}{24}\left(g_2^2/\sigma_2^2 - g_1^2/\sigma_1^2\right)\). Sirve para pasar de un estado conocido a cualquier otro.”
+</div>
+
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: la forma cómoda para calcular</span>
+  Multiplicando por \(E\,\sigma_2^2\) queda la forma cúbica que se usa en las calculadoras y en el simulador de la página siguiente:
+  $$\sigma_2^2\left[\sigma_2 - \sigma_1 + \frac{E\,l^2\,g_1^2}{24\,\sigma_1^2} + E\,\alpha\,(t_2 - t_1)\right] = \frac{E\,l^2\,g_2^2}{24}$$
+</div>
+
+<h2 id="unidades">Ojo con las unidades</h2>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: Convención única: \(p\) lineal, \(g=p/S\) específica</span>
+  En \(g^2 l^2/\sigma^2\), si \(p\) está en kgf/m y \(\sigma\) en kgf/mm², el término no es adimensional. Hay dos formas correctas, equivalentes:
+  <ul style="margin:6px 0 0">
+    <li>Usar la <strong>carga específica</strong> \(g = p/S\) [kgf/(m·mm²)] junto con \(\sigma\) [kgf/mm²], o</li>
+    <li>Usar \(p\) [kgf/m] junto con el <strong>tiro</strong> \(T = \sigma S\) [kgf] (y \(E S\) en lugar de \(E\)).</li>
+  </ul>
+  En toda la guía \(p\) es carga lineal y \(g=p/S\) es carga específica. En las ecuaciones con \(\sigma\), usá \(g\); en las que usan tiro \(T\), usá \(p\). La misma convención vale para el vano crítico.
+</div>
+
+<h2 id="materiales">Constantes de los materiales</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Material</th><th>\(\alpha\) [1/°C]</th><th>\(e = 1/E\) [mm²/kgf]</th><th>\(\gamma\) [g/cm³]</th></tr></thead>
+  <tbody>
+    <tr><td>Cobre</td><td>17 × 10⁻⁶</td><td>17 × 10⁻⁶</td><td>8,9</td></tr>
+    <tr><td>Aluminio</td><td>23 × 10⁻⁶</td><td>170 × 10⁻⁶</td><td>2,7</td></tr>
+    <tr><td>Aldrey</td><td>23 × 10⁻⁶</td><td>166 × 10⁻⁶</td><td>2,7</td></tr>
+    <tr><td>Aluminio-acero (ACSR)</td><td>19,5 × 10⁻⁶ <small>(el apunte dice 10⁻⁸)</small></td><td>133 × 10⁻⁶</td><td>3,85</td></tr>
+    <tr><td>Acero</td><td>11,5 × 10⁻⁶</td><td>33,7 × 10⁻⁶</td><td>7,8</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">Fuente: apunte, p. 15.</p>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: dos erratas en la tabla</span>
+  <ul style="margin:0">
+    <li>El \(\alpha\) del aluminio-acero figura como \(19{,}5\times10^{-8}\); el orden correcto es \(10^{-6}\), como el resto de los metales. Tu TP3 usa \(19{,}3\times10^{-6}\) para el 435/55 (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>calculos_revision14_mecanica.py</code></span>, definición del conductor).</li>
+    <li>El apunte escribe “ASCR”; la sigla habitual es <strong>ACSR</strong> (<em>aluminium conductor steel reinforced</em>).</li>
+  </ul>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="limites">Ampliación: alcance del modelo mecánico</h2><p>El tiro usado en la parábola es su componente horizontal \(H=T=\sigma S\). El esfuerzo total en el apoyo incluye la componente vertical y, con viento, la transversal. No es idéntico a H. Usamos kgf para seguir los ejercicios de cátedra: \(1\,kgf=9{,}80665\,N\), y \(1\,N/mm^2=1\,MPa\).</p><p>La fórmula de flecha supone apoyos al mismo nivel, cargas uniformes y flecha pequeña. Con desnivel, el punto más bajo se desplaza; con grandes flechas se requiere catenaria. La fluencia (creep) produce alargamiento permanente y exige distinguir estados iniciales y finales. En ACSR, E y α son propiedades efectivas del conjunto y deben tomarse de la ficha del conductor, no de una media aritmética de metales.</p><p><strong>Decisión:</strong> esta parábola sirve para reconstruir el razonamiento del examen; el gálibo real se verifica contra el perfil del terreno y todos los estados pertinentes.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p5-1" id="r1"><label for="r1">Explico el dilema: poco tenso vs. demasiado tenso.</label></li>
+  <li><input type="checkbox" data-clave="t2p5-2" id="r2"><label for="r2">Deduzco la flecha desde el equilibrio de momentos de medio vano.</label></li>
+  <li><input type="checkbox" data-clave="t2p5-3" id="r3"><label for="r3">Escribo \(L = l + g^2 l^3 / 24\sigma^2\).</label></li>
+  <li><input type="checkbox" data-clave="t2p5-4" id="r4"><label for="r4">Cuento de dónde sale la ecuación de cambio de estado y la escribo completa.</label></li>
+  <li><input type="checkbox" data-clave="t2p5-5" id="r5"><label for="r5">Aclaro las unidades de \(p\) y \(\sigma\).</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

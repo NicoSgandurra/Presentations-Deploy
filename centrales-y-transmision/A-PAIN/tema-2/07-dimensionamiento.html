@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensionamiento · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/07-dimensionamiento.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 7 de 10</span>
+<h1>Dimensionamiento: sección, tensión y geometría del soporte</h1>
+<p class="bajada">Las fórmulas de predimensionamiento y las distancias que fijan la altura de la torre. Apunte, páginas 20 a 24.</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#seccion">Ficha: sección económica</a></li>
+    <li><a href="#tension">Ficha: tensión económica</a></li>
+    <li><a href="#predim">Calculadora de predimensionamiento</a></li>
+    <li><a href="#aisladores">Aisladores y cadenas</a></li>
+    <li><a href="#disposicion">Disposición de los conductores</a></li>
+    <li><a href="#distancias">Ficha: distancias entre fases y a la estructura</a></li>
+    <li><a href="#altura-libre">Ficha: altura libre al suelo</a></li>
+    <li><a href="#altura-soporte">Ficha: altura y empotramiento del soporte</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#kelvin">Ampliación: Kelvin y verificaciones de la sección</a></li></ol>
+</nav>
+
+<h2 id="seccion">Ficha: sección económica</h2>
+<article class="ficha">
+  <header><h3>Sección económica (densidad económica de corriente)</h3><span class="fuente">Tema 2, p. 20</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Una sección grande baja las pérdidas pero sube la inversión. Sumando costo del conductor y soportes, energía perdida, intereses, amortización y mantenimiento, hay una sección para la que el costo total es <strong>mínimo</strong>. Se la expresa con una “densidad económica” \(\delta_e\).</dd>
+    <dt>Hipótesis</dt><dd>Solo para predeterminación. \(\delta_e = 1{,}8\) A/mm² en cobre y \(\delta_e = 1\) A/mm² en aluminio.</dd>
+    <div class="final">$$S_e = \frac{I}{\delta_e} = \frac{P}{\sqrt3\,U\cos\varphi\,\delta_e} \;\Rightarrow\; S_e = 0{,}4\,\frac{P}{U}\ \text{(Cu)} \qquad S_e = 0{,}72\,\frac{P}{U}\ \text{(Al)}$$</div>
+    <dt>Variables</dt><dd>\(S_e\): sección [mm²] · \(P\): potencia trifásica [kW] · \(U\): tensión de línea [kV].</dd>
+    <dt>Para qué</dt><dd>Primera estimación de la sección, antes del análisis económico detallado.</dd>
+    <dt>Trampas</dt><dd>Ver el recuadro: los coeficientes 0,4 y 0,72 ya traen un factor de potencia.</dd>
+  </dl>
+</article>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: el cos φ escondido</span>
+  Con la fórmula tal como está escrita, \(1/(\sqrt3\cdot1{,}8) = 0{,}32\) y \(1/\sqrt3 = 0{,}58\), no 0,4 y 0,72. Los coeficientes del apunte salen si se incluye \(\cos\varphi = 0{,}8\): \(1/(\sqrt3\cdot0{,}8\cdot1{,}8) = 0{,}40\) y \(1/(\sqrt3\cdot0{,}8) = 0{,}72\). En el examen escribí \(S_e = P/(\sqrt3\,U\cos\varphi\,\delta_e)\) y aclarálo.
+</div>
+
+<h2 id="tension">Ficha: tensión económica</h2>
+<article class="ficha">
+  <header><h3>Tensión económica: Still, regla práctica y Häfner</h3><span class="fuente">Tema 2, p. 20–21</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Con el mismo razonamiento económico existe una tensión óptima. Se estima con fórmulas analíticas o empíricas en función de la longitud y la potencia.</dd>
+    <dt>Hipótesis</dt><dd>Fórmulas empíricas, solo para predeterminar.</dd>
+    <div class="final">$$U_e = 5{,}5\sqrt{\frac{L}{1{,}6} + \frac{P}{100}}\ \ \text{(Still)} \qquad U_e = 0{,}1\sqrt{L\,P}\ \ \text{(Häfner)}$$ $$U_e\,[\text{kV}] = L\,[\text{km}]\ \text{(Al)} \qquad U_e = 1{,}1\,L\ \text{(Cu)}$$</div>
+    <dt>Variables</dt><dd>\(U_e\): tensión de línea [kV] · \(L\): longitud de la línea [km] · \(P\): potencia total [kW].</dd>
+    <dt>Para qué</dt><dd>Elegir el nivel de tensión normalizado más cercano (33, 66, 132, 220, 500 kV).</dd>
+    <dt>Trampas</dt><dd>Las fórmulas dan valores bastante distintos entre sí: son orientativas. La tensión que se adopta siempre es una normalizada.</dd>
+  </dl>
+</article>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: la “simplificación” de Still</span>
+  El apunte simplifica Still como \(U_e = \sqrt{1{,}9\,L + 0{,}3\,P}\). Haciendo la cuenta, \(5{,}5^2 = 30{,}25\): \(30{,}25/1{,}6 = 18{,}9\) y \(30{,}25/100 = 0{,}30\). La forma simplificada correcta es \(U_e \approx \sqrt{18{,}9\,L + 0{,}3\,P}\). Si te la piden, escribí la forma completa de Still.
+</div>
+
+<h2 id="predim">Calculadora de predimensionamiento</h2>
+<div class="widget">
+  <h3>Tensión y sección económicas</h3>
+  <div class="controles">
+    <label>Longitud \(L\) <output id="o-L"></output><input type="range" id="i-L" min="10" max="400" step="5" value="60"></label>
+    <label>Potencia \(P\) <output id="o-P"></output><input type="range" id="i-P" min="5" max="600" step="5" value="100"></label>
+    <label>Tensión adoptada <output id="o-U"></output><input type="range" id="i-U" min="0" max="4" step="1" value="2"></label>
+  </div>
+  <div class="resultados">
+    <span class="resultado">Still <b id="r-still">–</b></span>
+    <span class="resultado">Häfner <b id="r-hafner">–</b></span>
+    <span class="resultado">Regla Al <b id="r-regla">–</b></span>
+    <span class="resultado">\(S_e\) Cu <b id="r-scu">–</b></span>
+    <span class="resultado">\(S_e\) Al <b id="r-sal">–</b></span>
+    <span class="resultado">\(I\) <b id="r-i">–</b></span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0">Probá con tu TP3: unos 130 MW de capacidad de diseño. Mirá cuánto difieren las tres fórmulas de tensión y por qué solo sirven para orientarse. La sección usa \(\cos\varphi = 0{,}8\) como los coeficientes del apunte.</p>
+</div>
+
+<h2 id="aisladores">Aisladores y cadenas</h2>
+<p>Los <strong>poliméricos</strong> se eligen con los datos del fabricante por su <strong>resistencia a la tracción y su nivel de aislación</strong>. Los de <strong>vidrio y porcelana</strong> se eligen por su resistencia a la tracción, y la aislación se logra armando <strong>cadenas</strong>: se suman discos hasta alcanzar el nivel deseado <span class="chip">p. 21</span>. La tabla de ejemplo de un fabricante argentino da, por modelo, la carga de falla (de 40 a 160 kN), la distancia de fuga, las tensiones resistidas a frecuencia industrial y de impulso, y el peso.</p>
+
+<h2 id="disposicion">Disposición de los conductores</h2>
+<p>Lo primero para fijar la altura del soporte es elegir la disposición de los conductores, entre sí y respecto del suelo <span class="chip">p. 21</span>:</p>
+<ul>
+  <li>Plana horizontal.</li>
+  <li>Plana vertical (para servidumbres angostas).</li>
+  <li>Triángulo equilátero simétrico.</li>
+  <li>Triángulo equilátero disimétrico.</li>
+</ul>
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p22_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p22_2.jpeg" alt="Siluetas de estructuras desde 45 kV hasta 330-420 kV con su altura en metros" width="833" height="478" loading="lazy"></a>
+  <figcaption><strong>Qué mirar:</strong> cómo crecen la altura y el ancho de la estructura con la tensión: de unos 8 m en 45 kV a más de 45 m en 330–420 kV. En 132 kV se ven las disposiciones en triángulo y en doble terna vertical. Fuente: apunte, p. 22.</figcaption>
+</figure>
+
+<h2 id="distancias">Ficha: distancias entre fases y a la estructura</h2>
+<article class="ficha">
+  <header><h3>Distancia mínima entre conductores</h3><span class="fuente">Tema 2, p. 22</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Los conductores se balancean con el viento; cuanto mayor es la flecha, más se mueven. Y cuanto mayor es la tensión, más distancia en aire hace falta.</dd>
+    <dt>Hipótesis</dt><dd>Expresiones empíricas. El apunte presenta la segunda como criterio usado en Argentina; su aplicabilidad a un proyecto requiere edición y alcance normativo.</dd>
+    <div class="final">$$d_c = K_1\sqrt{f} + \frac{U}{K_2} \qquad\qquad d_c = K_1\sqrt{f} + \frac{U^2}{K_3}\ \ \text{(Argentina)}$$</div>
+    <dt>Constantes</dt><dd>\(K_1 = 0{,}75\) para Cu, Al/Ac y Ac; \(K_1 = 1\) para Al (más liviano, se balancea más) · \(K_2 = 150\) · \(K_3 = 20\,000\).</dd>
+    <dt>Variables</dt><dd>\(d_c\): distancia entre conductores [m] · \(f\): flecha máxima [m] · \(U\): tensión de línea [kV].</dd>
+    <dt>Para qué</dt><dd>Fijar la separación entre fases (largo de crucetas o separación vertical entre ménsulas).</dd>
+    <dt>Trampas</dt><dd>El primer término es mecánico (flecha) y el segundo eléctrico (tensión).</dd>
+  </dl>
+</article>
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: el signo que falta</span>
+  En el apunte la primera expresión aparece impresa como \(K_1\sqrt f\,\dfrac{U}{K_2}\), sin el signo +. Por homogeneidad con la segunda (para 132 kV, \(U/150 = 0{,}88\) m y \(U^2/20\,000 = 0{,}87\) m) la lectura coherente es una <strong>suma</strong>. En el examen usá la segunda, que es la expresión que adopta el apunte.
+</div>
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Con el 435/55 y sus flechas, esta fórmula da entre 3,7 y 4,5 m; la revisión 14 dejó marcado revisar la separación vertical de 6 m contra ese valor (<span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>, pendientes).
+</div>
+
+<article class="ficha">
+  <header><h3>Distancia del conductor a la estructura (cadena con viento)</h3><span class="fuente">Tema 2, p. 22</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Con viento máximo la cadena de suspensión se inclina un ángulo \(\theta\) hacia el poste; el conductor debe conservar igual una distancia mínima de aislación.</dd>
+    <div class="final">$$d_{es} = l_a\,\sin\theta + d_o \qquad\qquad d_o = \frac{U}{150}\ [\text{m}]$$</div>
+    <dt>Variables</dt><dd>\(d_{es}\): distancia conductor–poste · \(l_a\): longitud de la cadena · \(\theta\): inclinación a viento máximo · \(d_o\): distancia mínima de aislación · \(U\): tensión nominal compuesta [kV].</dd>
+    <dt>Para qué</dt><dd>Fijar el largo de la ménsula o cruceta.</dd>
+    <dt>Trampas</dt><dd>\(\theta\) sale de la composición de cargas de la <a href="04-hielo-y-viento.html#resultante">página 4</a>: \(\tan\theta = q_v/(p_c+q_h)\).</dd>
+  </dl>
+</article>
+
+<h2 id="altura-libre">Ficha: altura libre al suelo</h2>
+<article class="ficha">
+  <header><h3>Altura libre del conductor (AEA, U &gt; 38 kV)</h3><span class="fuente">Tema 2, p. 23</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>El conductor debe guardar una distancia mínima al suelo según su tensión, <strong>aun con la flecha máxima</strong>.</dd>
+    <div class="final">$$h_l = a + 0{,}01\left(\frac{U_{max}}{\sqrt3} - 22\right)\ [\text{m}]$$</div>
+    <dt>Variables</dt><dd>\(a\): distancia básica de la AEA según la zona atravesada [m] · \(U_{max}\): tensión máxima de servicio [kV] (la “tensión más elevada”: 72,5 kV para 66 kV; 145 kV para 132 kV; 245 kV para 220 kV; 420 kV para 380 kV).</dd>
+    <dt>Lectura</dt><dd>La distancia básica vale hasta 22 kV fase-tierra; por cada kV fase-tierra adicional se suma 1 cm.</dd>
+    <dt>Trampas</dt><dd>Se usa la tensión <strong>máxima</strong>, no la nominal, y dividida por \(\sqrt3\) (fase-tierra).</dd>
+  </dl>
+</article>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Zona atravesada por la línea (AEA, tabla 7.4-a)</th><th>Distancia básica \(a\) [m]</th></tr></thead>
+  <tbody>
+    <tr><td>Accesible solo a peatones o de tránsito restringido</td><td>4,70</td></tr>
+    <tr><td>Circulación de maquinaria agrícola, caminos rurales o secundarios</td><td>5,90</td></tr>
+    <tr><td>Zonas urbanas y suburbanas (tránsito restringido)</td><td>5,50</td></tr>
+    <tr><td>Autopistas, rutas y caminos principales</td><td>7,00</td></tr>
+    <tr><td>Vías de FF. CC. no electrificadas</td><td>8,50</td></tr>
+    <tr><td>Líneas de energía eléctrica</td><td>1,20</td></tr>
+    <tr><td>Vías navegables</td><td>\(H + 2\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">Fuente: apunte, p. 23. Ejemplo: 132 kV (\(U_{max} = 145\) kV) sobre camino rural: \(h_l = 5{,}90 + 0{,}01\,(145/\sqrt3 - 22) = 5{,}90 + 0{,}62 = 6{,}52\) m.</p>
+
+<h2 id="altura-soporte">Ficha: altura y empotramiento del soporte</h2>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center">
+<figure style="margin:0">
+<svg viewBox="0 0 320 360" role="img" aria-label="Composición de la altura del soporte: flecha, altura libre, cadena y separación entre conductores">
+  <g font-size="12" class="svg-texto">
+    <line x1="10" y1="320" x2="310" y2="320" stroke="var(--border)" stroke-width="3"/>
+    <rect x="118" y="30" width="14" height="330" fill="var(--muted)" opacity="0.6"/>
+    <line x1="125" y1="320" x2="125" y2="358" stroke="var(--muted)" stroke-width="14" opacity="0.3"/>
+    <line x1="132" y1="60" x2="200" y2="60" stroke="var(--text)" stroke-width="3"/>
+    <line x1="200" y1="60" x2="200" y2="100" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="200" cy="102" r="4" fill="var(--accent)"/>
+    <path d="M200 102 Q260 230 320 102" fill="none" stroke="var(--info)" stroke-width="2.5"/>
+    <line x1="60" y1="30" x2="60" y2="320" stroke="var(--muted)"/>
+    <g stroke="var(--muted)"><line x1="55" y1="30" x2="65" y2="30"/><line x1="55" y1="60" x2="65" y2="60"/><line x1="55" y1="100" x2="65" y2="100"/><line x1="55" y1="166" x2="65" y2="166"/><line x1="55" y1="320" x2="65" y2="320"/></g>
+    <text x="70" y="49" font-weight="700">h<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+    <text x="70" y="85" font-weight="700" fill="var(--accent)">l<tspan baseline-shift="sub" font-size="9">a</tspan></text>
+    <text x="70" y="138" font-weight="700" fill="var(--info)">f<tspan baseline-shift="sub" font-size="9">máx</tspan></text>
+    <text x="70" y="248" font-weight="700" fill="var(--ok)">h<tspan baseline-shift="sub" font-size="9">l</tspan></text>
+    <line x1="260" y1="166" x2="260" y2="320" stroke="var(--ok)" stroke-dasharray="4 3"/>
+    <text x="8" y="22" font-weight="800">h<tspan baseline-shift="sub" font-size="9">s</tspan></text>
+    <text x="140" y="345" class="svg-muted">h<tspan baseline-shift="sub" font-size="9">e</tspan> (enterrado)</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> de abajo hacia arriba, altura libre + flecha máxima + cadena (+ separación vertical entre conductores si la disposición es vertical) = altura sobre el terreno. Esquema propio.</figcaption>
+</figure>
+<article class="ficha" style="margin:0">
+  <header><h3>Altura sobre el terreno y profundidad enterrada</h3><span class="fuente">Tema 2, p. 23–24</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Se apilan las distancias que ya se calcularon.</dd>
+    <div class="final">$$h_s = f_{max} + h_l + l_a + h_c$$ $$h_e = \frac{h}{k} \qquad h = h_s + h_e \qquad 6 \le k \le 8$$</div>
+    <dt>Variables</dt><dd>\(h_c\): desnivel total desde la fase inferior hasta el punto superior que se dimensiona (en tres fases verticales equiespaciadas puede ser dos separaciones) · \(h\): altura total del poste · \(h_e\): profundidad enterrada · \(k\): entre 6 y 8.</dd>
+    <dt>Criterio</dt><dd>Con bloque de fundación, los valores mayores de \(k\); sin bloque, los menores. En estructuras metálicas, \(h = h_s\).</dd>
+    <dt>Trampas</dt><dd>\(h_e\) depende de \(h\), que a su vez contiene \(h_e\): despejando, \(h_e = h_s/(k-1)\).</dd>
+  </dl>
+</article>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="kelvin">Ampliación: Kelvin y verificaciones de la sección</h2><p>La densidad económica de corriente es un predimensionamiento. Con costo anualizado \(C(S)=aS+b/S+c\), el primer término crece con la sección y el segundo representa pérdidas Joule. De \(dC/dS=a-b/S^2=0\) resulta \(S_{opt}=\sqrt{b/a}\): en ese modelo, el costo variable anual de conductor iguala al costo anual de pérdidas. Los coeficientes a y b reúnen precio, anualización, resistividad y perfil de corriente; no son constantes universales.</p><p>Secuencia de decisión: corriente y crecimiento adoptado → sección comercial → ampacidad con ambiente/sol/viento/temperatura → caída y pérdidas (Tema 3) → estados mecánicos, flechas y geometría → comparación económica. La tensión económica empírica no determina por sí sola un nivel de red viable.</p><p>Las distancias y empotramientos de pp. 22–24 son criterios del apunte. Verificar categoría del cruce, tensión más elevada, geometría, desplazamiento por viento y edición normativa antes de usarlos en proyecto.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p7-1" id="r1"><label for="r1">Escribo la sección económica y explico el cos φ oculto en 0,4 y 0,72.</label></li>
+  <li><input type="checkbox" data-clave="t2p7-2" id="r2"><label for="r2">Escribo Still, Häfner y la regla práctica de tensión económica.</label></li>
+  <li><input type="checkbox" data-clave="t2p7-3" id="r3"><label for="r3">Escribo la distancia entre fases (criterio del apunte) y la distancia a la estructura.</label></li>
+  <li><input type="checkbox" data-clave="t2p7-4" id="r4"><label for="r4">Calculo la altura libre de la AEA y armo \(h_s\) y \(h_e\).</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const NORM = [33, 66, 132, 220, 500];
+  const el = { L: document.getElementById("i-L"), P: document.getElementById("i-P"), U: document.getElementById("i-U") };
+  const f = (x, d = 0) => x.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  function calc() {
+    const L = +el.L.value, PkW = +el.P.value * 1000, U = NORM[+el.U.value];
+    document.getElementById("o-L").textContent = L + " km";
+    document.getElementById("o-P").textContent = el.P.value + " MW";
+    document.getElementById("o-U").textContent = U + " kV";
+    document.getElementById("r-still").textContent = f(5.5 * Math.sqrt(L / 1.6 + PkW / 100)) + " kV";
+    document.getElementById("r-hafner").textContent = f(0.1 * Math.sqrt(L * PkW)) + " kV";
+    document.getElementById("r-regla").textContent = f(L) + " kV";
+    document.getElementById("r-scu").textContent = f(0.4 * PkW / U) + " mm²";
+    document.getElementById("r-sal").textContent = f(0.72 * PkW / U) + " mm²";
+    document.getElementById("r-i").textContent = f(PkW / (Math.sqrt(3) * U * 0.8)) + " A";
+  }
+  Object.values(el).forEach((i) => i.addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

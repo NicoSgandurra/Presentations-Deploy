@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Diferenciales 87L/87T: operación y estabilidad · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-6/04-diferencial.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 6 · Página 4 de 7</span>
+<h1>Diferenciales 87L/87T: operación y estabilidad</h1>
+<p class="bajada">Apunte de cátedra, pp. 11–13. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#zona">Kirchhoff entre TI</a>
+</li>
+<li><a href="#condiciones">Falla externa, inrush y sobreexcitación</a>
+</li>
+<li><a href="#laboratorio">Laboratorio Id–Ir</a>
+</li>
+<li><a href="#linea">87L y etapa alta</a>
+</li>
+<li><a href="#apunte">Lo que dice el apunte</a>
+</li>
+<li><a href="#videos">Para ver</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="zona">Kirchhoff entre TI</h2>
+<p>La diferencial compara corrientes que entran y salen de una zona delimitada por TI. Con referencias entrantes a la zona, la suma ideal es cero ante carga o falla externa; ante falla interna aparece corriente diferencial. En transformadores referir corrientes a una base común, compensar relación, grupo vectorial y tratamiento homopolar según aplicación. Fuente: pp. 11–13.</p>
+<article class="ficha">
+<header>
+<h3>Diferencial con restricción porcentual</h3><span class="fuente">Tema 6, pp. 11–13; convención ilustrativa</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Balance de corrientes en una zona.</dd>
+<dt>Hipótesis</dt>
+<dd>Corrientes referidas y con polaridades coherentes.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Calcular diferencial y una medida de paso; comparar con umbral mínimo y pendiente.</dd>
+<div class="final">$$ I_d=|I_1+I_2|\qquad I_r=\frac{|I_1|+|I_2|}{2}\qquad I_d>\max(I_{min},sI_r) $$</div>
+<dt>Variables y unidades</dt>
+<dd>Id,Ir,Imin [A o pu sobre base declarada]; s adimensional.</dd>
+<dt>Para qué se usa</dt>
+<dd>Distinguir desequilibrio interno de errores crecientes con corriente de paso.</dd>
+<dt>Trampas</dt>
+<dd>Ir y la suma dependen de convención del fabricante; no copiar esta pendiente como ajuste real.</dd>
+</dl>
+</article>
+</section>
+<section>
+<h2 id="condiciones">Falla externa, inrush y sobreexcitación</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Situación</th><th>Causa del diferencial aparente</th><th>Respuesta que se estudia</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Falla externa</td><td>Errores y saturación desigual de TI con gran corriente de paso.</td><td>Estabilidad mediante restricción y lógica adecuada.</td>
+</tr>
+<tr><td>Inrush</td><td>Magnetización transitoria al energizar, dependiente de flujo remanente y punto de cierre.</td><td>Restricción/bloqueo armónico o métodos de forma de onda según relé.</td>
+</tr>
+<tr><td>Sobreexcitación</td><td>Exceso de V/f, flujo alto y distorsión.</td><td>Tratamiento armónico y protección específica según diseño.</td>
+</tr>
+<tr><td>Falla interna</td><td>Desbalance dentro de la zona.</td><td>Disparo de interruptores que eliminan todos los aportes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La p. 12 escribe una relación de flujo como dV/df; para excitación sinusoidal, \(V_{rms}\simeq4,44fN\Phi_{max}\), de donde el flujo es proporcional a V/f con N fijo. No es una derivada respecto de frecuencia. El contenido de segundo o quinto armónico depende de la condición; los cocientes y umbrales se definen según fabricante, no se invierten ni se fijan universalmente.</p>
+<figure data-mejora="tema6_p12_2.png"><a class="ampliar-imagen" href="../img/tema-6/tema6_p12_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-6/tema6_p12_2.png" alt="Característica de la protección diferencial con zonas de operación incondicional, condicional y de restricción" width="754" height="730" loading="lazy"></a><figcaption><strong>Qué mirar:</strong> corriente diferencial en ordenadas y de restricción en abscisas. Verde: disparo incondicional. Amarillo: disparo salvo inrush o sobreexcitación. Rojo: restricción, con pendientes que crecen por sección para cubrir la saturación. Fuente: apunte de cátedra, Tema 6, p. 12.</figcaption></figure>
+</section>
+<section>
+<h2 id="laboratorio">Laboratorio Id–Ir</h2>
+<div class="widget" data-lab="diferencial">
+<p>Modelo ilustrativo de dos terminales con corrientes reales equivalentes en pu, positivas entrando: Imin=0,20 pu, pendiente=0,30. Sin armónicos ni etapa alta.</p>
+<div class="controles"><label>I1 entrante [pu]<input data-param="i1" type="range" min="-5" max="5" step="0.05" value="2"></label><label>I2 entrante [pu]<input data-param="i2" type="range" min="-5" max="5" step="0.05" value="-2"></label>
+</div>
+<div data-result>
+<p>I1=2,00 pu; I2=-2,00 pu → Id=0,00 pu; Ir=2,00 pu; umbral=0,60 pu. <strong>No opera el modelo ilustrativo.</strong>
+</p>
+</div><svg data-plot="" viewBox="0 0 760 280" role="img" aria-label="Corriente diferencial frente a restricción con umbral ilustrativo"><path d="M80 30V225H725" fill="none" stroke="currentColor"></path><path d="M80 30V225M80 225H725" fill="none" stroke="var(--border)"></path><text x="80" y="247" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">0</text><text x="72" y="229" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">0,0</text><path d="M241.25 30V225M80 176.25H725" fill="none" stroke="var(--border)"></path><text x="241.25" y="247" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">1</text><text x="72" y="180.25" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">2,5</text><path d="M402.5 30V225M80 127.5H725" fill="none" stroke="var(--border)"></path><text x="402.5" y="247" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">3</text><text x="72" y="131.5" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">5,0</text><path d="M563.75 30V225M80 78.75H725" fill="none" stroke="var(--border)"></path><text x="563.75" y="247" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">4</text><text x="72" y="82.75" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">7,5</text><path d="M725 30V225M80 30H725" fill="none" stroke="var(--border)"></path><text x="725" y="247" fill="currentColor" font-family="inherit" font-size="14" text-anchor="middle">5</text><text x="72" y="34" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">10,0</text><polyline points="80,221.1 92.9,221.1 105.8,221.1 118.70000000000002,221.1 131.6,221.1 144.5,221.1 157.39999999999998,221.1 170.3,220.905 183.2,220.32 196.1,219.735 209,219.15 221.89999999999998,218.565 234.79999999999998,217.98 247.70000000000002,217.395 260.6,216.81 273.5,216.225 286.40000000000003,215.64 299.30000000000007,215.055 312.20000000000005,214.47 325.1000000000001,213.885 338.00000000000006,213.3 350.90000000000003,212.715 363.80000000000007,212.13 376.7000000000001,211.545 389.6000000000001,210.96 402.50000000000017,210.375 415.40000000000015,209.79 428.3000000000002,209.20499999999998 441.20000000000016,208.62 454.1000000000002,208.035 467.0000000000002,207.45 479.9000000000002,206.86499999999998 492.80000000000024,206.28 505.7000000000002,205.695 518.6000000000003,205.10999999999999 531.5000000000002,204.52499999999998 544.4000000000003,203.94 557.3000000000003,203.355 570.2000000000003,202.76999999999998 583.1000000000004,202.185 596.0000000000002,201.6 608.9000000000002,201.015 621.8000000000001,200.43 634.7,199.845 647.6,199.26 660.5,198.675 673.4,198.09 686.2999999999998,197.505 699.1999999999998,196.92000000000002 712.0999999999998,196.335 724.9999999999998,195.75" fill="none" stroke="var(--warn)" stroke-width="2.5"></polyline><circle cx="338" cy="225" r="6" fill="var(--accent)"></circle><text x="725" y="273" fill="currentColor" font-family="inherit" font-size="14" text-anchor="end">Ir [pu]</text><text x="80" y="18" fill="currentColor" font-family="inherit" font-size="14">Id [pu]; umbral naranja</text></svg>
+<p>Con I1=2 e I2=−2 simular carga/falla externa ideal. Después I1=2 e I2=1: ambos aportan hacia una falla interna. La simulación no modela saturación ni energización.</p>
+</div>
+</section>
+<section>
+<h2 id="linea">87L y etapa alta</h2>
+<p>En 87L se comparan extremos remotos mediante comunicaciones y alineación temporal; la corriente capacitiva puede requerir compensación. La respuesta a pérdida o degradación de canal se define en el esquema. En 87T, una etapa diferencial alta puede operar con lógica distinta de la restringida; «incondicional» en la figura de cátedra no implica que todas las supervisiones de todo fabricante desaparezcan.</p>
+<p>La frase del apunte «no coordina con ningún otro relé» describe la selectividad por zona; no elimina coordinación con respaldos, falla de interruptor y lógica de disparo. Ver <a href="../../Teoria/clases/clase-04-protecciones-87L-87T.html">desarrollo de teoría 87L/87T</a>.</p>
+</section>
+<section data-mejora="apunte">
+<h2 id="apunte">Lo que dice el apunte</h2>
+<p>Los datos concretos del apunte de cátedra, en el orden en que conviene contarlos en el examen. Si una ampliación de esta página difiere, respondé primero con esto y después agregá la aclaración.</p>
+<div class="recuadro examen" data-mejora="apunte-r"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para responder</span>
+<ul>
+<li>Opera con la <strong>diferencia entre corrientes entrantes y salientes</strong> del elemento. En transformadores: corriente de magnetización (solo en el bobinado que aporta) y referir corrientes al mismo nivel con las relaciones del trafo y de los TI. En líneas: el <strong>drenaje capacitivo</strong> a tierra <span class="chip">p. 11</span>.</li>
+<li>Protege la zona entre TI, <strong>no coordina</strong> con otros relés y su orden es <strong>tripolar definitiva en todos los extremos</strong> que aportan a la falla <span class="chip">p. 11</span>.</li>
+<li><strong>Inrush:</strong> al conectar el trafo; depende de potencia y diseño, impedancia de la red, flujo remanente y punto de la onda; aparece en todas las fases (y en la tierra); <strong>5 a 10 veces In</strong>; rica en <strong>2.º armónico</strong>, contenido normal del <strong>13 al 20 %</strong> → la protección filtra esa armónica para no disparar <span class="chip">p. 11</span>.</li>
+<li><strong>Falla externa:</strong> una falla de 10 In puede producir una diferencial de hasta 2 veces la diferencial nominal → se hace circular un porcentaje de la corriente por un <strong>circuito de restricción</strong>: dispara solo si la diferencial supera cierto porcentaje de la corriente de falla <span class="chip">p. 12</span>.</li>
+<li><strong>Sobreexcitación:</strong> flujo por encima del de diseño, por sobretensiones; proporcional a la tensión e inversa a la frecuencia (V/f). No es falla interna: se estabiliza ajustando la relación <strong>I1/I5</strong>, porque tiene mucho <strong>5.º armónico</strong> <span class="chip">p. 12</span>.</li>
+<li><strong>Característica:</strong> zona de operación <strong>incondicional</strong> (diferencia muy elevada), <strong>condicional</strong> (dispara salvo inrush o sobreexcitación) y de <strong>restricción</strong> (diferencias conocidas: magnetizante del trafo o drenaje capacitivo de la línea; las pendientes contemplan la saturación) <span class="chip">p. 13</span>.</li>
+</ul>
+</div>
+</section>
+<section data-mejora="videos">
+<h2 id="videos">Para ver</h2>
+<p>Videos de terceros para fijar la imagen de cada equipo. Se comprobó que existen el 10/11/2026; no reemplazan al apunte, y si alguno contradice a la cátedra, manda la cátedra.</p>
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+<a class="tarjeta" href="https://www.youtube.com/watch?v=dBLogLena4o" target="_blank" rel="noopener"><span class="num-grande"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path></svg> YouTube · Español</span><h3>¿Qué es la corriente de inserción? (Inrush current)</h3><p>El Físico Sí Importa. Por qué aparece al energizar un transformador.</p></a>
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-6/04-diferencial.html:repaso:0"><label for="rev-0">Explico el principio diferencial y qué diferencia “conocida” tiene un trafo y una línea.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-6/04-diferencial.html:repaso:1"><label for="rev-1">Doy los datos del inrush: 5–10 In, 2.º armónico de 13–20 %.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-6/04-diferencial.html:repaso:2"><label for="rev-2">Explico restricción, sobreexcitación (5.º armónico) y las tres zonas de la característica.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

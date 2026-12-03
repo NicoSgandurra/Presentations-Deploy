@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignaciones y maniobras · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<style>
+  #sim .vivo { stroke: var(--live); }
+  #sim .muerto { stroke: var(--dead); }
+  #sim .tierra { stroke: var(--earth); }
+  #sim line, #sim path.cond { stroke-width: 3.5; stroke-linecap: round; fill: none; }
+  #sim .cuchilla { transition: transform 0.35s; }
+  #sim .barra { stroke: var(--live); stroke-width: 6; }
+  #sim .oculto { opacity: 0; }
+  #sim .vis { opacity: 1; transition: opacity 0.3s; }
+  #sim text { font-family: var(--font); }
+  .sim-desc { min-height: 92px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+  .sim-desc b.paso { color: var(--accent-text); }
+  .sim-desc.tapado .txt { filter: blur(6px); user-select: none; }
+  .modo { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .modo button { border: 0; border-radius: 0; }
+  .modo button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+</style>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/05-consignaciones.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 5 de 6</span>
+<h1>Consignaciones y maniobras</h1>
+<p class="bajada">Cómo se saca de servicio una LAT para trabajar sin tensión, en qué orden y por qué. Es el tema más “de oral” del Tema 1: hay que poder contarlo como una historia. Apunte, páginas 9 a 12.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#que-es">Qué es una consignación</a></li>
+    <li><a href="#documentos">Los tres documentos</a></li>
+    <li><a href="#roles">Quién es quién</a></li>
+    <li><a href="#simulador">Simulador de maniobras</a></li>
+    <li><a href="#pasos">Los 11 pasos y su porqué</a></li>
+    <li><a href="#cese">Cese de trabajos y reposición</a></li>
+    <li><a href="#reglas-oro">Las 5 reglas de oro</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#vacio">Ampliación: sin carga no es sin tensión</a></li></ol>
+</nav>
+
+<h2 id="que-es">Qué es una consignación</h2>
+<p>La <strong>consignación</strong> es la forma administrativa de hacer una <strong>intervención segura</strong> en una instalación de alta tensión. El procedimiento fija las pautas y los registros que el <strong>jefe de maniobras</strong> debe seguir para consignar la instalación y emitir la autorización de trabajo <span class="chip">p. 9</span>.</p>
+
+<h2 id="documentos">Los tres documentos</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Documento</th><th>Cuándo</th><th>Qué registra</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 · Orden de Trabajo</strong> + Análisis de Trabajo Seguro</td><td>Días antes</td><td>Trabajos a realizar, materiales e insumos, personal, vehículos y herramientas. El <strong>ATS</strong> agrega los elementos de protección personal necesarios y el análisis de los riesgos de la tarea.</td></tr>
+    <tr><td><strong>2 · Autorización de Trabajos</strong></td><td>El día del trabajo, en el sitio</td><td>Se llena por teléfono con el <strong>CTR</strong>. Registra al responsable de maniobras y al responsable de trabajos, y tiene un <em>check list</em> de seguridad: puesta a tierra adicional, anulación del recierre, demarcación de la zona, si el equipo está en servicio, con o sin tensión, etc.</td></tr>
+    <tr><td><strong>3 · Planilla de maniobras</strong></td><td>En el momento de cada maniobra</td><td>Se completa estrictamente a medida que se ejecuta cada paso: asegura que no se saltee ninguno ni se altere el orden lógico.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grilla" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+  <figure style="margin:0"><a class="ampliar-imagen" href="../img/tema-1/tema1_p9_3.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p9_3.jpeg" alt="Formulario de orden de trabajo con análisis de trabajo seguro" width="424" height="595" loading="lazy"></a><figcaption><strong>Orden de Trabajo</strong>; abajo, el Análisis de Trabajo Seguro (EPP y peligros potenciales). Apunte, p. 9.</figcaption></figure>
+  <figure style="margin:0"><a class="ampliar-imagen" href="../img/tema-1/tema1_p10_3.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p10_3.jpeg" alt="Formulario de autorización de trabajos de Distrocuyo" width="399" height="586" loading="lazy"></a><figcaption><strong>Autorización de Trabajos.</strong> Mirá el <em>check list</em>: corte visible, bloqueo eléctrico y mecánico, tarjeta NO OPERAR, puestas a tierra, recierre anulado. Apunte, p. 10.</figcaption></figure>
+</div>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p10_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p10_2.jpeg" alt="Planilla de maniobras de la ET Los Reyunos para retirar de servicio la salida de 220 kV a Agua del Toro" width="1096" height="694" loading="lazy"></a>
+  <figcaption><strong>Planilla de maniobras real: ET Los Reyunos, retiro de servicio de la salida de 220 kV a Agua del Toro.</strong> Leé la columna “Equipo” de arriba hacia abajo: es exactamente la secuencia del simulador. Las filas ETRD, GMZA, CHLRY y ACOPL. son los seccionadores de barra de los campos vecinos y del acoplamiento (paso 8). Apunte, p. 10.</figcaption>
+</figure>
+
+<h2 id="roles">Quién es quién</h2>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Rol</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Centro de Telecontrol (CTR)</strong></td><td>Recibe la solicitud, telecomanda la apertura y el cierre de los interruptores y autoriza la consignación y la desconsignación.</td></tr>
+    <tr><td><strong>Jefe de maniobras</strong></td><td>Ejecuta y controla las maniobras, conserva las llaves de los candados y, al terminar, autoriza al jefe de trabajos a empezar.</td></tr>
+    <tr><td><strong>Jefe de trabajos</strong></td><td>Asume la responsabilidad de lo que se haga en la estación desde que recibe la autorización hasta que declara el cese de trabajos.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="simulador">Simulador de maniobras</h2>
+<div class="widget">
+  <h3>Campo de salida de LAT · ET con doble barra</h3>
+  <div class="controles" style="justify-content:space-between">
+    <div class="modo" role="group" aria-label="Modo">
+      <button class="boton" type="button" id="m-retiro" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-list-checks " data-lucide="list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg> Retiro de servicio</button>
+      <button class="boton" type="button" id="m-repos" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-repeat-2 " data-lucide="repeat-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 3-3 3 3"></path><path d="M13 18H7a2 2 0 0 1-2-2V6"></path><path d="m22 15-3 3-3-3"></path><path d="M11 6h6a2 2 0 0 1 2 2v10"></path></svg> Reposición</button>
+    </div>
+    <label style="flex-direction:row;align-items:center;gap:8px;min-width:0;flex:none"><input type="checkbox" id="c-tapar"> Modo examen: tapar la explicación</label>
+  </div>
+  <svg id="sim" viewBox="0 0 680 380" role="img" aria-label="Esquema unifilar del campo con el estado de cada aparato"><line class="barra" x1="40" y1="40" x2="330" y2="40"></line><text x="40" y="30" font-size="12" class="svg-texto" font-weight="700">Barra A</text><line class="barra" x1="40" y1="72" x2="330" y2="72"></line><text x="250" y="88" font-size="12" class="svg-texto" font-weight="700">Barra B</text><g class="vivo"><line class="cond" x1="140" y1="40" x2="140" y2="92"></line></g><g class="vivo"><line id="q89a" class="cuchilla cond" x1="140" y1="122" x2="140" y2="92" style="transform-origin:140px 122px;transform:rotate(0deg)"></line></g><g class="vivo"><line class="cond" x1="200" y1="72" x2="200" y2="92"></line></g><g class="muerto"><line id="q89b" class="cuchilla cond" x1="200" y1="122" x2="200" y2="92" style="transform-origin:200px 122px;transform:rotate(35deg)"></line></g><g class="vivo"><line class="cond" x1="140" y1="122" x2="140" y2="140"></line><line class="cond" x1="200" y1="122" x2="200" y2="140"></line><line class="cond" x1="140" y1="140" x2="200" y2="140"></line><line class="cond" x1="170" y1="140" x2="170" y2="160"></line></g><text x="104" y="112" font-size="11.5" class="svg-texto">89A</text><text x="210" y="112" font-size="11.5" class="svg-texto">89B</text><text x="116" y="136" font-size="16" class="oculto"></text><text x="214" y="136" font-size="16" class="oculto"></text><rect x="155" y="160" width="30" height="30" rx="3" stroke="var(--text)" stroke-width="2" fill="var(--live)"></rect><text x="192" y="180" font-size="12" class="svg-texto" font-weight="700">52 cerrado</text><g class="vivo"><line class="cond" x1="170" y1="190" x2="170" y2="211"></line><circle cx="170" cy="220" r="9" fill="none" stroke-width="3"></circle><line class="cond" x1="170" y1="229" x2="170" y2="247"></line></g><text x="186" y="224" font-size="11.5" class="svg-muted">TI</text><g class="vivo"><line id="q89l" class="cuchilla cond" x1="170" y1="277" x2="170" y2="247" style="transform-origin:170px 277px;transform:rotate(0deg)"></line></g><text x="182" y="266" font-size="11.5" class="svg-texto">89L</text><text x="204" y="284" font-size="16" class="oculto"></text><g class="vivo"><line class="cond" x1="170" y1="277" x2="170" y2="300"></line><line class="cond" x1="170" y1="300" x2="660" y2="300"></line><line class="cond" x1="170" y1="300" x2="110" y2="300"></line><line class="cond" x1="110" y1="300" x2="110" y2="312"></line></g><g class="muerto"><line id="q89t" class="cuchilla cond" x1="110" y1="342" x2="110" y2="312" style="transform-origin:110px 342px;transform:rotate(-35deg)"></line></g><g class="tierra"><line class="cond" x1="110" y1="342" x2="110" y2="352"></line></g><g class="tierra"><line x1="98" y1="354" x2="122" y2="354"></line><line x1="103" y1="360" x2="117" y2="360"></line><line x1="108" y1="366" x2="112" y2="366"></line></g><text x="58" y="332" font-size="11.5" class="svg-texto">89T</text><text x="300" y="290" font-size="12" class="svg-muted">LAT 220 kV → Agua del Toro (extremo remoto)</text><rect x="600" y="288" width="24" height="24" rx="3" stroke="var(--text)" stroke-width="2" fill="var(--live)"></rect><text x="580" y="332" font-size="11.5" class="svg-texto">52 remoto cerrado</text><g class="oculto"><g class="tierra"><line class="cond" x1="380" y1="300" x2="380" y2="326"></line></g><g class="tierra"><line x1="368" y1="328" x2="392" y2="328"></line><line x1="373" y1="334" x2="387" y2="334"></line><line x1="378" y1="340" x2="382" y2="340"></line></g><text x="388" y="318" font-size="10.5" class="svg-muted">tierra portátil</text></g><g class="oculto"><g class="tierra"><line class="cond" x1="500" y1="300" x2="500" y2="326"></line></g><g class="tierra"><line x1="488" y1="328" x2="512" y2="328"></line><line x1="493" y1="334" x2="507" y2="334"></line><line x1="498" y1="340" x2="502" y2="340"></line></g><text x="508" y="318" font-size="10.5" class="svg-muted">tierra portátil</text></g><rect x="70" y="84" width="200" height="290" rx="10" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" class="oculto"></rect><text x="76" y="370" font-size="11" fill="var(--warn)" class="oculto">zona delimitada</text><rect x="360" y="108" width="310" height="150" rx="10" fill="var(--surface-2)" stroke="var(--border)"></rect><text x="372" y="128" font-size="12" font-weight="800" class="svg-texto">TABLERO Y ESTADO</text><text x="372" y="152" font-size="12.5" class="svg-muted">Llave T/D</text><text x="660" y="152" font-size="12.5" text-anchor="end" font-weight="700" fill="var(--text)">T · telecomando</text><text x="372" y="176" font-size="12.5" class="svg-muted">Kilovoltímetro</text><text x="660" y="176" font-size="12.5" text-anchor="end" font-weight="700" fill="var(--text)">—</text><text x="372" y="200" font-size="12.5" class="svg-muted">Vecinos y acoplam.</text><text x="660" y="200" font-size="12.5" text-anchor="end" font-weight="700" fill="var(--text)">libres</text><text x="372" y="224" font-size="12.5" class="svg-muted">Tarjetas “No operar”</text><text x="660" y="224" font-size="12.5" text-anchor="end" font-weight="700" fill="var(--text)">—</text><text x="372" y="248" font-size="12.5" class="svg-muted">Personal</text><text x="660" y="248" font-size="12.5" text-anchor="end" font-weight="700" fill="var(--text)">en la playa</text></svg>
+  <div class="sim-desc" id="desc" aria-live="polite"></div>
+  <div class="controles" style="justify-content:center">
+    <button class="boton" type="button" id="b-ant"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-arrow-left " data-lucide="arrow-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> ◀ Anterior</button>
+    <span id="contador" style="font-family:var(--mono);font-size:14px;min-width:70px;text-align:center"></span>
+    <button class="boton primario" type="button" id="b-sig"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-arrow-right " data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg> Siguiente ▶</button>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);margin:4px 0 0">Colores: <span style="color:var(--live);font-weight:700">naranja</span> = con tensión · <span style="color:var(--dead);font-weight:700">gris</span> = sin tensión · <span style="color:var(--earth);font-weight:700">verde</span> = puesto a tierra. Esquema simplificado y didáctico, armado a partir del apunte y de la planilla de Los Reyunos.</p>
+</div>
+
+<h2 id="pasos">Los 11 pasos y su porqué</h2>
+<p>Orden de maniobras para la apertura segura de una LAT <span class="chip">p. 11</span>. Lo que se evalúa es el <strong>orden</strong> y la <strong>razón</strong> de cada paso.</p>
+<ol class="pasos">
+  <li><strong>Delimitar la zona de trabajo</strong> con cintas, vallado y cartelería, en la playa de AT y en los tableros afectados. <em>Por qué:</em> que nadie entre o maniobre por error.</li>
+  <li><strong>Abrir el interruptor (52) en ambos extremos</strong>, por telecomando desde el CTR, con todo el personal resguardado en el edificio de comando. No hace falta que sea simultáneo. <em>Por qué:</em> el interruptor es el único aparato que <strong>extingue el arco</strong> y puede cortar la corriente de carga; si falla, nadie está en la playa.</li>
+  <li><strong>Abrir el seccionador de barra conectado y verificar que el otro esté abierto</strong> (por telecontrol o en forma local). <em>Por qué:</em> da <strong>corte visible</strong> respecto de las barras. Ya no hay corriente, así que el seccionador abre sin arco.</li>
+  <li><strong>Bloquear el telecomando: llave T/D en “D”.</strong> <em>Por qué:</em> el campo queda sin telecomando; nadie puede cerrar algo a distancia. El telecontrol y las mediciones se siguen viendo desde el centro de control.</li>
+  <li><strong>Bloquear los seccionadores de barra</strong> de dos maneras a la vez: trabas mecánicas (candados, cuyas llaves conserva el jefe de maniobras) y bloqueo eléctrico (se extraen los fusibles y se corta la alimentación de los motores de accionamiento). <em>Por qué:</em> que no exista posibilidad de un cierre por error.</li>
+  <li><strong>Abrir el seccionador de línea</strong>, en forma local, a pie del seccionador, y bloquearlo. <em>Por qué:</em> corte visible también del lado de la línea.</li>
+  <li><strong>Verificar ausencia de tensión</strong> con un <strong>kilovoltímetro</strong>, instrumento que detecta la presencia de campo eléctrico. <em>Por qué:</em> nunca se confía solo en la posición de los aparatos.</li>
+  <li><strong>Bloquear los seccionadores de barra de los campos aledaños</strong>, incluidos los del campo de acoplamiento. <em>Por qué:</em> nadie maniobra en la playa cerca de la zona de trabajo mientras haya personal.</li>
+  <li><strong>Cerrar los seccionadores de puesta a tierra (89T)</strong>, si los hay. <em>Por qué:</em> la instalación queda a tierra y en cortocircuito; cualquier tensión que aparezca (cargas residuales, inducción de líneas vecinas, un error) se descarga a tierra.</li>
+  <li><strong>Colocar tierras portátiles adicionales</strong> donde falte puesta a tierra. <em>Por qué:</em> delimitan <strong>eléctricamente</strong> la zona de trabajo.</li>
+  <li><strong>Colocar los carteles “No operar”</strong> (tarjetas magnéticas) en todos los tableros afectados, con número de consignación, fecha, jefe de maniobras y jefe de trabajos.</li>
+</ol>
+<p>Recién entonces el <strong>jefe de maniobras autoriza al jefe de trabajos</strong> a empezar, y este asume la responsabilidad de lo que se haga en la estación <span class="chip">p. 11</span>.</p>
+
+<figure>
+  <a class="ampliar-imagen" href="../img/tema-1/tema1_p11_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-1/tema1_p11_2.jpeg" alt="Tarjetas magnéticas de peligro No operar, personal trabajando" width="872" height="523" loading="lazy"></a>
+  <figcaption><strong>Tarjetas “No operar”.</strong> Cada una registra número de consignación, fecha, equipo, responsable de la maniobra y jefe de trabajo. Apunte, p. 11.</figcaption>
+</figure>
+
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Truco para recordar el orden</span>
+  <strong>“Cerco – Corte – Candado – Control – Cable a tierra – Cartel”.</strong>
+  Cerco (1) · Corte: 52, 89 barra (2–3) · Candado: T/D y bloqueos (4–5) · otro corte con candado: 89 línea (6) · Control: kilovoltímetro (7) · más candados en los vecinos (8) · Cable a tierra: 89T y tierras portátiles (9–10) · Cartel (11).
+  <br>Y la regla madre: <strong>el interruptor abre primero y cierra último; los seccionadores nunca maniobran con carga.</strong>
+</div>
+
+<h2 id="cese">Cese de trabajos y reposición</h2>
+<ol class="pasos">
+  <li>Terminadas las tareas, el <strong>jefe de trabajos declara el cese de trabajos</strong> y se lo informa al jefe de maniobras, que vuelve a tomar posesión de la consignación.</li>
+  <li>El jefe de maniobras se comunica con el centro de control y <strong>solicita la desconsignación</strong>, avisando que ninguna persona está trabajando.</li>
+  <li>El centro de control le pide preparar la LAT para volver a servicio: se repiten los pasos <strong>en orden inverso</strong>, desde retirar las tierras adicionales hasta cerrar el seccionador de barras.</li>
+  <li>El centro de control <strong>cierra el interruptor de un extremo</strong> (cualquiera, según convenga): es el <strong>“tensionado de la LAT”</strong>.</li>
+  <li>Cierra el otro interruptor: <strong>“cierre de anillo”</strong>, y la línea queda en servicio.</li>
+  <li>Antes de retirarse, el personal espera a que la línea <strong>“tome carga”</strong> y verifica el instrumental de la ET.</li>
+</ol>
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen</span>
+  Distinguí <strong>tensionado</strong> (se cierra un extremo: la línea queda energizada en vacío: puede absorber corriente capacitiva y pérdidas) de <strong>cierre de anillo</strong> (se cierra el otro extremo: la línea vincula las dos ET y toma carga).
+</div>
+
+<h2 id="reglas-oro">Las 5 reglas de oro</h2>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: no está en el apunte, pero ordena todo</span>
+  Las “cinco reglas de oro” ordenan los principios del trabajo sin tensión; la ejecución se ajusta al procedimiento autorizado de la instalación. Relacionarlas con los 11 pasos suma mucho en un oral.
+</div>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Regla de oro</th><th>Pasos del apunte</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Corte efectivo de todas las fuentes (con corte visible)</td><td>2, 3 y 6: interruptores en ambos extremos, seccionadores de barra y de línea</td></tr>
+    <tr><td>2 · Bloqueo de los aparatos de corte</td><td>4, 5, 6 y 8: llave T/D, candados, fusibles y motores, campos vecinos</td></tr>
+    <tr><td>3 · Verificación de ausencia de tensión</td><td>7: kilovoltímetro</td></tr>
+    <tr><td>4 · Puesta a tierra y en cortocircuito</td><td>9 y 10: seccionadores de tierra y tierras portátiles</td></tr>
+    <tr><td>5 · Señalización y delimitación de la zona</td><td>1 y 11: vallado, cartelería y tarjetas “No operar”</td></tr>
+  </tbody>
+</table>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="vacio">Ampliación: sin carga no es sin tensión</h2><p>Al cerrar un solo extremo de una LAT, la corriente capacitiva de la línea puede circular aunque no haya carga en el otro extremo. También pueden existir pérdidas. Para el equivalente equilibrado, \(I_c\simeq\omega C_\phi U_\phi\) y \(Q_c\simeq3\omega C_\phi U_\phi^2\). Cφ es capacidad total por fase, Uφ valor eficaz y ω=2πf. La línea en vacío puede presentar Ferranti.</p><p>Los once pasos corresponden al caso y a la planilla de pp. 9–12. Antes de autorizar una tarea se identifican todas las fuentes y retornos posibles, recierre, bloqueos y zona; la ausencia de tensión se verifica en los puntos y fases exigidos por el procedimiento. Este simulador explica la secuencia del ejemplo y no sustituye la autorización operativa de otra instalación.</p></section>
+<figure id="linea-vacio-capacidad" class="figura-tecnica"><svg viewBox="0 0 760 230" role="img" aria-label="Línea abierta en el extremo receptor y corriente capacitiva" xmlns="http://www.w3.org/2000/svg"><title>Línea abierta en el extremo receptor y corriente capacitiva</title><g fill="currentColor" font-size="15" font-family="inherit"><circle cx="70" cy="100" r="30" fill="none" stroke="currentColor"/><text x="46" y="106">Uφ</text><path d="M100 100H160M200 100H290M400 100H500M500 100H670M670 100l25-16M500 100V135M480 135H520M480 148H520M500 148V195H70V130" fill="none" stroke="currentColor" stroke-width="2"/><rect x="160" y="85" width="40" height="30" fill="var(--accent-soft)" stroke="currentColor"/><text x="165" y="65">52</text><rect x="290" y="85" width="110" height="30" fill="var(--surface-2)" stroke="currentColor"/><text x="310" y="106">Z serie</text><text x="540" y="150">C equivalente</text><text x="585" y="65">Receptor abierto</text><path d="M440 50h80M510 40l10 10-10 10" stroke="var(--info)" stroke-width="2" fill="none"/><text x="420" y="35">Ic ≠ 0</text><text x="110" y="220">Modelo por fase: referencia eléctrica, no tierra portátil de trabajo</text></g></svg><figcaption><strong>Qué mirar:</strong> Un receptor abierto no elimina la capacidad de la línea. Con tensión aplicada puede circular corriente de carga capacitiva y haber pérdidas; consignar requiere otra condición eléctrica y documental. Circuito concentrado ilustrativo propio, no procedimiento de maniobras. El modelo distribuido y sus límites se desarrollan en Tema 3.</figcaption></figure><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1p5-1" id="r1"><label for="r1">Nombro los 3 documentos y cuándo se completa cada uno.</label></li>
+  <li><input type="checkbox" data-clave="t1p5-2" id="r2"><label for="r2">Recito los 11 pasos en orden, con el porqué de cada uno (simulador en modo examen).</label></li>
+  <li><input type="checkbox" data-clave="t1p5-3" id="r3"><label for="r3">Explico la reposición, el tensionado y el cierre de anillo.</label></li>
+  <li><input type="checkbox" data-clave="t1p5-4" id="r4"><label for="r4">Relaciono los pasos con las 5 reglas de oro.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* Estado: A, B = 89 de barra; s52/r52 = interruptor local/remoto; L = 89 línea; T = 89T;
+     tierras, zona, td ("T"|"D"), kv, vecinos, tarjetas, candB (candados 89 barra), candL, personal */
+  const INICIO = { A: 1, B: 0, s52: 1, r52: 1, L: 1, T: 0, tierras: 0, zona: 0, td: "T", kv: 0, vecinos: 0, tarjetas: 0, candB: 0, candL: 0, personal: 0 };
+
+  const RETIRO = [
+    { t: "En servicio", d: "La LAT está en servicio desde la barra A. El seccionador de barra B está abierto. Tocá <b>Siguiente</b> para empezar la consignación.", c: {} },
+    { t: "Paso 1 · Delimitar la zona", d: "Cintas, vallado y cartelería en la playa de AT y en los tableros afectados a la LAT. Todavía no se tocó ningún aparato.", c: { zona: 1 } },
+    { t: "Paso 2 · Abrir el 52 en ambos extremos", d: "Por <b>telecomando desde el CTR</b>, con el personal resguardado en el edificio de comando. Solo el interruptor puede cortar la corriente porque extingue el arco. La línea queda sin carga y sin alimentación de ningún extremo.", c: { s52: 0, r52: 0, personal: 1 } },
+    { t: "Paso 3 · Abrir el seccionador de barra conectado", d: "Se abre el 89 de la barra A (la conectada) y se verifica que el de la barra B esté abierto. Primer <b>corte visible</b>. Abre sin arco porque ya no circula corriente.", c: { A: 0, personal: 0 } },
+    { t: "Paso 4 · Llave T/D en “D”", d: "Se bloquea el telecomando del campo: el CTR ya no puede maniobrarlo, aunque sigue viendo señalizaciones y mediciones.", c: { td: "D" } },
+    { t: "Paso 5 · Bloquear los seccionadores de barra", d: "Bloqueo <b>mecánico</b> (candados; las llaves las guarda el jefe de maniobras) y <b>eléctrico</b> (se sacan fusibles y se corta la alimentación de los motores). No pueden cerrarse por error.", c: { candB: 1 } },
+    { t: "Paso 6 · Abrir y bloquear el seccionador de línea", d: "Se abre <b>en forma local, a pie del seccionador</b>, y se bloquea. Corte visible también del lado de la línea.", c: { L: 0, candL: 1 } },
+    { t: "Paso 7 · Verificar ausencia de tensión", d: "Con el <b>kilovoltímetro</b>, que detecta campo eléctrico. Nunca se confía solo en la posición de los aparatos.", c: { kv: 1 } },
+    { t: "Paso 8 · Bloquear los campos aledaños", d: "Se bloquean los seccionadores de barra de los campos vecinos y del acoplamiento (en la planilla de Los Reyunos: ETRD, GMZA, CHLRY y ACOPL.).", c: { vecinos: 1 } },
+    { t: "Paso 9 · Cerrar el seccionador de tierra (89T)", d: "La línea queda <b>a tierra y en cortocircuito</b>: cualquier tensión residual o inducida se descarga.", c: { T: 1 } },
+    { t: "Paso 10 · Colocar tierras portátiles", d: "Donde falte puesta a tierra se colocan tierras adicionales: delimitan <b>eléctricamente</b> la zona de trabajo.", c: { tierras: 1 } },
+    { t: "Paso 11 · Carteles “No operar”", d: "Tarjetas en todos los tableros afectados, con número de consignación, fecha, jefe de maniobras y jefe de trabajos. Ahora el <b>jefe de maniobras autoriza al jefe de trabajos</b>, que asume la responsabilidad. Consignación completa.", c: { tarjetas: 1 } },
+  ];
+
+  const REPOS = [
+    { t: "Trabajando", d: "La línea está consignada y el personal trabaja. Tocá <b>Siguiente</b> para reponerla.", c: {} },
+    { t: "Cese de trabajos", d: "El jefe de trabajos declara el <b>cese</b> y se lo informa al jefe de maniobras, que retoma la consignación y <b>solicita la desconsignación</b> al centro de control: nadie está trabajando.", c: {} },
+    { t: "Retirar tierras portátiles y carteles", d: "Se empieza por el final: primero las tierras adicionales.", c: { tierras: 0, tarjetas: 0 } },
+    { t: "Abrir el seccionador de tierra", d: "La línea deja de estar a tierra. Queda sin tensión, pero ya no está protegida: por eso esto se hace con todo el personal fuera de la zona.", c: { T: 0, kv: 0 } },
+    { t: "Desbloquear los campos aledaños", d: "Se liberan los seccionadores de barra de los campos vecinos y del acoplamiento.", c: { vecinos: 0 } },
+    { t: "Desbloquear y cerrar el seccionador de línea", d: "Sin corriente, el seccionador cierra sin arco.", c: { L: 1, candL: 0 } },
+    { t: "Desbloquear el seccionador de barra y poner T/D en “T”", d: "Se reponen candados, fusibles y motores, y se devuelve el telecomando al CTR.", c: { candB: 0, td: "T" } },
+    { t: "Cerrar el seccionador de barra", d: "Se cierra el 89 de la barra elegida. El campo queda listo; el 52 sigue abierto. Se retira la delimitación.", c: { A: 1, zona: 0 } },
+    { t: "Tensionado de la LAT", d: "El centro de control <b>cierra el interruptor de un extremo</b> (acá, el remoto). La línea queda con tensión hasta nuestro 52 abierto, pero no transporta potencia.", c: { r52: 1, personal: 1 } },
+    { t: "Cierre de anillo", d: "El centro de control cierra el otro interruptor: la LAT vuelve a vincular las dos ET.", c: { s52: 1 } },
+    { t: "Toma de carga", d: "Antes de irse, el personal espera que la línea <b>tome carga</b> y verifica el instrumental de la ET. Línea en servicio.", c: { personal: 0 } },
+  ];
+
+  const acumular = (lista, inicial) => {
+    let e = { ...inicial };
+    return lista.map((p) => (e = { ...e, ...p.c }));
+  };
+  const ESTADOS_RET = acumular(RETIRO, INICIO);
+  const ESTADOS_REP = acumular(REPOS, ESTADOS_RET[ESTADOS_RET.length - 1]);
+
+  const svg = document.getElementById("sim");
+  const desc = document.getElementById("desc");
+  let modo = "retiro", i = 0;
+
+  const cuchilla = (id, x, yPiv, yCont, abierta, giro = -35) =>
+    `<line id="${id}" class="cuchilla cond" x1="${x}" y1="${yPiv}" x2="${x}" y2="${yCont}" style="transform-origin:${x}px ${yPiv}px;transform:rotate(${abierta ? giro : 0}deg)"/>`;
+  const candado = (x, y, vis) => `<g transform="translate(${x} ${y-16}) scale(.67)" class="${vis ? "vis" : "oculto"}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${APainIconos.contenido("lock")}</g>`;
+  const tierraSim = (x, y, cls) => `<g class="${cls}"><line x1="${x - 12}" y1="${y}" x2="${x + 12}" y2="${y}"/><line x1="${x - 7}" y1="${y + 6}" x2="${x + 7}" y2="${y + 6}"/><line x1="${x - 2}" y1="${y + 12}" x2="${x + 2}" y2="${y + 12}"/></g>`;
+
+  function dibujar(s) {
+    const nodo = s.A || s.B;
+    let interior = s.s52 && nodo;
+    let lat = s.r52 || (interior && s.L);
+    interior = interior || (s.L && lat);
+    const latTierra = s.T || s.tierras;
+    const cLat = lat ? "vivo" : latTierra ? "tierra" : "muerto";
+    const cInt = interior ? "vivo" : s.L && latTierra ? "tierra" : "muerto";
+    const cNodo = nodo ? "vivo" : "muerto";
+    const cT = s.T ? cLat : "muerto";
+    const fill52 = (cerrado, cls) => cerrado ? `fill="var(--${cls === "vivo" ? "live" : cls === "tierra" ? "earth" : "dead"})"` : `fill="var(--surface)"`;
+
+    let g = "";
+    // Barras
+    g += `<line class="barra" x1="40" y1="40" x2="330" y2="40"/><text x="40" y="30" font-size="12" class="svg-texto" font-weight="700">Barra A</text>`;
+    g += `<line class="barra" x1="40" y1="72" x2="330" y2="72"/><text x="250" y="88" font-size="12" class="svg-texto" font-weight="700">Barra B</text>`;
+    // 89 barra A y B
+    g += `<g class="vivo"><line class="cond" x1="140" y1="40" x2="140" y2="92"/></g>`;
+    g += `<g class="${s.A ? cNodo : "muerto"}">${cuchilla("q89a", 140, 122, 92, !s.A)}</g>`;
+    g += `<g class="vivo"><line class="cond" x1="200" y1="72" x2="200" y2="92"/></g>`;
+    g += `<g class="${s.B ? cNodo : "muerto"}">${cuchilla("q89b", 200, 122, 92, !s.B, 35)}</g>`;
+    g += `<g class="${cNodo}"><line class="cond" x1="140" y1="122" x2="140" y2="140"/><line class="cond" x1="200" y1="122" x2="200" y2="140"/><line class="cond" x1="140" y1="140" x2="200" y2="140"/><line class="cond" x1="170" y1="140" x2="170" y2="160"/></g>`;
+    g += `<text x="104" y="112" font-size="11.5" class="svg-texto">89A</text><text x="210" y="112" font-size="11.5" class="svg-texto">89B</text>`;
+    g += candado(116, 136, s.candB) + candado(214, 136, s.candB);
+    // 52 local
+    g += `<rect x="155" y="160" width="30" height="30" rx="3" stroke="var(--text)" stroke-width="2" ${fill52(s.s52, s.s52 ? (nodo ? "vivo" : cInt) : "muerto")}/>`;
+    g += `<text x="192" y="180" font-size="12" class="svg-texto" font-weight="700">52 ${s.s52 ? "cerrado" : "abierto"}</text>`;
+    // Tramo interior con TI
+    g += `<g class="${cInt}"><line class="cond" x1="170" y1="190" x2="170" y2="211"/><circle cx="170" cy="220" r="9" fill="none" stroke-width="3"/><line class="cond" x1="170" y1="229" x2="170" y2="247"/></g>`;
+    g += `<text x="186" y="224" font-size="11.5" class="svg-muted">TI</text>`;
+    // 89 línea
+    g += `<g class="${s.L ? cInt : "muerto"}">${cuchilla("q89l", 170, 277, 247, !s.L)}</g>`;
+    g += `<text x="182" y="266" font-size="11.5" class="svg-texto">89L</text>` + candado(204, 284, s.candL);
+    g += `<g class="${cLat}"><line class="cond" x1="170" y1="277" x2="170" y2="300"/><line class="cond" x1="170" y1="300" x2="660" y2="300"/><line class="cond" x1="170" y1="300" x2="110" y2="300"/><line class="cond" x1="110" y1="300" x2="110" y2="312"/></g>`;
+    // 89T
+    g += `<g class="${cT}">${cuchilla("q89t", 110, 342, 312, !s.T)}</g>`;
+    g += `<g class="tierra"><line class="cond" x1="110" y1="342" x2="110" y2="352"/></g>` + tierraSim(110, 354, "tierra");
+    g += `<text x="58" y="332" font-size="11.5" class="svg-texto">89T</text>`;
+    // LAT y extremo remoto
+    g += `<text x="300" y="290" font-size="12" class="svg-muted">LAT 220 kV → Agua del Toro (extremo remoto)</text>`;
+    g += `<rect x="600" y="288" width="24" height="24" rx="3" stroke="var(--text)" stroke-width="2" ${fill52(s.r52, s.r52 ? "vivo" : "muerto")}/>`;
+    g += `<text x="580" y="332" font-size="11.5" class="svg-texto">52 remoto ${s.r52 ? "cerrado" : "abierto"}</text>`;
+    // Tierras portátiles
+    for (const x of [380, 500]) {
+      g += `<g class="${s.tierras ? "vis" : "oculto"}"><g class="tierra"><line class="cond" x1="${x}" y1="300" x2="${x}" y2="326"/></g>${tierraSim(x, 328, "tierra")}<text x="${x + 8}" y="318" font-size="10.5" class="svg-muted">tierra portátil</text></g>`;
+    }
+    // Zona delimitada
+    g += `<rect x="70" y="84" width="200" height="290" rx="10" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" class="${s.zona ? "vis" : "oculto"}"/>`;
+    g += `<text x="76" y="370" font-size="11" fill="var(--warn)" class="${s.zona ? "vis" : "oculto"}">zona delimitada</text>`;
+    // Panel de indicadores
+    const fila = (y, et, val, ok) => `<text x="372" y="${y}" font-size="12.5" class="svg-muted">${et}</text><text x="660" y="${y}" font-size="12.5" text-anchor="end" font-weight="700" fill="${ok ? "var(--ok)" : "var(--text)"}">${val}</text>`;
+    g += `<rect x="360" y="108" width="310" height="150" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>`;
+    g += `<text x="372" y="128" font-size="12" font-weight="800" class="svg-texto">TABLERO Y ESTADO</text>`;
+    g += fila(152, "Llave T/D", s.td === "D" ? "D · telecomando bloqueado" : "T · telecomando", s.td === "D");
+    g += fila(176, "Kilovoltímetro", s.kv ? "Sin tensión" : "—", s.kv);
+    g += fila(200, "Vecinos y acoplam.", s.vecinos ? "89 bloqueados" : "libres", s.vecinos);
+    g += fila(224, "Tarjetas “No operar”", s.tarjetas ? "colocadas" : "—", s.tarjetas);
+    g += fila(248, "Personal", s.personal ? "en edificio de comando" : "en la playa", false);
+    svg.innerHTML = g;
+  }
+
+  function pintar() {
+    const lista = modo === "retiro" ? RETIRO : REPOS;
+    const estados = modo === "retiro" ? ESTADOS_RET : ESTADOS_REP;
+    dibujar(estados[i]);
+    desc.innerHTML = `<b class="paso">${lista[i].t}</b><div class="txt">${lista[i].d}</div>`;
+    desc.classList.toggle("tapado", document.getElementById("c-tapar").checked && i > 0);
+    document.getElementById("contador").textContent = `${i} / ${lista.length - 1}`;
+    document.getElementById("b-ant").disabled = i === 0;
+    document.getElementById("b-sig").disabled = i === lista.length - 1;
+  }
+  document.getElementById("b-sig").addEventListener("click", () => { i++; pintar(); });
+  document.getElementById("b-ant").addEventListener("click", () => { i--; pintar(); });
+  desc.addEventListener("click", () => desc.classList.remove("tapado"));
+  document.getElementById("c-tapar").addEventListener("change", pintar);
+  for (const [id, m] of [["m-retiro", "retiro"], ["m-repos", "repos"]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      modo = m; i = 0;
+      document.getElementById("m-retiro").setAttribute("aria-pressed", m === "retiro");
+      document.getElementById("m-repos").setAttribute("aria-pressed", m === "repos");
+      pintar();
+    });
+  }
+  pintar();
+});
+</script>
+</body>
+</html>

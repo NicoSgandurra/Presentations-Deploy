@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base, punta y costos del kWh · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/03-base-punta-costos.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 3 de 6</span>
+<h1>Centrales de base, de punta y costos del kWh</h1>
+<p class="bajada">Quién cubre cada franja de la curva de carga y por qué la respuesta sale de los costos. Apunte, páginas 4 a 6.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#base">Centrales de base</a></li>
+    <li><a href="#punta">Centrales de punta</a></li>
+    <li><a href="#bombeo">Bombeo: llenar el valle</a></li>
+    <li><a href="#costos">Costos fijos y variables</a></li>
+    <li><a href="#ficha-costo-anual">Ficha: costo anual</a></li>
+    <li><a href="#ficha-costo-kwh">Ficha: costo del kWh</a></li>
+    <li><a href="#cruce">¿Base o punta? El cruce</a></li>
+    <li><a href="#simulador">Simulador de cruce</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#balance-bombeo">Ampliación: energía y horas equivalentes</a></li></ol>
+</nav>
+
+<p>Las centrales difieren en capacidad de reacción, en el precio de la energía según la fuente primaria y en versatilidad. Eso define <strong>cuándo</strong> conviene que cada una aporte al sistema <span class="chip">p. 3</span>.</p>
+
+<figure>
+  <svg id="g-franjas" viewBox="0 0 640 300" role="img" aria-label="Curva de carga dividida en franjas de base, punta hidráulica y punta térmica"><line x1="56" x2="626" y1="266" y2="266" class="svg-grilla"></line><text x="50" y="270" text-anchor="end" font-size="11" class="svg-muted">10.000</text><line x1="56" x2="626" y1="224" y2="224" class="svg-grilla"></line><text x="50" y="228" text-anchor="end" font-size="11" class="svg-muted">12.000</text><line x1="56" x2="626" y1="182" y2="182" class="svg-grilla"></line><text x="50" y="186" text-anchor="end" font-size="11" class="svg-muted">14.000</text><line x1="56" x2="626" y1="140" y2="140" class="svg-grilla"></line><text x="50" y="144" text-anchor="end" font-size="11" class="svg-muted">16.000</text><line x1="56" x2="626" y1="98" y2="98" class="svg-grilla"></line><text x="50" y="102" text-anchor="end" font-size="11" class="svg-muted">18.000</text><line x1="56" x2="626" y1="56" y2="56" class="svg-grilla"></line><text x="50" y="60" text-anchor="end" font-size="11" class="svg-muted">20.000</text><line x1="56" x2="626" y1="14" y2="14" class="svg-grilla"></line><text x="50" y="18" text-anchor="end" font-size="11" class="svg-muted">22.000</text><text x="56" y="284" text-anchor="middle" font-size="11" class="svg-muted">0 h</text><text x="127.25" y="284" text-anchor="middle" font-size="11" class="svg-muted">3 h</text><text x="198.5" y="284" text-anchor="middle" font-size="11" class="svg-muted">6 h</text><text x="269.75" y="284" text-anchor="middle" font-size="11" class="svg-muted">9 h</text><text x="341" y="284" text-anchor="middle" font-size="11" class="svg-muted">12 h</text><text x="412.25" y="284" text-anchor="middle" font-size="11" class="svg-muted">15 h</text><text x="483.5" y="284" text-anchor="middle" font-size="11" class="svg-muted">18 h</text><text x="554.75" y="284" text-anchor="middle" font-size="11" class="svg-muted">21 h</text><text x="626" y="284" text-anchor="middle" font-size="11" class="svg-muted">24 h</text><polygon points="56,182 79.75,182 103.5,186.2 127.25,196.7 151,198.8 174.75,194.60000000000002 198.5,182 222.25,182 246,182 269.75,182 293.5,182 317.25,182 341,182 364.75,182 388.5,182 412.25,182 436,182 459.75,182 483.5,182 507.25,182 531,182 554.75,182 578.5,182 602.25,182 626,182 626,266 602.25,266 578.5,266 554.75,266 531,266 507.25,266 483.5,266 459.75,266 436,266 412.25,266 388.5,266 364.75,266 341,266 317.25,266 293.5,266 269.75,266 246,266 222.25,266 198.5,266 174.75,266 151,266 127.25,266 103.5,266 79.75,266 56,266" fill="var(--info)" fill-opacity="0.35"></polygon><polygon points="56,148.39999999999998 79.75,169.39999999999998 103.5,182 127.25,182 151,182 174.75,182 198.5,177.8 222.25,148.39999999999998 246,127.39999999999998 269.75,119 293.5,112.70000000000002 317.25,108.5 341,106.4 364.75,116.9 388.5,123.20000000000002 412.25,127.39999999999998 436,131.6 459.75,127.39999999999998 483.5,108.5 507.25,98 531,98 554.75,98 578.5,98 602.25,98 626,148.39999999999998 626,182 602.25,182 578.5,182 554.75,182 531,182 507.25,182 483.5,182 459.75,182 436,182 412.25,182 388.5,182 364.75,182 341,182 317.25,182 293.5,182 269.75,182 246,182 222.25,182 198.5,182 174.75,182 151,182 127.25,182 103.5,182 79.75,182 56,182" fill="var(--ok)" fill-opacity="0.35"></polygon><polygon points="56,98 79.75,98 103.5,98 127.25,98 151,98 174.75,98 198.5,98 222.25,98 246,98 269.75,98 293.5,98 317.25,98 341,98 364.75,98 388.5,98 412.25,98 436,98 459.75,98 483.5,98 507.25,70.69999999999999 531,53.900000000000006 554.75,49.70000000000002 578.5,58.10000000000002 602.25,98 626,98 626,98 602.25,98 578.5,98 554.75,98 531,98 507.25,98 483.5,98 459.75,98 436,98 412.25,98 388.5,98 364.75,98 341,98 317.25,98 293.5,98 269.75,98 246,98 222.25,98 198.5,98 174.75,98 151,98 127.25,98 103.5,98 79.75,98 56,98" fill="var(--bad)" fill-opacity="0.35"></polygon><polygon points="56,148.39999999999998 79.75,169.39999999999998 103.5,182 127.25,182 151,182 174.75,182 198.5,177.8 222.25,148.39999999999998 246,127.39999999999998 269.75,119 293.5,112.70000000000002 317.25,108.5 341,106.4 364.75,116.9 388.5,123.20000000000002 412.25,127.39999999999998 436,131.6 459.75,127.39999999999998 483.5,108.5 507.25,70.69999999999999 531,53.900000000000006 554.75,49.70000000000002 578.5,58.10000000000002 602.25,98 626,148.39999999999998 626,182 602.25,182 578.5,182 554.75,182 531,182 507.25,182 483.5,182 459.75,182 436,182 412.25,182 388.5,182 364.75,182 341,182 317.25,182 293.5,182 269.75,182 246,182 222.25,182 198.5,182 174.75,194.60000000000002 151,198.8 127.25,196.7 103.5,186.2 79.75,182 56,182" fill="none" stroke="var(--info)" stroke-dasharray="4 3" stroke-width="1.5"></polygon><polyline points="56,148.39999999999998 79.75,169.39999999999998 103.5,186.2 127.25,196.7 151,198.8 174.75,194.60000000000002 198.5,177.8 222.25,148.39999999999998 246,127.39999999999998 269.75,119 293.5,112.70000000000002 317.25,108.5 341,106.4 364.75,116.9 388.5,123.20000000000002 412.25,127.39999999999998 436,131.6 459.75,127.39999999999998 483.5,108.5 507.25,70.69999999999999 531,53.900000000000006 554.75,49.70000000000002 578.5,58.10000000000002 602.25,98 626,148.39999999999998" fill="none" stroke="var(--text)" stroke-width="2"></polyline><text x="341" y="224" text-anchor="middle" font-size="13" font-weight="700" class="svg-texto">BASE: térmicas grandes, nucleares, hidráulicas de pasada</text><text x="352.875" y="144.2" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-texto">PUNTA 1: hidráulicas medianas y chicas</text><text x="545.25" y="81.20000000000002" text-anchor="middle" font-size="12" font-weight="700" class="svg-texto">PUNTA 2: TG y diésel</text><text x="151" y="156.1" text-anchor="middle" font-size="11.5" class="svg-muted">bombeo llena</text><text x="151" y="170.1" text-anchor="middle" font-size="11.5" class="svg-muted">el valle ↓</text></svg>
+  <figcaption><strong>Qué mirar:</strong> la franja inferior es <strong>base</strong>: genera las 24 h, en torno a la P mín. Arriba, las <strong>centrales de punta</strong> entran de a poco: primero hidráulicas medianas y chicas, y en el tope turbinas de gas y diésel. De madrugada la demanda cae por debajo de la base: ese hueco (punteado) lo llena el <strong>bombeo</strong>, que consume esa energía barata. Perfil ilustrativo, aproximado al de la figura del apunte (p. 3).</figcaption>
+</figure>
+
+<h2 id="base">Centrales de base</h2>
+<p>Producen las <strong>grandes masas de energía</strong> del sistema: atienden la demanda sostenida, es decir, la <strong>potencia mínima</strong> <span class="chip">p. 4</span>.</p>
+<ul>
+  <li><strong>Grandes centrales térmicas</strong> operadas a pleno: así rinden al máximo y baja el costo del kWh, en el que el combustible pesa mucho. Además se evitan paradas y arranques, que acortan la vida útil, y se respeta la gran <strong>inercia</strong> de los generadores de vapor.</li>
+  <li><strong>Nucleares:</strong> mismo razonamiento que las térmicas.</li>
+  <li><strong>Grandes hidráulicas de agua corriente</strong> (ríos con caudal importante y casi permanente): complementan a las anteriores y ayudan a lograr un precio promedio del kWh aceptable.</li>
+</ul>
+
+<h2 id="punta">Centrales de punta</h2>
+<p>Atienden los incrementos o picos de demanda y se acoplan <strong>en forma progresiva</strong> <span class="chip">p. 4</span>:</p>
+<ol class="pasos">
+  <li><strong>Hidráulicas medianas y chicas:</strong> en pocos minutos pueden tomar carga.</li>
+  <li><strong>Turbinas de gas y motores diésel:</strong> entran últimas y funcionan muy pocas horas, por su elevado costo de explotación y mantenimiento.</li>
+</ol>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: el criterio en una frase</span>
+  <strong>Base</strong> = alto rendimiento, arranque lento y caro, costo variable bajo → que funcione siempre. <strong>Punta</strong> = arranque rápido, costo variable alto → que funcione pocas horas. El Tema 4 suma las centrales de <em>reserva</em> y de <em>socorro</em>.
+</div>
+
+<h2 id="bombeo">Bombeo: llenar el valle</h2>
+<p>De noche, cuando el valle de la curva queda <strong>por debajo de la potencia que generan las centrales de base</strong>, las centrales de bombeo funcionan como bomba: usan la energía barata de esas horas para subir agua. En el pico, turbinan esa agua y “venden” la energía acumulada a un precio mayor <span class="chip">p. 4</span>.</p>
+
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3 y con el Tema 4</span>
+  <strong>Los Reyunos</strong>, origen de tu LAT, es una central de bombeo sobre el río Diamante: bombea desde El Tigre (embalse inferior) en el valle y turbina en el pico. En el Tema 4 vas a ver por qué es <em>consumidora neta</em> de energía y aun así conviene: aplana la curva y deja que las térmicas trabajen como base.
+</div>
+
+<h2 id="costos">Costos fijos y variables</h2>
+<p>El precio de la energía de una central sale de sus costos de producción, que se dividen en dos <span class="chip">p. 5</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Costos fijos</th><th>Costos variables</th></tr></thead>
+  <tbody><tr>
+    <td>Amortización del capital, intereses y gastos administrativos (seguros, impuestos, etc.). <strong>No dependen de la producción.</strong></td>
+    <td>Consecuencia directa de generar: <strong>dependen de la carga</strong>. Sobre todo combustible; también lubricantes y más o menos mano de obra de explotación y mantenimiento.</td>
+  </tr></tbody>
+</table>
+</div>
+
+<h2 id="ficha-costo-anual">Ficha: costos fijo, variable y anual</h2>
+<article class="ficha">
+  <header><h3>Costo anual de una central</h3><span class="fuente">Tema 1, p. 5</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Separar lo que se paga por <em>tener</em> la central (fijo, proporcional a la potencia instalada) de lo que se paga por <em>usarla</em> (variable, proporcional a la energía generada).</dd>
+    <dt>Hipótesis</dt><dd>Costos proporcionales: el fijo a \(P_i\); el variable a la energía \(P_i\,t_u\).</dd>
+    <dt>Idea</dt><dd>Fijo = potencia × costo del kW instalado × factor de amortización e intereses. Variable = energía × costo del kWh generado. Se suman y se saca \(P_i\) de factor común.</dd>
+    <div class="final">$$C_f = P_i\,C_{kW}\,p \qquad C_v = P_i\,t_u\,C_c \qquad C_A = C_f + C_v = P_i\,\left(C_{kW}\,p + t_u\,C_c\right)$$</div>
+    <dt>Variables</dt><dd>\(P_i\): potencia instalada máxima [kW] · \(C_{kW}\): costo del kW instalado [$/kW] · \(p\): factor que contempla amortización e intereses [1/año] · \(t_u\): tiempo de utilización [h/año] · \(C_c\): costo del kWh generado: combustible, lubricante, etc. [$/kWh] · \(C_A\): costo anual [$/año].</dd>
+    <dt>Para qué</dt><dd>Comparar tipos de central y decidir cuál conviene según cuántas horas va a funcionar.</dd>
+    <dt>Trampas</dt><dd>\(C_{kW}\) es inversión (pago único); recién multiplicado por \(p\) se vuelve costo anual.</dd>
+  </dl>
+</article>
+
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: qué son \(t_u\) y \(p\)</span>
+  Como \(C_v = P_i\,t_u\,C_c\) es energía × costo unitario, \(t_u\) son las <strong>horas equivalentes a plena potencia</strong>: \(t_u = E_{anual}/P_i\). Si la central sigue a la demanda y \(P_i \approx P_{max}\), entonces \(t_u \approx FC_{anual}\cdot 8760\ \text{h}\). Así se conecta con la página 2. El factor \(p\) suele calcularse como factor de recuperación del capital, \(p = \dfrac{i\,(1+i)^n}{(1+i)^n - 1}\), con tasa \(i\) y vida útil \(n\) años.
+</div>
+
+<h2 id="ficha-costo-kwh">Ficha: costo de la potencia y del kWh</h2>
+<article class="ficha">
+  <header><h3>Costo por kW instalado y costo del kWh</h3><span class="fuente">Tema 1, p. 5–6</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>El costo anual \(C_A = P_i\,(C_{kW}\,p + t_u\,C_c)\).</dd>
+    <dt>Idea</dt><dd>Dividido por la potencia instalada da el costo anual de cada kW; dividido por la energía anual \(P_i\,t_u\) da el costo de cada kWh.</dd>
+    <div class="final">$$c_{P} = \frac{C_A}{P_i} = C_{kW}\,p + t_u\,C_c \quad\left[\tfrac{\$}{\text{kW}\cdot\text{año}}\right]$$ $$c_{kWh} = \frac{C_A}{P_i\,t_u} = \frac{C_{kW}\,p}{t_u} + C_c \quad\left[\tfrac{\$}{\text{kWh}}\right]$$</div>
+    <dt>Lectura</dt><dd>El término fijo se reparte entre más kWh cuanto mayor es \(t_u\). <strong>Cuanto mayor es el tiempo de utilización, menor es el costo del kWh.</strong> Cuando \(t_u\to\infty\), el costo tiende a \(C_c\).</dd>
+    <dt>Para qué</dt><dd>Cada tipo de central tiene su curva de gastos anuales. Según el tiempo de utilización conviene uno u otro tipo, y se lo hace funcionar como de base o de punta.</dd>
+    <dt>Trampas</dt><dd>Ver el recuadro de abajo sobre la notación del apunte.</dd>
+  </dl>
+</article>
+
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: el apunte usa \(C_{kW}\) para dos cosas</span>
+  En la p. 6 el apunte llama \(C_{kW}\) tanto al costo del kW instalado (dato) como al costo anual por kW (resultado), y \(C_{kWh}\) aparece escrito como \(C_{kW}\) en un paso. Acá se usa \(c_P\) y \(c_{kWh}\) para los resultados. En el examen, aclará qué es cada símbolo y escribí la expresión final \(c_{kWh} = C_{kW}\,p/t_u + C_c\): no hay forma de confundirla.
+</div>
+
+<h2 id="cruce">¿Base o punta? El cruce de curvas</h2>
+<p>El apunte concluye que cada tipo de central tiene su curva de gastos y que el tiempo de utilización decide cuál conviene. Haciendo la cuenta se ve por qué:</p>
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: el tiempo de utilización de cruce</span>
+  Una central <strong>A</strong> de base (fijo alto, variable bajo) y una <strong>B</strong> de punta (fijo bajo, variable alto) cuestan lo mismo por kW cuando \(C_{kW,A}\,p_A + t_u\,C_{c,A} = C_{kW,B}\,p_B + t_u\,C_{c,B}\):
+  $$t_u^{*} = \frac{C_{kW,A}\,p_A - C_{kW,B}\,p_B}{C_{c,B} - C_{c,A}}$$
+  Para \(t_u > t_u^{*}\) conviene A (base); para \(t_u < t_u^{*}\) conviene B (punta). Es el argumento económico detrás de la figura de franjas.
+</div>
+
+<h2 id="simulador">Simulador de cruce</h2>
+<div class="widget">
+  <h3>Costo del kWh vs. tiempo de utilización</h3>
+  <p style="margin-top:0;font-size:14.5px">Valores <strong>ilustrativos</strong> en US$, no del apunte. A = central de base tipo vapor; B = central de punta tipo turbogás.</p>
+  <div class="controles">
+    <label>A · costo fijo anual \(C_{kW}\,p\) <output id="o-fa"></output><input type="range" id="i-fa" min="60" max="220" step="5" value="120"></label>
+    <label>A · costo variable \(C_c\) <output id="o-va"></output><input type="range" id="i-va" min="0.02" max="0.08" step="0.005" value="0.04"></label>
+    <label>B · costo fijo anual \(C_{kW}\,p\) <output id="o-fb"></output><input type="range" id="i-fb" min="20" max="110" step="5" value="50"></label>
+    <label>B · costo variable \(C_c\) <output id="o-vb"></output><input type="range" id="i-vb" min="0.06" max="0.22" step="0.005" value="0.10"></label>
+    <label>Tiempo de utilización \(t_u\) <output id="o-tu"></output><input type="range" id="i-tu" min="200" max="8760" step="20" value="4000"></label>
+  </div>
+  <svg id="g-cruce" viewBox="0 0 640 300" role="img" aria-label="Curvas de costo del kWh de dos centrales en función del tiempo de utilización"><line x1="56" x2="626" y1="266" y2="266" class="svg-grilla"></line><text x="50" y="270" text-anchor="end" font-size="11" class="svg-muted">0,0</text><line x1="56" x2="626" y1="215.6" y2="215.6" class="svg-grilla"></line><text x="50" y="219.6" text-anchor="end" font-size="11" class="svg-muted">0,1</text><line x1="56" x2="626" y1="165.2" y2="165.2" class="svg-grilla"></line><text x="50" y="169.2" text-anchor="end" font-size="11" class="svg-muted">0,2</text><line x1="56" x2="626" y1="114.79999999999998" y2="114.79999999999998" class="svg-grilla"></line><text x="50" y="118.79999999999998" text-anchor="end" font-size="11" class="svg-muted">0,3</text><line x1="56" x2="626" y1="64.39999999999998" y2="64.39999999999998" class="svg-grilla"></line><text x="50" y="68.39999999999998" text-anchor="end" font-size="11" class="svg-muted">0,4</text><line x1="56" x2="626" y1="14" y2="14" class="svg-grilla"></line><text x="50" y="18" text-anchor="end" font-size="11" class="svg-muted">0,5</text><text x="56" y="284" text-anchor="middle" font-size="11" class="svg-muted">0 h</text><text x="186.13698630136986" y="284" text-anchor="middle" font-size="11" class="svg-muted">2.000 h</text><text x="316.2739726027397" y="284" text-anchor="middle" font-size="11" class="svg-muted">4.000 h</text><text x="446.4109589041096" y="284" text-anchor="middle" font-size="11" class="svg-muted">6.000 h</text><text x="576.5479452054794" y="284" text-anchor="middle" font-size="11" class="svg-muted">8.000 h</text><text x="626" y="296" text-anchor="end" font-size="11" class="svg-muted">tiempo de utilización tu [h/año]</text><text x="60" y="24" font-size="11" class="svg-muted">US$/kWh</text><polyline points="65.76027397260273,14 69.66438356164383,14 73.56849315068493,21.840000000000032 77.47260273972603,62.56727272727272 81.37671232876713,90.76307692307694 85.28082191780823,111.44 89.18493150684931,127.25176470588235 93.08904109589041,139.7347368421053 96.9931506849315,149.84 100.89726027397259,158.18782608695653 104.80136986301369,165.2 108.70547945205479,171.17333333333335 112.60958904109589,176.32275862068965 116.51369863013699,180.80774193548388 120.41780821917808,184.7490909090909 124.32191780821917,188.24 128.22602739726028,191.35351351351352 132.13013698630138,194.1476923076923 136.03424657534248,196.66926829268291 139.93835616438355,198.95627906976745 143.84246575342468,201.04000000000002 147.74657534246575,202.94638297872342 151.65068493150685,204.69714285714286 155.55479452054794,206.31058823529412 159.45890410958904,207.80226415094342 163.36301369863014,209.18545454545455 167.26712328767124,210.4715789473684 171.17123287671234,211.67050847457628 175.0753424657534,212.79081967213114 178.97945205479454,213.84 182.8835616438356,214.82461538461538 186.7876712328767,215.75044776119404 190.6917808219178,216.62260869565216 194.5958904109589,217.4456338028169 198.5,218.2235616438356 202.4041095890411,218.96 206.3082191780822,219.65818181818182 210.2123287671233,220.32101265822786 214.1164383561644,220.95111111111112 218.0205479452055,221.550843373494 221.92465753424656,222.12235294117647 225.8287671232877,222.66758620689654 229.73287671232876,223.18831460674159 233.6369863013699,223.68615384615384 237.54109589041096,224.16258064516128 241.44520547945206,224.61894736842106 245.34931506849315,225.05649484536082 249.25342465753425,225.47636363636363 253.15753424657535,225.87960396039603 257.06164383561645,226.26718446601942 260.9657534246575,226.64 264.86986301369865,226.9988785046729 268.7739726027397,227.3445871559633 272.67808219178085,227.67783783783784 276.5821917808219,227.99929203539824 280.486301369863,228.3095652173913 284.3904109589041,228.60923076923078 288.29452054794524,228.89882352941177 292.1986301369863,229.1788429752066 296.1027397260274,229.44975609756096 300.0068493150685,229.712 303.91095890410963,229.9659842519685 307.81506849315065,230.21209302325582 311.7191780821918,230.45068702290075 315.62328767123284,230.6821052631579 319.527397260274,230.90666666666667 323.43150684931504,231.12467153284672 327.33561643835617,231.33640287769785 331.23972602739724,231.54212765957448 335.14383561643837,231.7420979020979 339.04794520547944,231.93655172413793 342.95205479452056,232.12571428571428 346.8561643835617,232.30979865771812 350.7602739726027,232.48900662251657 354.66438356164383,232.6635294117647 358.56849315068496,232.83354838709676 362.472602739726,232.99923566878982 366.3767123287671,233.16075471698113 370.2808219178082,233.31826086956522 374.1849315068493,233.4719018404908 378.0890410958904,233.62181818181818 381.9931506849315,233.76814371257484 385.8972602739726,233.91100591715977 389.8013698630137,234.05052631578945 393.7054794520548,234.18682080924856 397.6095890410959,234.32 401.51369863013696,234.45016949152543 405.4178082191781,234.57743016759775 409.3219178082192,234.70187845303866 413.2260273972602,234.82360655737705 417.13013698630135,234.9427027027027 421.0342465753425,235.0592513368984 424.9383561643836,235.17333333333335 428.8424657534246,235.28502617801047 432.74657534246575,235.39440414507771 436.6506849315069,235.50153846153847 440.55479452054794,235.60649746192894 444.458904109589,235.70934673366835 448.36301369863014,235.81014925373134 452.2671232876712,235.90896551724137 456.17123287671234,236.00585365853658 460.0753424657534,236.1008695652174 463.9794520547945,236.19406698564595 467.8835616438356,236.28549763033175 471.78767123287673,236.37521126760564 475.6917808219178,236.46325581395348 479.5958904109589,236.54967741935485 483.5,236.63452054794521 487.4041095890411,236.71782805429865 491.3082191780822,236.79964125560537 495.21232876712327,236.88 499.1164383561644,236.95894273127755 503.0205479452055,237.03650655021835 506.9246575342466,237.11272727272728 510.82876712328766,237.18763948497855 514.7328767123288,237.26127659574468 518.6369863013699,237.33367088607594 522.541095890411,237.40485355648536 526.445205479452,237.47485477178424 530.3493150684931,237.5437037037037 534.2534246575342,237.61142857142858 538.1575342465753,237.67805668016194 542.0616438356165,237.7436144578313 545.9657534246576,237.80812749003985 549.8698630136987,237.8716205533597 553.7739726027398,237.93411764705883 557.6780821917807,237.9956420233463 561.5821917808219,238.05621621621623 565.486301369863,238.11586206896553 569.3904109589041,238.1746007604563 573.2945205479452,238.23245283018866 577.1986301369863,238.2894382022472 581.1027397260274,238.34557620817844 585.0068493150685,238.40088560885607 588.9109589041095,238.45538461538462 592.8150684931506,238.5090909090909 596.7191780821918,238.5620216606498 600.6232876712329,238.6141935483871 604.5273972602739,238.6656227758007 608.431506849315,238.71632508833923 612.3356164383562,238.76631578947368 616.2397260273973,238.81560975609756 620.1438356164383,238.8642214532872 624.0479452054794,238.9121649484536" fill="none" stroke="var(--info)" stroke-width="2.5"></polyline><polyline points="65.76027397260273,47.599999999999994 69.66438356164383,95.6 73.56849315068493,122.26666666666665 77.47260273972603,139.23636363636365 81.37671232876713,150.98461538461538 85.28082191780823,159.6 89.18493150684931,166.18823529411765 93.08904109589041,171.38947368421054 96.9931506849315,175.6 100.89726027397259,179.0782608695652 104.80136986301369,182 108.70547945205479,184.48888888888888 112.60958904109589,186.63448275862066 116.51369863013699,188.5032258064516 120.41780821917808,190.14545454545453 124.32191780821917,191.6 128.22602739726028,192.89729729729729 132.13013698630138,194.06153846153848 136.03424657534248,195.11219512195123 139.93835616438355,196.06511627906977 143.84246575342468,196.93333333333334 147.74657534246575,197.72765957446808 151.65068493150685,198.45714285714286 155.55479452054794,199.12941176470588 159.45890410958904,199.75094339622643 163.36301369863014,200.3272727272727 167.26712328767124,200.86315789473684 171.17123287671234,201.36271186440678 175.0753424657534,201.8295081967213 178.97945205479454,202.26666666666665 182.8835616438356,202.67692307692306 186.7876712328767,203.06268656716418 190.6917808219178,203.42608695652174 194.5958904109589,203.76901408450703 198.5,204.09315068493152 202.4041095890411,204.39999999999998 206.3082191780822,204.6909090909091 210.2123287671233,204.96708860759495 214.1164383561644,205.22962962962964 218.0205479452055,205.47951807228915 221.92465753424656,205.71764705882353 225.8287671232877,205.94482758620688 229.73287671232876,206.16179775280898 233.6369863013699,206.36923076923077 237.54109589041096,206.56774193548387 241.44520547945206,206.7578947368421 245.34931506849315,206.940206185567 249.25342465753425,207.11515151515152 253.15753424657535,207.28316831683168 257.06164383561645,207.44466019417476 260.9657534246575,207.6 264.86986301369865,207.74953271028036 268.7739726027397,207.8935779816514 272.67808219178085,208.03243243243242 276.5821917808219,208.1663716814159 280.486301369863,208.29565217391303 284.3904109589041,208.4205128205128 288.29452054794524,208.54117647058823 292.1986301369863,208.6578512396694 296.1027397260274,208.77073170731705 300.0068493150685,208.88 303.91095890410963,208.98582677165354 307.81506849315065,209.08837209302325 311.7191780821918,209.18778625954198 315.62328767123284,209.2842105263158 319.527397260274,209.37777777777777 323.43150684931504,209.46861313868612 327.33561643835617,209.5568345323741 331.23972602739724,209.64255319148936 335.14383561643837,209.72587412587413 339.04794520547944,209.80689655172415 342.95205479452056,209.88571428571427 346.8561643835617,209.96241610738255 350.7602739726027,210.03708609271524 354.66438356164383,210.1098039215686 358.56849315068496,210.18064516129033 362.472602739726,210.24968152866242 366.3767123287671,210.31698113207545 370.2808219178082,210.38260869565218 374.1849315068493,210.44662576687116 378.0890410958904,210.5090909090909 381.9931506849315,210.5700598802395 385.8972602739726,210.62958579881658 389.8013698630137,210.6877192982456 393.7054794520548,210.74450867052022 397.6095890410959,210.8 401.51369863013696,210.8542372881356 405.4178082191781,210.9072625698324 409.3219178082192,210.95911602209944 413.2260273972602,211.00983606557378 417.13013698630135,211.05945945945945 421.0342465753425,211.10802139037435 424.9383561643836,211.15555555555557 428.8424657534246,211.2020942408377 432.74657534246575,211.2476683937824 436.6506849315069,211.2923076923077 440.55479452054794,211.33604060913706 444.458904109589,211.37889447236182 448.36301369863014,211.42089552238807 452.2671232876712,211.46206896551723 456.17123287671234,211.50243902439024 460.0753424657534,211.54202898550724 463.9794520547945,211.58086124401913 467.8835616438356,211.61895734597155 471.78767123287673,211.65633802816902 475.6917808219178,211.69302325581396 479.5958904109589,211.7290322580645 483.5,211.76438356164383 487.4041095890411,211.79909502262444 491.3082191780822,211.83318385650225 495.21232876712327,211.86666666666667 499.1164383561644,211.89955947136565 503.0205479452055,211.93187772925765 506.9246575342466,211.96363636363637 510.82876712328766,211.99484978540772 514.7328767123288,212.02553191489363 518.6369863013699,212.05569620253164 522.541095890411,212.08535564853557 526.445205479452,212.11452282157677 530.3493150684931,212.1432098765432 534.2534246575342,212.17142857142858 538.1575342465753,212.1991902834008 542.0616438356165,212.22650602409638 545.9657534246576,212.25338645418327 549.8698630136987,212.2798418972332 553.7739726027398,212.30588235294118 557.6780821917807,212.33151750972763 561.5821917808219,212.35675675675674 565.486301369863,212.3816091954023 569.3904109589041,212.4060836501901 573.2945205479452,212.43018867924528 577.1986301369863,212.45393258426967 581.1027397260274,212.47732342007436 585.0068493150685,212.50036900369003 588.9109589041095,212.52307692307693 592.8150684931506,212.54545454545456 596.7191780821918,212.56750902527077 600.6232876712329,212.58924731182796 604.5273972602739,212.61067615658362 608.431506849315,212.63180212014134 612.3356164383562,212.65263157894736 616.2397260273973,212.67317073170733 620.1438356164383,212.69342560553633 624.0479452054794,212.71340206185567" fill="none" stroke="var(--bad)" stroke-width="2.5"></polyline><text x="589.5616438356165" y="230.46439024390244" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--info)">A · base</text><text x="589.5616438356165" y="204.5268292682927" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--bad)">B · punta</text><line x1="131.91324200913243" x2="131.91324200913243" y1="14" y2="266" stroke="var(--muted)" stroke-dasharray="5 4"></line><circle cx="131.91324200913243" cy="194" r="5" fill="var(--accent)"></circle><line x1="316.2739726027397" x2="316.2739726027397" y1="14" y2="266" stroke="var(--accent)" stroke-width="2"></line></svg>
+  <div class="resultados">
+    <span class="resultado">Cruce \(t_u^*\) <b id="r-cruce">–</b></span>
+    <span class="resultado">A: <b id="r-a">–</b></span>
+    <span class="resultado">B: <b id="r-b">–</b></span>
+    <span class="resultado">Conviene <b id="r-conv">–</b></span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0">Probá: subí el costo de combustible de A (un gas más caro) y mirá cómo el cruce se corre hacia la derecha: la central de base necesita más horas para justificarse.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="balance-bombeo">Ampliación: energía y horas equivalentes</h2><p>El bombeo devuelve \(E_{sal}=\eta_{ciclo}E_{ent}\). Ejemplo ilustrativo: 100 MWh de carga y rendimiento 0,80 → 80 MWh recuperados; los 20 MWh restantes son pérdidas. Conviene si los servicios y el valor temporal de la energía compensan pérdidas y costos. Base/punta son roles; el despacho real también depende de recurso, restricciones, rampas y disponibilidad.</p><p>En la curva de duración, \(E=\int P(h)dh\) y las horas equivalentes a potencia instalada son \(t_u=E/P_i\). No equivalen necesariamente a horas de máquina encendida. La expresión de costos aproxima costos proporcionales y no incluye por sí sola todas las restricciones de operación.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1p3-1" id="r1"><label for="r1">Digo qué centrales van de base y de punta, y el orden en que entran las de punta.</label></li>
+  <li><input type="checkbox" data-clave="t1p3-2" id="r2"><label for="r2">Explico qué hace una central de bombeo en el valle y en el pico.</label></li>
+  <li><input type="checkbox" data-clave="t1p3-3" id="r3"><label for="r3">Escribo \(C_f\), \(C_v\), \(C_A\), \(c_P\) y \(c_{kWh}\) con todas sus variables y unidades.</label></li>
+  <li><input type="checkbox" data-clave="t1p3-4" id="r4"><label for="r4">Explico por qué el kWh baja con \(t_u\) y cómo eso decide base o punta.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  /* ---- Figura de franjas (estática) ---- */
+  const BASE = [15600, 14600, 13800, 13300, 13200, 13400, 14200, 15600, 16600, 17000, 17300, 17500,
+                17600, 17100, 16800, 16600, 16400, 16600, 17500, 19300, 20100, 20300, 19900, 18000];
+  const W = 640, H = 300, m = { l: 56, r: 14, t: 14, b: 34 }, yMin = 10000, yMax = 22000;
+  const x = (h) => m.l + (h / 24) * (W - m.l - m.r);
+  const y = (p) => H - m.b - ((p - yMin) / (yMax - yMin)) * (H - m.t - m.b);
+  const fmt = (v) => Math.round(v).toLocaleString("es-AR");
+  const nivelBase = 14000, nivelHidro = 18000;
+  const P = BASE.concat(BASE[0]);
+  const area = (lo, hi, color) => {
+    const sup = P.map((v, h) => `${x(h)},${y(Math.max(lo, Math.min(v, hi)))}`);
+    const inf = P.map((_, h) => `${x(h)},${y(lo)}`).reverse();
+    return `<polygon points="${sup.concat(inf).join(" ")}" fill="${color}" fill-opacity="0.35"/>`;
+  };
+  let g = "";
+  for (let p = yMin; p <= yMax; p += 2000) {
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p)}" y2="${y(p)}" class="svg-grilla"/><text x="${m.l - 6}" y="${y(p) + 4}" text-anchor="end" font-size="11" class="svg-muted">${fmt(p)}</text>`;
+  }
+  for (let h = 0; h <= 24; h += 3) g += `<text x="${x(h)}" y="${H - m.b + 18}" text-anchor="middle" font-size="11" class="svg-muted">${h} h</text>`;
+  g += area(yMin, nivelBase, "var(--info)");
+  g += area(nivelBase, nivelHidro, "var(--ok)");
+  g += area(nivelHidro, yMax, "var(--bad)");
+  // bombeo: rellena el valle hasta el nivel de base
+  const valle = P.map((v, h) => `${x(h)},${y(Math.max(v, nivelBase))}`);
+  const valleInf = P.map((v, h) => `${x(h)},${y(Math.min(v, nivelBase))}`).reverse();
+  g += `<polygon points="${valle.concat(valleInf).join(" ")}" fill="none" stroke="var(--info)" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+  g += `<polyline points="${P.map((v, h) => `${x(h)},${y(v)}`).join(" ")}" fill="none" stroke="var(--text)" stroke-width="2"/>`;
+  g += `<text x="${x(12)}" y="${y(12000)}" text-anchor="middle" font-size="13" font-weight="700" class="svg-texto">BASE: térmicas grandes, nucleares, hidráulicas de pasada</text>`;
+  g += `<text x="${x(12.5)}" y="${y(15800)}" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-texto">PUNTA 1: hidráulicas medianas y chicas</text>`;
+  g += `<text x="${x(20.6)}" y="${y(18800)}" text-anchor="middle" font-size="12" font-weight="700" class="svg-texto">PUNTA 2: TG y diésel</text>`;
+  g += `<text x="${x(4)}" y="${y(13900) - 28}" text-anchor="middle" font-size="11.5" class="svg-muted">bombeo llena</text><text x="${x(4)}" y="${y(13900) - 14}" text-anchor="middle" font-size="11.5" class="svg-muted">el valle ↓</text>`;
+  document.getElementById("g-franjas").innerHTML = g;
+
+  /* ---- Simulador de cruce ---- */
+  const ids = ["fa", "va", "fb", "vb", "tu"];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById("i-" + k)]));
+  const svg = document.getElementById("g-cruce");
+  const cMax = 0.5, tMax = 8760;
+  const X = (t) => m.l + (t / tMax) * (W - m.l - m.r);
+  const Y = (c) => H - m.b - (Math.min(c, cMax) / cMax) * (H - m.t - m.b);
+  const num = (v, d) => v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function curva(f, v) {
+    const pts = [];
+    for (let t = 150; t <= tMax; t += 60) pts.push(`${X(t)},${Y(f / t + v)}`);
+    return pts.join(" ");
+  }
+  function dibujar() {
+    const fa = +el.fa.value, va = +el.va.value, fb = +el.fb.value, vb = +el.vb.value, tu = +el.tu.value;
+    document.getElementById("o-fa").textContent = fa + " US$/kW·año";
+    document.getElementById("o-va").textContent = num(va, 3) + " US$/kWh";
+    document.getElementById("o-fb").textContent = fb + " US$/kW·año";
+    document.getElementById("o-vb").textContent = num(vb, 3) + " US$/kWh";
+    document.getElementById("o-tu").textContent = fmt(tu) + " h/año";
+    let s = "";
+    for (let c = 0; c <= cMax + 1e-9; c += 0.1) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(c)}" y2="${Y(c)}" class="svg-grilla"/><text x="${m.l - 6}" y="${Y(c) + 4}" text-anchor="end" font-size="11" class="svg-muted">${num(c, 1)}</text>`;
+    for (let t = 0; t <= tMax; t += 2000) s += `<text x="${X(t)}" y="${H - m.b + 18}" text-anchor="middle" font-size="11" class="svg-muted">${fmt(t)} h</text>`;
+    s += `<text x="${W - m.r}" y="${H - 4}" text-anchor="end" font-size="11" class="svg-muted">tiempo de utilización tu [h/año]</text>`;
+    s += `<text x="${m.l + 4}" y="${m.t + 10}" font-size="11" class="svg-muted">US$/kWh</text>`;
+    s += `<polyline points="${curva(fa, va)}" fill="none" stroke="var(--info)" stroke-width="2.5"/>`;
+    s += `<polyline points="${curva(fb, vb)}" fill="none" stroke="var(--bad)" stroke-width="2.5"/>`;
+    s += `<text x="${X(8200)}" y="${Y(fa / 8200 + va) - 8}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--info)">A · base</text>`;
+    s += `<text x="${X(8200)}" y="${Y(fb / 8200 + vb) - 8}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--bad)">B · punta</text>`;
+    const cruce = vb > va ? (fa - fb) / (vb - va) : NaN;
+    if (cruce > 0 && cruce < tMax) {
+      s += `<line x1="${X(cruce)}" x2="${X(cruce)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-dasharray="5 4"/>`;
+      s += `<circle cx="${X(cruce)}" cy="${Y(fa / cruce + va)}" r="5" fill="var(--accent)"/>`;
+    }
+    s += `<line x1="${X(tu)}" x2="${X(tu)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--accent)" stroke-width="2"/>`;
+    svg.innerHTML = s;
+    const ca = fa / tu + va, cb = fb / tu + vb;
+    document.getElementById("r-cruce").textContent = cruce > 8760 ? fmt(cruce) + " h (fuera del año)" : cruce > 0 ? fmt(cruce) + " h/año" : "sin cruce positivo";
+    document.getElementById("r-a").textContent = num(ca, 3) + " US$/kWh";
+    document.getElementById("r-b").textContent = num(cb, 3) + " US$/kWh";
+    document.getElementById("r-conv").textContent = Math.abs(ca-cb)<1e-10 ? "Empate" : ca < cb ? "A" : "B";
+  }
+  ids.forEach((k) => el[k].addEventListener("input", dibujar));
+  dibujar();
+})();
+</script>
+</body>
+</html>

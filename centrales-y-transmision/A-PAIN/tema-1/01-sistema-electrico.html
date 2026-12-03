@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El sistema y los niveles de tensión · Tema 1 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-1/01-sistema-electrico.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 1 · Página 1 de 6</span>
+<h1>El sistema eléctrico y los niveles de tensión</h1>
+<p class="bajada">De dónde sale la energía, cómo viaja y por qué los sistemas se interconectaron. Apunte de cátedra, páginas 1 y 2.</p>
+
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#partes">Las tres partes del sistema</a></li>
+    <li><a href="#interconexion">Interconexión: ventajas, problemas y condiciones</a></li>
+    <li><a href="#instalaciones">LAT, PI, ET y CE</a></li>
+    <li><a href="#niveles">Niveles de tensión</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#sincronizacion">Ampliación: sincronismo y magnitudes</a></li><li><a href="#figura-sincronismo">Comparar tensiones en el cierre</a></li></ol>
+</nav>
+
+<h2 id="partes">Las tres partes del sistema</h2>
+<p>Un <strong>Sistema Eléctrico de Potencia</strong> (o red eléctrica) tiene tres etapas técnicas <span class="chip">p. 1</span>:</p>
+
+<figure>
+<svg viewBox="0 0 760 170" role="img" aria-label="Generación, transmisión y distribución">
+  <defs><marker id="f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <rect x="10" y="30" width="200" height="90" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="110" y="58" text-anchor="middle" font-weight="800">GENERACIÓN</text>
+    <text x="110" y="80" text-anchor="middle" font-size="12">Centrales junto a la fuente</text>
+    <text x="110" y="97" text-anchor="middle" font-size="12">primaria · 6,5–13,8 kV</text>
+    <rect x="280" y="30" width="200" height="90" rx="12" fill="var(--info-soft)" stroke="var(--info)"/>
+    <text x="380" y="58" text-anchor="middle" font-weight="800">TRANSMISIÓN</text>
+    <text x="380" y="80" text-anchor="middle" font-size="12">LAT: une generación y consumo</text>
+    <text x="380" y="97" text-anchor="middle" font-size="12">33 a 750 kV</text>
+    <rect x="550" y="30" width="200" height="90" rx="12" fill="var(--ok-soft)" stroke="var(--ok)"/>
+    <text x="650" y="58" text-anchor="middle" font-weight="800">DISTRIBUCIÓN</text>
+    <text x="650" y="80" text-anchor="middle" font-size="12">Principal: 13,2 kV (MT)</text>
+    <text x="650" y="97" text-anchor="middle" font-size="12">Secundaria: 380/220 V, 50 Hz</text>
+    <line x1="212" y1="75" x2="276" y2="75" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#f1)"/>
+    <line x1="482" y1="75" x2="546" y2="75" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#f1)"/>
+    <text x="244" y="66" text-anchor="middle" font-size="11" class="svg-muted">ET elev.</text>
+    <text x="514" y="66" text-anchor="middle" font-size="11" class="svg-muted">ET rebaje</text>
+    <text x="380" y="152" text-anchor="middle" font-size="12" class="svg-muted">Transformar energía primaria → transportarla lejos → entregarla a cada hogar, comercio e industria</text>
+  </g>
+</svg>
+<figcaption><strong>Qué mirar:</strong> cada etapa tiene su nivel de tensión. Se eleva para transportar (menos corriente, menos pérdidas por efecto Joule) y se rebaja para distribuir de forma segura.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Centrales generadoras.</strong> Se ubican, en general, donde está la fuente de energía primaria (un río, un yacimiento). Transforman esa energía en eléctrica y la acondicionan para transmitirla.</li>
+  <li><strong>Líneas de transmisión.</strong> Son el eslabón entre los centros de generación y las redes de distribución y consumo.</li>
+  <li><strong>Redes de distribución.</strong> Llevan la energía a cada usuario. En Argentina: <strong>distribución principal en MT (13,2 kV)</strong> y <strong>distribución secundaria o de usuario en 380/220 V, 50 Hz</strong>.</li>
+</ul>
+
+<h2 id="interconexion">Interconexión: ventajas, problemas y condiciones</h2>
+<p>Al principio cada sistema funcionaba aislado. Cuando creció la demanda, se interconectaron <span class="chip">p. 1</span>.</p>
+
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-circle-check " data-lucide="circle-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Ventajas</th><th><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Problemas nuevos</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Menos máquinas de reserva</strong> para atender las puntas (<em>capacidad de reserva</em>): una empresa le pide potencia a otra.<br><br>
+        <strong>Menos máquinas girando en vacío</strong> esperando subidas bruscas de consumo (<em>reserva en carga</em>).<br><br>
+        <strong>Aprovechar las fuentes más económicas:</strong> puede ser más barato comprar energía que producirla en una central anticuada.
+      </td>
+      <td>
+        <strong>Aumenta la corriente de cortocircuito</strong> → hacen falta interruptores de mayor capacidad.<br><br>
+        <strong>Una falla puede propagarse</strong> a los sistemas vecinos, salvo que en el punto de interconexión haya protecciones adecuadas (relés e interruptores automáticos).
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="recuadro examen">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-notebook-pen " data-lucide="notebook-pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> Para el examen: las condiciones para interconectar</span>
+  Las redes interconectadas no solo deben tener la <strong>misma frecuencia nominal</strong>: deben verificarse secuencia compatible y diferencias admisibles de módulo, frecuencia y ángulo entre las tensiones a ambos lados del interruptor que va a cerrar. Y para programar, perfeccionar y expandir una red hacen falta tres estudios: <strong>estudio de cargas</strong> (flujo de potencia), <strong>estabilidad</strong> y <strong>cálculo de fallas</strong> (cortocircuitos).
+</div>
+
+<div class="recuadro ampliacion">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-book-open " data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> Ampliación: por qué sube el cortocircuito</span>
+  Cada generador conectado aporta corriente a una falla. Al interconectar, la impedancia equivalente que “ve” la falla baja (más fuentes en paralelo), y la corriente de cortocircuito \( I_{cc} \approx U / (\sqrt{3}\, Z_{eq}) \) sube. Por eso los interruptores existentes pueden quedar chicos.
+</div>
+
+<h2 id="instalaciones">LAT, PI, ET y CE</h2>
+<p>Las cuatro instalaciones que llevan la energía hasta el usuario <span class="chip">p. 1–2</span>:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th>Instalación</th><th>Qué es</th><th>Lo que la distingue</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Línea de Alta Tensión (LAT)</strong></td><td>Tres conductores (sistema trifásico) a lo largo de una <em>traza</em> que une dos puntos.</td><td><strong>Aérea:</strong> la más popular por bajo costo y fácil mantenimiento; conductores soportados por estructuras. <strong>Subterránea:</strong> conductores especiales enterrados.</td></tr>
+    <tr><td><strong>Parque de Interconexión (PI)</strong></td><td>Instalación electromecánica y obra civil para <strong>maniobrar LAT</strong>: las líneas aportan energía a sus barras y se redirige a donde se demande.</td><td><strong>No tiene transformador de potencia</strong>: un solo nivel de tensión.</td></tr>
+    <tr><td><strong>Estación Transformadora (ET)</strong></td><td>Los mismos elementos de maniobra que un PI…</td><td>…más <strong>transformadores de potencia</strong>: maneja la energía en distintos niveles de tensión.</td></tr>
+    <tr><td><strong>Central Eléctrica (CE)</strong></td><td>Edificio principal o <strong>casa de máquinas</strong> con los grupos generadores.</td><td>Más instalaciones anexas de control, operación y protección.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Idea clave</span>
+  <strong>PI vs. ET = transformador.</strong> Si hay transformador de potencia, es ET; si solo hay maniobra en un nivel de tensión, es PI. En el Tema 5 vas a ver la versión ampliada de esta clasificación (ET de elevación, de rebaje y subestaciones).
+</div>
+
+<h2 id="niveles">Niveles de tensión</h2>
+<p>La tabla de la página 2 del apunte clasifica los niveles por rango y uso, con ejemplos de empresas argentinas:</p>
+<div class="tabla-scroll">
+<table>
+  <thead><tr><th></th><th>Baja tensión</th><th>Media tensión</th><th>Alta tensión</th><th>Extra alta tensión</th></tr></thead>
+  <tbody>
+    <tr><th>Rango</th><td>0 – 1000 V</td><td>1 kV – 33 kV</td><td>33 kV – 220 kV</td><td>Mayor a 220 kV</td></tr>
+    <tr><th>Uso</th><td>Distribución y consumo</td><td>Generación y distribución</td><td>Transporte <strong>en</strong> regiones</td><td>Transporte <strong>entre</strong> regiones</td></tr>
+    <tr><th>Ejemplos</th><td>Edenor, Edesur</td><td>Hinisa, Hidisa, EDEMSA</td><td>Distrocuyo, EPEN</td><td>Transener, Transnoa</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Valores normalizados más comunes <span class="chip">p. 2</span>:</p>
+<ul>
+  <li><strong>Consumo:</strong> 380/220 V (BT).</li>
+  <li><strong>Distribución:</strong> 380/220 V (BT); 13,2 kV y 33 kV (MT).</li>
+  <li><strong>Transmisión:</strong> 33, 66, 132, 220, 330, 500 y 750 kV.</li>
+  <li><strong>Generación:</strong> 13,2 kV; 13,8 kV; 6,5 kV. Generalmente MT; depende del tipo de máquina y de la fuente primaria.</li>
+</ul>
+
+<div class="recuadro ojo">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: 33 kV aparece dos veces</span>
+  33 kV figura como MT (distribución) y también como transmisión. En el límite de los rangos es normal. Si te preguntan, decí que <strong>33 kV es el borde entre MT y AT</strong> y que en la práctica se usa tanto para distribución troncal como para subtransmisión.
+</div>
+
+<div class="recuadro tp3">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-network " data-lucide="network" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> Conexión con tu TP3</span>
+  Tu LAT de 132 kV entre Los Reyunos y Pedro Vargas es <strong>alta tensión</strong>: transporte dentro de la región Cuyo, el rango de Distrocuyo. La función regional no determina por sí sola la tensión: la elección depende de potencia, distancia, red existente y estudios. El sistema troncal mostrado por el apunte usa 500 kV.
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="sincronizacion">Ampliación: sincronismo y magnitudes</h2><p>El sincronismo de máquinas interconectadas no significa igualdad de todos sus ángulos eléctricos en servicio. La diferencia angular interviene en el intercambio de potencia. El control de sincronismo compara tensiones a ambos lados del punto de acoplamiento; las tolerancias dependen del estudio y del equipo. Fuente: <a href="https://selinc.com/engineering-services/synchronization/">SEL, Synchronization Systems</a>.</p><p>En un sistema equilibrado, \(S=\sqrt3 U_L I\) [VA], \(P=S\cos\varphi\) [W] y \(Q=S\sin\varphi\) [var]. S es potencia aparente, no sección de conductor en este contexto. P intercambia energía neta; Q se vincula al intercambio entre campos y al soporte de tensión. La relación P–δ del Tema 3 requiere hipótesis de red inductiva y no es una regla universal para cualquier sistema.</p></section>
+<section><figure id="secuencias-falla" class="figura-tecnica"><svg viewBox="0 0 760 230" role="img" aria-label="Redes de secuencia para falla fase tierra" xmlns="http://www.w3.org/2000/svg"><title>Redes de secuencia para falla fase tierra</title><g fill="currentColor" font-size="15" font-family="inherit"><path d="M85 100H160M300 100H330M470 100H500M640 100H690V175H85V125" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="85" cy="100" r="25" fill="var(--surface)" stroke="currentColor"/><text x="40" y="65">Ea</text><rect x="160" y="80" width="140" height="40" fill="var(--info-soft)" stroke="currentColor"/><rect x="330" y="80" width="140" height="40" fill="var(--warn-soft)" stroke="currentColor"/><rect x="500" y="80" width="140" height="40" fill="var(--ok-soft)" stroke="currentColor"/><text x="205" y="106">Z1</text><text x="375" y="106">Z2</text><text x="545" y="106">Z0</text><text x="150" y="35">Falla A–tierra franca (Zf=0), ejemplo de conexión</text><text x="200" y="215">I1 = I2 = I0; corriente de fase Ia = 3 I0</text></g></svg><figcaption><strong>Qué mirar:</strong> Ampliación conceptual: las redes positiva, negativa y cero se conectan en serie para esta falla, bajo las hipótesis del modelo de secuencias. Z0 depende de las conexiones y puestas a tierra; una ruta abierta cambia el resultado. No son tres fases físicas en serie. Fuente de contraste: SEL, Impedance-Based Fault Location Experience, figura 6 (enlace junto a la explicación de fallas).</figcaption></figure><h2 id="figura-sincronismo">Comparar tensiones en el cierre</h2><figure class="figura-tecnica"><svg viewBox="0 0 760 300" role="img" aria-label="Fasores antes de acoplar" xmlns="http://www.w3.org/2000/svg"><title>Fasores antes de acoplar</title><g font-family="inherit" font-size="15" fill="currentColor"><path d="M80 210H340M80 210V35M440 210H700M440 210V35" stroke="var(--muted)" fill="none"/><path d="M80 210L300 210M440 210L650 115" stroke="var(--info)" stroke-width="4"/><path d="M80 210L285 120M440 210L650 115" stroke="var(--accent)" stroke-width="4"/><text x="90" y="260">Módulo, frecuencia y ángulo</text><text x="455" y="260">Comparación en el punto de cierre</text><text x="120" y="60">Dos fasores de tensión</text><text x="470" y="60">Dentro de tolerancias</text></g></svg><figcaption><strong>Qué mirar:</strong> La primera vista exagera diferencia angular; la segunda ilustra concordancia instantánea. Una imagen estática no verifica frecuencia ni secuencia. Esquema propio para la ampliación de sincronización.</figcaption></figure></section><h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t1p1-1" id="r1"><label for="r1">Nombro las 3 partes del sistema y la tensión de cada una.</label></li>
+  <li><input type="checkbox" data-clave="t1p1-2" id="r2"><label for="r2">Doy 3 ventajas y 2 problemas de la interconexión, y las 2 condiciones eléctricas para interconectar.</label></li>
+  <li><input type="checkbox" data-clave="t1p1-3" id="r3"><label for="r3">Distingo PI, ET y CE en una frase cada una.</label></li>
+  <li><input type="checkbox" data-clave="t1p1-4" id="r4"><label for="r4">Dibujo la tabla BT/MT/AT/EAT con rangos y usos.</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

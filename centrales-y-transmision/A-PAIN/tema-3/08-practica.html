@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Práctica y autoevaluación · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="tarjetas.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-3/08-practica.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 3 · Página 8 de 8</span>
+<h1>Práctica y autoevaluación</h1>
+<p class="bajada">Apunte de cátedra, tema completo. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#preguntas">Preguntas de examen</a>
+</li>
+<li><a href="#ejercicio">Ejercicio integrador resuelto</a>
+</li>
+<li><a href="#errores">Errores frecuentes</a>
+</li>
+<li><a href="#checklist">Lo domino si…</a>
+</li>
+<li><a href="#resumen">Resumen del recorrido</a>
+</li>
+<li><a href="#flashcards">Flashcards</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="preguntas">Preguntas de examen</h2>
+<details class="pregunta">
+<summary><span class="nivel n1">1</span>¿Qué representa cada constante ABCD?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">A,D adimensionales, B [Ω] y C [S]; relacionan tensiones por fase y corrientes con la convención de <a href="05-cuadripolos-nominales.html">la página 5</a>.<p><a href="01-representacion.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n2">2</span>¿Por qué I1 puede diferir de I2?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Las derivaciones admiten corriente: en CA predomina la carga capacitiva; también puede haber pérdidas por G.<p><a href="01-representacion.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n3">3</span>¿Cómo deducís el π?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Calcular I3=I2+YU2/2, U1=U2+ZI3 e I1=I3+YU1/2 y agrupar.<p><a href="05-cuadripolos-nominales.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n1">1</span>¿Qué cambia entre π nominal y equivalente?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">La topología se conserva; el equivalente corrige Z e Y para igualar ABCD del distribuido.<p><a href="07-pi-equivalente.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n2">2</span>¿Qué significa exacto?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Solución de bornes del modelo uniforme sinusoidal; no certifica todos los fenómenos físicos de la línea.<p><a href="06-metodo-exacto.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n3">3</span>¿Una línea abierta tiene I1=0?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">No: I2=0, pero I1=CU2 y puede haber Ferranti.<p><a href="06-metodo-exacto.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n1">1</span>¿Cómo se comprueba una pérdida activa?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">P1−P2 con 3Re(UI*) y suma de disipaciones reales; nunca I complejo al cuadrado sin módulo.<p><a href="04-metodos-aproximados.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n2">2</span>¿Qué radio usa la capacidad?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Exterior; la inductancia usa RMG. DMG requiere hipótesis de equilibrio/transposición.<p><a href="02-constantes-r-x-b.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n3">3</span>¿Por qué el color no mide corona?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">La apariencia depende de condiciones; el modelo simplificado no reproduce el campo máximo de todos los herrajes.<p><a href="03-conductancia-corona.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+<details class="pregunta">
+<summary><span class="nivel n1">1</span>¿Cuándo elegir un modelo?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="respuesta">Según parámetros, operación y precisión en la magnitud buscada, no solo por kilómetros.<p><a href="07-pi-equivalente.html">Revisar desarrollo y fuente</a>
+</p>
+</div>
+</details>
+</section>
+<section>
+<h2 id="ejercicio">Ejercicio integrador resuelto</h2>
+<p><strong>Datos ilustrativos:</strong> línea de 100 km con z=0,10+j0,40 Ω/km e y=j3×10⁻⁶ S/km; receptor 132 kV de línea, P2=50 MW y cos φ=0,9 inductivo. Son las mismas entradas del laboratorio.</p>
+<ol class="pasos">
+<li>Pasar a fase: U2=132000/√3=76 210 V; Q2=P2·tan(arccos 0,9)=24,216 Mvar.</li>
+<li>I2=(P2−jQ2)/(3U2)≈218,69−j105,92 A. Z=10+j40 Ω; Y=j0,0003 S.</li>
+<li>En π: A=D=0,994+j0,0015; B=10+j40 Ω; C=−0,000000225+j0,0002991 S.</li>
+<li>Calcular U1=AU2+BI2 e I1=CU2+DI2. Los valores de comprobación se muestran en la tabla calculada siguiente.</li>
+<li>Usar P1=3Re(U1I1*), ΔP=P1−P2 y η=P2/P1. Para el exacto cambiar solo ABCD y comparar.</li>
+</ol>
+<div class="widget" data-lab="linea">
+<div class="controles"><label>Longitud [km]<input data-param="l" type="number" min="1" max="600" value="100"></label>
+</div>
+<div data-result>
+<p><strong>Longitud: 100 km.</strong> Mismos parámetros por fase y receptor en todos los modelos.</p>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Modelo</th><th>|U1 línea| [kV]</th><th>|I1| [A]</th><th>ΔP [MW]</th><th>η [%]</th><th>Error |U1| [%]</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Serie</td><td>143,744</td><td>242,993</td><td>1,771</td><td>96,578</td><td>0,55969</td>
+</tr>
+<tr><td>Capacidad final</td><td>142,205</td><td>233,933</td><td>1,642</td><td>96,821</td><td>-0,51728</td>
+</tr>
+<tr><td>π nominal</td><td>142,974</td><td>232,522</td><td>1,703</td><td>96,707</td><td>0,02102</td>
+</tr>
+<tr><td>T nominal</td><td>142,928</td><td>232,514</td><td>1,697</td><td>96,718</td><td>-0,01127</td>
+</tr>
+<tr><td>Exacto</td><td>142,944</td><td>232,521</td><td>1,697</td><td>96,717</td><td>0,00000</td>
+</tr>
+<tr><td>π equivalente</td><td>142,944</td><td>232,521</td><td>1,697</td><td>96,717</td><td>0,00000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p><strong>Problema sin resolver:</strong> repetir en vacío a tensión emisora fija de 132 kV y explicar por qué la elevación no se calcula fijando simultáneamente las dos tensiones. La solución se obtiene con U2=U1/A en <a href="06-metodo-exacto.html#ferranti">Ferranti</a>.</p>
+</section>
+<section>
+<h2 id="errores">Errores frecuentes</h2>
+<ul>
+<li>Usar 132 kV como tensión por fase.</li>
+<li>Confundir B [Ω] con susceptancia [S].</li>
+<li>Tratar el promedio de aproximaciones como garantía de error.</li>
+<li>Omitir corriente capacitiva en vacío.</li>
+</ul>
+</section>
+<section>
+<h2 id="checklist">Lo domino si…</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="dom-0" data-clave="t3-dom-0"><label for="dom-0">Deduzco π y T con corrientes y tensiones por fase.</label>
+</li>
+<li><input type="checkbox" id="dom-1" data-clave="t3-dom-1"><label for="dom-1">Compruebo AD−BC=1 y unidades de ABCD.</label>
+</li>
+<li><input type="checkbox" id="dom-2" data-clave="t3-dom-2"><label for="dom-2">Comparo nominal, distribuido y equivalente con iguales entradas.</label>
+</li>
+<li><input type="checkbox" id="dom-3" data-clave="t3-dom-3"><label for="dom-3">Explico corriente y tensión en vacío sin confundir fronteras.</label>
+</li>
+<li><input type="checkbox" id="dom-4" data-clave="t3-dom-4"><label for="dom-4">Calculo potencia trifásica y pérdidas con fasores conjugados.</label>
+</li>
+</ul>
+</section>
+<section>
+<h2 id="resumen">Resumen del recorrido</h2>
+<ol>
+<li>Definir equilibrio, fasores y parámetros por fase.</li>
+<li>Calcular r,x,b,g y pasar a totales.</li>
+<li>Distinguir simple, concentrado, nominal y distribuido.</li>
+<li>Deducir ABCD con Kirchhoff.</li>
+<li>Comprobar unidades y reciprocidad.</li>
+<li>Obtener extremos y potencias.</li>
+<li>Analizar vacío y Ferranti.</li>
+<li>Usar equivalentes para reproducir bornes.</li>
+<li>Elegir modelo por precisión.</li>
+<li>Interpretar el resultado con sus hipótesis.</li>
+</ol>
+</section>
+<section>
+<h2 id="flashcards">Flashcards</h2>
+<p><a href="../flashcards/tema-3.csv">Descargar para Anki</a>. Estas tarjetas guardan respuestas sabidas; la repetición espaciada se organiza en Anki o en el calendario.</p>
+<div class="widget mazo" data-mazo="tema-3">
+</div>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-3/08-practica.html:repaso:0"><label for="rev-0">Explico el principio físico y sus hipótesis.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-3/08-practica.html:repaso:1"><label for="rev-1">Defino cada símbolo y su unidad.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-3/08-practica.html:repaso:2"><label for="rev-2">Resuelvo el ejemplo y justifico la decisión.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>

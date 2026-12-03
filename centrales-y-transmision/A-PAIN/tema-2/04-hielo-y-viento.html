@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobrecargas de hielo y viento · Tema 2 · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-2/04-hielo-y-viento.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 2 · Página 4 de 10</span>
+<h1>Sobrecargas de hielo y viento</h1>
+<p class="bajada">Las cargas \(p_1\), \(p_2\) que después entran en la ecuación de cambio de estado. Apunte, páginas 14, 19 y 20 (en el apunte vienen después del tendido; acá van antes porque se necesitan para entenderlo).</p>
+
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Criterios de la fuente</span>Las tablas y expresiones empíricas se estudian según las páginas de cátedra citadas. Su uso en proyecto requiere comprobar edición, alcance, clima y datos del equipo. Las ampliaciones y erratas están diferenciadas; los resultados didácticos no certifican el diseño del TP3.</div>
+<nav class="indice-pagina">
+  <strong>En esta página</strong>
+  <ol>
+    <li><a href="#resultante">La carga resultante</a></li>
+    <li><a href="#hielo">Ficha: manguito de hielo</a></li>
+    <li><a href="#viento">Ficha: empuje del viento</a></li>
+    <li><a href="#calculadora">Calculadora de sobrecargas</a></li>
+    <li><a href="#repaso">Repaso en 30 segundos</a></li>
+  <li><a href="#diametro-hielo">Ampliación: diámetro expuesto y fuerzas</a></li></ol>
+</nav>
+
+<h2 id="resultante">La carga resultante</h2>
+<p>El viento agrega una carga repartida a lo largo del conductor, aproximadamente proporcional al <strong>cuadrado de su velocidad</strong>. Con viento horizontal, la carga por unidad de longitud es la <strong>resultante de dos acciones perpendiculares</strong>: el peso propio (aumentado si hay hielo), vertical, y el viento, horizontal. El plano de la catenaria se inclina según esa resultante <span class="chip">p. 14</span>.</p>
+
+<div class="grilla" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start">
+<figure style="margin:0">
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p14_2.png" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p14_2.png" alt="Cadena de aisladores inclinada por la composición del peso propio vertical y la fuerza del viento horizontal" width="528" height="688" loading="lazy" style="max-height:360px;width:auto"></a>
+  <figcaption><strong>Qué mirar:</strong> la cadena se inclina hasta alinearse con la resultante de “peso propio + cargas eventuales” y “fuerza del viento”. Fuente: apunte, p. 14.</figcaption>
+</figure>
+<figure style="margin:0">
+<svg viewBox="0 0 300 300" role="img" aria-label="Triángulo de cargas: peso más hielo vertical, viento horizontal y resultante">
+  <defs><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text)"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="13" class="svg-texto">
+    <circle cx="70" cy="50" r="12" fill="var(--surface-2)" stroke="var(--text)"/>
+    <line x1="70" y1="50" x2="70" y2="250" stroke="var(--text)" stroke-width="2.5" marker-end="url(#fv)"/>
+    <line x1="70" y1="250" x2="250" y2="250" stroke="var(--text)" stroke-width="2.5" marker-end="url(#fv)" stroke-dasharray="6 4"/>
+    <line x1="70" y1="50" x2="250" y2="250" stroke="var(--accent)" stroke-width="3" marker-end="url(#fr)"/>
+    <text x="8" y="150" font-weight="700">p<tspan baseline-shift="sub" font-size="10">c</tspan> + q<tspan baseline-shift="sub" font-size="10">h</tspan></text>
+    <text x="150" y="275" text-anchor="middle" font-weight="700">q<tspan baseline-shift="sub" font-size="10">v</tspan></text>
+    <text x="175" y="135" font-weight="700" fill="var(--accent)">p</text>
+    <path d="M70 100 A50 50 0 0 0 104 88" fill="none" stroke="var(--muted)"/>
+    <text x="80" y="122" class="svg-muted" font-size="12">θ</text>
+  </g>
+</svg>
+<figcaption><strong>Composición vectorial.</strong> Vertical: peso del conductor más hielo. Horizontal: viento. La resultante \(p\) es la carga del estado y \(\theta\) es el ángulo de inclinación de la cadena.</figcaption>
+</figure>
+</div>
+
+<article class="ficha">
+  <header><h3>Carga resultante por unidad de longitud</h3><span class="fuente">Tema 2, p. 14 (composición) y p. 19–20</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Suma vectorial de dos cargas repartidas perpendiculares.</dd>
+    <dt>Hipótesis</dt><dd>Viento horizontal y perpendicular a la línea (el caso más desfavorable).</dd>
+    <div class="final">$$p = \sqrt{(p_c + q_h)^2 + q_v^2} \qquad\qquad \tan\theta = \frac{q_v}{p_c + q_h}$$</div>
+    <dt>Variables</dt><dd>\(p_c\): peso propio del conductor [kgf/m] · \(q_h\): peso del hielo [kgf/m] · \(q_v\): carga del viento [kgf/m] · \(\theta\): inclinación de la cadena y del plano del conductor.</dd>
+    <dt>Para qué</dt><dd>\(p\) es la carga \(p_2\) del estado con viento y/o hielo en la ecuación de cambio de estado; \(\theta\) se usa para la distancia del conductor a la estructura (página 7).</dd>
+    <dt>Trampas</dt><dd>No se suman los módulos: es una suma vectorial. El apunte describe la composición en palabras; la fórmula es su escritura directa.</dd>
+  </dl>
+</article>
+
+<h2 id="hielo">Ficha: manguito de hielo</h2>
+<figure class="angosta">
+  <a class="ampliar-imagen" href="../img/tema-2/tema2_p19_2.jpeg" target="_blank" rel="noopener" aria-label="Abrir figura a tamaño original"><img src="../img/tema-2/tema2_p19_2.jpeg" alt="Sección del conductor de diámetro d rodeado por un manguito de hielo de espesor e" width="494" height="373" loading="lazy" style="max-height:260px"></a>
+  <figcaption><strong>Qué mirar:</strong> el hielo forma una corona circular de espesor \(e\) alrededor del conductor de diámetro \(d\). Fuente: apunte, p. 19.</figcaption>
+</figure>
+<article class="ficha">
+  <header><h3>Peso del hielo (AyEE y AEA)</h3><span class="fuente">Tema 2, p. 19</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Área de la corona circular de hielo por su peso específico (criterio de Agua y Energía Eléctrica).</dd>
+    <dt>Hipótesis</dt><dd>Manguito uniforme y concéntrico; peso específico del hielo \(\gamma_h = 0{,}925\) g/cm³.</dd>
+    <dt>Idea</dt><dd>\(S_h = \frac{\pi}{4}\left[(d+2e)^2 - d^2\right]\); al desarrollar el cuadrado se cancela \(d^2\) y queda \(\pi e (d+e)\). Se multiplica por \(\gamma_h\).</dd>
+    <div class="final">$$S_h = \pi\,e\,(d+e) \qquad q_h = \pi\,e\,(d+e)\,\gamma_h \quad\text{(AyEE)}$$ $$q_h = 0{,}18\sqrt{d}\ \ [\text{kgf/m}],\ d\ \text{en mm} \quad\text{(AEA, empírica)}$$</div>
+    <dt>Variables</dt><dd>\(d\): diámetro del conductor [mm] · \(e\): espesor del manguito [mm] · \(\gamma_h\): peso específico del hielo.</dd>
+    <dt>Para qué</dt><dd>Sumar al peso propio en los estados con hielo (zonas frías, por ejemplo la zona D de la AEA con 10 mm).</dd>
+    <dt>Trampas</dt><dd>Con \(e\), \(d\) en mm y \(\gamma_h\) en g/cm³, \(q_h\) sale en g/m (dividí por 1000 para kgf/m). La fórmula de la AEA es empírica y ya da kgf/m.</dd>
+  </dl>
+</article>
+
+<h2 id="viento">Ficha: empuje del viento</h2>
+<article class="ficha">
+  <header><h3>Carga del viento sobre el conductor</h3><span class="fuente">Tema 2, p. 19–20</span></header>
+  <dl>
+    <dt>Punto de partida</dt><dd>Presión del viento sobre la superficie proyectada del conductor (diámetro × longitud).</dd>
+    <dt>Hipótesis</dt><dd>Como el conductor es cilíndrico, el viento “escurre”: se aplica un coeficiente de forma aerodinámica sobre la superficie proyectada.</dd>
+    <dt>Idea</dt><dd>Si se conoce la presión, se multiplica por el diámetro y por el coeficiente 0,5. Si se conoce la velocidad, la presión es proporcional a \(v^2\).</dd>
+    <div class="final">$$q_v = 0{,}5\,d\,p \quad (p\ \text{en kgf/m}^2) \qquad\qquad q_v = 0{,}0045\,d\,v^2 \quad (v\ \text{en km/h})$$</div>
+    <dt>Variables</dt><dd>\(q_v\): carga del viento [kgf/m] · \(d\): diámetro del conductor <strong>[m]</strong> · \(p\): presión del viento [kgf/m²] · \(v\): velocidad [km/h].</dd>
+    <dt>Para qué</dt><dd>Componer la carga del estado de viento máximo y calcular los esfuerzos del viento sobre los soportes (página 8).</dd>
+    <dt>Trampas</dt><dd><strong>Acá \(d\) va en metros</strong>, mientras que en la fórmula de hielo va en milímetros. Si el dato está en m/s, pasalo a km/h (× 3,6) antes de usar 0,0045.</dd>
+  </dl>
+</article>
+
+<h2 id="calculadora">Calculadora de sobrecargas</h2>
+<div class="widget">
+  <h3>Carga resultante de un estado</h3>
+  <p style="margin-top:0;font-size:14.5px">Valores iniciales: conductor <strong>ACSR 435/55 de tu TP3</strong> (28,8 mm; 1,639 kg/m, <span class="fuente-local" title="Disponible solo en el repositorio local"><code>Recalculo_R14_Mecanica.md</code></span>, tabla de cambios) con el viento del estado 3 de condiciones medias de Mendoza (120 km/h).</p>
+  <div class="controles">
+    <label>Diámetro \(d\) <output id="o-d"></output><input type="range" id="i-d" min="8" max="40" step="0.1" value="28.8"></label>
+    <label>Peso propio \(p_c\) <output id="o-pc"></output><input type="range" id="i-pc" min="0.1" max="3" step="0.001" value="1.639"></label>
+    <label>Viento \(v\) <output id="o-v"></output><input type="range" id="i-v" min="0" max="160" step="5" value="120"></label>
+    <label>Hielo \(e\) (AyEE) <output id="o-e"></output><input type="range" id="i-e" min="0" max="20" step="1" value="0"></label>
+  </div>
+  <svg id="g-vec" viewBox="0 0 640 230" role="img" aria-label="Triángulo de cargas a escala">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker></defs>
+      <line x1="120" y1="25" x2="120" y2="174.3001971879287" stroke="var(--info)" stroke-width="6"></line>
+      <line x1="120" y1="174.3001971879287" x2="120" y2="174.3001971879287" stroke="var(--ok)" stroke-width="6"></line>
+      <line x1="120" y1="174.3001971879287" x2="290" y2="174.3001971879287" stroke="var(--warn)" stroke-width="4" stroke-dasharray="7 4"></line>
+      <line x1="120" y1="25" x2="290" y2="174.3001971879287" stroke="var(--accent)" stroke-width="3.5"></line>
+      <text x="110" y="99.65009859396434" text-anchor="end" font-size="12.5" fill="var(--info)" font-weight="700">peso propio</text>
+
+      <text x="205" y="192.3001971879287" text-anchor="middle" font-size="12.5" fill="var(--warn)" font-weight="700">viento</text>
+      <text x="217" y="95.65009859396434" font-size="13" fill="var(--accent)" font-weight="800">p</text>
+      <text x="470" y="60" font-size="12" class="svg-muted">Escala: 1 kgf/m = 91 px</text>
+      <text x="470" y="80" font-size="12" class="svg-muted">Vectores a escala real</text></svg>
+  <div class="resultados">
+    <span class="resultado">\(q_h\) <b id="r-qh">–</b></span>
+    <span class="resultado">\(q_v\) <b id="r-qv">–</b></span>
+    <span class="resultado">\(p\) <b id="r-p">–</b></span>
+    <span class="resultado">\(\theta\) <b id="r-th">–</b></span>
+    <span class="resultado">\(p/p_c\) <b id="r-m">–</b></span>
+  </div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:0">La combinación del laboratorio supone viento sobre el manguito si e&gt;0; usa diámetro expuesto d+2e. Es una combinación ilustrativa, no selección automática de una zona normativa. Probá: duplicá la velocidad del viento y mirá que \(q_v\) se multiplica por cuatro. Después poné 10 mm de hielo con viento cero: así se ve la carga de la zona D.</p>
+</div>
+
+<section class="ampliacion-tecnica"><h2 id="diametro-hielo">Ampliación: diámetro expuesto y fuerzas</h2><p>Con hielo concéntrico, el diámetro exterior es \(d_e=d+2e\). Si el estado prescribe viento sobre conductor helado, ése es el diámetro proyectado, con d y e convertidos a metros para la fórmula de viento. No sumar sobrecargas que la combinación adoptada no contemple.</p><p>La densidad 0,925 g/cm³ de p. 19 es masa/volumen; multiplicada por área da masa lineal. Para obtener N/m se convierte a kg/m y se multiplica por gravedad. La notación histórica kgf/m incorpora esa conversión gravitatoria.</p></section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+  <li><input type="checkbox" data-clave="t2p4-1" id="r1"><label for="r1">Compongo la carga resultante y el ángulo de la cadena.</label></li>
+  <li><input type="checkbox" data-clave="t2p4-2" id="r2"><label for="r2">Deduzco \(S_h = \pi e(d+e)\) y escribo las dos fórmulas de hielo.</label></li>
+  <li><input type="checkbox" data-clave="t2p4-3" id="r3"><label for="r3">Escribo las dos fórmulas de viento con sus unidades (d en metros).</label></li>
+</ul>
+
+<div data-pie></div>
+</main>
+</div>
+
+<script>
+(() => {
+  const ids = ["d", "pc", "v", "e"];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById("i-" + k)]));
+  const n = (x, dec) => x.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const svg = document.getElementById("g-vec");
+  function calc() {
+    const d = +el.d.value, pc = +el.pc.value, v = +el.v.value, e = +el.e.value;
+    const qh = Math.PI * e * (d + e) * 0.925 / 1000;   // kgf/m (AyEE)
+    const qv = 0.0045 * ((d + 2 * e) / 1000) * v * v;             // kgf/m
+    const vert = pc + qh, p = Math.hypot(vert, qv), th = Math.atan2(qv, vert) * 180 / Math.PI;
+    document.getElementById("o-d").textContent = n(d, 1) + " mm";
+    document.getElementById("o-pc").textContent = n(pc, 3) + " kgf/m";
+    document.getElementById("o-v").textContent = v + " km/h";
+    document.getElementById("o-e").textContent = e + " mm";
+    document.getElementById("r-qh").textContent = n(qh, 3) + " kgf/m";
+    document.getElementById("r-qv").textContent = n(qv, 3) + " kgf/m";
+    document.getElementById("r-p").textContent = n(p, 3) + " kgf/m";
+    document.getElementById("r-th").textContent = n(th, 1) + "°";
+    document.getElementById("r-m").textContent = n(p / pc, 2);
+    const k = 170 / Math.max(vert, qv, 1);
+    const x0 = 120, y0 = 25, xv = x0 + qv * k, yv = y0 + vert * k;
+    svg.innerHTML = `
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0 + pc * k}" stroke="var(--info)" stroke-width="6"/>
+      <line x1="${x0}" y1="${y0 + pc * k}" x2="${x0}" y2="${yv}" stroke="var(--ok)" stroke-width="6"/>
+      <line x1="${x0}" y1="${yv}" x2="${xv}" y2="${yv}" stroke="var(--warn)" stroke-width="4" stroke-dasharray="7 4"/>
+      <line x1="${x0}" y1="${y0}" x2="${xv}" y2="${yv}" stroke="var(--accent)" stroke-width="3.5"/>
+      <text x="${x0 - 10}" y="${y0 + pc * k / 2}" text-anchor="end" font-size="12.5" fill="var(--info)" font-weight="700">peso propio</text>
+      ${qh > 0.001 ? `<text x="${x0 - 10}" y="${y0 + pc * k + qh * k / 2 + 4}" text-anchor="end" font-size="12.5" fill="var(--ok)" font-weight="700">hielo</text>` : ""}
+      ${qv > 0.001 ? `<text x="${(x0 + xv) / 2}" y="${yv + 18}" text-anchor="middle" font-size="12.5" fill="var(--warn)" font-weight="700">viento</text>` : ""}
+      <text x="${(x0 + xv) / 2 + 12}" y="${(y0 + yv) / 2 - 4}" font-size="13" fill="var(--accent)" font-weight="800">p</text>
+      <text x="470" y="60" font-size="12" class="svg-muted">Escala: ${n(1, 0)} kgf/m = ${n(k, 0)} px</text>
+      <text x="470" y="80" font-size="12" class="svg-muted">Vectores a escala real</text>`;
+  }
+  ids.forEach((k) => el[k].addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>

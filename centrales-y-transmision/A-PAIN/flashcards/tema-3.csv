@@ -1,0 +1,26 @@
+﻿¿Qué representa cada constante ABCD?;"A,D adimensionales, B [Ω] y C [S]; relacionan tensiones por fase y corrientes con la convención de <a href=""05-cuadripolos-nominales.html"">la página 5</a>."
+¿Por qué I1 puede diferir de I2?;"Las derivaciones admiten corriente: en CA predomina la carga capacitiva; también puede haber pérdidas por G."
+¿Cómo deducís el π?;Calcular I3=I2+YU2/2, U1=U2+ZI3 e I1=I3+YU1/2 y agrupar.
+¿Qué cambia entre π nominal y equivalente?;"La topología se conserva; el equivalente corrige Z e Y para igualar ABCD del distribuido."
+¿Qué significa exacto?;"Solución de bornes del modelo uniforme sinusoidal; no certifica todos los fenómenos físicos de la línea."
+¿Una línea abierta tiene I1=0?;No: I2=0, pero I1=CU2 y puede haber Ferranti.
+¿Cómo se comprueba una pérdida activa?;"P1−P2 con 3Re(UI*) y suma de disipaciones reales; nunca I complejo al cuadrado sin módulo."
+¿Qué radio usa la capacidad?;"Exterior; la inductancia usa RMG. DMG requiere hipótesis de equilibrio/transposición."
+¿Por qué el color no mide corona?;"La apariencia depende de condiciones; el modelo simplificado no reproduce el campo máximo de todos los herrajes."
+¿Cuándo elegir un modelo?;Según parámetros, operación y precisión en la magnitud buscada, no solo por kilómetros.
+Conversión trifásica a fase;Uφ=UL/√3, Pφ=P3φ/3 e Iφ=IL en el equivalente equilibrado.
+Impedancia y admitancia totales;"Z=zl [Ω]; Y=yl [S], z [Ω/km], y [S/km]."
+A y D del π nominal;\(A=D=1+ZY/2\).
+B y C del π nominal;\(B=Z\), \(C=Y(1+ZY/4)\).
+B y C del T nominal;\(B=Z(1+ZY/4)\), \(C=Y\).
+Constante de propagación;\(\gamma=\sqrt{zy}\) [1/km].
+Impedancia característica;\(Z_c=\sqrt{z/y}\) [Ω], no la impedancia total.
+ABCD exactos;\(A=D=\cosh\theta\), \(B=Z_c\sinh\theta\), \(C=\sinh\theta/Z_c\).
+Control de reciprocidad;\(AD-BC=1\) con convención I2 saliente.
+Relación en vacío;\(U_2=U_1/A\), \(I_1=CU_2\), I2=0.
+Pérdida trifásica del π con G=0;\(3R|I_3|^2\), I3=I2+YU2/2.
+Pérdida del T con G=0;\(3(R/2)(|I_1|^2+|I_2|^2)\).
+Qué es θ;\(\theta=\sqrt{ZY}\), adimensional.
+Corrección de Z del π;\(Z_\pi=Z\sinh\theta/\theta\).
+Corrección de Y del π;\(Y_\pi=Y\tanh(\theta/2)/(\theta/2)\).
+Límite de correcciones en línea corta;Ambos cocientes tienden a uno cuando θ→0.

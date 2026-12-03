@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 3 · Cálculo Eléctrico de LAT · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js"></script>
+<script defer src="../assets/laboratorios.js"></script></head>
+<body data-root="../" data-page="tema-3/index.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía"></nav>
+<main class="contenido"><noscript><p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p></noscript>
+
+<span class="etiqueta-pagina">Tema 3 · Portada</span>
+<h1>Cálculo Eléctrico de Líneas Aéreas</h1>
+<p class="bajada">Cuánta tensión se pierde en el camino, cuánta potencia se disipa y qué modelo de la línea alcanza para calcularlo: desde la impedancia simple hasta las funciones hiperbólicas.</p>
+<div class="meta">
+  <span class="chip"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-file-text " data-lucide="file-text" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> Apunte de cátedra: 21 páginas</span>
+  <span class="chip">⏱ 6–7 h de estudio</span>
+  <span class="chip"><span class="rating" aria-label="Exigencia 4 de 5"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star estrella-llena" data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-star " data-lucide="star" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><small>4/5</small></span> mucha álgebra compleja</span>
+  <span class="chip"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir el PDF</span></span>
+</div>
+
+<h2 id="gancho">Por qué importa</h2>
+<p>La longitud determina cuánto importan los parámetros distribuidos. Una línea corta puede estudiarse con una impedancia serie dentro de cierta precisión; una línea larga en vacío puede presentar elevación de tensión por efecto Ferranti. El <a href="07-pi-equivalente.html#comparador">comparador</a> declara todas sus entradas y permite comprobarlo sin trasladar parámetros de una línea a otra como si fueran universales.</p>
+<p>La idea central: los parámetros de la línea están <strong>repartidos</strong> a lo largo de toda su longitud. Los métodos aproximados los concentran en uno o dos puntos y cometen un error que crece con la longitud; el método exacto los integra. El final feliz es el <strong>π equivalente</strong>: el mismo dibujito del π nominal, pero con \(Z'\) e \(Y'\) corregidos, da el resultado exacto.</p>
+
+<h2 id="mapa">Mapa del tema</h2>
+<figure>
+<svg viewBox="0 0 760 430" role="img" aria-label="Mapa conceptual del Tema 3 con enlaces a cada página">
+  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="12.5" class="svg-texto">
+    <g stroke="var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#m3)">
+      <path d="M250 64 L300 64"/><path d="M520 64 L560 64"/>
+      <path d="M410 90 L410 128"/>
+      <path d="M300 186 L200 238"/><path d="M520 186 L590 238"/>
+      <path d="M200 300 L200 330"/><path d="M590 300 L590 330"/>
+      <path d="M300 368 L410 368" stroke-dasharray="5 4"/><path d="M490 368 L410 368" stroke-dasharray="5 4"/>
+    </g>
+    <a href="01-representacion.html"><rect x="10" y="38" width="240" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="22" y="60" font-weight="700">1 · Representación de la línea</text><text x="22" y="78" class="svg-muted" font-size="11.5">R, L, C, G · CC vs. CA · fasores</text></a>
+    <a href="02-constantes-r-x-b.html"><rect x="300" y="38" width="220" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="312" y="60" font-weight="700">2 · Constantes r, x, b</text><text x="312" y="78" class="svg-muted" font-size="11.5">por km · distancia media</text></a>
+    <a href="03-conductancia-corona.html"><rect x="560" y="38" width="190" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/><text x="572" y="60" font-weight="700">3 · Conductancia g</text><text x="572" y="78" class="svg-muted" font-size="11.5">corona · aisladores</text></a>
+    <rect x="300" y="128" width="220" height="58" rx="9" fill="var(--surface-2)" stroke="var(--border)"/><text x="410" y="152" text-anchor="middle" font-weight="700">Formas de cálculo</text><text x="410" y="172" text-anchor="middle" class="svg-muted" font-size="11.5">aproximado · exacto</text>
+    <a href="04-metodos-aproximados.html"><rect x="70" y="238" width="260" height="62" rx="9" fill="var(--info-soft)" stroke="var(--info)"/><text x="82" y="262" font-weight="700">4 · Impedancia simple y</text><text x="82" y="280" font-weight="700">capacidad concentrada</text></a>
+    <a href="06-metodo-exacto.html"><rect x="470" y="238" width="270" height="62" rx="9" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="482" y="262" font-weight="700">6 · Funciones hiperbólicas</text><text x="482" y="280" class="svg-muted" font-size="11.5">cosh θ, sinh θ · serie · vacío</text></a>
+    <a href="05-cuadripolos-nominales.html"><rect x="70" y="330" width="230" height="62" rx="9" fill="var(--info-soft)" stroke="var(--info)"/><text x="82" y="354" font-weight="700">5 · Cuadripolos π y T</text><text x="82" y="372" class="svg-muted" font-size="11.5">nominales · constantes ABCD</text></a>
+    <a href="07-pi-equivalente.html"><rect x="490" y="330" width="250" height="62" rx="9" fill="var(--accent)"/><text class="svg-sobre-acento" x="502" y="354" font-weight="800" fill="var(--on-accent)">7 · π y T EQUIVALENTE</text><text class="svg-sobre-acento" x="502" y="373" fill="var(--on-accent)" font-size="11.5">nominal corregido = exacto </text></a>
+    <text x="395" y="360" text-anchor="middle" class="svg-muted" font-size="11">mismo</text><text x="395" y="390" text-anchor="middle" class="svg-muted" font-size="11">esquema</text>
+  </g>
+</svg>
+<figcaption><strong>Cada caja es un enlace.</strong> Primero se calculan los parámetros por kilómetro (1–3). Con ellos, los métodos aproximados (4–5) concentran la capacidad en uno o dos puntos; el exacto (6) la reparte. El π equivalente (7) une ambos mundos: forma de π nominal, resultado exacto.</figcaption>
+</figure>
+
+<div class="recuadro idea">
+  <span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-lightbulb " data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg> Cómo encaja con el resto de la materia</span>
+  Es la continuación del Tema 2: allí se eligió el conductor por corriente y se lo verificó mecánicamente; acá se verifica la <strong>caída de tensión</strong>. Si supera el límite, se elige una sección mayor y se rehace el cálculo mecánico. Las constantes A, B, C, D y la impedancia de la línea vuelven a aparecer en las protecciones de distancia del Tema 6 (la 21 mide la impedancia de la línea).
+</div>
+
+<h2 id="ruta">Ruta de estudio</h2>
+<div class="grilla">
+  <a class="tarjeta" href="01-representacion.html"><span class="num-grande">Página 1 · 25 min</span><h3>Representación de la línea</h3><p>Para qué sirve el cálculo eléctrico, los cuatro parámetros y la diferencia entre continua y alterna.</p></a>
+  <a class="tarjeta" href="02-constantes-r-x-b.html"><span class="num-grande">Página 2 · 35 min</span><h3>Constantes unitarias r, x, b</h3><p>Resistencia con efecto pelicular, reactancia y susceptancia con la distancia media geométrica.</p></a>
+  <a class="tarjeta" href="03-conductancia-corona.html"><span class="num-grande">Página 3 · 30 min</span><h3>Conductancia: corona y aisladores</h3><p>Fórmula de Peek, tensión crítica y por qué g se desprecia hasta 220 kV.</p></a>
+  <a class="tarjeta" href="04-metodos-aproximados.html"><span class="num-grande">Página 4 · 35 min</span><h3>Métodos aproximados</h3><p>Formas de cálculo, sistema monofásico equivalente, impedancia simple y capacidad concentrada, con sus errores opuestos.</p></a>
+  <a class="tarjeta" href="05-cuadripolos-nominales.html"><span class="num-grande">Página 5 · 50 min</span><h3>Cuadripolos π y T nominales</h3><p>Deducción, ecuaciones resaltadas, diagramas fasoriales y constantes ABCD.</p></a>
+  <a class="tarjeta" href="06-metodo-exacto.html"><span class="num-grande">Página 6 · 50 min</span><h3>Método exacto</h3><p>Funciones hiperbólicas, vacío y cortocircuito, efecto Ferranti y desarrollos en serie.</p></a>
+  <a class="tarjeta" href="07-pi-equivalente.html"><span class="num-grande">Página 7 · 40 min</span><h3>π y T equivalente</h3><p>La corrección hiperbólica y el comparador de los cuatro métodos con tu línea del TP3.</p></a>
+  <a class="tarjeta" href="08-practica.html"><span class="num-grande">Página 8 · 50 min</span><h3>Práctica y autoevaluación</h3><p>Preguntas, ejercicio resuelto con los cuatro métodos, errores frecuentes y flashcards.</p></a>
+</div>
+
+<h3>Las ecuaciones del tema</h3>
+<ul>
+  <li>Parámetros totales: \( R = \rho l/S \), \( X_L = \omega L l \), \( B = \omega C l \)</li>
+  <li>Unitarias: \( r = \rho K/S \), \( x = 2\pi f\,(0{,}4605\log\frac{2D}{Kd})\,10^{-3} \), \( b = 2\pi f\,\dfrac{0{,}0241}{\log(2D/d)}10^{-6} \), \( g = \dfrac{p}{U^2}10^{-3} \)</li>
+  <li>Corona (Peek): \( p_c = \dfrac{2{,}41}{\delta}(f+25)\sqrt{\dfrac{d}{2D}}(U - U_{cr})^2\,10^{-3} \)</li>
+  <li>Caída de tensión: \( \Delta U\% = \dfrac{|U_1| - |U_2|}{|U_2|}\,100 \)</li>
+  <li>π nominal: \( U_1 = U_2(1 + \frac{ZY}{2}) + I_2 Z \), \( I_1 = U_2 Y(1 + \frac{ZY}{4}) + I_2(1 + \frac{ZY}{2}) \)</li>
+  <li>T nominal: \( U_1 = U_2(1 + \frac{ZY}{2}) + I_2 Z(1 + \frac{ZY}{4}) \), \( I_1 = U_2 Y + I_2(1 + \frac{ZY}{2}) \)</li>
+  <li>Exacto: \( U_1 = U_2\cosh\theta + I_2\sqrt{Z/Y}\sinh\theta \), \( I_1 = U_2\sqrt{Y/Z}\sinh\theta + I_2\cosh\theta \), \( \theta = \sqrt{ZY} \)</li>
+  <li>π equivalente: \( Z' = Z\dfrac{\sinh\theta}{\theta} \), \( Y' = Y\dfrac{\tanh(\theta/2)}{\theta/2} \)</li>
+</ul>
+<p>Están todas, con su punto de partida, en el <a href="../formulario.html#t3">formulario</a>.</p>
+
+<div data-pie></div>
+</main>
+</div>
+</body>
+</html>

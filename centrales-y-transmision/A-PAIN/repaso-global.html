@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Repaso global y mapa de estudio · A-PAIN</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/a-pain.css">
+<script defer src="assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="assets/iconos.js"></script>
+<script defer src="assets/a-pain.js">
+</script>
+<script defer src="assets/laboratorios.js">
+</script>
+<script defer src="assets/busqueda-datos.js">
+</script>
+<script defer src="assets/busqueda.js">
+</script>
+</head>
+<body data-root="" data-page="repaso-global.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Preparación del global</span>
+<h1>Repaso global y mapa de estudio</h1>
+<section>
+<h2 id="buscador">Buscar en los apuntes</h2><label>Palabra o concepto <input type="search" data-buscar placeholder="Ej.: vano, Ferranti, recierre" autocomplete="off"></label>
+<p data-buscar-estado role="status">
+</p>
+<ol data-buscar-resultados>
+</ol>
+</section>
+<section>
+<h2 id="matriz">Matriz de cobertura</h2>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Tema</th><th>Pregunta</th><th>Cadena de razonamiento</th><th>Dibujo</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="tema-1/index.html">1</a></td><td>¿Cómo se equilibra demanda y generación?</td><td>FC, costos, sincronismo y consignación</td><td>Curva de carga y unifilar</td>
+</tr>
+<tr><td><a href="tema-2/index.html">2</a></td><td>¿Resiste y conserva gálibos la línea?</td><td>Carga → cambio de estado → flecha → apoyo/fundación</td><td>Medio vano, cargas y eje de giro</td>
+</tr>
+<tr><td><a href="tema-3/index.html">3</a></td><td>¿Qué tensión, corriente y pérdidas hay?</td><td>Parámetros → modelo → extremos → potencia</td><td>π/T, fasores y Ferranti</td>
+</tr>
+<tr><td><a href="tema-4/index.html">4</a></td><td>¿Qué transforma cada central y cuándo produce?</td><td>Recurso → conversión → potencia → energía</td><td>Saltos, turbinas y ciclos</td>
+</tr>
+<tr><td><a href="tema-5/index.html">5</a></td><td>¿Qué sigue en servicio ante una contingencia?</td><td>Topología → protección → mantenimiento → auxiliares</td><td>Seis barras y cadena CC</td>
+</tr>
+<tr><td><a href="tema-6/index.html">6</a></td><td>¿Cómo se detecta y despeja una falla?</td><td>Señales → función → CC → 52 → respaldo</td><td>R-X, Id–Ir y t-I</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="formulas">Lo que debe acompañar toda fórmula</h2>
+<p>Principio físico, hipótesis, variables/unidades, ecuación, resultado y decisión. Antes de usar una constante, identificar si es de cátedra, de fabricante, del TP3 o elegida para un ejercicio. <a href="formulario.html">Formulario de los seis temas</a>.</p>
+<ul>
+<li>Mecánica: p lineal, g=p/S específica, H=σS horizontal; no confundir vano crítico con regulador.</li>
+<li>Eléctrico: parámetros por fase, valores eficaces, sentido de I2; no mezclar B de ABCD y susceptancia.</li>
+<li>Hidráulica: salto neto y frontera de rendimiento; potencia [W] frente a energía [Wh].</li>
+<li>Protección: mismo lado de TI/TV, polaridades y bases; ajustes de ejemplos no son universales.</li>
+</ul>
+</section>
+<section>
+<h2 id="teoria">Conexiones con teoría y límites del alcance</h2>
+<div class="recuadro ojo"><span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Alcance a confirmar</span>La guía desarrolla los seis PDF de práctica. No se dispone aquí de un programa oficial completo del global. Confirmar profundidad de teoría, formato y fecha; el calendario de referencia no equivale a fecha confirmada.</div>
+<div class="tabla-scroll">
+<table>
+<thead>
+<tr><th>Conexión</th><th>Recurso existente</th><th>Cómo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Demanda, MEM y EPRE</td><td><span class="fuente-local" title="Disponible solo en el repositorio local">Clase 2</span></td><td>Distinguir agentes y función regulatoria; umbrales y régimen vigente siguen pendientes de fuente.</td>
+</tr>
+<tr><td>Almacenamiento</td><td><span class="fuente-local" title="Disponible solo en el repositorio local">Clase 3</span></td><td>MW, MWh, duración, rendimiento y servicios. Es ampliación, no dato universal.</td>
+</tr>
+<tr><td>Baterías y TSACC</td><td><a href="../Teoria/clases/clase-03-baterias-centrales.html">Baterías de centrales</a></td><td>Relacionar ciclo de servicio, rectificador, CC y disparo. Conservar dudas de norma/fabricante.</td>
+</tr>
+<tr><td>Protecciones y comunicaciones</td><td><span class="fuente-local" title="Disponible solo en el repositorio local">Clase 4</span></td><td>Conectar 21, discordancia, 87L/87T, OPLAT/OPGW e IEC 61850. Verificar ajustes y requisitos específicos.</td>
+</tr>
+<tr><td>Caso propio</td><td><span class="fuente-local" title="Disponible solo en el repositorio local">Informes y atlas TP3 R14</span></td><td>Usar trazabilidad y geometría del caso; advertencias de anteproyecto permanecen.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="metodo">Repaso con hoja en blanco</h2>
+<ol>
+<li>Elegí una fila de la matriz y explicá su cadena en tres minutos.</li>
+<li>Dibujá el esquema sin copiar y marcá entradas, sentidos y frontera.</li>
+<li>Escribí una fórmula, comprobá dimensión y resolvé un caso límite.</li>
+<li>Cambiá una hipótesis y explicá si el modelo sigue siendo válido.</li>
+<li>Registrá el error y volvé al desarrollo enlazado. Repetí al día siguiente y en los repasos del plan.</li>
+</ol>
+<p><a class="boton primario" href="simulacros/index.html">Hacer un simulacro</a>
+</p>
+</section>
+</main>
+</div>
+</body>
+</html>

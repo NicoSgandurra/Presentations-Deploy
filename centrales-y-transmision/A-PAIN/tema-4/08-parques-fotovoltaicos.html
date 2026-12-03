@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parques fotovoltaicos · A-PAIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/a-pain.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/iconos.js"></script>
+  <script defer src="../assets/a-pain.js"></script>
+</head>
+<body data-root="../" data-page="tema-4/08-parques-fotovoltaicos.html">
+<div class="layout">
+  <nav class="lateral" aria-label="Índice de la guía"></nav>
+  <main class="contenido" id="contenido-principal">
+    <span class="etiqueta-pagina">Tema 4 · Ampliación para el parcial</span>
+    <h1>Parques fotovoltaicos</h1>
+    <p class="bajada">Del módulo a la red. Identificá qué equipos trabajan en continua y en alterna, y explicá por qué la potencia del campo y la del inversor se expresan por separado.</p>
+    <p class="fuente"><a href="index.html#ampliaciones">Volver al Tema 4</a> · Introducción en <a href="05-nuclear-y-otras-fuentes.html#otras">otras fuentes del apunte de cátedra</a></p>
+
+    <nav class="indice-pagina" aria-label="En esta página">
+      <strong>En esta página</strong>
+      <ol>
+        <li><a href="#recorrido">Del módulo a la red</a></li>
+        <li><a href="#diseno">Configuraciones y criterios de diseño</a></li>
+        <li><a href="#potencia">Potencia, pérdidas y ejemplo</a></li>
+        <li><a href="#practica">Preguntas de parcial</a></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2 id="recorrido">Del módulo a la red</h2>
+      <p>La luz que absorbe una célula semiconductora genera portadores de carga. La unión de la célula permite separarlos y obtener corriente continua en un circuito externo. Agrupar células en módulos y módulos en conjuntos permite construir parques con varios bloques repetidos.</p>
+      <ol>
+        <li><strong>Módulos y strings.</strong> En una cadena de módulos en serie se suman las tensiones y circula la misma corriente. Al conectar cadenas compatibles en paralelo se suman sus corrientes a la tensión común.</li>
+        <li><strong>Campo de CC e inversor.</strong> Según la arquitectura, las cadenas llegan a cajas combinadoras o directamente a inversores de cadena. El seguimiento del punto de máxima potencia (MPPT) ajusta el punto de trabajo del campo para maximizar \(V I\) dentro de los límites del equipo.</li>
+        <li><strong>Red de CA.</strong> El inversor convierte CC en CA y controla la corriente de salida en coordinación con la red. La salida pasa por maniobra y protecciones, transformador de bloque, colectora de media tensión y punto de conexión, con subestación elevadora cuando corresponde.</li>
+      </ol>
+      <p>En campo, revisá el seccionamiento de CC, la protección de strings según las corrientes posibles, las sobretensiones y la puesta a tierra. Un arreglo iluminado puede mantener tensión en el lado de CC aun con la salida de CA abierta. <a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-system-design-basics">DOE, componentes de un sistema fotovoltaico</a> · <a href="https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics">DOE, inversores y red</a>.</p>
+    </section>
+
+    <section>
+      <h2 id="diseno">Configuraciones y criterios de diseño</h2>
+      <ul>
+        <li><strong>Estructura fija o seguidor.</strong> La estructura fija tiene menos partes móviles. El seguidor de un eje cambia la orientación durante el día y puede aumentar la energía captada. Su conveniencia depende de sombras entre filas, terreno, viento, consumo auxiliar y mantenimiento.</li>
+        <li><strong>Inversor central o de cadena.</strong> El central concentra conversión en bloques grandes. Los de cadena distribuyen la conversión y suelen ofrecer más puntos de seguimiento independientes, útiles si distintos sectores reciben condiciones diferentes.</li>
+        <li><strong>Longitud del string.</strong> Verificá que su tensión de circuito abierto en frío quede por debajo de la máxima entrada del inversor. Comprobá que su tensión de máxima potencia se mantenga en la ventana MPPT tanto en caliente como en frío, y que las corrientes combinadas respeten los límites de entrada.</li>
+      </ul>
+      <p>El recurso para el modelo es la <strong>irradiancia en el plano de los módulos</strong> [W/m²]. La <strong>irradiación</strong> es su integral temporal [por ejemplo, kWh/m² en un día]. <a href="https://www.energy.gov/cmei/systems/photovoltaic-system-design-and-energy-yield">DOE, diseño y producción energética</a> · <a href="https://sam.nlr.gov/photovoltaic/">SAM, modelos fotovoltaicos</a>.</p>
+    </section>
+
+    <section>
+      <h2 id="potencia">Potencia, pérdidas y ejemplo de recorte</h2>
+      <p><strong>MWp</strong> expresa la potencia nominal del campo en CC a condiciones estándar de ensayo (STC). Para la potencia intervienen, entre otras condiciones de ensayo, la irradiancia de referencia \(G_{\mathrm{ref}}=1\,000\,\mathrm{W/m^2}\) y la temperatura de célula \(T_{\mathrm{ref}}=25\,{}^{\circ}\mathrm{C}\). <strong>MW CA</strong> identifica la potencia nominal de salida alterna si la frontera es el inversor. El límite de inyección puede ser otro valor en el punto de conexión.</p>
+      <div class="recuadro">
+        <p>\[P_{\mathrm{CC}}\approx P_{\mathrm{STC}}\frac{G}{G_{\mathrm{ref}}}\bigl[1+\gamma(T_c-T_{\mathrm{ref}})\bigr]\]</p>
+        <p>\(P_{\mathrm{CC}}\) estima la potencia disponible del campo y \(P_{\mathrm{STC}}\) es su nominal [mismas unidades]. \(G\) es la irradiancia efectiva en el plano de los módulos [W/m²] y \(T_c\) es la temperatura de célula [°C]. El coeficiente térmico de potencia \(\gamma\) [1/°C] se toma de la ficha del módulo y suele ser negativo en silicio. Este modelo linealizado sirve para una estimación instantánea en condiciones normales de irradiancia. <a href="https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/point-value-models/pvwatts/">Sandia, modelo de CC de PVWatts</a>.</p>
+      </div>
+      <p><strong>Ejemplo didáctico.</strong> Suponé un campo de 10 MWp y 8 MW CA de inversores (relación CC/CA de 1,25). Para \(G=950\,\mathrm{W/m^2}\), \(T_c=45\,{}^{\circ}\mathrm{C}\) y \(\gamma=-0{,}004\,({}^{\circ}\mathrm{C})^{-1}\), da <strong>8,74 MW en CC</strong> disponibles. Con eficiencia de conversión supuesta de 0,98, se obtendrían 8,57 MW CA antes de aplicar el límite. Los inversores entregan <strong>8,00 MW CA</strong> y la diferencia, unos <strong>0,57 MW</strong> en ese instante, es recorte por potencia o <em>clipping</em>. Se omiten pérdidas de cables y transformador. <a href="https://docs.nlr.gov/docs/fy14osti/62641.pdf">Manual PVWatts, modelo del inversor</a>.</p>
+      <p>Para estimar MWh, usá una serie horaria y considerá temperatura, sombras, suciedad, pérdidas eléctricas, indisponibilidad y recortes. El recorte instantáneo en MW se integra en el tiempo para cuantificar la energía recortada en MWh.</p>
+    </section>
+
+    <section>
+      <h2 id="practica">Preguntas de parcial</h2>
+      <details class="pregunta">
+        <summary>¿Cuál es el recorrido eléctrico desde una célula hasta el punto de conexión?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Célula → módulo → string → entrada de CC del inversor, con combinadora si el diseño la usa → salida de CA → transformador → colectora → punto de conexión. El MPPT actúa sobre el punto de trabajo en CC.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿Por qué un parque de 10 MWp puede tener solo 8 MW de inversores?<svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-chevron-down icono-desplegar" data-lucide="chevron-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="respuesta"><p>Los 10 MWp corresponden al campo en condiciones de ensayo. Sobredimensionar el campo puede aumentar la captación cuando el recurso es moderado. Si la potencia convertida supera el límite de los inversores, la salida se recorta a 8 MW CA.</p></div>
+      </details>
+    </section>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="rev-cadena" data-clave="tema-4/08-parques-fotovoltaicos.html:cadena"><label for="rev-cadena">Ubico el MPPT, el inversor y el transformador en un unifilar.</label></li>
+      <li><input type="checkbox" id="rev-potencia" data-clave="tema-4/08-parques-fotovoltaicos.html:potencia"><label for="rev-potencia">Distingo MWp, MW CA, recorte y energía en MWh.</label></li>
+    </ul>
+    <div data-pie></div>
+  </main>
+</div>
+</body>
+</html>

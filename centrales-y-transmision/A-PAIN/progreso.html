@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Guardar y recuperar el progreso · A-PAIN</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/a-pain.css">
+<script defer src="assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="assets/iconos.js"></script>
+<script defer src="assets/a-pain.js">
+</script>
+<script defer src="assets/progreso.js">
+</script>
+<script defer src="assets/laboratorios.js">
+</script>
+</head>
+<body data-root="" data-page="progreso.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Preparación del global</span>
+<h1>Guardar y recuperar el progreso</h1>
+<p class="bajada">Copiá tu avance para continuar en otro navegador o recuperar una copia. El archivo incluye únicamente tema visual, páginas estudiadas, casillas y tarjetas sabidas de A-PAIN.</p>
+<h2 id="exportar">Guardar una copia</h2>
+<p><button class="boton primario" type="button" data-exportar><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-download " data-lucide="download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Descargar progreso JSON</button>
+</p>
+<h2 id="importar">Recuperar una copia</h2>
+<p>La importación combina claves: las presentes en el archivo reemplazan sus valores actuales; las demás se conservan. Exportá primero si querés mantener otra versión. No cambia el contenido de los apuntes ni marca actividades automáticamente.</p><label class="boton">Elegir archivo JSON <input type="file" accept=".json,application/json" data-importar></label>
+<p data-progreso-estado role="status" aria-live="polite">
+</p>
+<h2 id="alcance">Qué significa el progreso</h2>
+<p>«Estudiada» representa tu marca de lectura; «sabida» representa tu respuesta de una tarjeta. Ninguna certifica dominio. Usá los problemas sin solución visible y los simulacros para comprobarlo. El mazo web mezcla y conserva sabidas; el repaso espaciado se organiza con Anki o con el plan.</p>
+<p>El almacenamiento depende del navegador, perfil y permisos. Una copia exportada permite trasladarlo sin depender de que dos navegadores compartan localStorage.</p>
+</main>
+</div>
+</body>
+</html>

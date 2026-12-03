@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-accent="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Línea distribuida, método exacto y Ferranti · A-PAIN</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/a-pain.css">
+<script defer src="../assets/vendor/katex/katex.min.js">
+</script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js">
+</script>
+<script defer src="../assets/iconos.js"></script>
+<script defer src="../assets/a-pain.js">
+</script>
+<script defer src="../assets/laboratorios.js">
+</script>
+</head>
+<body data-root="../" data-page="tema-3/06-metodo-exacto.html">
+<div class="layout">
+<nav class="lateral" aria-label="Índice de la guía">
+</nav>
+<main class="contenido">
+<noscript>
+<p class="recuadro ojo">Los controles interactivos requieren JavaScript. Podés estudiar los textos, figuras y resultados iniciales; las respuestas de práctica se abren con sus títulos.</p>
+</noscript><span class="etiqueta-pagina">Tema 3 · Página 6 de 8</span>
+<h1>Línea distribuida, método exacto y Ferranti</h1>
+<p class="bajada">Apunte de cátedra, pp. 14–18. Desarrollo para el global; ampliaciones y correcciones identificadas.</p>
+<p class="fuente"><span class="fuente-local" title="Disponible solo en el repositorio local">Abrir fuente PDF</span> · Revisión técnica 10/11/2026</p>
+<nav class="indice-pagina"><strong>En esta página</strong>
+<ol>
+<li><a href="#distribuida">Por qué distribuir las constantes</a>
+</li>
+<li><a href="#exacto">Solución hiperbólica</a>
+</li>
+<li><a href="#serie">Series y casos límite</a>
+</li>
+<li><a href="#ferranti">Ampliación: efecto Ferranti</a>
+</li>
+</ol>
+</nav>
+<section>
+<h2 id="distribuida">Por qué distribuir las constantes</h2>
+<p>La corriente capacitiva se incorpora gradualmente: la corriente y la tensión cambian en cada punto. Con x contado desde el receptor hacia el emisor y corriente positiva hacia la carga, un elemento dx añade du=zi dx y di=yu dx. Las ecuaciones diferenciales resultan \(du/dx=zi\), \(di/dx=yu\); al derivar otra vez: \(d^2u/dx^2=zyu\). Fuente: pp. 14–17.</p>
+<figure class="figura-tecnica"><svg viewBox="0 0 760 155" role="img" aria-label="Elemento dx → Derivación → Integración" xmlns="http://www.w3.org/2000/svg"><title>Elemento dx → Derivación → Integración</title><g font-family="inherit" font-size="15" fill="currentColor"><rect x="20.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="32.0" y="58" font-weight="700">Elemento dx</text><text x="32.0" y="87" font-size="13">z·dx serie</text><rect x="260.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="272.0" y="58" font-weight="700">Derivación</text><text x="272.0" y="87" font-size="13">y·dx transversal</text><path d="M244.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/><rect x="500.0" y="25" width="222.0" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="512.0" y="58" font-weight="700">Integración</text><text x="512.0" y="87" font-size="13">condiciones U2,I2</text><path d="M484.0 75h12m-5-5 5 5-5 5" fill="none" stroke="currentColor"/></g></svg>
+<figcaption><strong>Qué mirar:</strong> Fuente: desarrollo propio de pp. 14–17. Se integran parámetros, no se agrega una carga externa.</figcaption>
+</figure>
+</section>
+<section>
+<h2 id="exacto">Solución hiperbólica</h2>
+<article class="ficha">
+<header>
+<h3>Línea uniforme distribuida</h3><span class="fuente">Tema 3, pp. 15–18</span>
+</header>
+<dl>
+<dt>Punto de partida</dt>
+<dd>Ecuaciones diferenciales de línea.</dd>
+<dt>Hipótesis</dt>
+<dd>Régimen sinusoidal, parámetros uniformes, equivalente equilibrado.</dd>
+<dt>Idea del desarrollo</dt>
+<dd>Resolver las ecuaciones y fijar u(0)=U2 e i(0)=I2. Evaluar en x=l.</dd>
+<div class="final">$$ \gamma=\sqrt{zy},\quad Z_c=\sqrt{z/y},\quad\theta=\gamma l=\sqrt{ZY}\\ A=D=\cosh\theta,\quad B=Z_c\sinh\theta,\quad C=\frac{\sinh\theta}{Z_c} $$</div>
+<dt>Variables y unidades</dt>
+<dd>z [Ω/km], y [S/km], γ [1/km], l [km], θ adimensional, Zc [Ω].</dd>
+<dt>Para qué se usa</dt>
+<dd>Relacionar extremos sin concentrar físicamente las constantes.</dd>
+<dt>Trampas</dt>
+<dd>Elegir raíces complejas coherentes: B=Z·sinh(θ)/θ y C=Y·sinh(θ)/θ evitan inconsistencias de signo.</dd>
+</dl>
+</article>
+<div class="recuadro ojo">
+<span class="titulo-recuadro"><svg xmlns="http://www.w3.org/2000/svg" class="icono-lucide lucide-triangle-exclamation-point " data-lucide="triangle-exclamation-point" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg> Ojo: un factor de más en la p. 17</span>
+<p>Al reemplazar las constantes de integración, la primera línea de la p. 17 está bien: \(u = U_2\,\frac{e^{l\sqrt{zy}} + e^{-l\sqrt{zy}}}{2} + I_2\sqrt{z/y}\,\frac{e^{l\sqrt{zy}} - e^{-l\sqrt{zy}}}{2}\). En la siguiente aparece \(U_2\sqrt{y/z}\,\cosh(l\sqrt{zy})\): ese \(\sqrt{y/z}\) sobra.</p>
+<p>La forma correcta, que es la que el mismo apunte usa después para \(U_1\), es \(u = U_2\cosh(l\sqrt{zy}) + I_2\sqrt{z/y}\,\sinh(l\sqrt{zy})\). Un control rápido: en \(l = 0\) tiene que dar \(u = U_2\).</p>
+<p>De paso, en las pp. 15–16 las derivadas segundas figuran como \(du^2/dl^2\); se escriben \(d^2u/dl^2\) y \(d^2i/dl^2\).</p>
+</div>
+</section>
+<section>
+<h2 id="serie">Series y casos límite</h2>
+<p>\(A=1+ZY/2!+(ZY)^2/4!+\cdots\); \(B=Z[1+ZY/3!+(ZY)^2/5!+\cdots]\); C tiene la misma serie que B multiplicada por Y en lugar de Z. La p. 18 propone cantidades orientativas de términos según longitud; la precisión depende también de z, y y del error tolerado. Controlar el término omitido y comparar cuando sea posible.</p>
+<p>Para l→0 el cuadripolo tiende a identidad. En vacío, I2=0: U1=AU2 e I1=CU2. En cortocircuito ideal, U2=0: U1=BI2 e I1=DI2. La solución de un cortocircuito real además necesita la impedancia de fuente y de falla.</p>
+</section>
+<section>
+<h2 id="ferranti">Ampliación: efecto Ferranti</h2>
+<p>En una línea ideal sin pérdidas, z=jx e y=jb: \(A=\cos(\beta l)\), con \(\beta=\sqrt{xb}\). En vacío y tensión emisora fija, \(|U_2|=|U_1/A|\); para longitud eléctrica moderada, |A|&lt;1 y la tensión receptora sube. Esto no significa crear energía activa: existe intercambio de reactiva y corriente capacitiva.</p>
+<p>Las hipótesis incluyen frecuencia y parámetros constantes; cerca de resonancias y con compensación o cargas, analizar el sistema completo. La longitud física por sí sola no determina el efecto.</p>
+</section>
+<h2 id="repaso">Repaso en 30 segundos</h2>
+<ul class="checklist">
+<li><input type="checkbox" id="rev-0" data-clave="tema-3/06-metodo-exacto.html:repaso:0"><label for="rev-0">Explico el principio físico y sus hipótesis.</label>
+</li>
+<li><input type="checkbox" id="rev-1" data-clave="tema-3/06-metodo-exacto.html:repaso:1"><label for="rev-1">Defino cada símbolo y su unidad.</label>
+</li>
+<li><input type="checkbox" id="rev-2" data-clave="tema-3/06-metodo-exacto.html:repaso:2"><label for="rev-2">Resuelvo el ejemplo y justifico la decisión.</label>
+</li>
+</ul>
+<div data-pie>
+</div>
+</main>
+</div>
+</body>
+</html>
