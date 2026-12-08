@@ -313,11 +313,6 @@ h2 { font-size: 46px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02
   position: fixed; top: 14px; right: 18px; z-index: 40; background: rgba(11,61,94,.92); color: #fff;
   border: 1px solid rgba(125,211,252,.35); border-radius: 999px; padding: 6px 14px; font-family: 'Outfit', sans-serif; font-size: 14px;
 }
-#notes {
-  position: fixed; left: 24px; bottom: 24px; max-width: 760px; z-index: 45;
-  background: rgba(11,61,94,.96); color: #fff; border: 1px solid rgba(125,211,252,.4);
-  border-radius: 18px; padding: 16px 20px; font-size: 15.5px; line-height: 1.48; box-shadow: 0 12px 32px rgba(0,0,0,.28);
-}
 #grid-overlay {
   position: fixed; inset: 0; z-index: 60; background: rgba(7, 34, 53, 0.985); padding: 34px 48px; overflow-y: auto;
 }
@@ -353,7 +348,7 @@ body.hidecursor { cursor: none; }
   }
   #stage > section:last-of-type { break-after: auto; page-break-after: auto; }
   #stage > section *:not(pattern) { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; clip-path: none !important; }
-  #bar, #ctrl-bar, #hud, #notes, #laser, #timer-pill, #grid-overlay { display: none !important; }
+  #bar, #ctrl-bar, #hud, #laser, #timer-pill, #grid-overlay { display: none !important; }
 }
 </style>
 </head>
@@ -374,7 +369,7 @@ body.hidecursor { cursor: none; }
                 <div class="au" style="--d:300ms"><b>SGANDURRA, Nicolás</b></div>
               </div>
               <div class="cover-foot-note" style="--d:360ms">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span>Centrales Eléctricas y Sistemas de Transmisión · Tecla <b>N</b> abre notas guiadas · <b>G</b> índice de 20 láminas · <b>R</b> repite animaciones</span>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span>Centrales Eléctricas y Sistemas de Transmisión · <b>G</b> índice de 20 láminas · <b>R</b> repite animaciones · <b>F</b> pantalla completa</span>
               </div>
             </div>
           </div>
@@ -1071,19 +1066,16 @@ body.hidecursor { cursor: none; }
   <span id="ctrl-counter">1 / 20</span>
   <button type="button" id="btn-next" title="Siguiente (→)">&rarr;</button>
   <button type="button" id="btn-grid" title="Índice completo (G)">Índice</button>
-  <button type="button" id="btn-notes" title="Notas de lectura guiada (N)">Notas</button>
   <a id="btn-pdf" href="./TP7-Plan-Sur-2040-Presentacion.pdf" target="_blank" rel="noopener" title="Abrir o descargar versión PDF 16:9">PDF</a>
 </div>
 <div id="timer-pill" hidden><span id="timer-text">00:00 / 16:00</span></div>
 <div id="hud"></div>
-<div id="notes" hidden></div>
 <div id="grid-overlay" hidden>
   <div class="grid-head"><h3>Índice de diapositivas (20 láminas · Esc para cerrar)</h3><button type="button" id="btn-close-grid">Cerrar</button></div>
   <div class="grid-cards" id="grid-cards"></div>
 </div>
 <div id="laser"></div>
 <script>
-const NOTES = ["Lámina 1 (Portada): El trabajo integra red existente, escenarios de carga respaldados en documentación oficial, despacho AC/DC y evaluación económica hasta 2055. Use las flechas, el índice (G) o el botón PDF para recorrer la secuencia completa.", "Lámina 2 (Hoja de ruta): Expone el recorrido en U de 6 bloques y 20 láminas para que el docente pueda seguir cada paso metodológico de forma autónoma.", "Lámina 3 (Contexto 2025-2026): Sitúa los cinco hitos documentados que condicionan el año base del anteproyecto. La crisis nace al perder la transformación 220/132 kV en Nihuil II.", "Lámina 4 (Diagnóstico cuantitativo): Muestra la sobrecarga ya en estado normal N (130 % en Anchoris-Cruz de Piedra y 129 % en Cápiz-Anchoris), el colapso de tensión a 0,787 pu en Alvear y los cinco puentes topológicos.", "Lámina 5 (Triangulación 2025): Explica cómo se reconstruyó y validó la demanda base del Sur (150 MW) combinando datos censales, informe anual del EPRE y registros nodales, más la unificación de los 128 MW del corredor norte.", "Lámina 6 (Proyección 2025-2040): Presenta las tres trayectorias desde 0 MW. En el escenario base B la demanda llega a 287 MW con 62 % explicado por tres proyectos concretos documentados en la guía de Distrocuyo.", "Lámina 7 (Generación y mediodía): Verifica que el ingreso de 345 MW solares en Mendoza Sur no produce sobrecargas ni sobretensiones aun si Los Reyunos deja de bombear al mediodía.", "Lámina 8 (Metodología de fechas): Muestra el algoritmo iterativo que determina automáticamente las fechas de puesta en servicio sin fechas arbitrarias ni obras que lleguen tarde.", "Lámina 9 (Excepción radial): Explica la corrección metodológica de EENS en islas desconectadas y demuestra con cifras que duplicar las radiales largas no se amortiza.", "Lámina 10 (Cuello urbano): Ilustra paso a paso por qué inyectar desde Los Reyunos hacia Pedro Vargas (A2) deja atrapada la carga de San Rafael y Alvear detrás del cable subterráneo de 487 A.", "Lámina 11 (Matriz multicriterio): Compara las cinco alternativas bajo ocho criterios con la misma base paramétrica y con calibración FOPIATZAD, confirmando el liderazgo de A5.", "Lámina 12 (Evolución por etapas): Resume de forma secuencial cómo cada bloque de inversión transforma el comportamiento eléctrico de la red entre 2026 y 2040.", "Lámina 13 (Mapa de expansión): Proyecta las obras sobre contornos IGN y coordenadas reales de estaciones, con ampliación del núcleo San Rafael para distinguir cada vínculo.", "Lámina 14 (Cronograma y financiamiento): Muestra el escalonamiento entre licitación, obra y año límite de necesidad, junto con el reparto de costos entre tarifa regulada, minería y generadores.", "Lámina 15 (Confiabilidad): Contrasta la trayectoria sin obras frente al plan completo entre 2025 y 2040 en cargabilidad N-1 y energía no suministrada anual.", "Lámina 16 (Sensibilidad): Demuestra que los resultados no dependen de un único supuesto puntual: tanto en banda P0 (135 a 175 MW) como en hidrología seca/húmeda, el plan mantiene cumplimiento pleno en B.", "Lámina 17 (Escenario C y disparadores): Explica la adaptación ante un escenario de estrés de 391 MW y define gatillos concretos para decidir cuándo activar O3, O11 u O8.", "Lámina 18 (Evaluación económica): Presenta la atribución exacta de Shapley con aditividad verificada al centésimo (3.460,18 MUSD) y B/C integral de 7,0 incluyendo la rehabilitación completa de Nihuil II-III.", "Lámina 19 (Auditoría e IA): Documenta con transparencia qué decidió el equipo humano, cómo asistieron las herramientas de IA y los cuatro desvíos reales que la revisión crítica detectó y corrigió.", "Lámina 20 (Cierre): Sintetiza las métricas finales del anteproyecto y deja trazadas las cuatro decisiones concretas que vencen entre 2026 y 2027."];
 const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del Sur Mendocino al 2040"}, {"id": "s02", "kicker": "HOJA DE RUTA", "title": "Recorrido técnico del anteproyecto en seis bloques (20 láminas)"}, {"id": "s03", "kicker": "CONTEXTO 2025-2026", "title": "Cronología de la crisis del Atuel y decisiones regulatorias en curso"}, {"id": "s04", "kicker": "DIAGNÓSTICO 2025", "title": "Sobrecarga del 130 % en estado N y cinco puentes topológicos"}, {"id": "s05", "kicker": "TRIANGULACIÓN 2025", "title": "Procedimiento de validación de la demanda base de 150 MW"}, {"id": "s06", "kicker": "DEMANDA 2025-2040", "title": "Escenarios A, B y C depurados solo con cargas respaldadas en documentos"}, {"id": "s07", "kicker": "GENERACIÓN Y MEDIODÍA", "title": "Parque generador de 1.234 MW al 2040 y despacho de mediodía soleado"}, {"id": "s08", "kicker": "METODOLOGÍA DE FECHAS", "title": "Procedimiento iterativo para fijar el año de ingreso de cada obra"}, {"id": "s09", "kicker": "RADIALIDAD Y EENS", "title": "Excepción radial con control económico y separación de islas"}, {"id": "s10", "kicker": "ANATOMÍA DEL CUELLO", "title": "Por qué A1 y A2 chocan contra el tramo San Rafael-Pedro Vargas"}, {"id": "s11", "kicker": "MATRIZ DE ALTERNATIVAS", "title": "Evaluación multicriterio con base de costos homogénea (gana A5)"}, {"id": "s12", "kicker": "EVOLUCIÓN POR ETAPAS", "title": "Cómo avanza el sistema etapa por etapa entre 2026 y 2040"}, {"id": "s13", "kicker": "MAPA DE EXPANSIÓN", "title": "Diez obras firmes en tres etapas y tres refuerzos condicionados en el territorio"}, {"id": "s14", "kicker": "CRONOGRAMA Y FINANCIAMIENTO", "title": "Secuencia de licitación vs necesidad y reparto de 409,1 MUSD de red"}, {"id": "s15", "kicker": "CONFIABILIDAD", "title": "Reducción de carga N-1 desde 224 % a 71 % y EENS inferior a 1 GWh/año"}, {"id": "s16", "kicker": "SENSIBILIDAD", "title": "Estabilidad del plan ante hidrología extrema y variación de demanda base P0"}, {"id": "s17", "kicker": "ESCENARIO C Y DISPARADORES", "title": "Adaptación robusta ante 391 MW y gatillos objetivos de obras condicionadas"}, {"id": "s18", "kicker": "EVALUACIÓN ECONÓMICA", "title": "B/C integral de 7,0 en horizonte 2026-2055 y reparto exacto de Shapley"}, {"id": "s19", "kicker": "AUDITORÍA Y USO DE IA", "title": "Trazabilidad humana, verificación independiente y cuatro correcciones técnicas"}, {"id": "s20", "kicker": "CIERRE", "title": "Síntesis de decisión y próximos pasos 2026-2027"}];
 (() => {
   'use strict';
@@ -1091,7 +1083,6 @@ const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del 
   const slides = [...stage.querySelectorAll(':scope > section')];
   const bar = document.querySelector('#bar span');
   const hud = document.getElementById('hud');
-  const notesBox = document.getElementById('notes');
   const timerPill = document.getElementById('timer-pill');
   const timerText = document.getElementById('timer-text');
   const grid = document.getElementById('grid-overlay');
@@ -1130,7 +1121,6 @@ const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del 
     restart(sec);
     bar.style.transform = `scaleX(${(cur + 1) / slides.length})`;
     counter.textContent = `${cur + 1} / ${slides.length}`;
-    notesBox.textContent = NOTES[cur] || '';
     [...gridCards.children].forEach((c, idx) => c.classList.toggle('is-cur', idx === cur));
     if (push) history.replaceState(null, '', '#' + (cur + 1));
     flash(`${cur + 1} / ${slides.length} · ${META[cur].kicker}`);
@@ -1156,7 +1146,6 @@ const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del 
   document.getElementById('btn-next').addEventListener('click', () => go(cur + 1));
   document.getElementById('btn-grid').addEventListener('click', () => { grid.hidden = !grid.hidden; });
   document.getElementById('btn-close-grid').addEventListener('click', () => { grid.hidden = true; });
-  document.getElementById('btn-notes').addEventListener('click', () => { notesBox.hidden = !notesBox.hidden; });
 
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1167,20 +1156,19 @@ const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del 
     else if (k === 'Home') go(0);
     else if (k === 'End') go(slides.length - 1);
     else if (k === 'r' || k === 'R') { restart(slides[cur]); flash('Animaciones reproducidas'); }
-    else if (k === 'n' || k === 'N') notesBox.hidden = !notesBox.hidden;
     else if (k === 'g' || k === 'G') grid.hidden = !grid.hidden;
     else if (k === 'T') { secs = 0; timerText.textContent = '00:00 / 16:00'; flash('Cronómetro reiniciado'); }
     else if (k === 't') { timerPill.hidden = !timerPill.hidden; }
     else if (k === 'f' || k === 'F') {
       if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
     } else if (k === 'h' || k === 'H' || k === '?') {
-      flash('Flechas / espacio: avanzar · G: índice · N: notas · R: re-animar · T: cronómetro (Shift+T reinicia) · L: láser · F: pantalla completa', 4000);
+      flash('Flechas / espacio: avanzar · G: índice · R: re-animar · T: cronómetro (Shift+T reinicia) · L: láser · F: pantalla completa', 4000);
     } else return;
     e.preventDefault();
   });
 
   stage.addEventListener('click', e => {
-    if (!grid.hidden || e.target.closest('button, a, #ctrl-bar, #notes')) return;
+    if (!grid.hidden || e.target.closest('button, a, #ctrl-bar')) return;
     go(e.clientX < innerWidth * 0.25 ? cur - 1 : cur + 1);
   });
 
@@ -1214,7 +1202,7 @@ const META = [{"id": "s01", "kicker": "PORTADA", "title": "Plan energético del 
 
   addEventListener('hashchange', () => go((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
-  flash('Flechas siguiente · G índice · N notas · R re-animar · L láser · H ayuda', 3000);
+  flash('Flechas siguiente · G índice · R re-animar · L láser · H ayuda', 3000);
 })();
 </script>
 </body>
