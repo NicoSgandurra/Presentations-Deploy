@@ -4,6 +4,10 @@ Repositorio público para desplegar en **GitHub Pages** presentaciones interacti
 
 ## Presentaciones y guías publicadas
 
+- **Práctica Profesional (TUP · UTN FRSR) — Ecosistema Nexxo & Atuel Motos**
+  - Presentación interactiva (19 láminas · 16:9): https://nicosgandurra.github.io/Presentations-Deploy/tup-practica-profesional/
+  - Informe Final PDF (29 páginas A4): https://nicosgandurra.github.io/Presentations-Deploy/tup-practica-profesional/Informe-Practica-Profesional-Nexxo-AtuelMotos.pdf
+
 - **Centrales y Sistemas de Transmisión — Portal de Estudio y Guía A-PAIN (Parcial 09/12)**
   - Portal principal y plan sprint (03/12 → 09/12): https://nicosgandurra.github.io/Presentations-Deploy/centrales-y-transmision/
   - Guía interactiva A-PAIN (6 temas + 4 ampliaciones + simuladores): https://nicosgandurra.github.io/Presentations-Deploy/centrales-y-transmision/A-PAIN/
