@@ -561,31 +561,12 @@ h1,h2,h3,.num,.reading,.code,.time{font-family:Outfit,system-ui,sans-serif;font-
   </style>
 
 <style>
-@media screen {
- :root{--bar:52px}
- .viewport{bottom:var(--bar)}
- #navweb{box-sizing:border-box;position:fixed;bottom:0;left:0;right:0;height:var(--bar);display:flex;justify-content:center;align-items:center;gap:10px;background:#0f372e;color:#f6faf8;padding:0 12px;font:600 14px 'Manrope',system-ui,sans-serif;z-index:99}
- #navweb button,#navweb a,#navweb select,#cerrar-img{font:inherit;color:inherit;background:transparent;border:1px solid #638d80;border-radius:7px;padding:0 12px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;height:34px;white-space:nowrap;min-width:0}
- #navweb select{width:min(32vw,395px);text-overflow:ellipsis;display:block;background:#0f372e;padding:0 7px}
- #navweb button:hover,#navweb a:hover,#navweb select:hover{background:#245a4b}
- #navweb button:focus-visible,#navweb select:focus-visible,#navweb a:focus-visible{outline:2px solid white;outline-offset:2px}
- #navweb #web-next{background:#c3f3dc;color:#103c30;border-color:#c3f3dc}
- #navweb #web-pos{font-variant-numeric:tabular-nums;text-align:center;min-width:84px;font-size:13px}
- #navweb .short{display:none}
- #navweb button:disabled{opacity:.48;cursor:default}
  #ampliacion{max-width:100vw;max-height:100dvh;background:#0a211c;padding:0;margin:auto;overflow:auto;border:none}
  #ampliacion::backdrop{background:#0a211cf2}
  #ampliacion img{display:block;max-width:100vw;max-height:calc(100dvh - 50px);margin:auto;object-fit:contain;cursor:zoom-in}
  #ampliacion img.grande{max-height:none;max-width:none;cursor:zoom-out}
- #cerrar-img{position:sticky;top:6px;left:10px;color:white;background:#0d4738;font:600 14px 'Manrope',system-ui,sans-serif;margin:8px}
- @media(max-width:900px){#navweb .long{display:none}#navweb .short{display:inline}#navweb select{width:36vw}#navweb{font-size:13px;gap:6px;padding:0 5px}#navweb a,#navweb button{padding:0 9px}}
- @media(max-width:570px){#navweb select{flex:1;width:0}#navweb #web-pos{min-width:0;font-size:11px}#navweb #web-fs{display:none}}
- @media(max-height:500px){:root{--bar:40px}#navweb button,#navweb a,#navweb select{height:30px}}
-}
-@media print{#navweb,#ampliacion{display:none!important}}
-@media screen and (orientation:portrait) and (max-width:850px) {
- .viewport::after{content:"Para ver la lámina más grande, girá el celular.";position:absolute;top:calc(50% + 28.125vw + 20px);font:500 13px 'Manrope',system-ui,sans-serif;color:#cae0da;padding:0 12px;text-align:center}
-}
+ #cerrar-img{position:sticky;top:6px;left:10px;color:white;background:#0d4738;font:600 14px 'Manrope',system-ui,sans-serif;margin:8px;padding:7px 12px;border:1px solid #638d80;border-radius:6px;cursor:pointer}
+ @media print{#ampliacion{display:none!important}}
 </style>
 </head>
 <body>
@@ -594,17 +575,7 @@ h1,h2,h3,.num,.reading,.code,.time{font-family:Outfit,system-ui,sans-serif;font-
     <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2m6-2v2m-6 16v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></symbol>
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.62l9.9-10.2a.5.5 0 0 1 .86.46L12 9h8a1 1 0 0 1 .78 1.62l-9.9 10.2a.5.5 0 0 1-.86-.46L12 14z"/></symbol>
   </svg>
-  
-<nav id="navweb" aria-label="Navegación de la presentación">
-<button id="web-prev" aria-label="Paso anterior" title="Paso anterior (←)">←<span class="long">&nbsp; Anterior</span></button>
-<select id="web-select" aria-label="Ir a la lámina"><option value="s01">01 · Clasificador automático de productos</option><option value="s02">02 · Una caja, cinco destinos</option><option value="s03">03 · Del sensor al actuador</option><option value="senales">04 · Cómo se leen las señales del PLC</option><option value="ladder-permisos">05 · Los permisos se leen de izquierda a derecha</option><option value="grafcet">06 · Cómo avanza una caja por la línea</option><option value="s05">07 · La temperatura habilita el ingreso a D2</option><option value="lazo-tt2">08 · De 4–20 mA a una decisión del PLC</option><option value="ladder-d2">09 · Cómo influye el permiso anterior de D2</option><option value="s06">10 · Dos recorridos para una caja refrigerada</option><option value="ladder-desvio">11 · Cuándo se activa el desvío de D2</option><option value="s07">12 · Parada y rearme</option><option value="ladder-rearme">13 · Confirmar línea vacía y rearmar</option><option value="s08">14 · Del Ladder al plano eléctrico</option><option value="neumatica">15 · Cómo se descarga el aire de los desviadores</option><option value="calculos">16 · Cómo se dimensionaron la cinta y los desvíos</option><option value="cade">17 · Qué ocurre al abrir S00.1 o disparar FR1</option><option value="karnaugh-mapa">18 · Cuándo se recupera y se mantiene el permiso</option><option value="karnaugh">19 · Las dos versiones del programa Ladder</option><option value="s09">20 · Las dos versiones completaron los 263 pasos</option><option value="s10">21 · La línea y el Ladder en el mismo paso</option><option value="s11">22 · Alcance de la validación</option><option value="s12">23 · Conclusiones</option></select>
-<span id="web-pos" aria-live="polite"></span>
-<button id="web-next" aria-label="Paso siguiente" title="Paso siguiente (→)"><span class="long">Siguiente &nbsp;</span>→</button>
-<a href="#s10" title="Ir a la demostración de la lámina 21"><span class="long">Ver demostración</span><span class="short">Demo</span></a>
-<button id="web-fs" title="Pantalla completa" aria-label="Pantalla completa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg></button>
-</nav>
-<dialog id="ampliacion"><button type="button" id="cerrar-img">Cerrar ×</button><img alt=""></dialog>
-<div class="viewport">
+  <dialog id="ampliacion"><button type="button" id="cerrar-img">Cerrar ×</button><img alt=""></dialog><div class="viewport">
     <main class="deck" aria-label="Presentación de coloquio">
       <section id="s01" class="slide cover" aria-labelledby="t01">
         <header><p class="eyebrow">Automatismos y Automatización</p></header>
@@ -1294,7 +1265,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       backward: () => setFrame(frameIndex - 1)
     });
     function showProgress() {
-      queueMicrotask(() => window.dispatchEvent(new Event("avance-lamina")));
       const api = steppers.get(slides[current]);
       const count = api?.count ?? 0;
       progress.replaceChildren(...Array.from({length: count ? count + 1 : 0}, (_, i) => {
@@ -1317,7 +1287,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     let arrival = [];
 
     function fitDeck() {
-      deck.style.setProperty("--scale", Math.min(innerWidth / 1920, (innerHeight-document.getElementById("navweb").offsetHeight) / 1080));
+      deck.style.setProperty("--scale", Math.min(innerWidth / 1920, innerHeight / 1080));
     }
     function stopSlideMotion() {
       if (leaving) {
@@ -2171,34 +2141,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <script>
 (()=>{
- const $=id=>document.getElementById(id),al=$('ampliacion'),im=al.querySelector('img'),sel=$('web-select');
- const k=(key)=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
- const nav=()=>{
-   const list=[...document.querySelectorAll('.deck > section.slide')];
-   const current=list.find(s=>!s.hidden&&!s.classList.contains('leaving'));
-   if(!current)return;
-   sel.value=current.id;
-   const n=document.querySelectorAll('.step-progress span').length;
-   const j=document.querySelectorAll('.step-progress span.on').length;
-   $('web-pos').textContent=n?'Paso '+j+' / '+n:(list.indexOf(current)+1)+' / 23';
-   $('web-prev').disabled=current===list[0]&&j<=1;
-   $('web-next').disabled=current===list[list.length-1]&&j===n;
- };
- sel.onchange=()=>{location.hash=sel.value;sel.blur()};
- $('web-next').onclick=()=>k('ArrowRight');$('web-prev').onclick=()=>k('ArrowLeft');
- const fs=$('web-fs');
- if(!document.fullscreenEnabled)fs.style.display='none';
- fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
- window.addEventListener('avance-lamina',nav);
- window.addEventListener('hashchange',nav);
+ const al=document.getElementById('ampliacion'),im=al.querySelector('img');
  document.addEventListener('keydown',ev=>{if(al.open)ev.stopImmediatePropagation()},true);
  for(const a of document.querySelectorAll('[data-ampliar]'))a.onclick=ev=>{
    ev.preventDefault();const cap=a.querySelector('img')||a.closest('figure').querySelector('img');
    im.src=cap.src;im.alt=cap.alt;im.classList.remove('grande');al.showModal();al.scrollTo(0,0);
  };
- im.onclick=()=>im.classList.toggle('grande');$('cerrar-img').onclick=()=>al.close();
+ im.onclick=()=>im.classList.toggle('grande');document.getElementById('cerrar-img').onclick=()=>al.close();
  al.onclick=e=>{if(e.target===al)al.close()};
- nav();
 })();
 </script>
 </body>
