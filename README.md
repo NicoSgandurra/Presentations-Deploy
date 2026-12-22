@@ -6,6 +6,7 @@ Repositorio público para desplegar en **GitHub Pages** presentaciones interacti
 
 - **Redes de Distribución e Instalaciones Eléctricas · Los Prunos SRL**
   - [Presentación interactiva de 25 láminas · Rev. 06](https://nicosgandurra.github.io/Presentations-Deploy/secadero-los-prunos/)
+  - [Guion y 75 preguntas de defensa](https://nicosgandurra.github.io/Presentations-Deploy/secadero-los-prunos/guion.html)
   - [Simulador de medidores](https://danifendyk.github.io/monitor-los-prunos/)
 
 - **Automatismos y Automatización — Clasificador automático de productos (Coloquio final)**
